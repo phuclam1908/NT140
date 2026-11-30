@@ -1,0 +1,42 @@
+metric,script_value,independent_value,match,independent_source,note
+packets,256712,256712,yes,capinfos -c -M,
+first_packet_utc,2011-08-15T10:13:59.936948Z,2011-08-15T10:13:59.936948Z,yes,capinfos -a (TZ=UTC),
+last_packet_utc,2011-08-15T11:20:10.945482Z,2011-08-15T11:20:10.945482Z,yes,capinfos -e (TZ=UTC),
+duration_s,3971.008534,3971.008534,yes,capinfos -u,
+tcp_streams,159,159,yes,tshark -T fields -e tcp.stream | sort -u,
+udp_streams,13,13,yes,tshark -T fields -e udp.stream | sort -u,
+protocol_hierarchy_lines_identical,25,25,yes,"tshark -qz io,phs",
+conv_ip_frames[147.32.96.69],115274,255277,no,"tshark -qz conv,ip (Frames tổng 2 chiều)",top_destinations streams=1
+conv_ip_frames[85.190.0.3],414,414,yes,"tshark -qz conv,ip (Frames tổng 2 chiều)",top_destinations streams=-
+conv_ip_frames[147.32.80.9],337,337,yes,"tshark -qz conv,ip (Frames tổng 2 chiều)",top_destinations streams=1
+conv_ip_frames[82.96.64.4],165,165,yes,"tshark -qz conv,ip (Frames tổng 2 chiều)",top_destinations streams=1
+conv_ip_frames[86.65.39.15],137,137,yes,"tshark -qz conv,ip (Frames tổng 2 chiều)",top_destinations streams=1
+conv_ip_frames[147.32.84.171],68,68,yes,"tshark -qz conv,ip (Frames tổng 2 chiều)",top_destinations streams=2
+conv_ip_frames[147.32.84.255],30,30,yes,"tshark -qz conv,ip (Frames tổng 2 chiều)",top_destinations streams=2
+conv_ip_frames[147.32.96.45],19,19,yes,"tshark -qz conv,ip (Frames tổng 2 chiều)",top_destinations streams=-
+conv_ip_frames[192.168.88.148],18,18,yes,"tshark -qz conv,ip (Frames tổng 2 chiều)",top_destinations streams=3
+conv_ip_frames[147.32.84.79],15,15,yes,"tshark -qz conv,ip (Frames tổng 2 chiều)",top_destinations streams=-
+dns_query_packets (non-ICMP),273,273,yes,tshark -Y dns.flags.response==0 trừ bản trong ICMP,"tổng kể cả ICMP-quoted=273, trong ICMP=0"
+dns_response_packets (non-ICMP),64,64,yes,tshark -Y dns.flags.response==1 trừ ICMP,tổng kể cả ICMP-quoted=64
+dns_nxdomain_responses,0,0,yes,tshark -Y dns.flags.rcode==3,
+dns_unique_queries = queries_raw - capture_dup,272,272,yes,phép trừ từ bộ đếm thô,
+dns_findings sum(query_count),272,272,yes,dns_queries_full.csv.gz rows,
+dns_query_retrans_flag (tshark) = capture_dup + real_retrans,129,232,no,tshark -Y dns.retransmission,tshark gắn cờ cả bản sao do capture lẫn gửi lại thật
+http_requests (decode-as none),0,0,yes,tshark -Y http.request,mặc định không decode-as: 0
+http_requests detection=dissector,0,0,yes,tshark -Y http.request (không decode-as),
+smtp_command_packets,0,0,yes,tshark -Y smtp.req.command,smtp.req (kể cả dòng AUTH base64 không ghi ra)=0
+smtp_235,0,0,yes,tshark -Y smtp.response.code==235,
+smtp_535,0,0,yes,tshark -Y smtp.response.code==535,
+irc_packets,101,101,yes,tshark -Y irc,
+irc_commands NICK/USER/JOIN/PRIVMSG,90,90,yes,tshark -Y tcp.payload contains ...,
+sha256 pcap (tính lại),6cdc582e723ef70eff0717d890e3ff62d96e21418cf934b14ad0a9b182781ee8,6cdc582e723ef70eff0717d890e3ff62d96e21418cf934b14ad0a9b182781ee8,yes,sha256 trực tiếp file PCAP,
+sha256 datasets/dataset_manifest.csv,6cdc582e723ef70eff0717d890e3ff62d96e21418cf934b14ad0a9b182781ee8,6cdc582e723ef70eff0717d890e3ff62d96e21418cf934b14ad0a9b182781ee8,yes,so với hash tính lại,
+dup_packets_<1ms (TCP+UDP),181,184,no,đếm độc lập theo ip.id+src+dst+proto+len+checksum (mọi giao thức IP),"1ms-2s=230, >=2s=84372 (>=2s nhiều khả năng là ip.id lặp lại tự nhiên)"
+sha256 configs/scenarios.json,6cdc582e723ef70eff0717d890e3ff62d96e21418cf934b14ad0a9b182781ee8,6cdc582e723ef70eff0717d890e3ff62d96e21418cf934b14ad0a9b182781ee8,yes,so với hash tính lại,
+tcp_streams_with_payload,6,6,yes,tshark -Y 'tcp.len>0 && tcp.flags.reset==0 && !icmp' -e tcp.stream | sort -u,kể cả gói RST mang dữ liệu (TShark không xuất tcp.payload cho RST) và ICMP-quoted: 6
+protocol_by_payload sum(streams),6,6,yes,extended_summary tcp_streams_with_payload,
+flood packets [147.32.96.69 UDP],255277,255277,yes,tshark -Y 'ip.dst==147.32.96.69 && ip.proto==17 && !icmp' | wc -l,peak_pps=252
+zeek conn.log rows,191,191,yes,đếm dòng conn.log,
+zeek conn ghép được vào TCP/UDP stream + zeek conn ICMP,191,191,yes,"wireshark_zeek_crosscheck.csv (dung sai ts 1 ms, không phụ thuộc chiều)",mỗi Zeek conn TCP/UDP thuộc đúng 1 stream TShark; ICMP không có stream
+zeek http.log rows,0,0,yes,đếm dòng http.log (Zeek không tạo file khi không có giao dịch HTTP → 0),
+zeek dns.log rows,297,297,yes,đếm dòng dns.log,

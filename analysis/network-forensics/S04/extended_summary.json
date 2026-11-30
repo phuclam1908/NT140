@@ -1,0 +1,35 @@
+{
+  "scenario": "S04",
+  "pcap": "botnet-capture-20110815-rbot-dos.pcap",
+  "settings": {
+    "infected": [
+      "147.32.84.165"
+    ],
+    "resolver": "147.32.80.9",
+    "internal_networks": "147.32.0.0/16",
+    "http_decode_ports_setting": "auto",
+    "http_decode_ports_used": [],
+    "http_decode_ports_auto": [],
+    "irc_decode_ports_setting": "auto",
+    "irc_decode_ports_used": [],
+    "irc_decode_ports_auto": [],
+    "flood_min_pps": 100,
+    "flood_min_packets": 500,
+    "scan_min_targets": 20
+  },
+  "tcp_streams_with_payload": 6,
+  "tcp_streams_by_payload_label": {
+    "IRC": 2,
+    "SMB": 2,
+    "text-other": 2
+  },
+  "tcp_streams_label_mismatch": 0,
+  "irc_keyword_packets": 90,
+  "irc_rows_real": 101,
+  "flood_groups": 1,
+  "flood_candidates": 1,
+  "scan_candidates_by_type": {
+    "vertical": 1
+  },
+  "zeek": true
+}
