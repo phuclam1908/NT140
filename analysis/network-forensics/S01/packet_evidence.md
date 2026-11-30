@@ -37,6 +37,13 @@ Không có bằng chứng nào ở đây được tạo bằng cách export/mở
 | EVD-023 | Chất lượng dữ liệu | 6502/6503, 22718/22807 | tcp 406, 1299 | 09:17:58.456138Z | .165 → * | — | ≈ 97 742 gói là bản sao capture (cùng `ip.id`) | OBSERVED | Cao | Provisional |
 | EVD-024 | FND-001(Thi/Lâm); đề xuất NF-07 | 2294 → 2297 → 2303; 3341, 4556 (+28) | tcp 88, 150, 212 (31 stream) | 09:09:22.395329Z | .165 → 17 IP :6667 | HTTP trên port 6667 (Wireshark nhận nhầm là IRC theo port) | 31 POST `/?<hex 162–180>` tới 17 IP trong 4 h 37 m; 30 response `CB2=212.117.171.138:65500` | OBSERVED (kênh) / INFERRED (query mã hóa) | Cao / Trung bình | Provisional |
 | EVD-025 | FND-003(Thi/Lâm); FND-002(Thi/Lâm) (cùng IP) | 3820 → 3895 | tcp 196 | 09:13:18.019578Z | .165:1381 → 60.190.223.75:88 | HTTP trên port 88 (Wireshark nhận nhầm là KRB5) | GET `/bd.jpg` trả `image/jpeg` nhưng body 55 808 B bắt đầu `4D 5A` | OBSERVED | Cao | Provisional |
+| EVD-041 | FND-003(Thi/Lâm) | 195→213, 691→692, 718→899 | udp 1; tcp 4, 13 | 09:06:40.238344Z | .165 ↔ 147.32.80.9:53; .165 → 195.88.191.59:80 | DNS, HTTP | `nocomcom.com` (không có `nomcom`), TTL 600/585/600, SYN sau DNS 0.298 ms, tải PE trong hạn TTL | OBSERVED | Cao | Provisional |
+| EVD-042 | FND-002(Thi/Lâm) | 259→261→262→267; 4114→4116 | udp 1, 6; tcp 5 | 09:06:42.508590Z | .165 ↔ 147.32.80.9:53; .165 → 60.190.223.75:888 | DNS, HTTP | `w.nucleardiscover.com` TTL 600→590→585→191 (cache), 3/3 lần hỏi lại trước hạn TTL | OBSERVED + INFERRED | Cao / Trung bình | Provisional |
+| EVD-043 | FND-001(Quý) | 1837→1866→1867→1872 | udp 1; tcp 65 | 09:08:46.276283Z | .165 ↔ 147.32.80.9:53; .165 → 31.192.109.167:80 | DNS, HTTP | `finalcortex.com` 14 lần phân giải, 12 lần hỏi lại sau khi TTL 600 s hết | OBSERVED + INFERRED | Cao | Provisional |
+| EVD-044 | FND-001(Thi/Lâm); NF-01 | 2303; 3216 … 322129; 322948 | tcp 89, 141 … 12847 | 09:09:23.086554Z | .165 → 212.117.171.138:65500 | SOCKS5 (payload) | 321 stream do bot mở, 201 lệnh CONNECT tới 45 đích, 63 reply lỗi, 11.47 MB ra / 2.76 MB vào | OBSERVED + INFERRED | Cao | Provisional |
+| EVD-045 | FND-003(Thi/Lâm); T1105 (Quý) | 171→251; 60845→60954 | tcp 3, 3265 | 09:06:38.707651Z | .165 → 60.190.223.75:2012 | HTTP trên 2012 | Content-Length 55 808 = body quan sát, `4D 5A`, 0 lost segment, Zeek `missing_bytes=0`, cùng SHA-256 | OBSERVED | Cao | Provisional |
+| EVD-046 | tổng hợp | 2303, 2294, 166, 77439 | — | toàn capture | .165 ↔ 4 235 IP ngoài | theo payload | 4 384 (IP, port, L4): C2 21 / Payload 6 / DNS 2 189 / Unknown 2 168; tổng khớp 298 644 packet | OBSERVED + INFERRED | Cao | Provisional |
+| EVD-047 | FND-003(Thi/Lâm) | 117; 60606→60613→60643 | tcp 2, 3253 | 10:09:54.126087Z | .165 → 94.63.149.152:80 | HTTP | kết nối lại sau 63 phút (6.3 × TTL) không có DNS mới | OBSERVED + INFERRED | Trung bình | Under investigation |
 
 ---
 
@@ -493,6 +500,204 @@ Trên toàn PCAP: 321/321 stream tới 212.117.171.138:65500 bắt tay thành c�
 
 ---
 
+## Bổ sung tuần 2 — EVD-041 → EVD-047 (DNS, external connections, kiểm chứng cho Thi/Quý)
+
+> **Đánh số:** EVD-026 → EVD-040 đã được dùng cho S04/S13 (`analysis/network-forensics/S04|S13/packet_evidence.md`, PR tuần 3), nên evidence S01 tuần 2 bắt đầu từ **EVD-041**.
+
+Nguồn số liệu: `reports/week2/thuong/` (`dns_findings.csv`, `dns_findings_full.csv.gz`, `dns_preresolution.csv`, `network_connections.csv`, `connection_endpoints.csv`, `deliverables_summary.json`), sinh bởi `scripts/network_deliverables.py --scenario S01` (lệnh trong [`REPRODUCE.md`](REPRODUCE.md) §10). Mỗi giá trị dưới đây đã được đối chiếu lại bằng lệnh TShark độc lập ghi trong dòng "Lệnh tái lập". Relative time = giây kể từ frame 1 (`2011-08-10T09:01:40.475792Z`).
+
+## EVD-041 — `nocomcom.com`: chính tả đúng, TTL 600, phân giải trước mọi lần tải PE
+
+| Trường | Giá trị |
+|---|---|
+| Finding | FND-003(Thi/Lâm) (tải PE) |
+| Frame(s) | DNS: 195→**213**, 689→**691**, 61011→**61016**; SYN: **214**, **692**, **61023**; HTTP: 282, **718**→899, 960→1644, 1744→1918, 2024→2241, 61037→61407 |
+| Stream | `udp.stream 1` (DNS qua 147.32.80.9); `tcp.stream` 4, 13, 23, 63, 81, 3271 |
+| Thời gian | 213: `09:06:40.238344Z` / 299.762552 · 214: `09:06:40.238642Z` / 299.762850 · 691: `09:06:55.226510Z` / 314.750718 · 692: `09:06:55.227038Z` / 314.751246 · 718: `09:06:55.810698Z` / 315.334906 · 61016: `10:10:16.175960Z` / 4115.700168 · 61023: `10:10:16.558302Z` / 4116.082510 |
+| Src → Dst | 147.32.84.165 ↔ 147.32.80.9:53 (UDP); 147.32.84.165 → 195.88.191.59:80 |
+| Protocol | DNS A; HTTP/1.1 |
+| Display filter | `dns.qry.name == "nocomcom.com" \|\| (ip.addr == 195.88.191.59 && tcp.flags.syn == 1 && tcp.flags.ack == 0)` |
+| Lệnh tái lập | `$T -r $P -n -Y 'dns.qry.name=="nocomcom.com"' -T fields -e frame.number -e frame.time_epoch -e dns.flags.response -e dns.a -e dns.resp.ttl`<br>`$T -r $P -n -Y 'frame contains "nomcom"' \| wc -l` → `0` · `$T -r $P -n -Y 'frame contains "nocomcom"' \| wc -l` → `25` |
+
+**Observation.**
+- **Không có gói nào chứa chuỗi `nomcom`** (tìm trên toàn bộ byte của frame). Domain thật là **`nocomcom.com`**: 6 gói query, 3 gói response (sau khi khử bản sao capture còn 3 query, frame bản sao 196/690/61012), 6 HTTP Host.
+- Cả 3 response từ 147.32.80.9 đều trả `A 195.88.191.59`; TTL theo thứ tự là **600 / 585 / 600** s. TTL 585 ở frame 691 nhỏ hơn 600 đúng 15 s, khớp khoảng cách với response 213 (≈ 14.99 s) ⇒ resolver trả bản cache.
+- Mỗi lần phân giải đều có SYN tới đúng IP trong answer, sau **0.298 ms** (214), **0.528 ms** (692) và **382.342 ms** (61023).
+- Tải PE: lần GET 718 (`/temp/3425.exe`, response 899 bắt đầu `4D 5A`) cách DNS 691 0.584 s. Các lần 960/1744/2024 không phân giải lại vì vẫn trong TTL 585 s (DNS cũ 21.6 s, 101.4 s và 124.8 s trước đó). Lần cuối (61037, `/kx4.txt`) có DNS mới 61016 vì TTL lần trước đã hết.
+- 2 lần phân giải lại: lần 2 trước khi TTL hết (14.99 s), lần 3 sau khi hết (`dns_preresolution.csv`: `requery_before_ttl_expiry=1`, `requery_after_ttl_expiry=1`).
+
+**Interpretation.** (OBSERVED) Mọi lần tải payload từ `nocomcom.com` đều dùng IP vừa phân giải hoặc IP còn trong hạn TTL. Query DNS xuất hiện trước request HTTP tương ứng từ 0.58 s đến 124.8 s. (INFERRED) Cách bot dùng cache DNS phù hợp với DNS client của Windows: không hỏi lại khi TTL còn hạn.
+
+**Đính chính.** IOC-009 → IOC-012 trong `reports/week1/lam/ioc_report.csv` và các tài liệu tuần 1 đang ghi `nomcom.com`; chuỗi đúng là `nocomcom.com`.
+
+**Mức:** OBSERVED · **Confidence:** Cao · **Trạng thái:** Provisional.
+
+---
+
+## EVD-042 — DNS của các Host `/sn.php` (`w.nucleardiscover.com`, `mewgost.com`): TTL giảm dần, hỏi lại trước khi hết hạn
+
+| Trường | Giá trị |
+|---|---|
+| Finding | FND-002(Thi/Lâm) (`/sn.php`) |
+| Frame(s) | `w.nucleardiscover.com`: 259→**261**, 530→532, 743→745, 4114→**4116**; SYN **262**; HTTP đầu **267** (`/list.php?c=B4AC...[len=116]`). `mewgost.com`: 637→643, 906→908, 217606→217608 |
+| Stream | `udp.stream 1` và `6`; `tcp.stream 5` (60.190.223.75:888) |
+| Thời gian | 261: `09:06:42.508590Z` / 302.032798 · 262: `09:06:42.509943Z` / 302.034151 · 267: `09:06:42.826290Z` / 302.350498 · 4116: `09:13:30.621679Z` / 710.145887 |
+| Src → Dst | 147.32.84.165 ↔ 147.32.80.9:53; 147.32.84.165:1043 → 60.190.223.75:888 |
+| Protocol | DNS A; HTTP trên port 888 |
+| Display filter | `dns.qry.name == "w.nucleardiscover.com" \|\| dns.qry.name == "mewgost.com"` |
+| Lệnh tái lập | `$T -r $P -n -Y 'dns.qry.name=="w.nucleardiscover.com" && dns.flags.response==1' -T fields -e frame.number -e frame.time_epoch -e dns.a -e dns.resp.ttl` |
+
+**Observation.**
+- `w.nucleardiscover.com` → `60.190.223.75`. 4 response với TTL **600 → 590 → 585 → 191**. Thời gian tính từ response 261 lần lượt là +9.10 s, +14.42 s, +408.11 s; TTL giảm đúng bằng chừng đó (600 − 408 ≈ 191).
+- **Cả 3 lần hỏi lại đều xảy ra trước khi TTL hết hạn** (`requery_before_ttl_expiry=3`, `requery_after_ttl_expiry=0`).
+- DNS 261 → SYN 262 mất **1.353 ms**; SYN → HTTP đầu (267) 316.3 ms. Request HTTP đầu là `/list.php?c=<hex>`; các request `/sn.php` tới cùng endpoint xem EVD-008.
+- `mewgost.com` → `94.63.150.20`, 3 response TTL 600 / 592 / 600; SYN sau DNS 1.252 ms (frame 644).
+
+**Interpretation.** (OBSERVED) TTL giảm dần cho thấy resolver 147.32.80.9 trả kết quả từ cache. (INFERRED) Bot hỏi lại DNS ngay cả khi TTL còn hạn, khác với cách dùng cache ở `nocomcom.com` (EVD-041). Có thể hai đoạn mã khác nhau tự gọi resolver; chưa xác nhận được (UNCONFIRMED) vì không có telemetry trên host.
+
+**Lành tính / giới hạn.** TTL thấp dần là cơ chế cache bình thường của resolver, không phải dấu hiệu fast-flux: mỗi domain chỉ có 1 IP trong suốt capture.
+
+**Mức:** OBSERVED (TTL, frame) + INFERRED (hành vi client) · **Confidence:** Cao / Trung bình · **Trạng thái:** Provisional.
+
+---
+
+## EVD-043 — `finalcortex.com`: 14 lần phân giải, 12 lần hỏi lại đúng sau khi TTL 600 s hết hạn
+
+| Trường | Giá trị |
+|---|---|
+| Finding | FND-001(Quý) (POST `/snapbn/gate.php`) |
+| Frame(s) | DNS đầu 1837→**1866**; SYN **1867**; HTTP đầu **1872** (`GET /snapbn/ip.php`); 13 lần phân giải tiếp theo, ví dụ 4878→4880, 7285→7287 … 149112→149123 |
+| Stream | `udp.stream 1`; `tcp.stream 65` |
+| Thời gian | 1866: `09:08:46.276283Z` / 425.800491 · 1867: `09:08:46.277098Z` / 425.801306 · 1872: `09:08:46.353691Z` / 425.877899 · DNS cuối 149123: `11:23:01.058045Z` |
+| Src → Dst | 147.32.84.165 ↔ 147.32.80.9:53; 147.32.84.165 → 31.192.109.167:80 |
+| Protocol | DNS A; HTTP |
+| Display filter | `dns.qry.name == "finalcortex.com" && dns.flags.response == 1` |
+| Lệnh tái lập | `$T -r $P -n -Y 'dns.qry.name=="finalcortex.com" && dns.flags.response==1' -T fields -e frame.number -e frame.time_epoch -e dns.a -e dns.resp.ttl` |
+
+**Observation.**
+- 15 query sau khi khử trùng (1 là gửi lại không có phản hồi: frame 80801). 14 response, tất cả trả `31.192.109.167`. TTL 600, riêng lần 2 là 236.
+- DNS 1866 → SYN 1867: **0.815 ms**; SYN → GET 1872: 76.6 ms.
+- 13 lần hỏi lại: **1 trước khi TTL hết, 12 sau khi hết**. Hai lần đầu cách 6.1 và 4.1 phút (lần 2 nhận TTL 236); từ lần thứ 3 trở đi cách nhau 10.2–14.1 phút (09:18:55Z, 09:29:08Z … 11:23:01Z).
+- Sau mỗi lần phân giải lại, kết nối tới 31.192.109.167:80 xuất hiện trong 0.48–7.33 s (`first_conn_delay_s` trong `dns_findings.csv`).
+
+**Interpretation.** (INFERRED) Bot giữ IP trong cache theo TTL, rồi phân giải lại khi cần gửi POST `gate.php` sau khi cache hết hạn. Nhịp DNS ≈ 10 phút là hệ quả của TTL 600 s, **không** phải chu kỳ beacon (chu kỳ POST ≈ 120 s, xem `t1105_evidence_review.md` của Quý).
+
+**Mức:** OBSERVED + INFERRED · **Confidence:** Cao · **Trạng thái:** Provisional.
+
+---
+
+## EVD-044 — Kiểm chứng FND-001 cho Thi: kênh SOCKS5 tới 212.117.171.138:65500 (321 stream, 201 lệnh CONNECT)
+
+| Trường | Giá trị |
+|---|---|
+| Finding | FND-001(Thi/Lâm); NF-01 |
+| Frame(s) | Stream đầu: SYN **2303** … 3288; lệnh CONNECT đầu **3216**, cuối **322129**; stream cuối mở lúc **322948** |
+| Stream | `tcp.stream 89` (đầu), `tcp.stream 141` (bot → 64.12.175.136:587), `tcp.stream 12847` (cuối, EST_OPEN tới hết capture) |
+| Thời gian | 2303: `09:09:23.086554Z` / 462.610762 · 3216: `09:10:48.664913Z` / 548.189121 · 3222: `09:10:48.913315Z` / 548.437523 · 322129: `13:48:31.299140Z` / 17210.823348 · 322948: `13:48:38.963695Z` / 17218.487903 |
+| Src → Dst | 147.32.84.165 → 212.117.171.138:65500 (bot mở TCP; C2 gửi lệnh SOCKS5 trong kết nối đó) |
+| Protocol | SOCKS5 theo payload (dissector SOCKS của Wireshark báo `Unknown` vì bắt tay theo chiều ngược) |
+| Display filter | `ip.addr == 212.117.171.138 && tcp.port == 65500` · lệnh: `ip.src == 212.117.171.138 && tcp.payload[0:3] == 05:01:00` |
+| Lệnh tái lập | `$T -r $P -n -Y 'ip.src==212.117.171.138 && tcp.srcport==65500 && tcp.len>0 && !tcp.analysis.retransmission' -T fields -e frame.number -e tcp.stream -e tcp.payload` → parse byte `05 01 00 ATYP` (script: `network_deliverables.parse_socks5_connect`)<br>Số stream, trạng thái, bytes: `network_connections.csv` (tuần 1, per-stream) lọc `dst_ip=212.117.171.138` |
+
+**Observation (trả lời §2.4 `behavior_evidence.md` của Thi).**
+- **Số lần kết nối:** 321 TCP stream tới 212.117.171.138:65500, **cả 321 do máy nhiễm mở**. Trạng thái: 197 `EST_FIN`, 122 `EST_RST`, 2 `EST_OPEN` (còn mở khi capture kết thúc). Không stream nào thất bại kiểu S0/REJ.
+- **Có lặp lại:** từ 09:09:23.086554Z đến 13:49:29.289628Z (hết capture). Khoảng cách giữa hai lần mở stream: min 1.00 s, trung vị 21.03 s, max 315.31 s. Tối đa **6 stream đồng thời**.
+- **Thời lượng mỗi stream:** min 0.189 s, trung vị 31.787 s, max 334.028 s, tổng 18 841.957 s.
+- **Bytes** (frame.len): bot → C2 11 474 534 (10 905 358 sau khi khử bản sao), C2 → bot 2 762 450. Packet: 17 138 ra, 7 431 vào; 20 161 packet sau khử trùng (theo per-stream).
+- **Lệnh điều khiển:** 201 lệnh SOCKS5 CONNECT từ C2, trên 200 stream, tới 45 đích. Phân theo port: 443 ×74, 587 ×72, 25 ×32, 80 ×23. Đích nhiều nhất: `smtp.aol.com` ×68, `65.55.196.251` ×29, `65.55.16.187` ×14, `login.live.com` ×10.
+- Máy nhiễm gửi về C2 **63 reply SOCKS5 `05 01 00 …` (REP=0x01, general failure)** ⇒ một phần lệnh CONNECT không thực hiện được.
+- 27 endpoint (26 IP) mà máy nhiễm kết nối tới khớp đích của lệnh CONNECT. Trong `network_connections.csv` chúng có `subcategory=Proxied-via-SOCKS5`: 137 stream, 6 512 103 byte. Hai Host HTTP không có DNS trước request (`mail.aol.com`, `my.screenname.aol.com`) đều nằm trong nhóm này, vì IP đã được C2 đưa sẵn.
+- **Stream 89:** frame 2303–3288, 87.400518 s, 46 packet (31 sau khử trùng), 3 214 / 1 020 byte, 9 retransmission, `EST_FIN`.
+- **Stream 141:** bot → 64.12.175.136:587, frame 3222–3291, 1.669538 s, 24 packet (16 sau khử trùng), 1 054 / 1 183 byte, `EST_FIN`. SYN 3222 xuất hiện 248.4 ms sau CONNECT 3216 (EVD-007).
+
+**Interpretation.** (OBSERVED) 212.117.171.138:65500 là kênh nhận lệnh proxy liên tục trong suốt 4 giờ 40 phút: C2 chỉ định đích, máy nhiễm mở kết nối ra ngoài tới đích đó. (INFERRED) Máy nhiễm bị dùng làm proxy SOCKS5 ngược cho SMTP/webmail (AOL, Hotmail/Live). Phần dữ liệu gửi đi qua proxy lớn hơn phần nhận về ≈ 4.2 lần (byte ra / byte vào). (UNCONFIRMED) Nội dung TLS 443 không đọc được, nên không xác nhận được mục đích của các phiên này.
+
+**Mức:** OBSERVED (số đếm, lệnh) + INFERRED (vai trò proxy) · **Confidence:** Cao · **Trạng thái:** Provisional — Thương không gán TP/FP; chờ Lâm.
+
+---
+
+## EVD-045 — Kiểm chứng cho Quý: 60.190.223.75:2012 `/p/out/kp.exe` (Decode As HTTP, `4D 5A`, Content-Length, TCP)
+
+| Trường | Giá trị |
+|---|---|
+| Finding | FND-003(Thi/Lâm); T1105 review của Quý |
+| Frame(s) | Lần 1: DNS 161→**165**, SYN **166**, GET **171**, response **251** (stream 3: frame 166–258). Lần 2: DNS 60763→**60770**, SYN **60835**, GET **60845**, response **60954** (stream 3265: frame 60835–60967) |
+| Stream | `tcp.stream 3`, `tcp.stream 3265` |
+| Thời gian | 165: `09:06:38.391102Z` / 297.915310 · 166: `09:06:38.391395Z` / 297.915603 · 171: `09:06:38.707651Z` / 298.231859 · 251: `09:06:40.643373Z` / 300.167581 · 60770: `10:10:03.875169Z` / 4103.399377 · 60835: `10:10:08.347029Z` / 4107.871237 · 60845: `10:10:08.674689Z` / 4108.198897 · 60954: `10:10:10.645564Z` / 4110.169772 |
+| Src → Dst | 147.32.84.165:1041 / :2018 → 60.190.223.75:2012 |
+| Protocol | HTTP/1.1 trên port 2012 (cần Decode As) |
+| Display filter | `ip.addr == 147.32.84.165 && ip.addr == 60.190.223.75 && tcp.port == 2012` (Decode As: TCP 2012 → HTTP) |
+| Lệnh tái lập | `$T -r $P -n -d tcp.port==2012,http -Y 'tcp.stream in {3 3265} && http' -T fields -e frame.number -e http.request.method -e http.host -e http.request.uri -e http.user_agent -e http.response.code -e http.content_type -e http.content_length`<br>`$T -r $P -n -d tcp.port==2012,http -Y 'tcp.stream==3 && http.response' -T fields -e tcp.reassembled.length -e http.file_data` → độ dài body + 2 byte đầu (tính trong bộ nhớ, không ghi đĩa)<br>`$T -r $P -n -Y 'tcp.stream==3 && tcp.analysis.retransmission' \| wc -l` (tương tự `lost_segment`, `ack_lost_segment`, `duplicate_ack`) |
+
+**Observation (theo 5 mục "Review tiếp theo" trong `t1105_evidence_review.md`).**
+1. **IP và port thực tế** đúng như giả định: 60.190.223.75:2012, `Host: shabi.coolnuff.com:2012`, `GET /p/out/kp.exe`, `User-Agent: Download`. Mỗi lần đều có DNS phân giải trước: TTL 600, SYN sau DNS 0.293 ms (lần 1) và 4.472 s (lần 2).
+2. **Body** của cả 2 response: `200`, `Content-Type: application/octet-stream`, **`Content-Length: 55808`**. Body quan sát được **55 808 byte**, bắt đầu **`4D 5A`**. `tcp.reassembled.length` = 56 093 = 285 byte header + 55 808 byte body. Payload server gửi (không tính retransmission) = 56 093 byte ⇒ **không thiếu byte nào**.
+3. **TCP:** stream 3 có 88 packet, 3 retransmission, 0 `lost_segment`, 0 `ack_lost_segment`, 28 dup-ACK. Stream 3265 có 92 packet, 3 retransmission, 0 lost, 0 ack_lost, 29 dup-ACK.
+4. **SHA-256 body** (tính trong bộ nhớ) giống nhau ở cả 2 lần: `739bbb203d579a0848fb1ab998361d548ed12af74d18ece5f85d96208b6edb1b` ⇒ cùng một file được tải 2 lần, cách nhau 1 giờ 3 phút.
+5. **Zeek `files.log`** (`data/processed/scenario-01-neris/zeek/`, Zeek 9.0.1): FUID `FcEd4y1UfNvlHok7h9` (conn uid `Cum87K3B4OSlO3AtRk`, orig_p 1041) và `FvQfdj2TWQsMk212d4` (uid `C2CZUP3PHXjT57jLKb`, orig_p 2018). Cả hai có `mime_type=application/x-dosexec`, `seen_bytes=total_bytes=55808`, `missing_bytes=0`. Khớp với TShark.
+
+**Interpretation.** (OBSERVED) Hai response chứa trọn vẹn một file PE 55 808 byte, không thiếu byte, đủ điều kiện "packet-validated" theo tiêu chí của Quý. (UNCONFIRMED) Không chứng minh được file đã được ghi xuống đĩa hay được thực thi. Thương **không gán TP/FP**; đối chiếu nhãn Argus/CTU là việc của Lâm.
+
+**Mức:** OBSERVED · **Confidence:** Cao · **Trạng thái:** Provisional (chờ Lâm).
+
+---
+
+## EVD-046 — Phân nhóm toàn bộ external endpoint của máy nhiễm (C2 / Payload Delivery / DNS / Unknown)
+
+| Trường | Giá trị |
+|---|---|
+| Finding | Tổng hợp FND-001/002/003(Thi/Lâm), FND-001/002/003(Quý), NF-01..NF-06 |
+| Frame(s) | ví dụ cho từng nhóm: 2303 (C2 SOCKS5), 2294 (C2 CB2 trên 6667), 166 (Payload Delivery), 195 (DNS nội bộ, không tính vào external), 77439 (DNS ngoài) |
+| Stream | xem cột `example_frame` / `wireshark_filter` trong `reports/week2/thuong/network_connections.csv` |
+| Thời gian | toàn capture: `09:01:40.475792Z` → `13:49:29.289628Z` |
+| Src → Dst | 147.32.84.165 ↔ 4 235 IP ngoài 147.32.0.0/16 |
+| Protocol | xác định theo payload (`stream_payload_labels.csv.gz`), không theo port |
+| Display filter | `ip.addr == 147.32.84.165 && !(ip.src == 147.32.0.0/16 && ip.dst == 147.32.0.0/16)`; mỗi dòng CSV có filter riêng |
+| Lệnh tái lập | `$T -r $P -n -Y 'ip.addr==147.32.84.165' -T fields -E occurrence=f -e ip.src -e ip.dst -e frame.len \| awk …` (tổng packet/bytes, số IP ngoài; xem `data_consistency_check.md` §W2) |
+
+**Observation.**
+
+| Nhóm | Dòng (IP, port, L4) | IP (theo nhóm ưu tiên của IP) | TCP/UDP stream | Packet | Bytes (frame.len) | Bytes khử trùng |
+|---|---:|---:|---:|---:|---:|---:|
+| C2 | 21 | 21 | 437 | 26 245 | 14 442 892 | 13 808 585 |
+| Payload Delivery | 6 | 4 (+60.190.223.75 xếp C2 ở cấp IP) | 16 | 2 063 | 1 252 270 | 1 209 650 |
+| DNS | 2 189 | 2 189 | 2 732 | 62 279 | 6 955 223 | 6 211 297 |
+| Unknown | 2 168 | 2 021 | 12 192 | 208 057 | 28 113 189 | 22 484 396 |
+| **Tổng external** | **4 384** | **4 235** | 15 377 | **298 644** | **50 763 574** | 43 713 928 |
+| Nội bộ 147.32.0.0/16 (không nằm trong CSV) | — | — | — | 23 604 | 2 278 084 | — |
+| **Tổng máy nhiễm** | | | | **322 248** | **53 041 658** | |
+
+- C2 gồm 17 endpoint CB2 trên tcp/6667 (khớp 17 IP của EVD-024), 2 endpoint `/sn.php`, 1 endpoint `gate.php` và kênh SOCKS5 65500.
+- Payload Delivery: 6 (IP, port) có HTTP response với body `4D 5A`; 4 trong số đó có Content-Type không phải executable (`image/gif`, `image/jpeg`, `text/plain`).
+- Unknown lớn nhất về byte: các phiên do C2 chỉ định qua SOCKS5 (`Proxied-via-SOCKS5`, 27 dòng) và kênh nhị phân NF-05 (5296, 9541, 6251, 5231). Về số dòng: 1 469 endpoint tcp/25 chỉ có SYN thất bại và 487 endpoint thất bại khác.
+
+**Interpretation.** (OBSERVED) Tổng 4 nhóm bằng đúng traffic external của máy nhiễm; cộng phần nội bộ ra 322 248 packet, tức mọi packet có IP máy nhiễm. 906 packet còn lại của PCAP (323 154 − 322 248) đều là ARP (`frame.protocols = eth:ethertype:arp`). (INFERRED) Phân nhóm chỉ dựa trên đặc trưng nội dung; "Unknown" nghĩa là chưa có bằng chứng nội dung, không có nghĩa là lành tính.
+
+**Mức:** OBSERVED (số đếm) + INFERRED (vai trò) · **Confidence:** Cao (đếm) · **Trạng thái:** Provisional.
+
+---
+
+## EVD-047 — Kết nối tới IP đã hết TTL mà không phân giải lại (`ii.ebatmoyhuy.com` → 94.63.149.152)
+
+| Trường | Giá trị |
+|---|---|
+| Finding | FND-003(Thi/Lâm) (tải PE `/rus.php`) |
+| Frame(s) | DNS duy nhất 115→**117**; SYN lần 1 118 (stream 2); SYN **60606** (stream 3253) → GET 60613 → response PE 60643 |
+| Stream | `tcp.stream 2`, `tcp.stream 3253` |
+| Thời gian | 117: `09:06:36.077706Z` / 295.601914 (TTL 600) · 60606: `10:09:54.126087Z` / 4093.650295 |
+| Src → Dst | 147.32.84.165 → 94.63.149.152:80 |
+| Protocol | DNS A; HTTP |
+| Display filter | `dns.qry.name == "ii.ebatmoyhuy.com" \|\| (ip.addr == 94.63.149.152 && tcp.flags.syn == 1 && tcp.flags.ack == 0)` |
+| Lệnh tái lập | `$T -r $P -n -Y 'dns.qry.name=="ii.ebatmoyhuy.com"' \| wc -l` → `3` (query 115 + bản sao 116 + response 117)<br>`$T -r $P -n -Y 'frame.number>=60560 && frame.number<=60606 && dns'` → không có query nào cho domain này |
+
+**Observation.** Trong toàn capture chỉ có **1 lần phân giải** `ii.ebatmoyhuy.com` (09:06:36Z, TTL 600). 63 phút sau (3 798.084 s, gấp 6.3 lần TTL), máy nhiễm mở lại kết nối tới 94.63.149.152:80 với `Host: ii.ebatmoyhuy.com` (frame 60613), **không có DNS mới**. Response 60643 là PE 25 600 byte, SHA-256 khác lần 1 (`53dbaa68…` so với `94eac895…`).
+
+**Interpretation.** (INFERRED) Ứng dụng tự nhớ IP và bỏ qua TTL. Vì vậy một detector chỉ dựa trên "DNS ngay trước HTTP" sẽ bỏ sót lần tải này. (UNCONFIRMED) Không rõ IP được lưu trong cấu hình hay trong bộ nhớ của tiến trình.
+
+**Mức:** OBSERVED (không có DNS) + INFERRED · **Confidence:** Trung bình · **Trạng thái:** Under investigation.
+
+---
+
 ## Ảnh Wireshark cần chụp (Thương tự chụp)
 
 Cài đặt chung: View → Time Display Format → **UTC Date and Time of Day** (Ctrl+Alt+7); thêm cột `tcp.stream`; Analyze → Decode As: TCP 6667 → HTTP, TCP 88 → HTTP khi cần. Lưu vào `evidence/thuong/`.
@@ -520,3 +725,13 @@ Cài đặt chung: View → Time Display Format → **UTC Date and Time of Day**
 | EVD-023 | `evidence/thuong/EVD-023_capture_duplicates.png` | `tcp.stream == 1299` | 22807 | ip.id `0x2e22` giống 22718, Time delta |
 | EVD-024 | `evidence/thuong/EVD-024_http_post_6667_list.png` | `tcp.dstport == 6667 && http.request` (Decode As TCP 6667 → HTTP) | 3341 | danh sách 31 dòng; cột ip.dst; Request URI (**che sau 4 ký tự hex**); header `CB2: 1` |
 | EVD-025 | `evidence/thuong/EVD-025_bdjpg_port88_mz.png` | `tcp.stream == 196 && http` (Decode As TCP 88 → HTTP) | 3895 | Content-Type `image/jpeg`; File Data bắt đầu `4d 5a` (**không** Export Objects) |
+| EVD-041 | `evidence/thuong/EVD-041_dns_nocomcom_ttl_syn.png` | `frame.number in {195 213 214 689 691 692}` | 213 | Answers `nocomcom.com: type A … addr 195.88.191.59`, **Time to live 600**; cột Time 213 và 214 |
+| EVD-041 | `evidence/thuong/EVD-041_no_nomcom_string.png` | `frame contains "nomcom"` | — | thanh trạng thái `Displayed: 0` (chứng minh không có `nomcom`) |
+| EVD-042 | `evidence/thuong/EVD-042_dns_nucleardiscover_ttl.png` | `dns.qry.name == "w.nucleardiscover.com" && dns.flags.response == 1` | 4116 | thêm cột `dns.resp.ttl` (600/590/585/191) và `dns.a` |
+| EVD-043 | `evidence/thuong/EVD-043_dns_finalcortex_requery.png` | `dns.qry.name == "finalcortex.com" && dns.flags.response == 1` | 1866 | cột `dns.resp.ttl`; 14 dòng response |
+| EVD-044 | `evidence/thuong/EVD-044_socks5_conversations_65500.png` | `ip.addr == 212.117.171.138 && tcp.port == 65500` | 2303 | Statistics → Conversations → TCP (tick "Limit to display filter"): 321 dòng, cột Bytes A→B / B→A, Duration |
+| EVD-044 | `evidence/thuong/EVD-044_socks5_connect_and_fail_reply.png` | `ip.addr == 212.117.171.138 && tcp.payload[0:3] == 05:01:00` | 3216 | Packet Bytes `05 01 00 03 0c 73 6d 74 70…` (C2 → bot) và một dòng bot → C2 `05 01 00 01` (reply lỗi) |
+| EVD-045 | `evidence/thuong/EVD-045_port2012_mz_contentlength.png` | `tcp.stream == 3 && http` (Decode As TCP 2012 → HTTP) | 251 | `Content-Length: 55808`; Reassembled TCP 56093 bytes; File Data bắt đầu `4d 5a` (**không** Export Objects) |
+| EVD-045 | `evidence/thuong/EVD-045_port2012_tcp_analysis.png` | `tcp.stream == 3 && (tcp.analysis.retransmission \|\| tcp.analysis.lost_segment \|\| tcp.analysis.ack_lost_segment)` | — | 3 dòng retransmission, 0 lost/ack_lost; Expert Info |
+| EVD-046 | `evidence/thuong/EVD-046_endpoints_ipv4.png` | `ip.addr == 147.32.84.165` | — | Statistics → Endpoints → IPv4 (tick "Limit to display filter"); sắp theo Bytes |
+| EVD-047 | `evidence/thuong/EVD-047_ebatmoyhuy_no_requery.png` | `dns.qry.name == "ii.ebatmoyhuy.com" \|\| (ip.addr == 94.63.149.152 && tcp.flags.syn == 1 && tcp.flags.ack == 0)` | 60606 | chỉ 3 dòng DNS lúc 09:06:36Z, SYN 60606 lúc 10:09:54Z |
