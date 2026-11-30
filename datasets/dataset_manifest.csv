@@ -1,2 +1,4 @@
 scenario,capture,file,size_bytes,sha256,source_url,downloaded_by,date
 S01,CTU-Malware-Capture-Botnet-42,botnet-capture-20110810-neris.pcap,58266506,b89cd5931f62d87ceff266568c97c6e36e56dd0330813cacadbc14a6c5576a36,https://mcfp.felk.cvut.cz/publicDatasets/CTU-Malware-Capture-Botnet-42/,HuyenThuong,2026-11-12
+S04,CTU-Malware-Capture-Botnet-45,botnet-capture-20110815-rbot-dos.pcap,222379082,6cdc582e723ef70eff0717d890e3ff62d96e21418cf934b14ad0a9b182781ee8,https://mcfp.felk.cvut.cz/publicDatasets/CTU-Malware-Capture-Botnet-45/,HuyenThuong,2026-11-24
+S13,CTU-Malware-Capture-Botnet-54,botnet-capture-20110815-fast-flux-2.pcap,114572014,b04dfbdcb5735e64f64ea28ba801912c55395efca1c69ab0ac5c2672ebfd372a,https://mcfp.felk.cvut.cz/publicDatasets/CTU-Malware-Capture-Botnet-54/,HuyenThuong,2026-11-24
