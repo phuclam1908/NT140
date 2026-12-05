@@ -118,12 +118,70 @@ def longest_hex_query(uri):
     return best
 
 
-def supplementary_features(rule, method, features):
-    """Exclude rule predicates and port-driven dissector labels from corroboration."""
+def rule_active_predicates(rule, features):
+    """Detector conditions that actually hold for this alert — excluded from corroboration.
+
+    T1071.001 can fire on long_hex_query, repeated_post_same_uri or both; exclude every
+    condition that is present, not just the one implied by the HTTP method.
+    """
+    fset = set(features)
     predicates = {"T1571": {"nonstandard_port"}, "T1105": {"pe_body_MZ"},
-                  "T1071.001": {"repeated_post_same_uri"} if method == "POST" else {"long_hex_query"}}
-    excluded = predicates.get(rule, set())
+                  "T1071.001": {"repeated_post_same_uri", "long_hex_query"}}
+    return predicates.get(rule, set()) & fset
+
+
+def supplementary_features(rule, method, features):
+    """Independent corroboration: drop active rule predicates and port-driven dissector labels.
+
+    `method` is unused (kept for call-site stability); predicates are derived from the
+    features that are actually present, so a POST that also carries a long hex query has
+    both conditions excluded.
+    """
+    excluded = rule_active_predicates(rule, features)
     return sorted({f for f in features if f not in excluded and not f.startswith("wireshark_mislabel")})
+
+
+def t1071_conditions(is_post, post_count_value, hexlen, min_posts=10, min_hex=64):
+    """(ok, active_predicates) for T1071.001; a POST may satisfy both sub-rules."""
+    repeated = bool(is_post) and post_count_value >= min_posts
+    longhex = hexlen >= min_hex
+    active = {name for name, on in (("repeated_post_same_uri", repeated),
+                                    ("long_hex_query", longhex)) if on}
+    return (repeated or longhex), active
+
+
+def match_transaction(zpath, z_epoch, candidates, window=2.0):
+    """Map a Zeek transaction to one HTTP request row.
+
+    Returns (row_or_None, confident, delay). `confident` is True only when the request
+    URI path matches (equal or a truncation prefix either way); a match on tuple+method+time
+    alone (URI differs) returns confident=False so the caller downgrades it to cannot-verify.
+    Returns (None, ...) when the nearest candidate is outside the +/- `window` seconds.
+    """
+    best = None
+    for h in candidates:
+        hp = unquote(h.get("uri_path", ""))[:200]
+        path_ok = bool(zpath) and bool(hp) and (hp == zpath or zpath.startswith(hp) or hp.startswith(zpath))
+        he = h.get("_epoch")
+        d = abs(he - z_epoch) if (he is not None and z_epoch is not None) else 0.0
+        key = (not path_ok, d)
+        if best is None or key < best[0]:
+            best = (key, h, path_ok, d)
+    if best is None:
+        return None, False, None
+    _, row, path_ok, d = best
+    if d > window:
+        return None, False, d
+    return row, path_ok, d
+
+
+def response_region(req_frames_sorted, frame):
+    """(lo, hi) frame bounds of THIS request's response: hi = next request frame on the
+    same stream (None if last). Prevents reading a different response's bytes in a
+    keep-alive stream with several HTTP transactions."""
+    f = int(frame)
+    hi = next((x for x in req_frames_sorted if x > f), None)
+    return f, hi
 
 
 def packet_verdict(ok, no_response, benign, rule, method, features, value):
@@ -165,24 +223,20 @@ def main():
     dec = [x for p in dec_ports for x in ("-d", f"tcp.port=={p},http")]
 
     # ------------------------------------------------ 1. ánh xạ transaction Zeek -> frame TShark
+    for h in http:
+        h["_epoch"] = to_epoch(h["ts_utc"]) if h["ts_utc"] else None
     by_key = defaultdict(list)
     for h in http:
         by_key[(h["src_ip"], h["src_port"], h["dst_ip"], h["dst_port"], h["method"])].append(h)
-    tx_frame, path_mode = {}, {}
+    tx_frame, tx_confident = {}, {}
     for tid, m in matrix.items():
         cands = by_key.get((m["src_ip"], m["src_port"], m["dst_ip"], m["dst_port"], m["http_method"]), [])
         zt = to_epoch(m["http_ts_utc"]) if m["http_ts_utc"] else None
         zpath = unquote(m["uri_path"])[:200]
-        best = None
-        for h in cands:
-            path_ok = unquote(h["uri_path"])[:200] == zpath or zpath.startswith(unquote(h["uri_path"])[:200])
-            d = abs(to_epoch(h["ts_utc"]) - zt) if zt is not None else 0
-            key = (not path_ok, d)            # ưu tiên khớp path, sau đó gần thời gian nhất
-            if best is None or key < best[0]:
-                best = (key, h)
-        if best and best[0][1] <= 2.0:          # Zeek ts của http.log = thời điểm request (±2 s)
-            tx_frame[tid] = (best[1], best[0][1])
-            path_mode[tid] = "path" if not best[0][0] else "time-only"
+        row, confident, d = match_transaction(zpath, zt, cands)
+        if row is not None:          # có request trong ±2 s; confident chỉ khi URI path khớp
+            tx_frame[tid] = (row, d)
+            tx_confident[tid] = confident
 
     # ------------------------------------------------ 2. truy vấn lại packet (độc lập với CSV)
     alert_tids = sorted({r["transaction_id"] for r in long_rows})
@@ -253,10 +307,13 @@ def main():
             f.append(f"wireshark_mislabel_{h['wireshark_label'] or 'none'}")
         return f
 
-    def raw_server_payload(ts_, pcap_, stream, server_ip):
-        """Segment dữ liệu đầu tiên server->client của stream: (frame, có status line HTTP, body bắt đầu MZ, prefix)."""
-        segs = tshark_fields(ts_, pcap_, f"tcp.stream=={stream} && ip.src=={server_ip} && tcp.len>0 && !icmp",
-                             ["frame.number", "tcp.payload"], [])
+    def raw_server_payload(ts_, pcap_, stream, server_ip, lo, hi):
+        """Server->client data của ĐÚNG response này (frame trong khoảng (lo, hi)): (frame, status line HTTP,
+        body bắt đầu MZ, prefix). Giới hạn theo frame để không đọc nhầm response khác trong cùng TCP stream."""
+        flt = f"tcp.stream=={stream} && ip.src=={server_ip} && tcp.len>0 && !icmp && frame.number>{lo}"
+        if hi is not None:
+            flt += f" && frame.number<{hi}"
+        segs = tshark_fields(ts_, pcap_, flt, ["frame.number", "tcp.payload"], [])
         segs = [x for x in segs if x["tcp.payload"]]
         if not segs:
             return None
@@ -265,6 +322,13 @@ def main():
         cut = data.find(b"\r\n\r\n")
         bodyb = data[cut + 4:] if cut >= 0 else b""
         return segs[0]["frame.number"], hdr_ok, bodyb[:2] == b"MZ", bodyb[:8].hex()
+
+    # request frames theo stream (để giới hạn vùng response của ĐÚNG request trong stream keep-alive)
+    reqs_by_stream = defaultdict(list)
+    for fr, pp in pk.items():
+        reqs_by_stream[pp["tcp.stream"]].append(int(fr))
+    for s in reqs_by_stream:
+        reqs_by_stream[s].sort()
 
     # ------------------------------------------------ 3. kết luận từng cảnh báo
     out = []
@@ -289,29 +353,34 @@ def main():
             value = f"{p['http.request.method'].split('|')[0]} tcp/{p['tcp.dstport']} (nhãn mặc định {h['wireshark_label']})"
         elif rule == "T1071.001":
             hexlen = longest_hex_query(uri_pkt)
-            if m["http_method"] == "POST":
-                checked = "POST lặp lại tới cùng Host+URI (đếm trên toàn PCAP)"
-                ok = p["http.request.method"].startswith("POST") and post_count[(h["host"], h["uri_path"])] >= 10
-                value = f"POST {h['uri_path']} x{post_count[(h['host'], h['uri_path'])]} tới {h['host']}"
-            else:
-                checked = "tham số query hex dài >= 64 ký tự trong request line"
-                ok = hexlen >= 64
-                value = f"hex_len={hexlen}"
+            is_post = p["http.request.method"].startswith("POST")
+            posts = post_count[(h["host"], h["uri_path"])]
+            ok, active = t1071_conditions(is_post, posts, hexlen)
+            conds = []
+            if "repeated_post_same_uri" in active:
+                conds.append(f"POST lặp lại cùng Host+URI x{posts}")
+            if "long_hex_query" in active:
+                conds.append(f"query hex dài {hexlen}")
+            checked = "điều kiện T1071.001 đúng trên packet: " + (" + ".join(conds) if conds else "không điều kiện nào")
+            value = f"repeated_post={'yes' if 'repeated_post_same_uri' in active else 'no'}(x{posts}), long_hex={hexlen}"
         else:   # T1105
             checked = "body HTTP response bắt đầu 4D 5A (MZ), đọc trực tiếp từ packet"
             ok = bool(rs and rs["mz"])
             value = (f"resp_frame={rf} status={rs['code']} ctype={rs['ctype']} prefix={rs['prefix8']} "
                      f"len={rs['blen']} sha256={rs['sha'][:16]}…") if rs else "không có response"
             if not rs:
-                # TShark không dựng được HTTP response (stream không trọn) -> đọc segment thô server->client
-                raw = raw_server_payload(ts, a.pcap, p["tcp.stream"], p["ip.dst"])
+                # TShark không dựng được HTTP response -> đọc segment thô server->client CỦA CHÍNH request này
+                # (giới hạn frame trong vùng (request, request kế tiếp) để không lấy MZ của response khác trong stream)
+                lo, hi = response_region(reqs_by_stream.get(p["tcp.stream"], []), h["frame"])
+                raw = raw_server_payload(ts, a.pcap, p["tcp.stream"], p["ip.dst"], lo, hi)
                 if raw is None:
                     no_response = True
-                    value = "không có segment dữ liệu nào từ server trong capture"
+                    value = "không có segment dữ liệu server trong vùng response của chính request này"
                 else:
                     rframe, hdr_ok, mz_ok, prefix = raw
                     rf, ok = rframe, hdr_ok and mz_ok
-                    value = (f"resp_frame={rframe} (segment TCP thô, TShark không dựng HTTP response) "
+                    value = (f"resp_frame={rframe} (segment TCP thô trong vùng (f{lo},"
+                             f"{'f' + str(hi) if hi else 'cuối stream'}), TShark không dựng HTTP response) "
                              f"http_status_line={'yes' if hdr_ok else 'no'} body_prefix={prefix}")
                     if ok:
                         feats = [x for x in feats if x != "dst_also_serves_PE"] + ["pe_body_MZ"]
@@ -319,10 +388,20 @@ def main():
                             feats.append("pe_masquerade_ext")
         benign = BENIGN_HOSTS.search((h["host"] or "").split(":")[0])
         extra = supplementary_features(rule, h["method"], feats)
-        verdict, reason = packet_verdict(ok, no_response, benign, rule, h["method"], feats, value)
+        confident = tx_confident.get(tid, False)
+        if confident:
+            verdict, reason = packet_verdict(ok, no_response, benign, rule, h["method"], feats, value)
+            mapping_basis = "uri+time"
+        else:
+            # Ghép chỉ bằng tuple+method+±2s, URI Zeek không khớp URI packet -> không xác nhận.
+            verdict = "cannot-verify"
+            zp = unquote(m["uri_path"])[:80]
+            reason = (f"ghép không chắc chắn: URI Zeek '{zp}' không khớp URI packet — không xác nhận chỉ bằng "
+                      f"tuple+method+±2s (trường rule trên frame tạm: {'có' if ok else 'không'})")
+            mapping_basis = "time-only"
         out.append(dict(
             base, frame=h["frame"], response_frame=rf, tcp_stream=p["tcp.stream"], ts_utc=iso(p["frame.time_epoch"]),
-            rel_time=f"{float(p['frame.time_relative']):.6f}", zeek_minus_tshark_s=f"{dt:.6f}",
+            rel_time=f"{float(p['frame.time_relative']):.6f}", zeek_minus_tshark_s=f"{dt:.6f}", mapping_basis=mapping_basis,
             src_ip=p["ip.src"], src_port=p["tcp.srcport"], dst_ip=p["ip.dst"], dst_port=p["tcp.dstport"],
             method=p["http.request.method"].split("|")[0], host=h["host"], uri=mask_uri(uri_pkt)[:160],
             wireshark_label=h["wireshark_label"], rule_field_checked=checked, packet_value=value,
@@ -349,7 +428,7 @@ def main():
         for o in items:
             o["manual_review_sample"] = "yes" if o["alert_id"] in chosen else ""
     hdr = ["alert_id", "scenario", "rule", "transaction_id", "zeek_uid", "pcap", "frame", "response_frame", "tcp_stream",
-           "ts_utc", "rel_time", "zeek_minus_tshark_s", "src_ip", "src_port", "dst_ip", "dst_port", "method", "host",
+           "ts_utc", "rel_time", "zeek_minus_tshark_s", "mapping_basis", "src_ip", "src_port", "dst_ip", "dst_port", "method", "host",
            "uri", "wireshark_label", "rule_field_checked", "packet_value", "rule_field_present", "features",
            "supplementary_features", "supplementary_count", "verdict",
            "reason", "manual_review_sample", "wireshark_filter", "tshark_cmd"]
