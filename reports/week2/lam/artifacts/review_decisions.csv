@@ -1,0 +1,9 @@
+decision_id,review_request,status,decision,references
+LAM-DEC-01,Unique identifiers,DECIDED,Use canonical FND/EVD/IOC registries; resolve legacy IDs with source namespace.,id_registry.md;finding_registry.csv;evidence_registry.csv
+LAM-DEC-02,/sn.php finding status,DECIDED,"FND-002 PROVISIONAL; irregular timing observed; periodic beaconing/C2 not confirmed; 8 requests per endpoint, CV 2.3546368614 and 1.1964383336.",validation_report.md;artifacts/review_summary.json
+LAM-DEC-03,Alignment policy,DECIDED,HTTP transaction is the alert unit; 1336 direct transactions form the primary descriptive cohort; 41 overlap transactions remain separate; raw association unverified.,detection_metrics.md;artifacts/label_coverage.csv
+LAM-DEC-04,Positive and negative policy,POLICY_DEFINED_TRUTH_INCOMPLETE,Use rule-specific targets; From-Botnet is not automatic C2 and HTTP-Ad/WEB/Background are not Normal.,artifacts/metric_readiness.csv;artifacts/alert_review.csv
+LAM-DEC-05,Benign availability,REVIEWED_NOT_AVAILABLE,The supplied HTTP association set contains zero From-Normal records; no compatible independent negative cohort is available.,artifacts/review_checks.csv;data_requirements.md
+LAM-DEC-06,Test matrix and metrics,DELIVERED_WITH_DOCUMENTED_NA,Twelve concrete transaction cases reviewed; Precision/Recall/F1/FPR remain N/A with per-rule reasons.,test_matrix.md;detection_metrics.md;artifacts/lam_test_cases.csv
+LAM-DEC-07,Evidence and label integration,ARTIFACT_REVIEW_COMPLETE,Retain team-reported frames and body inventory separately from computed CSV checks; all 137 alerted transaction/rule pairs have evidence context and preserved label association.,artifacts/alert_review.csv;evidence_registry.csv;ioc_report.csv
+LAM-DEC-08,HTTP-over-6667 gap,RECORDED,"31 CB2 transactions: R1=31, R2=0; record the gap and recommend review to Quy; no automatic assignment of 31 false negatives.",test_matrix.md;validation_report.md;artifacts/review_checks.csv

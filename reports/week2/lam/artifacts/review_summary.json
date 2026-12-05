@@ -1,0 +1,68 @@
+{
+  "alerted_alignment": {
+    "direct_unique_start": 121,
+    "overlap_association_only": 1
+  },
+  "alignment_transactions": {
+    "direct_unique_start": 1336,
+    "overlap_association_only": 41
+  },
+  "analysis_basis": "Supplied CSVs and optional synthetic fixtures; no raw PCAP/Zeek/Argus rerun",
+  "artifact_checks": {
+    "PASS_ARTIFACT": 37
+  },
+  "distinct_alerted_transactions": 122,
+  "http_transactions": 1377,
+  "lam_role_review": {
+    "concrete_test_cases": 12,
+    "distinct_alerted_transactions": 122,
+    "metric_decision": "DOCUMENTED_NA",
+    "review_requests": 8,
+    "reviewed_alert_rule_pairs": 137,
+    "scope": "Review supplied team evidence; no dataset preparation, detector changes, or raw pipeline run"
+  },
+  "lam_synthetic_tests": [
+    {
+      "reason": "Pass --source-root for pinned dev source tree",
+      "status": "NOT_RUN"
+    }
+  ],
+  "metrics_status": "DOCUMENTED_NA: supplied alert CSVs reviewed; rule-specific truth, event adjudication, and compatible negative evidence are incomplete",
+  "rule_hits": {
+    "t1071_001": 69,
+    "t1105": 16,
+    "t1571": 52
+  },
+  "sn_php": [
+    {
+      "cv": 2.3546368613887427,
+      "dst_ip": "60.190.223.75",
+      "dst_port": "888",
+      "interpretation": "insufficient_observations",
+      "positive_intervals": 7,
+      "requests": 8
+    },
+    {
+      "cv": 1.1964383336149034,
+      "dst_ip": "94.63.150.20",
+      "dst_port": "80",
+      "interpretation": "insufficient_observations",
+      "positive_intervals": 7,
+      "requests": 8
+    }
+  ],
+  "source_commit": "4c084785baf200cba5547b4e7e5e207cd8ad2ca2",
+  "transactions_by_alert_count": {
+    "0": 1255,
+    "1": 107,
+    "2": 15
+  },
+  "upstream_synthetic_tests": [
+    {
+      "reason": "Pass --source-root for pinned dev checkout",
+      "status": "NOT_RUN"
+    }
+  ],
+  "verified_normal_http_associations": 0,
+  "zeek_connection_uids": 1236
+}

@@ -1,0 +1,17 @@
+source_namespace,legacy_id,canonical_id,primary_source
+thi:week1,FND-001,FND-001,https://github.com/phuclam1908/NT140/blob/4c084785baf200cba5547b4e7e5e207cd8ad2ca2/reports/week1/thi/behavior_evidence.md
+thi:week1,FND-002,FND-002,https://github.com/phuclam1908/NT140/blob/4c084785baf200cba5547b4e7e5e207cd8ad2ca2/reports/week1/thi/behavior_evidence.md
+thi:week1,FND-003,FND-003,https://github.com/phuclam1908/NT140/blob/4c084785baf200cba5547b4e7e5e207cd8ad2ca2/reports/week1/thi/behavior_evidence.md
+lam:week1,FND-001,FND-001,https://github.com/phuclam1908/NT140/blob/4c084785baf200cba5547b4e7e5e207cd8ad2ca2/reports/week1/lam/validation_report.md
+lam:week1,FND-002,FND-002,https://github.com/phuclam1908/NT140/blob/4c084785baf200cba5547b4e7e5e207cd8ad2ca2/reports/week1/lam/validation_report.md
+lam:week1,FND-003,FND-003,https://github.com/phuclam1908/NT140/blob/4c084785baf200cba5547b4e7e5e207cd8ad2ca2/reports/week1/lam/validation_report.md
+quy:week1,FND-001,FND-004,https://github.com/phuclam1908/NT140/blob/4c084785baf200cba5547b4e7e5e207cd8ad2ca2/evidence/findings/FND-001.md
+quy:week1,FND-002,FND-005,https://github.com/phuclam1908/NT140/blob/4c084785baf200cba5547b4e7e5e207cd8ad2ca2/evidence/findings/FND-002.md
+quy:week1,FND-003,FND-006,https://github.com/phuclam1908/NT140/blob/4c084785baf200cba5547b4e7e5e207cd8ad2ca2/evidence/findings/FND-003.md
+thuong:s01,NF-01,FND-001,https://github.com/phuclam1908/NT140/blob/4c084785baf200cba5547b4e7e5e207cd8ad2ca2/reports/week1/thuong/handoff.md
+thuong:s01,NF-02,FND-007,https://github.com/phuclam1908/NT140/blob/4c084785baf200cba5547b4e7e5e207cd8ad2ca2/reports/week1/thuong/handoff.md
+thuong:s01,NF-03,FND-008,https://github.com/phuclam1908/NT140/blob/4c084785baf200cba5547b4e7e5e207cd8ad2ca2/reports/week1/thuong/handoff.md
+thuong:s01,NF-04,NOTE-001,https://github.com/phuclam1908/NT140/blob/4c084785baf200cba5547b4e7e5e207cd8ad2ca2/reports/week1/thuong/handoff.md
+thuong:s01,NF-05,FND-009,https://github.com/phuclam1908/NT140/blob/4c084785baf200cba5547b4e7e5e207cd8ad2ca2/reports/week1/thuong/handoff.md
+thuong:s01,NF-06,NOTE-002,https://github.com/phuclam1908/NT140/blob/4c084785baf200cba5547b4e7e5e207cd8ad2ca2/reports/week1/thuong/handoff.md
+thuong:s01,NF-07,FND-001,https://github.com/phuclam1908/NT140/blob/4c084785baf200cba5547b4e7e5e207cd8ad2ca2/reports/week1/thuong/handoff.md
