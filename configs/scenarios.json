@@ -84,7 +84,9 @@
     },
     "S13": {
       "ctu13_scenario": 13,
-      "botnet": "Virut",
+      "botnet": "Unconfirmed",
+      "display_name": "S13 – Botnet-54 (malware family chưa xác nhận)",
+      "_note": "README Botnet-54: Probable Name: ?. scenario-13-virut là tên thư mục cũ theo quy ước nhóm, không phải kết luận family. Manifest tuần 1 ghi bộ dữ liệu khác; Lâm quyết định tên chính thức.",
       "capture": "CTU-Malware-Capture-Botnet-54",
       "slug": "scenario-13-virut",
       "pcap_file": "botnet-capture-20110815-fast-flux-2.pcap",

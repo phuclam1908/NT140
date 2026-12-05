@@ -32,7 +32,7 @@ Script: `scripts/validate_alerts.py` (+ `scripts/merge_validation.py`).
    - T1071.001: URI/query và chuỗi POST.
    - T1105: 2 byte đầu body = `MZ`, SHA-256 tính trong bộ nhớ.
    - Khi TShark không dựng được HTTP response (client FIN sớm), script đọc tối đa 3 segment thô phía server và tìm `HTTP/1.` + `MZ` sau `\r\n\r\n`. Không ghi gì ra đĩa.
-3. **Đếm đặc trưng độc lập** quan sát được trên packet:
+3. **Đếm tín hiệu bổ sung** quan sát được trên packet:
    - port phi chuẩn
    - query hex dài
    - host là IP literal
@@ -42,73 +42,54 @@ Script: `scripts/validate_alerts.py` (+ `scripts/merge_validation.py`).
    - body MZ
    - đuôi file giả
    - server phát nhiều PE khác nhau
-   - Wireshark gắn nhãn sai theo port
+   - Loại nhãn Wireshark theo port khỏi phép đếm. Loại chính điều kiện rule: T1571 bỏ `nonstandard_port`; T1105 bỏ `pe_body_MZ`; T1071.001 bỏ `repeated_post_same_uri` với POST hoặc `long_hex_query` với GET. Khử tín hiệu trùng. CSV ghi `supplementary_features` và `supplementary_count` để kiểm toán; đây là tín hiệu heuristic, không phải chứng minh độc hại độc lập.
 4. **Verdict:**
-   - **TP-confirmed**: trường rule đúng trên packet **và** có ≥ 2 đặc trưng độc lập.
+   - **packet-supported**: trường rule đúng trên packet **và** có ≥ 2 tín hiệu bổ sung ngoài điều kiện rule. **Không phải TP theo ground truth.**
    - **FP**: trường rule sai trên packet (ví dụ port thực là 80), hoặc body không phải PE.
-   - **cannot-verify**: trường đúng nhưng chỉ có 1 đặc trưng, hoặc capture không có response để kiểm.
+   - **cannot-verify**: trường đúng nhưng có < 2 tín hiệu bổ sung, hoặc capture không có response để kiểm. `FP` cũng chỉ là verdict packet/heuristic, không phải nhãn CTU.
 5. **Lấy mẫu.**
    - Script kiểm **tất cả** cảnh báo.
    - Ngoài ra chọn mẫu phân tầng để đọc tay trong Wireshark (`manual_review_sample=yes`):
      - T1105: toàn bộ
      - T1571 và T1071.001: ≥ 20 mỗi rule, phân tầng theo (dst_port, host)
-6. **Tìm FN** trên toàn bộ `http_requests.csv` của TShark. Mỗi request được phân loại theo lý do không bị cảnh báo (§4).
+6. **Tìm ứng viên bỏ sót** trên toàn bộ `http_requests.csv` của TShark. Mỗi request được phân loại theo lý do không bị cảnh báo (§4).
 
 ## 2. Kết quả theo rule
 
 Đơn vị: cảnh báo (1 cảnh báo = 1 rule × 1 HTTP transaction).
 
-| Scenario | Rule | Cảnh báo | Trường đúng trên packet | TP-confirmed | FP | cannot-verify | Mẫu đọc tay |
+| Scenario | Rule | Cảnh báo | Trường đúng trên packet | packet-supported | FP (heuristic) | cannot-verify | Mẫu đọc tay |
 |---|---|---:|---:|---:|---:|---:|---:|
-| S01 | T1105 | 16 | 16 | 16 | 0 | 0 | 16 |
-| S01 | T1571 | 52 | 52 | 52 | 0 | 0 | 27 |
-| S01 | T1071.001 | 69 | 69 | 61 | 0 | 8 | 20 |
-| S13 | T1105 | 20 | 20 | 19 | 0 | 1 | 20 |
-| S13 | T1571 | 87 | 87 | 87 | 0 | 0 | 32 |
+| S01 | T1105 | 16 | 16 | 12 | 0 | 4 | 16 |
+| S01 | T1571 | 52 | 52 | 48 | 0 | 4 | 27 |
+| S01 | T1071.001 | 69 | 69 | 8 | 0 | 61 | 20 |
+| S13 | T1105 | 20 | 20 | 14 | 0 | 6 | 20 |
+| S13 | T1571 | 87 | 87 | 82 | 0 | 5 | 32 |
 | S13 | T1071.001 | 45 | 45 | 30 | 0 | 15 | 20 |
 | **S04** | — | **0** (detector lỗi, §3) | | | | | |
 
 S01: 137 cảnh báo / 122 transaction. S13: 152 cảnh báo / 112 transaction, trên 2 586 dòng matrix.
 
-**Đặc trưng đi kèm phổ biến nhất ở các cảnh báo TP:**
-- **T1571**
-  - Port phi chuẩn: 100%.
-  - Query hex dài: S01 41/52, S13 74/87.
-  - Host IP literal: 37 / 46.
-  - Wireshark gắn nhầm `IRC` trên 6667: 31 / 44.
-  - Response `CB2=`: 30 / 42.
-- **T1071.001 (S01):** UA không phải trình duyệt + POST lặp cùng URI → 53/61 (POST tới `finalcortex.com`); 8 còn lại là GET tới `w.nucleardiscover.com:888`.
-- **T1071.001 (S13):** GET tới `w.nucleardiscover.com:888`: port 888 + query hex + server cũng phát PE → 30/30.
-- **T1105:** body MZ 16/16 và 19/20.
-  - Đuôi giả (`.jpg`/`.gif`/`.txt`/`.php`): 9 và 13.
-  - S01: server phát ≥ 2 PE khác nhau ở 9 cảnh báo.
+**Chạy lại ngày 2026-12-05 trên PCAP thật (TShark 4.6.10).** Mọi trường rule vẫn khớp packet; số verdict giảm vì loại điều kiện rule khỏi phép đếm, không phải do thay đổi traffic. S01: 68 packet-supported / 69 cannot-verify; S13: 126 / 26; cả hai không có FP heuristic. Không tính Precision/Recall/F1 từ các số này.
 
-**cannot-verify:**
-- **T1071.001, mewgost.com `/sn.php?c=…` và `/list.php?c=…`** (8 ở S01, 15 ở S13)
-  - Trên packet chỉ có đúng 1 đặc trưng: query hex dài.
-  - Port 80, UA trình duyệt hợp lệ, GET, response nhỏ.
-  - Host này có trong IOC của S01 (FND-002 Thi/Lâm), nhưng chỉ nhìn request này thì **không chứng minh được** từ packet. Không coi là FP.
-- **T1105, `duo-tonspur.de/new.exe`** (S13 ×1)
-  - MZ thật, nhưng đuôi `.exe` khớp nội dung, port 80, server chỉ phát 1 PE.
-  - Đúng là tải file thực thi, nhưng chưa đủ 2 đặc trưng để gọi là độc hại.
-
-**Lịch sử sửa script.**
-- Lần chạy đầu cho S13 T1105 ra 17 TP / 2 FP / 1 cv.
-- 2 "FP" là `bd.jpg` trên port 88: TShark không dựng được response vì client FIN trước. Segment thô vẫn có `HTTP/1.1 200` + `MZ` (frame 7468, offset 277).
-- Sau khi thêm bước đọc segment thô: 19 TP / 0 FP / 1 cv. **Không còn FP thật nào.**
+- S13 T1571 frame **117017**: `nonstandard_port;dst_also_serves_PE`. Bỏ `nonstandard_port` vì chính là điều kiện T1571, chỉ còn 1 tín hiệu bổ sung → **cannot-verify**.
+- S01 POST `finalcortex.com`: sau khi bỏ `repeated_post_same_uri`, chỉ còn UA không phải trình duyệt → 53 cảnh báo chuyển sang cannot-verify.
+- T1105: MZ chỉ xác minh điều kiện rule. MZ + đuôi giả chỉ có 1 tín hiệu bổ sung; cần thêm tín hiệu như port phi chuẩn hoặc host phát nhiều PE khác nhau để đạt packet-supported.
+- Response `bd.jpg` mà dissector không dựng được vẫn được kiểm bằng segment TCP thô (`HTTP/1.1` + `MZ` sau header); không tự gán FP khi thiếu HTTP reassembly.
+- `manual_review_sample=yes` là danh sách mẫu cần đọc tay. Lần chạy này kiểm tự động bằng TShark, không khẳng định đã đọc lại mẫu trong GUI.
 
 ## 3. S04 — detector không chạy
 
 - S04 không có HTTP: 0 request TShark, Zeek không tạo `http.log`.
 - Cả 3 detector và `normalize_http_alerts.py` dừng ở bước mở `http.log` với `FileNotFoundError`. Không có output nào.
-- Hệ quả: **cả kênh IRC C2 thật (EVD-026/027) và UDP DoS 255 277 packet (EVD-028) không được phát hiện.** Đây là FN do thiết kế, vì phạm vi chỉ có HTTP, không phải lỗi ngưỡng.
+- Hệ quả: **cả kênh IRC C2 thật (EVD-026/027) và UDP DoS 255 277 packet (EVD-028) không được phát hiện.** Đây là **detection coverage gap** vì detector chỉ hỗ trợ HTTP. Không tự tính các kênh/packet này thành FN trong confusion matrix; cần đơn vị đánh giá và ground truth phù hợp.
 - Đề xuất cho Quý:
   - Coi `http.log` vắng là 0 dòng.
   - Thêm detector cho IRC: payload có `NICK`/`JOIN`/`PRIVMSG`, hoặc Zeek `irc.log`.
   - Thêm detector cho flood: tỉ lệ packet/đích, phân mảnh, không có phản hồi.
   - Số liệu tham khảo: `../S04/flood_candidates.csv`, `../S04/network_overview.md` §4–5.
 
-## 4. Ứng viên bỏ sót (FN)
+## 4. Ứng viên bỏ sót và coverage gap (chưa phải FN ground truth)
 
 Đơn vị: HTTP request TShark (1 dòng `http_requests.csv`). Riêng `non_http_channel_out_of_scope` đếm theo kênh.
 
@@ -138,6 +119,6 @@ Bỏ qua, không tính FN:
 
 ## 6. Giới hạn
 
-- TP-confirmed nghĩa là "trường rule đúng trên packet và có ≥ 2 đặc trưng độc lập". **Không** có nghĩa là đã xác nhận độc hại theo ground truth.
+- `packet-supported` chỉ là trường rule đúng kèm ≥ 2 tín hiệu bổ sung ngoài điều kiện rule. Chưa đối chiếu đầy đủ CTU flow-label; không diễn giải thành TP ground truth hoặc dùng để tính Precision/Recall/F1.
 - Phần đọc tay trong Wireshark chỉ áp dụng cho mẫu đã đánh dấu. Các cảnh báo còn lại được kiểm tự động bằng lệnh `tshark_cmd` ghi trong từng dòng.
 - S13 không có ground truth cấp transaction. Nhãn flow CTU (`detailed-bidirectional-flow-labels/`) chưa tải.

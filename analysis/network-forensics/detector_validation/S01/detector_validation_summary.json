@@ -9,25 +9,25 @@
     "T1105": {
       "checked": 16,
       "field_present": 16,
-      "TP-confirmed": 16,
+      "packet-supported": 12,
       "FP": 0,
-      "cannot-verify": 0,
+      "cannot-verify": 4,
       "manual_review_sample": 16
     },
     "T1571": {
       "checked": 52,
       "field_present": 52,
-      "TP-confirmed": 52,
+      "packet-supported": 48,
       "FP": 0,
-      "cannot-verify": 0,
+      "cannot-verify": 4,
       "manual_review_sample": 27
     },
     "T1071.001": {
       "checked": 69,
       "field_present": 69,
-      "TP-confirmed": 61,
+      "packet-supported": 8,
       "FP": 0,
-      "cannot-verify": 8,
+      "cannot-verify": 61,
       "manual_review_sample": 20
     }
   },

@@ -182,10 +182,11 @@ def test_match_rules_union_and_exact_keys():
 
 
 @pytest.mark.parametrize("domain,hit", [("nocomcom.com", True), ("www.nocomcom.com", True), ("wpad", True),
-                                        ("wpad.example", True), ("xnocomcom.com", False), ("nomcom.com", False)])
+                                        ("wpad.example", True), ("nocomcom.com.example", False),
+                                        ("xnocomcom.com", False), ("nomcom.com", False), ("x.wpad", False)])
 def test_match_rules_domain_suffix(domain, hit):
     rules = [{"domain_suffix": "nocomcom.com", "related_finding": "F", "evidence_id": "E"},
-             {"domain_suffix": "wpad", "related_finding": "F", "evidence_id": "E"}]
+             {"domain_prefix": "wpad", "related_finding": "F", "evidence_id": "E"}]
     assert (nd.match_rules(rules, dict(domain=domain))[0] == "F") is hit
 
 
@@ -195,3 +196,25 @@ def test_read_csv_falls_back_to_gz(tmp_path):
     with _gz.open(str(p) + ".gz", "wt", encoding="utf-8", newline="") as f:
         f.write("stream,dst_ip\n1,8.8.8.8\n")
     assert nd.read_csv(str(p)) == [{"stream": "1", "dst_ip": "8.8.8.8"}]
+
+
+@pytest.mark.parametrize("dns_times,syn_time,status,chosen", [
+    ([1, 3], 2, "pre-resolved", "10"),  # Ignore refresh between SYN and HTTP.
+    ([3], 2, "dns-after-syn", "n/a"),
+    ([2], 2, "dns-after-syn", "n/a"),  # Equal timestamps do not prove strict order.
+    ([1], None, "syn-not-observed", "n/a"),
+    ([6], 2, "no-dns-before-http", "n/a"),
+    ([1], 7, "invalid-syn-http-order", "n/a"),
+])
+def test_preresolution_requires_dns_before_syn(dns_times, syn_time, status, chosen):
+    http = [dict(frame="100", src_ip="10.0.0.1", host="example.test", tcp_stream="1",
+                 ts_utc="1970-01-01T00:00:05.000000Z", rel_time="5", dst_ip="1.2.3.4",
+                 dst_port="80", method="GET", uri="/file.exe")]
+    dns = [dict(rtime=Decimal(t), response_ip="1.2.3.4", query_name="example.test",
+                response_frame=str(10 + i), query_frame="9", timestamp="dns-time", ttl="600",
+                resolver_ip="10.0.0.53") for i, t in enumerate(dns_times)]
+    sf = {} if syn_time is None else {"1": dict(t=Decimal(syn_time), frame="50", ts="syn-time")}
+    result = nd.preresolution_rows(http, dns, {}, sf, {}, lambda *_: ("none", "none"), {"10.0.0.1"})[0]
+    assert result["status"] == status
+    assert result["dns_response_frame"] == chosen
+    assert result["delay_dns_to_syn_s"] == ("1.000000" if chosen == "10" else "n/a")

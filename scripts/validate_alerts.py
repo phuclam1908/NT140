@@ -11,10 +11,11 @@ Input (chỉ đọc):
 
 Với mỗi cảnh báo: tìm frame request/response + tcp.stream tương ứng, kiểm trường mà rule dựa vào có thật trong
 packet, đếm đặc trưng độc lập, kết luận:
-  TP-confirmed   trường của rule có thật trong packet VÀ transaction có >= 2 đặc trưng nghi vấn độc lập
+  packet-supported trường của rule có thật VÀ >= 2 tín hiệu bổ sung ngoài điều kiện rule
   FP             trường có thật nhưng có giải thích lành tính, hoặc trường KHÔNG có trong packet
   cannot-verify  không tìm thấy frame, hoặc trường có thật nhưng < 2 đặc trưng (không đủ căn cứ)
-Không tính precision/recall (việc của Lâm). Không ghi payload ra đĩa.
+Đây là hỗ trợ từ packet, không phải TP theo ground truth CTU hay family attribution.
+Không tính precision/recall/F1 (việc của Lâm). Không ghi payload ra đĩa.
 
 Output (--out): alert_packet_validation.csv, detector_fn_candidates.csv, detector_validation_summary.json
 """
@@ -115,6 +116,28 @@ def longest_hex_query(uri):
         if v and HEX_RE.match(v):
             best = max(best, len(v))
     return best
+
+
+def supplementary_features(rule, method, features):
+    """Exclude rule predicates and port-driven dissector labels from corroboration."""
+    predicates = {"T1571": {"nonstandard_port"}, "T1105": {"pe_body_MZ"},
+                  "T1071.001": {"repeated_post_same_uri"} if method == "POST" else {"long_hex_query"}}
+    excluded = predicates.get(rule, set())
+    return sorted({f for f in features if f not in excluded and not f.startswith("wireshark_mislabel")})
+
+
+def packet_verdict(ok, no_response, benign, rule, method, features, value):
+    extra = supplementary_features(rule, method, features)
+    if not ok and no_response:
+        return "cannot-verify", f"capture không chứa response để kiểm ({value})"
+    if not ok:
+        return "FP", f"trường của rule KHÔNG có trong packet ({value}); không phải FP theo CTU ground truth"
+    if benign:
+        return "FP", "trường có thật nhưng đích lành tính đã biết; không phải FP theo CTU ground truth"
+    detail = f"{len(extra)} tín hiệu bổ sung ngoài điều kiện rule: {', '.join(extra) or '-'}"
+    if len(extra) >= 2:
+        return "packet-supported", f"trường có thật; {detail}; chưa đối chiếu ground truth"
+    return "cannot-verify", f"trường có thật nhưng chỉ {detail}"
 
 
 def main():
@@ -295,24 +318,16 @@ def main():
                         if not re.search(r"\.(exe|dll|scr|sys)$", h["uri_path"], re.I):
                             feats.append("pe_masquerade_ext")
         benign = BENIGN_HOSTS.search((h["host"] or "").split(":")[0])
-        n_mal = len([x for x in feats if not x.startswith("wireshark_mislabel")])
-        if not ok and no_response:
-            verdict, reason = "cannot-verify", f"capture không chứa response để kiểm ({value})"
-        elif not ok:
-            verdict, reason = "FP", f"trường của rule KHÔNG có trong packet ({value})"
-        elif benign:
-            verdict, reason = "FP", f"trường có thật nhưng đích lành tính đã biết ({h['host']})"
-        elif n_mal >= 2:
-            verdict, reason = "TP-confirmed", f"trường có thật; {n_mal} đặc trưng độc lập: {', '.join(feats)}"
-        else:
-            verdict, reason = "cannot-verify", f"trường có thật nhưng chỉ {n_mal} đặc trưng: {', '.join(feats) or '-'}"
+        extra = supplementary_features(rule, h["method"], feats)
+        verdict, reason = packet_verdict(ok, no_response, benign, rule, h["method"], feats, value)
         out.append(dict(
             base, frame=h["frame"], response_frame=rf, tcp_stream=p["tcp.stream"], ts_utc=iso(p["frame.time_epoch"]),
             rel_time=f"{float(p['frame.time_relative']):.6f}", zeek_minus_tshark_s=f"{dt:.6f}",
             src_ip=p["ip.src"], src_port=p["tcp.srcport"], dst_ip=p["ip.dst"], dst_port=p["tcp.dstport"],
             method=p["http.request.method"].split("|")[0], host=h["host"], uri=mask_uri(uri_pkt)[:160],
             wireshark_label=h["wireshark_label"], rule_field_checked=checked, packet_value=value,
-            rule_field_present="yes" if ok else "no", features=";".join(feats), verdict=verdict, reason=reason,
+            rule_field_present="yes" if ok else "no", features=";".join(feats),
+            supplementary_features=";".join(extra), supplementary_count=len(extra), verdict=verdict, reason=reason,
             wireshark_filter=(f"tcp.stream eq {p['tcp.stream']} && http" +
                               (f"  [Decode As tcp.port {p['tcp.dstport']} → HTTP]" if int(p["tcp.dstport"]) in dec_ports else "")),
             tshark_cmd=" ".join(["tshark -r", pcap_name, "-n"] + dec + ["-Y", f"'frame.number=={h['frame']}'"])))
@@ -335,7 +350,8 @@ def main():
             o["manual_review_sample"] = "yes" if o["alert_id"] in chosen else ""
     hdr = ["alert_id", "scenario", "rule", "transaction_id", "zeek_uid", "pcap", "frame", "response_frame", "tcp_stream",
            "ts_utc", "rel_time", "zeek_minus_tshark_s", "src_ip", "src_port", "dst_ip", "dst_port", "method", "host",
-           "uri", "wireshark_label", "rule_field_checked", "packet_value", "rule_field_present", "features", "verdict",
+           "uri", "wireshark_label", "rule_field_checked", "packet_value", "rule_field_present", "features",
+           "supplementary_features", "supplementary_count", "verdict",
            "reason", "manual_review_sample", "wireshark_filter", "tshark_cmd"]
     out.sort(key=lambda o: ({"T1105": 0, "T1571": 1, "T1071.001": 2}.get(o["rule"], 9), o["transaction_id"]))
     with open(os.path.join(a.out, "alert_packet_validation.csv"), "w", newline="", encoding="utf-8") as f:
@@ -425,7 +441,7 @@ def main():
         by_rule=OrderedDict((rule, OrderedDict(
             checked=sum(o["rule"] == rule for o in out),
             field_present=sum(o["rule"] == rule and o.get("rule_field_present") == "yes" for o in out),
-            **{v: sum(o["rule"] == rule and o["verdict"] == v for o in out) for v in ("TP-confirmed", "FP", "cannot-verify")},
+            **{v: sum(o["rule"] == rule and o["verdict"] == v for o in out) for v in ("packet-supported", "FP", "cannot-verify")},
             manual_review_sample=sum(o["rule"] == rule and o.get("manual_review_sample") == "yes" for o in out)))
             for rule in ("T1105", "T1571", "T1071.001")),
         fn_candidates=dict(sorted(Counter(x["kind"] for x in fn).items())))
