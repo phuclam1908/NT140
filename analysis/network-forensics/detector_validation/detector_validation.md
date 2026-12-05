@@ -78,10 +78,12 @@ S01: 137 cảnh báo / 122 transaction. S13: 152 cảnh báo / 112 transaction, 
 - Response `bd.jpg` mà dissector không dựng được vẫn được kiểm bằng segment TCP thô (`HTTP/1.1` + `MZ` sau header); không tự gán FP khi thiếu HTTP reassembly.
 - `manual_review_sample=yes` là danh sách mẫu cần đọc tay. Lần chạy này kiểm tự động bằng TShark, không khẳng định đã đọc lại mẫu trong GUI.
 
-**Siết khâu ghép alert ↔ packet (review 2026-12-05, Lâm).** Số verdict không đổi (S01 68/69, S13 126/26) nhưng phương pháp chặt hơn:
-- Cột mới `mapping_basis`: chỉ `uri+time` mới coi là ghép chắc chắn. Nếu URI của Zeek không khớp URI trên packet (chỉ trùng 5-tuple + method + thời gian ±2 s) → `time-only` → verdict **cannot-verify**, không xác nhận. Lần chạy này cả 289 cảnh báo đều `uri+time`.
-- T1105 khi TShark không dựng được HTTP response: chỉ đọc segment server→client **trong vùng frame của chính request này** (giới hạn tới request kế tiếp cùng `tcp.stream`), không lấy MZ của response khác trong stream keep-alive.
-- Regression test: `tests/test_validate_alerts.py` (ghép theo URI, vùng response theo stream, T1071.001 POST thoả cả hai điều kiện).
+**Siết khâu ghép alert ↔ packet (review 2026-12-05, Lâm — vòng 2 & 3).** Số verdict **không đổi** (S01 68/69, S13 126/26; 0/289 cảnh báo bị đảo kết luận) nhưng phương pháp chặt hơn — xác nhận các kết quả trước là đúng chứ không phải sai:
+- Cột `mapping_basis`: so URI **chính xác** (cả hai đã cắt 200 ký tự), `/api` **không** khớp `/api2`. Chỉ `uri+time` mới là ghép chắc chắn; URI khác (`uri-mismatch`), mơ hồ (`ambiguous` — hai request cùng URI sát thời gian), thiếu timestamp (`missing-timestamp`), hoặc ngoài cửa sổ ±2 s (`out-of-window`) đều → **cannot-verify**. Lần chạy này cả 289 cảnh báo đều `uri+time`.
+- T1105 khi TShark không dựng được HTTP response: chỉ đọc segment server→client **trong vùng frame của chính request** (giới hạn tới request kế tiếp cùng `tcp.stream`). Nếu segment đầu không có HTTP status line hoặc không bắt đầu MZ → **cannot-verify**, không dùng MZ và **không** gán FP (tránh lấy nhầm MZ của response khác trong stream keep-alive/pipelining).
+- T1071.001 đối chiếu **nhóm của detector** (`web_behavior_alerts.csv`) theo khóa `(src, dst, dst_port, host, path)` và `triggered_signals` thực tế, **không** tự tính lại điều kiện per-request; chỉ loại đúng tín hiệu đã kích hoạt nhóm khỏi phép đếm bổ sung. `repeated_post_same_uri` cũng đổi sang khóa theo đích để không gộp cùng host/path khác đích.
+- Che dữ liệu: `mask_uri` che **mọi** giá trị query (kể cả ngắn và dạng `/?<hex>` không có `=`); áp cho cả `alert_packet_validation.csv` và `detector_fn_candidates.csv`.
+- Regression test: `tests/test_validate_alerts.py` (URI chính xác/mơ hồ/thiếu-ts, vùng response theo stream, nhóm web_behavior, che query).
 
 ## 3. S04 — detector không chạy
 
