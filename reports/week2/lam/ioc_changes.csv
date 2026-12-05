@@ -12,21 +12,36 @@ IOC-003,confidence,Suspicious,Contextual
 IOC-003,description,Cổng dịch vụ bất thường ở dải port cao được malware sử dụng để kết nối tới C2 212.117.171.138,TCP 65500 is contextual to 212.117.171.138 and SOCKS5 evidence; the port alone is not a malicious signature.
 IOC-004,category,HTTP_C2_Host,HTTP_Checkin_And_Content_Delivery_Peer
 IOC-004,related_finding_id,FND-002,FND-002;FND-003
-IOC-004,related_evidence_id,EVD-003,EVD-008;EVD-010;EVD-025
+IOC-004,related_evidence_id,EVD-003,EVD-008;EVD-010;EVD-025;EVD-031;EVD-032
 IOC-004,first_seen_utc,2011-08-10T09:13:36.790287Z,2011-08-10T09:06:38.707651Z
+IOC-004,verification_source,"TCP Stream 208, Frame 4491",HTTP matrix S01-HTTP-L000003 at 2011-08-10T09:06:38.707651Z; EVD-032; supporting context: EVD-031 transfer; EVD-008/025 later HTTP behavior
 IOC-004,description,Máy chủ bên ngoài tiếp nhận nhiều HTTP GET /sn.php có cấu trúc chuỗi hex dài bất thường,Same IP receives /sn.php on 888 and serves executable-like HTTP content on 2012/88; /sn.php C2 remains unconfirmed.
 IOC-005,category,C2_Domain,Suspicious_HTTP_Host
+IOC-005,related_evidence_id,EVD-003,EVD-003;EVD-032
+IOC-005,first_seen_utc,2011-08-10T09:13:36.790287Z,2011-08-10T09:06:42.826290Z
+IOC-005,verification_source,"HTTP Host Header, Frame 4491","HTTP matrix S01-HTTP-L000004 at 2011-08-10T09:06:42.826290Z; EVD-032; supporting context: EVD-003/008 later /sn.php, frame 4491"
 IOC-005,description,Tên miền được cấu hình trong Host header của các phiên kết nối /sn.php port 888,Host of repeated /sn.php requests with long hexadecimal parameters; periodicity/C2/exfiltration unconfirmed.
 IOC-006,category,Non_Standard_Port,Contextual_Port
 IOC-006,confidence,Suspicious,Contextual
+IOC-006,related_evidence_id,EVD-003,EVD-003;EVD-032
+IOC-006,first_seen_utc,2011-08-10T09:13:36.790287Z,2011-08-10T09:06:42.826290Z
+IOC-006,verification_source,"TCP Stream 208, Frame 4491","HTTP matrix S01-HTTP-L000004 at 2011-08-10T09:06:42.826290Z; EVD-032; supporting context: EVD-003/008 later /sn.php, frame 4491"
 IOC-006,description,Cổng dịch vụ phi chuẩn được dùng cho giao thức web HTTP GET /sn.php,HTTP on TCP 888 in this capture; a port alone does not establish maliciousness.
 IOC-007,category,C2_URI,Suspicious_HTTP_Path
+IOC-007,related_evidence_id,EVD-003,EVD-003;EVD-032
 IOC-007,first_seen_utc,2011-08-10T09:13:36.790287Z,2011-08-10T09:06:51.928362Z
+IOC-007,verification_source,"HTTP Request URI, Frame 4491","HTTP matrix S01-HTTP-L000006 at 2011-08-10T09:06:51.928362Z; EVD-032; supporting context: EVD-003/008 later /sn.php, frame 4491"
 IOC-007,description,Script tiếp nhận tham số 'c' chứa chuỗi hex dài; nghi vấn kênh truyền beaconing/state của botnet,Repeated /sn.php with long hex query parameters at two peers; not independently confirmed as C2.
 IOC-008,category,Payload_Delivery_Server,Executable_Like_Content_Peer
+IOC-008,related_evidence_id,EVD-004,EVD-009;EVD-010;EVD-032
+IOC-008,first_seen_utc,2011-08-10T09:06:55.810698Z,2011-08-10T09:06:43.758813Z
+IOC-008,verification_source,"TCP Stream 13, Frame 718",HTTP matrix S01-HTTP-L000007 at 2011-08-10T09:06:43.758813Z; EVD-032; supporting context: EVD-010 body inventory; EVD-009 later response at frame 899
 IOC-008,description,Máy chủ HTTP lưu trữ và phân phối các tệp thực thi PE Windows (.exe) cho botnet,Peer serves MZ-prefixed HTTP response bodies according to supplied forensic inventory; execution and file maliciousness not established.
 IOC-009,ioc_value,nomcom.com,nocomcom.com
 IOC-009,category,Payload_Domain,Executable_Like_Content_Host
+IOC-009,related_evidence_id,EVD-004,EVD-009;EVD-010;EVD-032
+IOC-009,first_seen_utc,2011-08-10T09:06:55.810698Z,2011-08-10T09:06:43.758813Z
+IOC-009,verification_source,"HTTP Host Header, Frame 718",HTTP matrix S01-HTTP-L000007 at 2011-08-10T09:06:43.758813Z; EVD-032; supporting context: EVD-010 body inventory; EVD-009 later response at frame 899
 IOC-009,description,Tên miền lưu trữ payload độc hại được máy nhiễm truy vấn tải file,Corrected Host nocomcom.com; response-body evidence supports executable-like content delivery.
 IOC-010,ioc_value,http://nomcom.com/temp/3425.exe?t=0.3419458,http://nocomcom.com/temp/3425.exe?t=0.3419458
 IOC-010,category,Malicious_URL,Executable_Like_Content_URL

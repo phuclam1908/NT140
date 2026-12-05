@@ -38,7 +38,9 @@ python scripts/prepare_lam_iocs.py
 python scripts/lam_week2_review.py --out reports/week2/lam/artifacts
 ```
 
-Runner kiểm CSV/ID/evidence, tính lại CV/coverage và tạo các bảng review. Chỉ cần Python standard library; các CSV đầu vào cần thiết được giữ nguyên trong `sources/handoff/`, kèm SHA-256 trong source lock. `--handoff-root` vẫn nhận gói ngoài theo cấu trúc cũ khi cần. Có thể truyền `--handoff-root`, `--report-root` hoặc `--out` khi lưu ở nơi khác. Lượt hiện tại chỉ đọc kết quả bàn giao, không chạy detector hoặc pipeline nguồn.
+Runner kiểm CSV/ID/evidence, tính lại CV/coverage và tạo các bảng review. Chỉ cần Python standard library; các CSV đầu vào cần thiết được giữ nguyên trong `sources/handoff/`, kèm SHA-256 trong source lock. `.gitattributes` đặt `sources/**` của Lâm thành `-text` để giữ đúng byte LF/CRLF cả khi checkout với `core.autocrlf=true`. `--handoff-root` vẫn nhận gói ngoài theo cấu trúc cũ khi cần. Có thể truyền `--handoff-root`, `--report-root` hoặc `--out` khi lưu ở nơi khác. Lượt hiện tại chỉ đọc kết quả bàn giao, không chạy detector hoặc pipeline nguồn.
+
+IOC generator cũng hỗ trợ `python -m scripts.prepare_lam_iocs`. Kiểm tra regression về first-seen/provenance, cách gọi script/module và log side effects bằng `python -m unittest discover -s tests -p test_prepare_lam_iocs.py -v`. Khi không truyền `--source-root`, summary ghi synthetic tests là `NOT_RUN` và runner không tạo/ghi đè hai synthetic log.
 
 Kết quả máy đọc được: [review_summary.json](artifacts/review_summary.json), [review_checks.csv](artifacts/review_checks.csv), [label_coverage.csv](artifacts/label_coverage.csv), [input_manifest.json](artifacts/input_manifest.json). `artifacts/` lưu snapshot review trong Git để đọc ngay trên PR. Output mặc định `generated/` vẫn là thư mục ngoài Git theo quy ước repo; dùng `--out` như trên để tạo lại snapshot review. [source_lock.json](source_lock.json) khóa ba CSV nguồn và các code/test upstream được review trước đó.
 
@@ -47,5 +49,7 @@ Các tests tổng hợp đã chạy ở lượt trước được giữ trong [p
 ## Trạng thái và phụ thuộc
 
 Bộ tài liệu review tuần 2 của Lâm đã được làm lại trên đầu vào hiện có. Báo cáo metrics có kết luận N/A rõ ràng; chưa có số đo hiệu quả malware hợp lệ. Lâm tiếp tục đối chiếu khi nhận được ledger nhãn/verdict và cohort đánh giá phù hợp từ nhóm. Phần chuẩn bị dữ liệu, vận hành detector và điều tra forensic do thành viên phụ trách bàn giao.
+
+Phạm vi review hiện tại là [PR #12](https://github.com/phuclam1908/NT140/pull/12). [PR #10](https://github.com/phuclam1908/NT140/pull/10) thuộc role Thương / Network Forensics và cần được review riêng; dữ liệu/đề xuất IOC của PR đó không được tích hợp vào lượt cập nhật này.
 
 Bộ này được chuẩn bị cho branch riêng và PR review vào `dev`. `Confirmed` trong IOC chỉ có nghĩa trong `confidence_scope`; 58 records không đồng nghĩa 58 IOC độc hại được xác nhận. Frames, body/hash và application semantics lấy từ evidence thành viên; phải giữ phân biệt với số liệu Lâm tự đếm/tính lại từ CSV.

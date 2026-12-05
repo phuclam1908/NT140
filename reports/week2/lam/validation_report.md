@@ -34,6 +34,7 @@ Lượt làm việc này chưa có PCAP, `.binetflow`, `conn.log`, `http.log`, `
 |---|---|
 | `nomcom.com` trong IOC, mapping và validation | Sửa thành `nocomcom.com` theo request/DNS evidence và forensic inventory |
 | IOC-011/012 thiếu query và sai timestamp | Dùng full URL của inventory; request timestamps từ HTTP matrix: `09:08:36.589166Z` và `09:09:00.057057Z` |
+| First-seen IOC-004..009 lẫn mốc quan sát đầu và frame minh họa muộn hơn | Dùng transaction sớm nhất của IP/domain/port/path trong HTTP matrix, ghi cả ID và timestamp vào verification source; frame 4491/899 được ghi rõ là supporting context xuất hiện sau |
 | Chưa phân tích responses của requests 1744/2024 | Bổ sung reported response 1918/2241, lengths 93.696/93.184 bytes, MZ |
 | "61 IRC packets" / giả định IRC C2 | Báo cáo mới nhận diện HTTP-over-6667; có 31 POST tới 17 peers. Chưa thấy IRC commands trong scope report |
 | Stream 89 gọi là unknown raw TCP | Bổ sung SOCKS5 CONNECT/relay; [mapping cập nhật](attack_mapping.md) giữ phân biệt protocol observation với vai trò C2 |

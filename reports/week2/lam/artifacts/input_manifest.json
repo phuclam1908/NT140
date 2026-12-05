@@ -22,8 +22,8 @@
     },
     {
       "path": "reports/week2/lam/ioc_report.csv",
-      "sha256": "ae8e6f89fe5dd07c7606ab990aca58e2faaeebee091499aabfa32d4171c27884",
-      "size_bytes": 25753
+      "sha256": "c495f5ad14e21c8b471c33106f3fb7ecf18d48dfdb2bdddb855a0fc10bfecf30",
+      "size_bytes": 26510
     },
     {
       "path": "reports/week2/lam/source_lock.json",
@@ -97,8 +97,8 @@
     },
     {
       "path": "scripts/lam_week2_review.py",
-      "sha256": "1f40a5dd4b283fc43429832422a0ee3db1dc14fadcec927884227ac0ded23793",
-      "size_bytes": 32679
+      "sha256": "9c969ab27799c9ab4c84ec4f2be26ce78441176321ea6d9cb63b408ba9fdb680",
+      "size_bytes": 32299
     }
   ],
   "source_commit": "4c084785baf200cba5547b4e7e5e207cd8ad2ca2"

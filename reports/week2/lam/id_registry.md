@@ -2,7 +2,7 @@
 
 **Phụ trách:** Lâm (`plam`) · **Ngày:** 2026-12-05 · **Phạm vi:** hồ sơ tích hợp tuần 2.
 
-Bảng này áp dụng cho tài liệu tuần 2 do Lâm tạo trong workspace. Nguồn đối chiếu là `dev` tại commit [`4c084785`](https://github.com/phuclam1908/NT140/tree/4c084785baf200cba5547b4e7e5e207cd8ad2ca2). Các file nguồn tuần 1 và gói bàn giao giữ nguyên; trạng thái tích hợp lên GitHub là **LOCAL — chưa commit/push**.
+Bảng này áp dụng cho tài liệu tuần 2 do Lâm tạo trong workspace. Nguồn đối chiếu là `dev` tại commit [`4c084785`](https://github.com/phuclam1908/NT140/tree/4c084785baf200cba5547b4e7e5e207cd8ad2ca2). Các file nguồn tuần 1 và gói bàn giao giữ nguyên; hồ sơ tích hợp đang được review trong [PR #12](https://github.com/phuclam1908/NT140/pull/12) vào `dev`.
 
 ## 1. Quy tắc giải quyết trùng mã
 
