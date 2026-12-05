@@ -42,7 +42,7 @@ Script: `scripts/validate_alerts.py` (+ `scripts/merge_validation.py`).
    - body MZ
    - đuôi file giả
    - server phát nhiều PE khác nhau
-   - Loại nhãn Wireshark theo port khỏi phép đếm. Loại chính điều kiện rule: T1571 bỏ `nonstandard_port`; T1105 bỏ `pe_body_MZ`; T1071.001 bỏ `repeated_post_same_uri` với POST hoặc `long_hex_query` với GET. Khử tín hiệu trùng. CSV ghi `supplementary_features` và `supplementary_count` để kiểm toán; đây là tín hiệu heuristic, không phải chứng minh độc hại độc lập.
+   - Loại nhãn Wireshark theo port khỏi phép đếm. Loại chính điều kiện rule: T1571 bỏ `nonstandard_port`; T1105 bỏ `pe_body_MZ`; T1071.001 bỏ **mọi** điều kiện đang đúng trong `{repeated_post_same_uri, long_hex_query}` (kể cả khi một POST thoả cả hai), không chỉ theo HTTP method. Khử tín hiệu trùng. CSV ghi `supplementary_features` và `supplementary_count` để kiểm toán; đây là tín hiệu heuristic, không phải chứng minh độc hại độc lập.
 4. **Verdict:**
    - **packet-supported**: trường rule đúng trên packet **và** có ≥ 2 tín hiệu bổ sung ngoài điều kiện rule. **Không phải TP theo ground truth.**
    - **FP**: trường rule sai trên packet (ví dụ port thực là 80), hoặc body không phải PE.
@@ -77,6 +77,11 @@ S01: 137 cảnh báo / 122 transaction. S13: 152 cảnh báo / 112 transaction, 
 - T1105: MZ chỉ xác minh điều kiện rule. MZ + đuôi giả chỉ có 1 tín hiệu bổ sung; cần thêm tín hiệu như port phi chuẩn hoặc host phát nhiều PE khác nhau để đạt packet-supported.
 - Response `bd.jpg` mà dissector không dựng được vẫn được kiểm bằng segment TCP thô (`HTTP/1.1` + `MZ` sau header); không tự gán FP khi thiếu HTTP reassembly.
 - `manual_review_sample=yes` là danh sách mẫu cần đọc tay. Lần chạy này kiểm tự động bằng TShark, không khẳng định đã đọc lại mẫu trong GUI.
+
+**Siết khâu ghép alert ↔ packet (review 2026-12-05, Lâm).** Số verdict không đổi (S01 68/69, S13 126/26) nhưng phương pháp chặt hơn:
+- Cột mới `mapping_basis`: chỉ `uri+time` mới coi là ghép chắc chắn. Nếu URI của Zeek không khớp URI trên packet (chỉ trùng 5-tuple + method + thời gian ±2 s) → `time-only` → verdict **cannot-verify**, không xác nhận. Lần chạy này cả 289 cảnh báo đều `uri+time`.
+- T1105 khi TShark không dựng được HTTP response: chỉ đọc segment server→client **trong vùng frame của chính request này** (giới hạn tới request kế tiếp cùng `tcp.stream`), không lấy MZ của response khác trong stream keep-alive.
+- Regression test: `tests/test_validate_alerts.py` (ghép theo URI, vùng response theo stream, T1071.001 POST thoả cả hai điều kiện).
 
 ## 3. S04 — detector không chạy
 
