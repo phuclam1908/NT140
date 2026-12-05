@@ -44,16 +44,16 @@
 ### 1.2 `dns_preresolution.csv` (81 dòng)
 
 - **Một dòng = một HTTP Host** (tên miền hoặc IP literal) mà máy nhiễm gửi request.
-- Mỗi dòng ghi request HTTP đầu tiên, SYN của stream đó, và response DNS gần nhất trước request đó có chứa Host.
+- Mỗi dòng ghi request HTTP đầu tiên, SYN quan sát được của stream đó, và response DNS gần nhất **trước SYN** có chứa Host. Chỉ `pre-resolved` khi DNS < SYN ≤ HTTP và IP đích nằm trong answer; không áp dụng ngưỡng TTL cho nhãn này.
 
 | Cột | Nghĩa |
 |---|---|
 | `host`, `first_http_ts`, `first_http_rel`, `first_http_frame`, `tcp_stream`, `dst_ip`, `dst_port`, `method`, `uri` | request HTTP đầu tiên tới Host (URI đã che hex sau 4 ký tự) |
 | `syn_frame`, `syn_ts` | frame đầu (SYN) của `tcp_stream` |
-| `dns_query_frame`, `dns_response_frame`, `dns_response_ts`, `dns_answer_ips`, `dns_ttl`, `resolver_ip` | response DNS gần nhất **trước** request có chứa Host |
+| `dns_query_frame`, `dns_response_frame`, `dns_response_ts`, `dns_answer_ips`, `dns_ttl`, `resolver_ip` | response DNS gần nhất **trước SYN** có chứa Host |
 | `dst_ip_in_answer` | `yes` nếu IP đích nằm trong answer |
 | `delay_dns_to_syn_s`, `delay_syn_to_http_s`, `delay_dns_to_http_s` | giây |
-| `status` | `pre-resolved` / `resolved-different-ip` / `no-dns-before-http` / `ip-literal-no-dns` |
+| `status` | `pre-resolved` / `resolved-different-ip` / `no-dns-before-http` / `ip-literal-no-dns`; `dns-after-syn` = chỉ thấy DNS giữa SYN và HTTP; `syn-not-observed` = thiếu SYN; `invalid-syn-http-order` = SYN sau HTTP |
 | `resolutions_total`, `distinct_ips`, `requery_before_ttl_expiry`, `requery_after_ttl_expiry` | trong toàn capture. "Hỏi lại trước khi TTL hết" = response sau cách response trước < TTL của response trước |
 | `http_requests_total`, `pe_frames` | số request tới Host; các cặp `request/response` có body `4D 5A` |
 | `related_finding`, `evidence_id` | như trên; `n/a` = không áp dụng |
@@ -116,7 +116,9 @@
 
 **Kết luận:**
 - (OBSERVED) 14/16 response PE có DNS phân giải Host trước đó, và IP trong answer trùng IP tải. 13 trong 14 lần còn trong hạn TTL. Lần còn lại (60613, EVD-047) dùng IP đã hết TTL mà không hỏi lại. 2/16 dùng IP literal.
-- (INFERRED) Một rule kiểu "DNS ngay trước HTTP tải PE" sẽ bắt được phần lớn, nhưng bỏ sót IP literal và trường hợp ứng dụng tự nhớ IP.
+- **Định nghĩa A (không xét TTL):** response DNS trước HTTP, Host đúng và answer chứa IP đích → **14/16**; thiếu 2 IP literal (649/732, 4159/4477).
+- **Định nghĩa B (còn TTL tại HTTP):** A và `0 <= HTTP_time - DNS_response_time < TTL` của answer A tương ứng → **13/16**; loại thêm 60613/60643 do TTL hết. Không dùng từ "ngay trước" vì chưa đặt cửa sổ thời gian tối đa.
+- Đây là tỷ lệ bao phủ trên 16 response PE quan sát được, **không phải recall theo ground truth**. Bảng này xét từng lần tải PE; `dns_preresolution.csv` xét HTTP đầu tiên mỗi Host và xác minh riêng thứ tự **DNS < SYN ≤ HTTP**.
 
 ## 4. Dòng thời gian DNS của các domain gắn finding
 
