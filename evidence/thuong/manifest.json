@@ -40,13 +40,14 @@
     "scenario": "S04",
     "pcap": "botnet-capture-20110815-rbot-dos.pcap",
     "pcap_sha256": "6cdc582e723ef70eff0717d890e3ff62d96e21418cf934b14ad0a9b182781ee8",
-    "filter": "frame.number in {448, 449, 451, 464, 256169}",
+    "filter": "frame.number in {448, 449, 451, 464, 256169, 256476}",
     "frames": {
       "448": 1,
       "449": null,
       "451": null,
       "464": 1,
-      "256169": null
+      "256169": null,
+      "256476": 82
     },
     "decode_as": [],
     "image": "EVD-028_tshark.png",

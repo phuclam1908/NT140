@@ -22,7 +22,7 @@ SPECS = {
     'S04': {
         26: ('IRC registration and JOIN', {19: 1, 34: 1, 253: 1, 261: 1}),
         27: ('IRC operator commands', {290: 1, 294: 1, 354: 1, 361: 1, 371: 1, 448: 1}),
-        28: ('UDP flood command to first fragment', {448: 1, 449: None, 451: None, 464: 1, 256169: None}),
+        28: ('UDP flood: command, first fragment, and flood-end log', {448: 1, 449: None, 451: None, 464: 1, 256169: None, 256476: 82}),
         29: ('TCP flood commands failed; zero TCP to target', {354: 1, 355: 1, 371: 1, 372: 1, 256494: 82, 256503: 82}),
         30: ('IRC timeout and reconnect', {107926: 1, 107927: 1, 256187: 82}),
         31: ('Inbound proxy probes', {37: None, 256205: None}),

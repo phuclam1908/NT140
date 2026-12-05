@@ -1,8 +1,8 @@
-EVD-028 | S04 | UDP flood command to first fragment
+EVD-028 | S04 | UDP flood: command, first fragment, and flood-end log
 TShark packet evidence: rendered extraction, NOT a Wireshark GUI screenshot.
 PCAP: botnet-capture-20110815-rbot-dos.pcap
 SHA256: 6cdc582e723ef70eff0717d890e3ff62d96e21418cf934b14ad0a9b182781ee8
-Filter: frame.number in {448, 449, 451, 464, 256169}
+Filter: frame.number in {448, 449, 451, 464, 256169, 256476}
 Decode As: default
 Redaction: queries hidden; IRC identities/login masked; SMTP AUTH values omitted.
 
@@ -56,4 +56,17 @@ ip.src: 147.32.84.165
 ip.dst: 147.32.96.69
 ip.flags.mf: True
 ip.frag_offset: 0
+
+frame.number: 256476
+frame.time_epoch: 1313405572.790691000
+frame.time_relative: 2332.853743000
+ip.src: 147.32.84.165
+ip.dst: 82.96.64.4
+tcp.stream: 82
+tcp.srcport: 1082
+tcp.dstport: 6667
+tcp.flags: 0x0018
+ip.flags.mf: False
+ip.frag_offset: 0
+IRC (redacted): PRIVMSG #zar...[len=9] :[08-15-2011 13:50:58] [UDP]: Finished sending packets to 147.32.96.69.
 
