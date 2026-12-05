@@ -1,0 +1,33 @@
+%% Sinh bởi scripts/comm_graph.py — đơn vị: TCP/UDP stream (TShark). Nét đứt = INFERRED.
+flowchart LR
+  H["Máy nhiễm 147.32.84.165<br/>S13"]
+  N0["DNS UDP/53 (chủ yếu resolver 147.32.80.9)<br/><i>DNS (A + MX)</i>"]
+  H -->|"2740 stream · 7 IP · 15:18–07:32 UTC"| N0
+  N1["184.173.217.40:443 (64 118 lần thử, REJ)<br/><i>ứng viên C2 chết / retry</i>"]
+  H -.->|"64118 stream · 1 IP · 15:27–07:34 UTC"| N1
+  N2["HTTP CB2 trên tcp/6667 (payload HTTP)<br/><i>ứng viên HTTP C2</i>"]
+  H -.->|"44 stream · 25 IP · 15:22–19:07 UTC"| N2
+  N3["tcp/6667 còn lại (REJ/S0, 1 byte 'P')<br/><i>thử kết nối C2 thất bại</i>"]
+  H -.->|"1285 stream · 463 IP · 15:21–19:11 UTC"| N3
+  N4["212.117.171.138:65500 (payload SOCKS5)<br/><i>ứng viên proxy ngược SOCKS5</i>"]
+  H -.->|"674 stream · 1 IP · 15:22–19:13 UTC"| N4
+  N5["SMTP submission tcp/587 (AOL/Yahoo)<br/><i>spam qua AUTH (≥3 đặc trưng)</i>"]
+  H -->|"140 stream · 7 IP · 15:24–19:11 UTC"| N5
+  N6["tcp/25 tới 1 034 MX (S0)<br/><i>ứng viên spam trực tiếp tới MX (bị chặn)</i>"]
+  H -.->|"6619 stream · 1034 IP · 15:22–07:33 UTC"| N6
+  N7["897234kjdsf4523234.com tcp/80 POST /ajax.php<br/><i>ứng viên HTTP C2 (POST base64)</i>"]
+  H -.->|"50 stream · 1 IP · 15:21–19:11 UTC"| N7
+  N8["w.nucleardiscover.com tcp/888<br/><i>ứng viên HTTP C2</i>"]
+  H -.->|"32 stream · 1 IP · 15:29–05:16 UTC"| N8
+  N9["HTTP tcp/80 (quảng cáo + tải PE)<br/><i>ứng viên click-fraud + tải PE (MZ xác nhận)</i>"]
+  H -.->|"2112 stream · 116 IP · 15:18–07:32 UTC"| N9
+  N10["tcp/3128 tới 30 IP trong 48 s<br/><i>ứng viên quét proxy</i>"]
+  H -.->|"31 stream · 30 IP · 15:20–15:21 UTC"| N10
+  N11["tcp/443 khác<br/><i>TLS/khác</i>"]
+  H -.->|"378 stream · 51 IP · 15:23–07:16 UTC"| N11
+  N12["209.173.182.133 → máy nhiễm tcp/3389<br/><i>RDP vào máy nhiễm (chưa rõ)</i>"]
+  N12 -.->|"72 stream · 3 IP · 19:11–01:43 UTC"| H
+  N13["147.32.96.45 → máy nhiễm tcp/21<br/><i>kết nối vào FTP bị từ chối (nền, nội bộ)</i>"]
+  N13 -.->|"218 stream · 1 IP · 16:20–07:17 UTC"| H
+  N14["Khác<br/><i>không phân loại</i>"]
+  N14 -.->|"140 stream · 32 IP · 15:17–07:30 UTC"| H

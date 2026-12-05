@@ -1,0 +1,87 @@
+EVD-029 | S04 | TCP flood commands failed; zero TCP to target
+TShark packet evidence: rendered extraction, NOT a Wireshark GUI screenshot.
+PCAP: botnet-capture-20110815-rbot-dos.pcap
+SHA256: 6cdc582e723ef70eff0717d890e3ff62d96e21418cf934b14ad0a9b182781ee8
+Filter: frame.number in {354, 355, 371, 372, 256494, 256503}
+Decode As: default
+Redaction: queries hidden; IRC identities/login masked; SMTP AUTH values omitted.
+
+frame.number: 354
+frame.time_epoch: 1313404079.558527000
+frame.time_relative: 839.621579000
+ip.src: 86.65.39.15
+ip.dst: 147.32.84.165
+tcp.stream: 1
+tcp.srcport: 6667
+tcp.dstport: 1037
+tcp.flags: 0x0018
+ip.flags.mf: False
+ip.frag_offset: 0
+IRC (redacted): :pepe...[len=6]!~kvi...[len=6]@cmpgw-27.felk.cvut.cz PRIVMSG #zar...[len=9] :.synflood 147.32.96.69 22 3600
+
+frame.number: 355
+frame.time_epoch: 1313404079.559248000
+frame.time_relative: 839.622300000
+ip.src: 147.32.84.165
+ip.dst: 86.65.39.15
+tcp.stream: 1
+tcp.srcport: 1037
+tcp.dstport: 6667
+tcp.flags: 0x0018
+ip.flags.mf: False
+ip.frag_offset: 0
+IRC (redacted): PRIVMSG #zar...[len=9] :[SYN]: Done with flood (0KB/sec).
+
+frame.number: 371
+frame.time_epoch: 1313404186.279397000
+frame.time_relative: 946.342449000
+ip.src: 86.65.39.15
+ip.dst: 147.32.84.165
+tcp.stream: 1
+tcp.srcport: 6667
+tcp.dstport: 1037
+tcp.flags: 0x0018
+ip.flags.mf: False
+ip.frag_offset: 0
+IRC (redacted): :pepe...[len=6]!~kvi...[len=6]@cmpgw-27.felk.cvut.cz PRIVMSG #zar...[len=9] :.tcpflood ack 147.32.96.69 22 3600
+
+frame.number: 372
+frame.time_epoch: 1313404186.280006000
+frame.time_relative: 946.343058000
+ip.src: 147.32.84.165
+ip.dst: 86.65.39.15
+tcp.stream: 1
+tcp.srcport: 1037
+tcp.dstport: 6667
+tcp.flags: 0x0018
+ip.flags.mf: False
+ip.frag_offset: 0
+IRC (redacted): PRIVMSG #zar...[len=9] :[TCP]: Error sending packets to IP: 147.32.96.69. Packets sent: 0. Returned: <0>.
+
+frame.number: 256494
+frame.time_epoch: 1313405578.799421000
+frame.time_relative: 2338.862473000
+ip.src: 147.32.84.165
+ip.dst: 82.96.64.4
+tcp.stream: 82
+tcp.srcport: 1082
+tcp.dstport: 6667
+tcp.flags: 0x0018
+ip.flags.mf: False
+ip.frag_offset: 0
+IRC (redacted): PRIVMSG #zar...[len=9] :[08-15-2011 13:28:48] [SYN]: Send error: <10004>.
+
+frame.number: 256503
+frame.time_epoch: 1313405581.803558000
+frame.time_relative: 2341.866610000
+ip.src: 147.32.84.165
+ip.dst: 82.96.64.4
+tcp.stream: 82
+tcp.srcport: 1082
+tcp.dstport: 6667
+tcp.flags: 0x0018
+ip.flags.mf: False
+ip.frag_offset: 0
+IRC (redacted): PRIVMSG #zar...[len=9] :[08-15-2011 13:27:59] [SYN]: Send error: <10004>.
+
+Whole-capture filter: ip.dst==147.32.96.69 && tcp => 0 frames

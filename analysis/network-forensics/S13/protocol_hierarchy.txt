@@ -1,0 +1,72 @@
+
+===================================================================
+Protocol Hierarchy Statistics
+Filter: 
+
+frame                                    frames:440625 bytes:107521990
+  eth                                    frames:440625 bytes:107521990
+    ip                                   frames:437549 bytes:107337430
+      udp                                frames:23286 bytes:3433879
+        ssdp                             frames:10 bytes:1750
+        dns                              frames:22714 bytes:3348615
+        nbdgm                            frames:212 bytes:51074
+          smb                            frames:212 bytes:51074
+            mailslot                     frames:212 bytes:51074
+              browser                    frames:212 bytes:51074
+        nbns                             frames:246 bytes:23400
+        data                             frames:16 bytes:1104
+        snmp                             frames:64 bytes:5440
+        ntp                              frames:23 bytes:2040
+        sip                              frames:1 bytes:456
+      tcp                                frames:413941 bytes:103872203
+        nbss                             frames:448 bytes:78596
+          smb                            frames:392 bytes:73388
+            smb_pipe                     frames:56 bytes:12740
+              lanman                     frames:56 bytes:12740
+        http                             frames:5425 bytes:4406467
+          data                           frames:8 bytes:24586
+          data-text-lines                frames:1346 bytes:1587060
+          urlencoded-form                frames:70 bytes:41917
+            http                         frames:20 bytes:26590
+          xml                            frames:1 bytes:3163
+          mime_multipart                 frames:20 bytes:18592
+            http                         frames:20 bytes:18592
+          media                          frames:155 bytes:466910
+          image-jfif                     frames:39 bytes:95313
+          _ws.malformed                  frames:3 bytes:1291
+          image-gif                      frames:371 bytes:264096
+          png                            frames:4 bytes:5060
+        _ws.malformed                    frames:173 bytes:10380
+        irc                              frames:126 bytes:31871
+          _ws.malformed                  frames:2 bytes:120
+        data                             frames:12236 bytes:4287531
+          _ws.malformed                  frames:398 bytes:23880
+        tls                              frames:7828 bytes:9491153
+          _ws.malformed                  frames:3 bytes:924
+          tls                            frames:1830 bytes:4255107
+        smtp                             frames:4457 bytes:684078
+          imf                            frames:236 bytes:28922
+        prp                              frames:4 bytes:240
+        dns                              frames:2 bytes:704
+        tpkt                             frames:1330 bytes:236350
+          cotp                           frames:1330 bytes:236350
+            rdp                          frames:70 bytes:5950
+            t125                         frames:1190 bytes:225850
+              t124                       frames:140 bytes:59010
+                rdp                      frames:140 bytes:59010
+              tpkt                       frames:70 bytes:5460
+                cotp                     frames:70 bytes:5460
+                  t125                   frames:70 bytes:5460
+              rdp                        frames:630 bytes:138420
+                tpkt                     frames:140 bytes:70730
+                  cotp                   frames:140 bytes:70730
+                    t125                 frames:140 bytes:70730
+                      rdp                frames:140 bytes:70730
+                        tpkt             frames:70 bytes:41650
+                          cotp           frames:70 bytes:41650
+                            t125         frames:70 bytes:41650
+                              rdp        frames:70 bytes:41650
+      icmp                               frames:318 bytes:31108
+      igmp                               frames:4 bytes:240
+    arp                                  frames:3076 bytes:184560
+===================================================================

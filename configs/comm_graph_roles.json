@@ -1,0 +1,408 @@
+{
+  "_comment": "Nhóm vai trò cho scripts/comm_graph.py. Mỗi connection (TCP/UDP stream trong network_connections.csv) được gán vào nhóm ĐẦU TIÊN khớp; phần còn lại gộp vào 'Khác'. confidence=CONFIRMED: vai trò được chứng minh bằng payload/lệnh trong packet; INFERRED: suy ra từ hành vi (vẽ nét đứt). Số liệu trên cạnh do script tính từ CSV, không ghi tay ở đây.",
+  "S01": [
+    {
+      "id": "dns",
+      "label": "DNS UDP/53 (resolver 147.32.80.9 + truy vấn thẳng server ngoài)",
+      "match": {
+        "protocol": "UDP",
+        "dst_port": [
+          "53"
+        ]
+      },
+      "role": "DNS",
+      "confidence": "CONFIRMED"
+    },
+    {
+      "id": "cb2",
+      "label": "HTTP CB2 trên tcp/6667 (payload HTTP, Wireshark gắn IRC)",
+      "match": {
+        "protocol": "TCP",
+        "dst_port": [
+          "6667"
+        ],
+        "payload_label": [
+          "HTTP"
+        ]
+      },
+      "role": "ứng viên HTTP C2",
+      "confidence": "INFERRED"
+    },
+    {
+      "id": "p6667_nopayload",
+      "label": "tcp/6667 không có payload (REJ/S0)",
+      "match": {
+        "protocol": "TCP",
+        "dst_port": [
+          "6667"
+        ]
+      },
+      "role": "thử kết nối C2 thất bại",
+      "confidence": "INFERRED"
+    },
+    {
+      "id": "socks",
+      "label": "212.117.171.138:65500 (payload SOCKS5)",
+      "match": {
+        "protocol": "TCP",
+        "dst_port": [
+          "65500"
+        ]
+      },
+      "role": "ứng viên proxy ngược SOCKS5",
+      "confidence": "INFERRED"
+    },
+    {
+      "id": "p4506",
+      "label": "212.117.174.7:4506 (toàn bộ S0, không payload)",
+      "match": {
+        "protocol": "TCP",
+        "dst_port": [
+          "4506"
+        ]
+      },
+      "role": "ứng viên kênh điều khiển (không bắt tay được)",
+      "confidence": "INFERRED"
+    },
+    {
+      "id": "smtp587",
+      "label": "SMTP submission tcp/587",
+      "match": {
+        "protocol": "TCP",
+        "dst_port": [
+          "587"
+        ]
+      },
+      "role": "SMTP có AUTH",
+      "confidence": "CONFIRMED"
+    },
+    {
+      "id": "smtp25",
+      "label": "tcp/25 tới nhiều MX",
+      "match": {
+        "protocol": "TCP",
+        "dst_port": [
+          "25"
+        ]
+      },
+      "role": "ứng viên spam trực tiếp tới MX",
+      "confidence": "INFERRED"
+    },
+    {
+      "id": "c2_888",
+      "label": "w.nucleardiscover.com tcp/888 (sn.php/list.php)",
+      "match": {
+        "protocol": "TCP",
+        "dst_port": [
+          "888"
+        ]
+      },
+      "role": "ứng viên HTTP C2",
+      "confidence": "INFERRED"
+    },
+    {
+      "id": "web80",
+      "label": "HTTP tcp/80 (tải PE + web/quảng cáo)",
+      "match": {
+        "protocol": "TCP",
+        "dst_port": [
+          "80"
+        ]
+      },
+      "role": "HTTP (có tải PE, MZ xác nhận)",
+      "confidence": "CONFIRMED"
+    },
+    {
+      "id": "tls443",
+      "label": "tcp/443",
+      "match": {
+        "protocol": "TCP",
+        "dst_port": [
+          "443"
+        ]
+      },
+      "role": "TLS/khác",
+      "confidence": "INFERRED"
+    },
+    {
+      "id": "ftp_in",
+      "label": "147.32.96.45 → máy nhiễm tcp/21",
+      "match": {
+        "protocol": "TCP",
+        "direction": "in",
+        "dst_port": [
+          "21"
+        ]
+      },
+      "role": "kết nối vào FTP bị từ chối (nền, nội bộ)",
+      "confidence": "INFERRED"
+    }
+  ],
+  "S04": [
+    {
+      "id": "irc",
+      "label": "IRC freenode tcp/6667 (86.65.39.15, 82.96.64.4)",
+      "match": {
+        "protocol": "TCP",
+        "dst_port": [
+          "6667"
+        ],
+        "payload_label": [
+          "IRC"
+        ]
+      },
+      "role": "IRC C2 (kênh #zar…, lệnh .udpflood…)",
+      "confidence": "CONFIRMED"
+    },
+    {
+      "id": "flood",
+      "label": "147.32.96.69 UDP/161",
+      "match": {
+        "protocol": "UDP",
+        "dst_ip": [
+          "147.32.96.69"
+        ]
+      },
+      "role": "đích UDP flood (theo lệnh .udpflood)",
+      "confidence": "CONFIRMED"
+    },
+    {
+      "id": "dns",
+      "label": "Resolver nội bộ 147.32.80.9 (UDP/53)",
+      "match": {
+        "protocol": "UDP",
+        "dst_port": [
+          "53"
+        ]
+      },
+      "role": "DNS (irc.freenode.net)",
+      "confidence": "CONFIRMED"
+    },
+    {
+      "id": "proxycheck",
+      "label": "85.190.0.3 → máy nhiễm (28 port proxy)",
+      "match": {
+        "protocol": "TCP",
+        "direction": "in",
+        "src_ip": [
+          "85.190.0.3"
+        ]
+      },
+      "role": "ứng viên dò proxy từ phía mạng IRC",
+      "confidence": "INFERRED"
+    },
+    {
+      "id": "identd",
+      "label": "IRC server → máy nhiễm tcp/113 (identd)",
+      "match": {
+        "protocol": "TCP",
+        "direction": "in",
+        "dst_port": [
+          "113"
+        ]
+      },
+      "role": "ident lookup của IRC server",
+      "confidence": "CONFIRMED"
+    },
+    {
+      "id": "smb",
+      "label": "147.32.84.171 tcp/139",
+      "match": {
+        "protocol": "TCP",
+        "dst_port": [
+          "139"
+        ]
+      },
+      "role": "SMB/NetBIOS nội bộ (nền)",
+      "confidence": "INFERRED"
+    },
+    {
+      "id": "ftp_in",
+      "label": "147.32.96.45 → máy nhiễm tcp/21",
+      "match": {
+        "protocol": "TCP",
+        "direction": "in",
+        "dst_port": [
+          "21"
+        ]
+      },
+      "role": "kết nối vào FTP bị từ chối (nền, nội bộ)",
+      "confidence": "INFERRED"
+    }
+  ],
+  "S13": [
+    {
+      "id": "dns",
+      "label": "DNS UDP/53 (chủ yếu resolver 147.32.80.9)",
+      "match": {
+        "protocol": "UDP",
+        "dst_port": [
+          "53"
+        ]
+      },
+      "role": "DNS (A + MX)",
+      "confidence": "CONFIRMED"
+    },
+    {
+      "id": "dead443",
+      "label": "184.173.217.40:443 (64 118 lần thử, REJ)",
+      "match": {
+        "protocol": "TCP",
+        "dst_ip": [
+          "184.173.217.40"
+        ]
+      },
+      "role": "ứng viên C2 chết / retry",
+      "confidence": "INFERRED"
+    },
+    {
+      "id": "cb2",
+      "label": "HTTP CB2 trên tcp/6667 (payload HTTP)",
+      "match": {
+        "protocol": "TCP",
+        "dst_port": [
+          "6667"
+        ],
+        "payload_label": [
+          "HTTP"
+        ]
+      },
+      "role": "ứng viên HTTP C2",
+      "confidence": "INFERRED"
+    },
+    {
+      "id": "p6667_other",
+      "label": "tcp/6667 còn lại (REJ/S0, 1 byte 'P')",
+      "match": {
+        "protocol": "TCP",
+        "dst_port": [
+          "6667"
+        ]
+      },
+      "role": "thử kết nối C2 thất bại",
+      "confidence": "INFERRED"
+    },
+    {
+      "id": "socks",
+      "label": "212.117.171.138:65500 (payload SOCKS5)",
+      "match": {
+        "protocol": "TCP",
+        "dst_port": [
+          "65500"
+        ]
+      },
+      "role": "ứng viên proxy ngược SOCKS5",
+      "confidence": "INFERRED"
+    },
+    {
+      "id": "smtp587",
+      "label": "SMTP submission tcp/587 (AOL/Yahoo)",
+      "match": {
+        "protocol": "TCP",
+        "dst_port": [
+          "587"
+        ]
+      },
+      "role": "spam qua AUTH (≥3 đặc trưng)",
+      "confidence": "CONFIRMED"
+    },
+    {
+      "id": "smtp25",
+      "label": "tcp/25 tới 1 034 MX (S0)",
+      "match": {
+        "protocol": "TCP",
+        "dst_port": [
+          "25"
+        ]
+      },
+      "role": "ứng viên spam trực tiếp tới MX (bị chặn)",
+      "confidence": "INFERRED"
+    },
+    {
+      "id": "ajax",
+      "label": "897234kjdsf4523234.com tcp/80 POST /ajax.php",
+      "match": {
+        "protocol": "TCP",
+        "dst_ip": [
+          "91.220.0.52"
+        ]
+      },
+      "role": "ứng viên HTTP C2 (POST base64)",
+      "confidence": "INFERRED"
+    },
+    {
+      "id": "c2_888",
+      "label": "w.nucleardiscover.com tcp/888",
+      "match": {
+        "protocol": "TCP",
+        "dst_port": [
+          "888"
+        ]
+      },
+      "role": "ứng viên HTTP C2",
+      "confidence": "INFERRED"
+    },
+    {
+      "id": "web80",
+      "label": "HTTP tcp/80 (quảng cáo + tải PE)",
+      "match": {
+        "protocol": "TCP",
+        "dst_port": [
+          "80"
+        ]
+      },
+      "role": "ứng viên click-fraud + tải PE (MZ xác nhận)",
+      "confidence": "INFERRED"
+    },
+    {
+      "id": "proxy3128",
+      "label": "tcp/3128 tới 30 IP trong 48 s",
+      "match": {
+        "protocol": "TCP",
+        "dst_port": [
+          "3128"
+        ]
+      },
+      "role": "ứng viên quét proxy",
+      "confidence": "INFERRED"
+    },
+    {
+      "id": "tls443",
+      "label": "tcp/443 khác",
+      "match": {
+        "protocol": "TCP",
+        "dst_port": [
+          "443"
+        ]
+      },
+      "role": "TLS/khác",
+      "confidence": "INFERRED"
+    },
+    {
+      "id": "rdp_in",
+      "label": "209.173.182.133 → máy nhiễm tcp/3389",
+      "match": {
+        "protocol": "TCP",
+        "direction": "in",
+        "dst_port": [
+          "3389"
+        ]
+      },
+      "role": "RDP vào máy nhiễm (chưa rõ)",
+      "confidence": "INFERRED"
+    },
+    {
+      "id": "ftp_in",
+      "label": "147.32.96.45 → máy nhiễm tcp/21",
+      "match": {
+        "protocol": "TCP",
+        "direction": "in",
+        "dst_port": [
+          "21"
+        ]
+      },
+      "role": "kết nối vào FTP bị từ chối (nền, nội bộ)",
+      "confidence": "INFERRED"
+    }
+  ]
+}

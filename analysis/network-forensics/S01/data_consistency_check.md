@@ -68,7 +68,7 @@ Chênh lệch 521/2 gói giữa "mọi gói có trường DNS" và số script l
 |---|---|---|---|---|
 | HTTP request | 1 393 (`http_requests.csv`) | 1 393 | `-d tcp.port==6667,http -d tcp.port==88,http -Y http.request` | ✅ |
 | HTTP request `detection=dissector` | 1 361 | 1 361 | `-Y http.request` (không decode-as) | ✅ |
-| HTTP request `detection=payload_heuristic` | 32 (31 `wireshark_label=IRC` port 6667 + 1 `wireshark_label=KRB5` port 88) | 32 | (decode-as) − (mặc định) với `tcp.port in {6667,88}` | ✅ |
+| HTTP request `detection=payload_heuristic` | 32 (31 `wireshark_label=IRC` port 6667 + 1 `wireshark_label=KRB5` port 88) | 32 | (decode-as) − (mặc định) với `tcp.port in {6667, 88}` | ✅ |
 | SMTP command packet | 517 | 517 | `-Y smtp.req.command` | ✅ |
 | `smtp.req` (gồm 126 dòng username/password base64 sau `AUTH LOGIN`) | không xuất | 643 | `-Y smtp.req` | cố ý không ghi |
 | SMTP 235 | 53 | 53 | `-Y smtp.response.code==235` | ✅ |
@@ -91,7 +91,7 @@ Lệnh tái lập (bash; PowerShell thay `$T` bằng `& "C:\Program Files\Wiresh
 $T -r $P -n -Y http.request -T fields -e frame.number | wc -l                                            # 1361
 $T -r $P -n -d tcp.port==6667,http -d tcp.port==88,http -Y http.request -T fields -e frame.number | wc -l # 1393
 # 32 frame chỉ thấy khi ép decode + nhãn mặc định của chúng
-$T -r $P -n -Y "frame.number in {2294,3341,3820,4556}" -T fields -e frame.number -e tcp.dstport -e _ws.col.protocol
+$T -r $P -n -Y "frame.number in {2294, 3341, 3820, 4556}" -T fields -e frame.number -e tcp.dstport -e _ws.col.protocol
 ```
 
 Ý nghĩa: mọi thống kê "theo nhãn giao thức" của Wireshark/Zeek (Protocol Hierarchy, `-Y irc`, `service` của Zeek) đều xếp 31 request port 6667 là IRC và bỏ sót request port 88. Phân loại phải dựa vào payload (dòng đầu là request line HTTP), không dựa vào port. Với 106 packet có payload trên port 6667: 72 `POST`, 30 `HTTP/1.1 200`, 4 RST kèm text của middlebox (frame 8963, 220353, 220362, 220376) — **0** lệnh IRC.

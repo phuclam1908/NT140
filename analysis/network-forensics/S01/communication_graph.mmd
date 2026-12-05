@@ -1,0 +1,27 @@
+%% Sinh bởi scripts/comm_graph.py — đơn vị: TCP/UDP stream (TShark). Nét đứt = INFERRED.
+flowchart LR
+  H["Máy nhiễm 147.32.84.165<br/>S01"]
+  N0["DNS UDP/53 (resolver 147.32.80.9 + truy vấn thẳng server ngoài)<br/><i>DNS</i>"]
+  H -->|"2738 stream · 2190 IP · 09:04–13:49 UTC"| N0
+  N1["HTTP CB2 trên tcp/6667 (payload HTTP, Wireshark gắn IRC)<br/><i>ứng viên HTTP C2</i>"]
+  H -.->|"31 stream · 17 IP · 09:09–13:46 UTC"| N1
+  N2["tcp/6667 không có payload (REJ/S0)<br/><i>thử kết nối C2 thất bại</i>"]
+  H -.->|"1283 stream · 468 IP · 09:08–13:47 UTC"| N2
+  N3["212.117.171.138:65500 (payload SOCKS5)<br/><i>ứng viên proxy ngược SOCKS5</i>"]
+  H -.->|"321 stream · 1 IP · 09:09–13:49 UTC"| N3
+  N4["212.117.174.7:4506 (toàn bộ S0, không payload)<br/><i>ứng viên kênh điều khiển (không bắt tay được)</i>"]
+  H -.->|"902 stream · 1 IP · 09:28–13:48 UTC"| N4
+  N5["SMTP submission tcp/587<br/><i>SMTP có AUTH</i>"]
+  H -->|"64 stream · 6 IP · 09:10–13:23 UTC"| N5
+  N6["tcp/25 tới nhiều MX<br/><i>ứng viên spam trực tiếp tới MX</i>"]
+  H -.->|"8489 stream · 1469 IP · 09:08–13:48 UTC"| N6
+  N7["w.nucleardiscover.com tcp/888 (sn.php/list.php)<br/><i>ứng viên HTTP C2</i>"]
+  H -.->|"10 stream · 1 IP · 09:06–09:13 UTC"| N7
+  N8["HTTP tcp/80 (tải PE + web/quảng cáo)<br/><i>HTTP (có tải PE, MZ xác nhận)</i>"]
+  H -->|"1270 stream · 82 IP · 09:04–13:48 UTC"| N8
+  N9["tcp/443<br/><i>TLS/khác</i>"]
+  H -.->|"161 stream · 18 IP · 09:06–13:22 UTC"| N9
+  N10["147.32.96.45 → máy nhiễm tcp/21<br/><i>kết nối vào FTP bị từ chối (nền, nội bộ)</i>"]
+  N10 -.->|"216 stream · 1 IP · 09:09–13:49 UTC"| H
+  N11["Khác<br/><i>không phân loại</i>"]
+  H -.->|"132 stream · 58 IP · 09:04–13:49 UTC"| N11

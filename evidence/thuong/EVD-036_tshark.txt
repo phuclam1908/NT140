@@ -1,0 +1,76 @@
+EVD-036 | S13 | JPEG URI and raw HTTP MZ body
+TShark packet evidence: rendered extraction, NOT a Wireshark GUI screenshot.
+PCAP: botnet-capture-20110815-fast-flux-2.pcap
+SHA256: b04dfbdcb5735e64f64ea28ba801912c55395efca1c69ab0ac5c2672ebfd372a
+Filter: frame.number in {5972, 7468, 205936, 206163}
+Decode As: -d tcp.port==6667,http -d tcp.port==88,http -d tcp.port==2012,http
+Redaction: queries hidden; IRC identities/login masked; SMTP AUTH values omitted.
+
+frame.number: 5972
+frame.time_epoch: 1313422002.249094000
+frame.time_relative: 576.898129000
+ip.src: 147.32.84.165
+ip.dst: 60.190.223.75
+tcp.stream: 271
+tcp.srcport: 1701
+tcp.dstport: 88
+tcp.flags: 0x0018
+ip.flags.mf: False
+ip.frag_offset: 0
+http.request.method: GET
+http.request.uri: /bd.jpg?[query-redacted]
+http.host: 88.perfectexe.com:88
+http.user_agent: Mozilla/4.0 (compatible; MSIE 6.0.2900.2180; Windows NT 5.1.2600)
+
+frame.number: 7468
+frame.time_epoch: 1313422070.504879000
+frame.time_relative: 645.153914000
+ip.src: 60.190.223.75
+ip.dst: 147.32.84.165
+tcp.stream: 271
+tcp.srcport: 88
+tcp.dstport: 1701
+tcp.flags: 0x0010
+ip.flags.mf: False
+ip.frag_offset: 0
+Raw HTTP header (allowlisted lines): HTTP/1.1 200 OK
+Raw HTTP header (allowlisted lines): Content-Length: 55808
+Raw HTTP header (allowlisted lines): Content-Type: image/jpeg
+MZ offset in tcp.payload (not Ethernet frame): 277
+Raw body prefix: 4d 5a 90 00 03 00 00 00
+
+frame.number: 205936
+frame.time_epoch: 1313435655.857125000
+frame.time_relative: 14230.506160000
+ip.src: 147.32.84.165
+ip.dst: 122.224.6.164
+tcp.stream: 16536
+tcp.srcport: 1047
+tcp.dstport: 82
+tcp.flags: 0x0018
+ip.flags.mf: False
+ip.frag_offset: 0
+http.request.method: GET
+http.request.uri: /hn.gif?[query-redacted]
+http.host: hn.yigeyuming.com:82
+http.user_agent: Mozilla/4.0 (compatible; MSIE 6.0.2900.2180; Windows NT 5.1.2600)
+
+frame.number: 206163
+frame.time_epoch: 1313435658.974691000
+frame.time_relative: 14233.623726000
+ip.src: 122.224.6.164
+ip.dst: 147.32.84.165
+tcp.stream: 16536
+tcp.srcport: 82
+tcp.dstport: 1047
+tcp.flags: 0x0019
+ip.flags.mf: False
+ip.frag_offset: 0
+http.request.uri: /hn.gif?[query-redacted]
+http.response.code: 200
+http.content_type: image/gif
+http.content_length: 128512
+HTTP body prefix: 4d 5a 90 00 03 00 00 00
+HTTP body bytes: 128512
+HTTP body SHA256: 2bfd57e970852c3589a5fa49e28d2ff33a044311e322da09e6476608a48a549c
+

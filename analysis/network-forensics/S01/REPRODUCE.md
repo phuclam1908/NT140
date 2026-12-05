@@ -117,3 +117,71 @@ $T -r $P -n -d tcp.port==6667,http -Y 'tcp.stream==88 && http'
 $T -r $P -n -Y 'frame.number==899' -T fields -e http.file_data | cut -c1-32
 ```
 Trên Windows Git Bash cần `export MSYS_NO_PATHCONV=1` để filter có dấu `/` không bị đổi thành đường dẫn.
+
+## 9. Bổ sung tuần 2 (chạy lại 2026-11-24)
+
+| Thành phần | Phiên bản |
+|---|---|
+| Docker / Zeek | Docker 29.9.3; `zeek/zeek:lts` = Zeek 9.0.1, Id `sha256:524cb0ce29f26a6a954fb9c357a8f92b95812476d8240f0ece26617ace249dd0` |
+| matplotlib / pyflakes | 3.11.2 / 4.1.0 |
+| Thời gian | `forensics_extract.py` ≈ 76 s (thêm payload labelling + Zeek crosscheck) · `consistency_check.py` ≈ 91 s |
+
+```bash
+P=datasets/scenario-01-neris/pcap/botnet-capture-20110810-neris.pcap
+# Zeek (nếu data/processed/scenario-01-neris/zeek/ chưa có)
+MSYS_NO_PATHCONV=1 docker run --rm -v "$PWD/datasets/scenario-01-neris/pcap:/pcap:ro" \
+  -v "$PWD/data/processed/scenario-01-neris/zeek:/logs" -w /logs \
+  zeek/zeek:lts zeek -C -r /pcap/botnet-capture-20110810-neris.pcap LogAscii::use_json=T
+# Trích xuất: tham số lấy từ configs/scenarios.json (infected, out, zeek_dir, decode-as)
+.venv/Scripts/python scripts/forensics_extract.py --scenario S01
+.venv/Scripts/python scripts/consistency_check.py "$P" --scenario S01 --out analysis/network-forensics/S01 --repo-root .
+.venv/Scripts/python scripts/comm_graph.py --scenario S01
+# Validation detector của Quý (output gốc của Quý ở reports/week2/quy/generated) — script + output thuộc PR tuần 3 (có cả S13)
+.venv/Scripts/python scripts/validate_alerts.py --scenario S01 --pcap "$P" --alerts-dir reports/week2/quy/generated \
+  --forensics-dir analysis/network-forensics/S01 --out analysis/network-forensics/detector_validation/S01
+```
+
+**Kiểm tra không hồi quy.**
+- Sau khi tổng quát hóa script, 17 file output tuần 1 được sinh lại **giống từng byte** so với `git show HEAD:<file>`.
+- Lệnh kiểm: `for f in …; do git diff --quiet HEAD -- "$f" && echo S; done` → 17 × `S`.
+
+**File mới tuần 2:**
+- `protocol_by_payload.csv`, `stream_payload_labels.csv.gz`
+- `flood_candidates.csv`, `scan_candidates.csv`, `extended_summary.json`
+- `wireshark_zeek_crosscheck.csv`, `zeek_service_vs_payload.csv`, `zeek_http_compare.csv`, `zeek_compare_summary.json`
+- `communication_graph.{mmd,png,svg}`, `communication_graph_edges.csv`
+
+Giải thích các file Zeek: `../zeek_crosscheck.md` (so sánh cả S01/S04/S13, vào repo cùng PR tuần 3).
+
+**Thay đổi logic tuần 2:**
+1. Filter flood UDP đổi thành `ip.proto==17 && !icmp` để đếm cả phân mảnh IP. Số S01 không đổi (26 265 / 14 870).
+2. Ghép Zeek dùng cả hai chiều và sai số 1 ms (trước là 1 s, một chiều).
+3. Dòng IRC có payload không phải IRC được ghi chú `payload-not-IRC`.
+4. `--help` không còn lỗi encoding trên console cp1252.
+
+
+## 10. Deliverable tuần 2 (DNS + external connections + connection map), chạy lại 2026-11-29
+
+Đầu vào: PCAP và output §1–§9 trong thư mục này. Script mới, không sửa `forensics_extract.py`; 17 file output tuần 1 không đổi.
+
+```bash
+export MSYS_NO_PATHCONV=1
+.venv/Scripts/python scripts/network_deliverables.py --scenario S01 --out reports/week2/thuong   # ≈ 35 s
+.venv/Scripts/python -m pytest -q                                                               # 128 passed
+```
+
+| Output (`reports/week2/thuong/`) | Dòng | Mô tả |
+|---|---:|---|
+| `dns_findings.csv` | 24 801 | 1 dòng = (response, answer); bỏ MX gửi thẳng resolver ngoài |
+| `dns_findings_full.csv.gz` | 51 503 | bản đầy đủ, cùng cột |
+| `dns_preresolution.csv` | 81 | HTTP Host → DNS → SYN → HTTP |
+| `network_connections.csv` | 4 384 | (IP ngoài, port, L4), 4 nhóm C2/Payload Delivery/DNS/Unknown |
+| `connection_endpoints.csv` | 4 235 | gộp theo IP |
+| `ioc_proposed_s01.csv` | 75 | IOC đề xuất (chưa cấp IOC-NNN) |
+| `connection_map.{png,svg}`, `connection_map_edges.csv` | 25 | hình A4 ngang + số liệu cạnh |
+| `deliverables_summary.json` | — | số đếm để đối chiếu |
+
+- Cấu hình ánh xạ finding/evidence: `configs/evidence_map.json`.
+- 3 lượt TShark: DNS kèm `dns.resp.ttl`; mọi packet có IP máy nhiễm; payload `05 01 00` (SOCKS5 CONNECT).
+- Hai lần chạy liên tiếp cho cùng SHA-256 trên mọi file (SVG dùng `svg.hashsalt` cố định, gzip `mtime=0`).
+- Đối chiếu độc lập: `reports/week2/thuong/dns_analysis.md` §8 và `connection_map.md` §6.

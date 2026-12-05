@@ -1,0 +1,31 @@
+
+===================================================================
+Protocol Hierarchy Statistics
+Filter: 
+
+frame                                    frames:256712 bytes:218271666
+  eth                                    frames:256712 bytes:218271666
+    ip                                   frames:256502 bytes:218259066
+      tcp                                frames:830 bytes:87101
+        irc                              frames:101 bytes:28168
+        data                             frames:4 bytes:346
+        _ws.malformed                    frames:26 bytes:1560
+        nbss                             frames:32 bytes:5614
+          smb                            frames:28 bytes:5242
+            smb_pipe                     frames:4 bytes:910
+              lanman                     frames:4 bytes:910
+      udp                                frames:115659 bytes:7443452
+        nbns                             frames:24 bytes:2364
+        dns                              frames:337 bytes:50755
+        nbdgm                            frames:19 bytes:4507
+          smb                            frames:19 bytes:4507
+            mailslot                     frames:19 bytes:4507
+              browser                    frames:19 bytes:4507
+        data                             frames:115275 bytes:7385486
+          _ws.malformed                  frames:11667 bytes:700020
+        snmp                             frames:4 bytes:340
+      icmp                               frames:10 bytes:1098
+      data                               frames:140003 bytes:210727415
+        _ws.malformed                    frames:81 bytes:4860
+    arp                                  frames:210 bytes:12600
+===================================================================

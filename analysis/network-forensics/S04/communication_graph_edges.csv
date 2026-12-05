@@ -1,0 +1,9 @@
+scenario,group_id,label,role,confidence,direction,connections,remote_ips,packets,first_utc,last_utc,tcp_states,unit
+S04,irc,"IRC freenode tcp/6667 (86.65.39.15, 82.96.64.4)","IRC C2 (kênh #zar…, lệnh .udpflood…)",CONFIRMED,out,2,2,280,2011-08-15T10:15:28.918915Z,2011-08-15T11:18:50.555341Z,EST_FIN:1 EST_OPEN:1,TCP/UDP stream (TShark)
+S04,flood,147.32.96.69 UDP/161,đích UDP flood (theo lệnh .udpflood),CONFIRMED,out,1,1,115274,2011-08-15T10:32:37.252098Z,2011-08-15T10:51:31.729740Z,,TCP/UDP stream (TShark)
+S04,dns,Resolver nội bộ 147.32.80.9 (UDP/53),DNS (irc.freenode.net),CONFIRMED,out,1,1,337,2011-08-15T10:15:28.861953Z,2011-08-15T10:51:32.265352Z,,TCP/UDP stream (TShark)
+S04,proxycheck,85.190.0.3 → máy nhiễm (28 port proxy),ứng viên dò proxy từ phía mạng IRC,INFERRED,in,138,1,414,2011-08-15T10:15:29.155630Z,2011-08-15T10:51:32.473640Z,REJ:138,TCP/UDP stream (TShark)
+S04,identd,IRC server → máy nhiễm tcp/113 (identd),ident lookup của IRC server,CONFIRMED,in,2,2,22,2011-08-15T10:15:28.995819Z,2011-08-15T10:51:32.323664Z,EST_FIN:2,TCP/UDP stream (TShark)
+S04,smb,147.32.84.171 tcp/139,SMB/NetBIOS nội bộ (nền),INFERRED,out,2,1,66,2011-08-15T10:31:42.649051Z,2011-08-15T11:03:42.684448Z,EST_FIN:2,TCP/UDP stream (TShark)
+S04,ftp_in,147.32.96.45 → máy nhiễm tcp/21,"kết nối vào FTP bị từ chối (nền, nội bộ)",INFERRED,in,8,1,19,2011-08-15T10:39:16.727645Z,2011-08-15T11:12:53.734984Z,REJ:8,TCP/UDP stream (TShark)
+S04,other,Khác,không phân loại,INFERRED,out,18,7,87,2011-08-15T10:13:59.936948Z,2011-08-15T11:18:34.667512Z,S0:3 REJ:3 PARTIAL:1,TCP/UDP stream (TShark)

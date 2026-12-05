@@ -1,0 +1,4 @@
+dst_port,wireshark_label,payload_label,streams,distinct_dst_ips,label_mismatch,example_frames,wireshark_filter
+113,TCP,text-other,2,1,no,27;256195,tcp.port==113 && tcp.len>0
+139,NBSS,SMB,2,1,no,409;256592,tcp.port==139 && tcp.len>0
+6667,IRC,IRC,2,2,no,19;256187,tcp.port==6667 && tcp.len>0

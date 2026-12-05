@@ -1,0 +1,1 @@
+host,dst_ip,dst_port,http_requests,dns_query_frame,dns_response_frame,dns_ts_utc,dns_rel_time,dns_server,resolver_type,dns_rcode,dns_answers_A,dns_queries_total,first_http_frame,ts_utc,rel_time,tcp_stream,conn_first_frame,conn_tcp_state,dns_to_conn_delay_s,status

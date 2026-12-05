@@ -1,0 +1,45 @@
+EVD-044 | S01 | Reverse SOCKS5 CONNECT and SMTP SYN
+TShark packet evidence: rendered extraction, NOT a Wireshark GUI screenshot.
+PCAP: botnet-capture-20110810-neris.pcap
+SHA256: b89cd5931f62d87ceff266568c97c6e36e56dd0330813cacadbc14a6c5576a36
+Filter: frame.number in {2303, 3216, 3222}
+Decode As: -d tcp.port==6667,http -d tcp.port==88,http -d tcp.port==2012,http
+Redaction: queries hidden; IRC identities/login masked; SMTP AUTH values omitted.
+
+frame.number: 2303
+frame.time_epoch: 1312967363.086554000
+frame.time_relative: 462.610762000
+ip.src: 147.32.84.165
+ip.dst: 212.117.171.138
+tcp.stream: 89
+tcp.srcport: 1289
+tcp.dstport: 65500
+tcp.flags: 0x0002
+ip.flags.mf: False
+ip.frag_offset: 0
+
+frame.number: 3216
+frame.time_epoch: 1312967448.664913000
+frame.time_relative: 548.189121000
+ip.src: 212.117.171.138
+ip.dst: 147.32.84.165
+tcp.stream: 89
+tcp.srcport: 65500
+tcp.dstport: 1289
+tcp.flags: 0x0018
+ip.flags.mf: False
+ip.frag_offset: 0
+SOCKS5 raw prefix (max 24 bytes): 05 01 00 03 0c 73 6d 74 70 2e 61 6f 6c 2e 63 6f 6d 02 4b
+
+frame.number: 3222
+frame.time_epoch: 1312967448.913315000
+frame.time_relative: 548.437523000
+ip.src: 147.32.84.165
+ip.dst: 64.12.175.136
+tcp.stream: 141
+tcp.srcport: 1337
+tcp.dstport: 587
+tcp.flags: 0x0002
+ip.flags.mf: False
+ip.frag_offset: 0
+
