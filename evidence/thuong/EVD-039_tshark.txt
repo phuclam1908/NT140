@@ -1,0 +1,40 @@
+EVD-039 | S13 | Inbound HTTP inside SOCKS5 and proxy probe
+TShark packet evidence: rendered extraction, NOT a Wireshark GUI screenshot.
+PCAP: botnet-capture-20110815-fast-flux-2.pcap
+SHA256: b04dfbdcb5735e64f64ea28ba801912c55395efca1c69ab0ac5c2672ebfd372a
+Filter: frame.number in {5551, 205371}
+Decode As: -d tcp.port==6667,http -d tcp.port==88,http -d tcp.port==2012,http
+Redaction: queries hidden; IRC identities/login masked; SMTP AUTH values omitted.
+
+frame.number: 5551
+frame.time_epoch: 1313421983.115501000
+frame.time_relative: 557.764536000
+ip.src: 212.117.171.138
+ip.dst: 147.32.84.165
+tcp.stream: 246
+tcp.srcport: 65500
+tcp.dstport: 1641
+tcp.flags: 0x0018
+ip.flags.mf: False
+ip.frag_offset: 0
+http.request.method: GET
+http.request.uri: /default.aspx
+http.host: mail.live.com
+http.user_agent: Mozilla/4.0 (compatible; MSIE 6.0; Windows NT 5.1; SV1)
+
+frame.number: 205371
+frame.time_epoch: 1313435506.944567000
+frame.time_relative: 14081.593602000
+ip.src: 90.177.113.3
+ip.dst: 147.32.84.165
+tcp.stream: 16510
+tcp.srcport: 3010
+tcp.dstport: 3389
+tcp.flags: 0x0018
+ip.flags.mf: False
+ip.frag_offset: 0
+http.request.method: GET
+http.request.uri: http://www.yahoo.com/
+http.host: www.yahoo.com
+http.user_agent: Mozilla/4.0 (compatible; MSIE 4.01; Windows 95)
+

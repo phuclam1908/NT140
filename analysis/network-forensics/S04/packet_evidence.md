@@ -36,6 +36,8 @@
 
 ## EVD-026 — Bot đăng ký IRC thật (NICK, USER, 001, JOIN)
 
+**Bằng chứng TShark đã che:** [ảnh EVD-026](../../../evidence/thuong/EVD-026_tshark.png) · [bản chữ](../../../evidence/thuong/EVD-026_tshark.txt). Đây là bản trích từ PCAP, chưa thay thế ảnh GUI Wireshark yêu cầu trong review.
+
 | Trường | Giá trị |
 |---|---|
 | Finding | NF-08 — IRC C2 của Rbot (đề xuất FND mới) |
@@ -44,7 +46,7 @@
 | Thời gian | 19: `2011-08-15T10:15:28.957871Z` / 89.020923 · 34: `10:15:29.144062Z` / 89.207114 · 261: `10:15:32.818171Z` / 92.881223 |
 | Protocol | IRC (payload; Wireshark gắn nhãn IRC đúng; Zeek `service=irc`, `irc.log` 12 dòng) |
 | Display filter | `tcp.stream eq 1 && irc` |
-| Lệnh tái lập | `$T -r $P -n -Y "frame.number in {19 34 253 261}" -T fields -e frame.number -e frame.time_epoch -e tcp.stream -e irc.request -e irc.response` |
+| Lệnh tái lập | `$T -r $P -n -Y "frame.number in {19, 34, 253, 261}" -T fields -e frame.number -e frame.time_epoch -e tcp.stream -e irc.request -e irc.response` |
 
 **Observation.**
 - Frame 19 chứa `NICK Pepe…[len=10]` và `USER ghnn...[len=6] 0 0 :Pepe…`.
@@ -59,6 +61,8 @@
 **Ảnh cần chụp:** `evidence/thuong/EVD-026_irc_register_join.png` — Follow TCP Stream của stream 1, phần NICK → 001 → JOIN.
 
 ## EVD-027 — Người điều khiển ra lệnh qua PRIVMSG kênh `#zar...[len=9]`
+
+**Bằng chứng TShark đã che:** [ảnh EVD-027](../../../evidence/thuong/EVD-027_tshark.png) · [bản chữ](../../../evidence/thuong/EVD-027_tshark.txt). Đây là bản trích từ PCAP, chưa thay thế ảnh GUI Wireshark yêu cầu trong review.
 
 | Trường | Giá trị |
 |---|---|
@@ -81,6 +85,8 @@
 
 ## EVD-028 — UDP flood bắt đầu 1.666 ms sau lệnh `.udpflood`
 
+**Bằng chứng TShark đã che:** [ảnh EVD-028](../../../evidence/thuong/EVD-028_tshark.png) · [bản chữ](../../../evidence/thuong/EVD-028_tshark.txt). Đây là bản trích từ PCAP, chưa thay thế ảnh GUI Wireshark yêu cầu trong review.
+
 | Trường | Giá trị |
 |---|---|
 | Finding | NF-09 — DoS UDP theo lệnh C2 |
@@ -90,7 +96,7 @@
 | Src → Dst | 147.32.84.165:1043 → 147.32.96.69:161 |
 | Protocol | UDP qua IP phân mảnh (payload không phải SNMP: `snmp` → 0) |
 | Display filter | `ip.dst==147.32.96.69 && ip.proto==17 && !icmp` (255 277 packet) · datagram ráp: `ip.dst==147.32.96.69 && udp.dstport==161` (115 274) |
-| Lệnh tái lập | `$T -r $P -n -Y "frame.number in {448 449 464 256169}" -T fields -e frame.number -e frame.time_epoch -e ip.src -e ip.dst -e ip.flags.mf -e ip.frag_offset` · `$T -r $P -q -z io,stat,60,"ip.dst==147.32.96.69"` |
+| Lệnh tái lập | `$T -r $P -n -Y "frame.number in {448, 449, 464, 256169}" -T fields -e frame.number -e frame.time_epoch -e ip.src -e ip.dst -e ip.flags.mf -e ip.frag_offset` · `$T -r $P -q -z io,stat,60,"ip.dst==147.32.96.69"` |
 
 **Observation.**
 - 255 277 packet IP: 139 451 phân mảnh đầu và 115 826 phân mảnh sau.
@@ -107,6 +113,8 @@
 **Ảnh cần chụp:** `evidence/thuong/EVD-028_udpflood_command_to_first_packet.png` — lọc `frame.number >= 446 && frame.number <= 466`. Thêm `EVD-028_udpflood_iograph.png` — Statistics → I/O Graph với filter flood, khoảng 10:30–10:53.
 
 ## EVD-029 — SYN flood và ACK flood được lệnh nhưng không phát ra packet
+
+**Bằng chứng TShark đã che:** [ảnh EVD-029](../../../evidence/thuong/EVD-029_tshark.png) · [bản chữ](../../../evidence/thuong/EVD-029_tshark.txt). Đây là bản trích từ PCAP, chưa thay thế ảnh GUI Wireshark yêu cầu trong review.
 
 | Trường | Giá trị |
 |---|---|
@@ -130,6 +138,8 @@
 
 ## EVD-030 — Flood làm mất chính kênh C2 rồi bot kết nối lại
 
+**Bằng chứng TShark đã che:** [ảnh EVD-030](../../../evidence/thuong/EVD-030_tshark.png) · [bản chữ](../../../evidence/thuong/EVD-030_tshark.txt). Đây là bản trích từ PCAP, chưa thay thế ảnh GUI Wireshark yêu cầu trong review.
+
 | Trường | Giá trị |
 |---|---|
 | Finding | NF-10 |
@@ -152,6 +162,8 @@
 **Ảnh cần chụp:** `evidence/thuong/EVD-030_ping_timeout_reconnect.png` — frame 107926 và 256187 (lọc `irc`).
 
 ## EVD-031 — 85.190.0.3 dò port proxy đúng lúc bot vào IRC
+
+**Bằng chứng TShark đã che:** [ảnh EVD-031](../../../evidence/thuong/EVD-031_tshark.png) · [bản chữ](../../../evidence/thuong/EVD-031_tshark.txt). Đây là bản trích từ PCAP, chưa thay thế ảnh GUI Wireshark yêu cầu trong review.
 
 | Trường | Giá trị |
 |---|---|

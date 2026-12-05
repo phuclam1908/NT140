@@ -3,6 +3,8 @@
 **Ngày:** 2026-11-30 · **Mục đích:** để Thi bắt đầu timeline và phân tích hành vi S04/S13 trong lúc Thương hoàn thiện phần còn lại.
 **Chi tiết đầy đủ:** `analysis/network-forensics/S04/packet_evidence.md` (EVD-026 → 031), `analysis/network-forensics/S13/packet_evidence.md` (EVD-032 → 040).
 
+**Cập nhật review 2026-12-05:** [bằng chứng TShark đã che](../../../evidence/thuong/README.md) có link trực tiếp theo EVD; frame/stream kiểm với PCAP gốc. Đây là bản trích được render, ảnh GUI Wireshark vẫn chờ chụp hoặc reviewer chấp nhận bản trích. Dùng tên **S13 – Botnet-54 (malware family chưa xác nhận)**; không suy ra cùng family/người vận hành với S01. S04 không có HTTP là coverage gap, không tự tính thành FN ground truth.
+
 > **Che dữ liệu.** Nick, ident và tên kênh IRC che sau 4 ký tự (`#zar...[len=9]`, `pepe...[len=6]`), local-part email che (`j***@aol.com`). Mật khẩu `.login` và credential SMTP AUTH không ghi. Khi chép vào báo cáo, giữ nguyên dạng đã che.
 > **Mức nhận định:** OBSERVED / INFERRED / UNCONFIRMED. Finding mới đặt tên tạm **NF-08 → NF-18**, chờ Lâm cấp số FND.
 > **Wireshark:** View → Time Display Format → UTC Date and Time of Day. Không dùng Export Objects.
@@ -36,13 +38,13 @@ Thi không có PCAP trên máy thì báo Thương. **Không** tải lại từ C
 
 | # | Luồng | Frame | Stream | Display filter | EVD | Mức · Conf. |
 |---|---|---|---|---|---|---|
-| 1 | **Endpoint CB2 lấy qua HTTP trên port 6667** (Wireshark gán nhầm là IRC): `POST /?<hex>` tới 217.34.4.225:6667, response body `CB2=212.117.171.138:65500`. Bot mở SYN tới 212.117.171.138:65500 ở frame 1904. Cùng endpoint với S01 (EVD-006/024) | 1670 → 1673 → 1904 | tcp 88 → 91 | `tcp.stream in {88 91}` (Decode As TCP 6667 → HTTP) | EVD-034 | OBSERVED · Cao (nội dung); INFERRED · Trung bình (vai trò C2) |
-| 2 | **SOCKS5 CONNECT → SMTP spam.** 212.117.171.138:65500 gửi CONNECT `smtp.aol.com:587` (2600), bot mở 587 sau 0.554 s (2607). AUTH LOGIN → `235`, MAIL/RCPT/DATA. Tổng 693 RCPT tới 124 domain, 43 phản hồi `554`. 140/140 phiên 587 đều có CONNECT tương ứng | 2600 → 2607; 2635, 2655, 2660, 2668, 2702; 22772 | tcp 145 → 155; 1543 | `tcp.stream in {145 155}` | EVD-032, EVD-033 | OBSERVED · Cao |
+| 1 | **Endpoint CB2 lấy qua HTTP trên port 6667** (Wireshark gán nhầm là IRC): `POST /?<hex>` tới 217.34.4.225:6667, response body `CB2=212.117.171.138:65500`. Bot mở SYN tới 212.117.171.138:65500 ở frame 1904. Cùng endpoint với S01 (EVD-006/024) | 1670 → 1673 → 1904 | tcp 88 → 91 | `tcp.stream in {88, 91}` (Decode As TCP 6667 → HTTP) | EVD-034 | OBSERVED · Cao (nội dung); INFERRED · Trung bình (vai trò C2) |
+| 2 | **SOCKS5 CONNECT → SMTP spam.** 212.117.171.138:65500 gửi CONNECT `smtp.aol.com:587` (2600), bot mở 587 sau 0.554 s (2607). AUTH LOGIN → `235`, MAIL/RCPT/DATA. Tổng 693 RCPT tới 124 domain, 43 phản hồi `554`. 140/140 phiên 587 đều có CONNECT tương ứng | 2600 → 2607; 2635, 2655, 2660, 2668, 2702; 22772 | tcp 145 → 155; 1543 | `tcp.stream in {145, 155}` | EVD-032, EVD-033 | OBSERVED · Cao |
 | 3 | **Tải PE giả đuôi qua port phi chuẩn:** `GET /bd.jpg` tới `88.perfectexe.com:88` (60.190.223.75), response `Content-Type: image/jpeg` nhưng body bắt đầu `MZ`. Tổng 18 response PE / 12 SHA-256; 5 SHA-256 trùng với S01 | 5972 → 7468; 205936 → 206163 | tcp 271; 16536 | `tcp.stream eq 271` (Decode As TCP 88 → HTTP) | EVD-036 | OBSERVED · Cao |
 
 **Thêm cho timeline (tuỳ Thi):**
 - 50 POST `/ajax.php` tới 91.220.0.52, domain trông ngẫu nhiên, detector **không** cảnh báo (EVD-035, INFERRED · Trung bình).
-- 64 118 stream REJ tới 184.173.217.40:443 suốt 16 giờ (EVD-037).
+- 64 118 lần thử (64 070 stream REJ, 48 S0) tới 184.173.217.40:443 suốt 16 giờ (EVD-037).
 - UA Linux giả từ máy Windows XP, 1 726 request quảng cáo, ứng viên click-fraud (EVD-038, INFERRED).
 - **Không thấy fast-flux** dù tên file là `fast-flux-2` (EVD-040, UNCONFIRMED). Không ghi "fast-flux" vào timeline.
 
@@ -53,7 +55,7 @@ Thi không có PCAP trên máy thì báo Thương. **Không** tải lại từ C
   - Cùng server PE 60.190.223.75.
   - 5 SHA-256 PE trùng nhau.
   - Cùng VM (IP + MAC).
-- **Chưa kết luận:** "S01 và S13 cùng một C2/botnet" chỉ ở mức INFERRED.
+- **UNCONFIRMED:** quan hệ họ malware, cùng người vận hành hoặc cùng một C2/botnet. Chỉ xác nhận các giao thức/hạ tầng/payload trùng nhau quan sát được.
   - CTU dùng lại cùng VM, nên chung đích có thể do môi trường lab.
   - Số liệu so sánh nằm ở `analysis/network-forensics/cross_scenario_forensics.md` (tuần 3).
 - **Đơn vị đếm:** packet ≠ TCP stream ≠ Zeek conn ≠ HTTP transaction. Bảng trên ghi rõ đơn vị ở từng số.

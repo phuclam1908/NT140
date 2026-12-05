@@ -33,13 +33,15 @@
 
 ## EVD-032 — SOCKS5 CONNECT từ 212.117.171.138 điều khiển phiên SMTP 587
 
+**Bằng chứng TShark đã che:** [ảnh EVD-032](../../../evidence/thuong/EVD-032_tshark.png) · [bản chữ](../../../evidence/thuong/EVD-032_tshark.txt). Đây là bản trích từ PCAP, chưa thay thế ảnh GUI Wireshark yêu cầu trong review.
+
 | Trường | Giá trị |
 |---|---|
 | Finding | NF-12 — spam qua proxy SOCKS5 trên máy nhiễm (đề xuất FND mới; cùng cơ chế với EVD-007/NF-01 của S01) |
 | Frame(s) | **2600** (server → bot: `05 01 00 03 … "smtp.aol.com" 02 4B`), **2607** (SYN .165 → 205.188.186.137:587), 2618 (bot trả SOCKS reply 10 byte) |
 | Stream | `tcp.stream 145` (.165 ↔ 212.117.171.138:65500) → `tcp.stream 155` (.165 → 205.188.186.137:587) |
 | Thời gian | 2600: `2011-08-15T15:24:10.929615Z` / 425.578650 · 2607: `15:24:11.483583Z` / 426.132618 · Δ = 0.553968 s |
-| Display filter | `tcp.stream in {145 155}` |
+| Display filter | `tcp.stream in {145, 155}` |
 | Lệnh tái lập | `$T -r $P -n -Y "tcp.srcport==65500 && tcp.len>0 && !icmp" -T fields -e tcp.stream -e tcp.payload` rồi đọc 3 segment đầu mỗi stream: byte `05 01 00`, ATYP 03 = tên miền (REPRODUCE §5) |
 
 **Observation.**
@@ -54,13 +56,15 @@
 
 ## EVD-033 — SMTP AUTH thành công, gửi thư hàng loạt, bị AOL từ chối
 
+**Bằng chứng TShark đã che:** [ảnh EVD-033](../../../evidence/thuong/EVD-033_tshark.png) · [bản chữ](../../../evidence/thuong/EVD-033_tshark.txt). Đây là bản trích từ PCAP, chưa thay thế ảnh GUI Wireshark yêu cầu trong review.
+
 | Trường | Giá trị |
 |---|---|
 | Finding | NF-12 |
 | Frame(s) | 2635 (`AUTH LOGIN`), 2655 (`235 … Authentication successful`), 2660 (`MAIL FROM: <j***@aol.com>`), 2668 (`RCPT TO: <b***@arcor.de>`), 2702 (`DATA`); 22772 (`554 … AOL will not accept delivery of this message`) |
 | Stream | `tcp.stream 155`; 554 ở `tcp.stream 1543` |
 | Thời gian | 2635: `15:24:12.445749Z` / 427.094784 · 2702: `15:24:14.085912Z` / 428.734947 · 22772: `15:44:44.687927Z` / 1659.336962 |
-| Display filter | `smtp.req.command in {"AUTH" "MAIL" "RCPT" "DATA"} \|\| smtp.response.code in {235 554}` |
+| Display filter | `smtp.req.command in {"AUTH", "MAIL", "RCPT", "DATA"} \|\| smtp.response.code in {235, 554}` |
 | Lệnh tái lập | `$T -r $P -n -Y "smtp.response.code==235" \| wc -l` (139) · `$T -r $P -n -Y "smtp.req.command==\"RCPT\"" -T fields -e smtp.req.parameter` (chỉ đếm, không in) |
 
 **Observation.**
@@ -78,6 +82,8 @@
 
 ## EVD-034 — HTTP trên port 6667 trả endpoint CB2 (cùng endpoint với S01)
 
+**Bằng chứng TShark đã che:** [ảnh EVD-034](../../../evidence/thuong/EVD-034_tshark.png) · [bản chữ](../../../evidence/thuong/EVD-034_tshark.txt). Đây là bản trích từ PCAP, chưa thay thế ảnh GUI Wireshark yêu cầu trong review.
+
 | Trường | Giá trị |
 |---|---|
 | Finding | NF-13 (cùng cơ chế với FND-001(Thi/Lâm) của S01) |
@@ -85,7 +91,7 @@
 | Stream | `tcp.stream 88` → `tcp.stream 91` |
 | Thời gian | 1670: `15:22:44.542560Z` / 339.191595 · 1673: `15:22:44.903961Z` / 339.552996 · 1904: `15:22:52.870376Z` / 347.519411 (Δ 7.966 s; ở S01 là 45.851 ms) |
 | Protocol | HTTP trên port 6667 (Wireshark nhận nhầm là IRC theo port) |
-| Display filter | `tcp.stream in {88 91}` (Decode As: TCP 6667 → HTTP) |
+| Display filter | `tcp.stream in {88, 91}` (Decode As: TCP 6667 → HTTP) |
 | Lệnh tái lập | `$T -r $P -n -d tcp.port==6667,http -Y "tcp.srcport==6667 && http.response" -T fields -e http.file_data` → 42 dòng, cùng một giá trị |
 
 **Observation.**
@@ -98,6 +104,8 @@
 **Ảnh cần chụp:** `evidence/thuong/EVD-034_cb2_6667_response.png` — frame 1673 sau Decode As, panel HTTP body.
 
 ## EVD-035 — POST `/ajax.php` tới domain trông ngẫu nhiên, detector không cảnh báo
+
+**Bằng chứng TShark đã che:** [ảnh EVD-035](../../../evidence/thuong/EVD-035_tshark.png) · [bản chữ](../../../evidence/thuong/EVD-035_tshark.txt). Đây là bản trích từ PCAP, chưa thay thế ảnh GUI Wireshark yêu cầu trong review.
 
 | Trường | Giá trị |
 |---|---|
@@ -128,13 +136,15 @@ Detector T1071.001 không bắt vì CV khoảng cách (2.6) vượt ngưỡng `-
 
 ## EVD-036 — Tải PE giả đuôi qua port phi chuẩn
 
+**Bằng chứng TShark đã che:** [ảnh EVD-036](../../../evidence/thuong/EVD-036_tshark.png) · [bản chữ](../../../evidence/thuong/EVD-036_tshark.txt). Đây là bản trích từ PCAP, chưa thay thế ảnh GUI Wireshark yêu cầu trong review.
+
 | Trường | Giá trị |
 |---|---|
 | Finding | NF-15 (cùng cơ chế với FND-003(Thi/Lâm) / EVD-025 của S01) |
 | Frame(s) | **5972** (`GET /bd.jpg?t=…`, Host `88.perfectexe.com:88`) → **7468** (segment TCP thô: `HTTP/1.1 200 OK`, `Content-Type: image/jpeg`, `MZ` ở offset 277). TShark không dựng được HTTP response vì client đã FIN trước khi dữ liệu về · **205936 → 206163** (`/hn.gif` tcp/82, `image/gif`, body `4d5a9000…`, 128 512 B) · **316866 → 317168** (`duo-tonspur.de/new.exe`, `4d5a9000…`, 212 992 B) |
 | Stream | tcp 271; tcp 16536; tcp 44725 (.165 → 81.169.145.148:80) |
 | Thời gian | 5972: `15:26:42.249094Z` / 576.898129 · 205936: `19:14:18.974691Z` (response) · 317168: `2011-08-16T01:15:04.225160Z` |
-| Display filter | `tcp.stream eq 271` (Decode As TCP 88 → HTTP); `frame.number in {205936 206163}` |
+| Display filter | `tcp.stream eq 271` (Decode As TCP 88 → HTTP); `frame.number in {205936, 206163}` |
 | Lệnh tái lập | `$T -r $P -n -Y "frame.number==7468" -T fields -e tcp.payload` (tìm `4d5a` sau `0d0a0d0a`) · `$T -r $P -n -Y "frame.number==316866" -T fields -e tcp.stream` |
 
 **Observation.**
@@ -148,6 +158,8 @@ Detector T1071.001 không bắt vì CV khoảng cách (2.6) vượt ngưỡng `-
 **Ảnh cần chụp:** `evidence/thuong/EVD-036_bd_jpg_raw_mz.png` — Packet Bytes frame 7468, vùng offset 0x115.
 
 ## EVD-037 — 64 118 lần thử 184.173.217.40:443 bị từ chối
+
+**Bằng chứng TShark đã che:** [ảnh EVD-037](../../../evidence/thuong/EVD-037_tshark.png) · [bản chữ](../../../evidence/thuong/EVD-037_tshark.txt). Đây là bản trích từ PCAP, chưa thay thế ảnh GUI Wireshark yêu cầu trong review.
 
 | Trường | Giá trị |
 |---|---|
@@ -169,6 +181,8 @@ Detector T1071.001 không bắt vì CV khoảng cách (2.6) vượt ngưỡng `-
 
 ## EVD-038 — User-Agent giả và traffic quảng cáo liên tục (ứng viên click-fraud)
 
+**Bằng chứng TShark đã che:** [ảnh EVD-038](../../../evidence/thuong/EVD-038_tshark.png) · [bản chữ](../../../evidence/thuong/EVD-038_tshark.txt). Đây là bản trích từ PCAP, chưa thay thế ảnh GUI Wireshark yêu cầu trong review.
+
 | Trường | Giá trị |
 |---|---|
 | Finding | NF-17 |
@@ -189,6 +203,8 @@ Detector T1071.001 không bắt vì CV khoảng cách (2.6) vượt ngưỡng `-
 **Ảnh cần chụp:** `evidence/thuong/EVD-038_spoofed_linux_ua.png` — frame 140911, panel HTTP header.
 
 ## EVD-039 — HTTP webmail đi ngược trong SOCKS5; request proxy vào tcp/3389
+
+**Bằng chứng TShark đã che:** [ảnh EVD-039](../../../evidence/thuong/EVD-039_tshark.png) · [bản chữ](../../../evidence/thuong/EVD-039_tshark.txt). Đây là bản trích từ PCAP, chưa thay thế ảnh GUI Wireshark yêu cầu trong review.
 
 | Trường | Giá trị |
 |---|---|
@@ -212,13 +228,15 @@ Detector T1071.001 không bắt vì CV khoảng cách (2.6) vượt ngưỡng `-
 
 ## EVD-040 — DNS: không thấy fast-flux ở domain của bot
 
+**Bằng chứng TShark đã che:** [ảnh EVD-040](../../../evidence/thuong/EVD-040_tshark.png) · [bản chữ](../../../evidence/thuong/EVD-040_tshark.txt). Đây là bản trích từ PCAP, chưa thay thế ảnh GUI Wireshark yêu cầu trong review.
+
 | Trường | Giá trị |
 |---|---|
 | Finding | NF-18 (kiểm tra giả thuyết của README) |
 | Frame(s) | 8 (query `kto.gind.at` A; frame 9 là bản sao) → 10 (response: 83.133.119.196, 94.63.149.150, 60.190.222.139) |
 | Stream | udp 1 |
 | Thời gian | `15:18:56.012878Z` / 110.661913 |
-| Display filter | `dns.qry.name in {"kto.gind.at" "jot.tasb.ru" "rcf.tanz.pl"}` |
+| Display filter | `dns.qry.name in {"kto.gind.at", "jot.tasb.ru", "rcf.tanz.pl"}` |
 | Lệnh tái lập | `$T -r $P -n -Y "dns.flags.response==1 && dns.qry.type==1 && !icmp" -T fields -E occurrence=a -E aggregator="\|" -e frame.number -e frame.time_epoch -e dns.qry.name -e dns.resp.type -e dns.resp.ttl -e dns.a` (5 527 response) → gom theo tên |
 
 **Observation.**

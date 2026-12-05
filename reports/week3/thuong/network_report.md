@@ -41,7 +41,7 @@
 
 **Không hồi quy S01:** 17 file output tuần 1 sinh lại giống từng byte. Kiểm bằng `git diff --quiet HEAD`.
 
-**pytest:** 83 test pass. Có thêm test cho filter flood và Zeek đảo chiều.
+**Kiểm tra review 2026-12-05:** `pytest -q` **152 passed**; pyflakes các script/test thay đổi và `git diff --check` đều đạt. Có regression test DNS giữa SYN/HTTP, suffix/prefix domain, loại điều kiện rule khỏi tín hiệu bổ sung và che IRC/SMTP/query. Đã chạy lại pipeline deliverable S01, validator S01/S13 và script evidence trên cả ba PCAP; không chạy lại toàn bộ forensics/Zeek vì phần trích xuất đó không đổi.
 
 ## 3. Kết quả chính
 
@@ -63,7 +63,9 @@
    - 85.190.0.3, 2 đợt × 207 packet, 28 port proxy, 138 stream REJ.
    - Không phải hành vi của bot.
 
-### S13 — Botnet-54 (chi tiết: `analysis/network-forensics/S13/network_overview.md`, `packet_evidence.md`)
+### S13 – Botnet-54 (malware family chưa xác nhận)
+
+Chi tiết: `analysis/network-forensics/S13/network_overview.md`, `packet_evidence.md`. `scenario-13-virut` là tên thư mục cũ; giữ ghi chú sai lệch manifest tuần 1 để Lâm quyết định tên chính thức.
 
 1. **Spam qua SOCKS5 + SMTP AUTH** (OBSERVED, EVD-032/033).
    - 212.117.171.138:65500 gửi 626 lệnh CONNECT. Cả 140 phiên tcp/587 tới AOL/Yahoo đều đi theo CONNECT.
@@ -80,7 +82,7 @@
    - Heartbeat 25 byte, xen 3 response ≈ 200 KB.
 5. **Ứng viên click-fraud + endpoint chết** (INFERRED, EVD-037/038).
    - 1 726 request quảng cáo, có 390 request mang UA Linux trên máy Windows XP.
-   - 64 118 lần thử 184.173.217.40:443, tất cả REJ.
+   - 64 118 lần thử 184.173.217.40:443: 64 070 REJ và 48 S0.
    - **Fast-flux không xác nhận** (EVD-040). Domain của bot có 1 IP, TTL ổn định.
 
 ### S01 — Neris (bổ sung; deliverable DNS/connection của tuần 2 ở `reports/week2/thuong/`)
@@ -109,16 +111,17 @@
 
 | | T1105 | T1571 | T1071.001 |
 |---|---|---|---|
-| S01 (137 cảnh báo) | 16 TP / 0 FP / 0 cv | 52 / 0 / 0 | 61 / 0 / 8 |
-| S13 (152 cảnh báo) | 19 / 0 / 1 | 87 / 0 / 0 | 30 / 0 / 15 |
+| S01 (137 cảnh báo) | 12 / 0 / 4 | 48 / 0 / 4 | 8 / 0 / 61 |
+| S13 (152 cảnh báo) | 14 / 0 / 6 | 82 / 0 / 5 | 30 / 0 / 15 |
 | S04 | detector lỗi (`http.log` không tồn tại) → 0 cảnh báo | | |
 
-- Seed 20261123. T1105 kiểm toàn bộ; T1571 và T1071.001 có mẫu đọc tay ≥ 20 mỗi rule. Không tính precision/recall.
-- **FN chính:**
+- Mỗi ô = **packet-supported / FP (packet heuristic) / cannot-verify**, không phải confusion matrix theo CTU. Chạy lại 2026-12-05: `packet-supported` cần trường rule đúng và ≥ 2 tín hiệu bổ sung **ngoài điều kiện rule**; nhãn dissector theo port không được tính. Frame S13 117017 chỉ có 1 tín hiệu bổ sung nên là `cannot-verify`.
+- Seed 20261123. T1105 kiểm toàn bộ; T1571 và T1071.001 có danh sách mẫu đọc tay ≥ 20 mỗi rule. Lần kiểm tra này chạy TShark tự động, không xác nhận đã đọc tay lại trong GUI. Chưa đối chiếu đầy đủ CTU flow-label, không tính precision/recall/F1.
+- **Ứng viên bỏ sót / coverage gap:**
   - CB2 6667: T1071.001 bỏ sót 33 (S01) + 44 (S13).
   - HTTP trong tunnel: 10 + 61.
   - `/ajax.php`: 50 request, 0 cảnh báo.
-  - Toàn bộ S04: IRC C2 + DoS.
+  - S04: IRC C2 + DoS là **detection coverage gap** của detector HTTP-only; không tự đưa toàn bộ vào FN/confusion matrix.
 
 ## 6. Tương quan giữa các scenario (`analysis/network-forensics/cross_scenario_forensics.md`)
 
@@ -127,6 +130,7 @@
   - 5 PE (theo SHA-256)
   - 61 host HTTP, 674 IP ngoài
 - Cả 3 PCAP cùng một VM: cùng IP 147.32.84.165 và MAC `08:00:27:b5:b7:19`.
+- Chỉ xác nhận chia sẻ giao thức/hạ tầng/payload quan sát được. Quan hệ họ malware hoặc người vận hành S01/S13 **UNCONFIRMED**; không có binary để xác nhận.
 - Ý nghĩa cho detector, tóm tắt từ §4 của file so sánh:
   - nhận diện giao thức theo payload, không theo port
   - cần rule cho IRC và DoS
@@ -134,7 +138,8 @@
 
 ## 7. Chưa làm / giới hạn
 
-- **Ảnh chụp Wireshark chưa chụp.** Đây là thao tác GUI. Danh sách tên file và filter có trong [`handoff.md`](handoff.md) §3.
+- Đã thêm [bằng chứng TShark đã che EVD-026–047](../../../evidence/thuong/README.md), kiểm PCAP/frame/stream; link trực tiếp từ packet evidence. **Ảnh GUI Wireshark chưa chụp**; bản trích TShark không được ghi là ảnh GUI. Danh sách chụp GUI có trong [`handoff.md`](handoff.md) §4; cần GUI hoặc reviewer chấp nhận bản trích trước merge.
+- **S04 thiếu `rbot-dos-icmp.pcap`**, kết luận chỉ áp dụng cho capture UDP DoS hiện có.
 - **Nhãn flow CTU** (`detailed-bidirectional-flow-labels/`, `*.binetflow`) chưa tải. Cần hỏi trước khi tải; validation này cũng không cần đến chúng.
 - Chưa kiểm hash với nguồn chính thức (CTU không công bố SHA-256).
 - Số phân mảnh đầu của S04 (139 451) lớn hơn số packet trong lệnh (100 000). Chưa giải thích (UNCONFIRMED).

@@ -1,4 +1,4 @@
-# Ground truth từ README — S13 (CTU-13 Scenario 13 / "Virut")
+# Ground truth từ README — S13 – Botnet-54 (malware family chưa xác nhận)
 
 | Mục | Giá trị |
 |---|---|

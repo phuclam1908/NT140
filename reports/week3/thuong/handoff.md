@@ -2,7 +2,9 @@
 
 **Ngày:** 2026-11-30 · **Nhánh:** `thuong/week3` → `dev`
 
-PR: <dán link sau khi tạo>
+PR: [thuong/week3 #11](https://github.com/phuclam1908/NT140/pull/11)
+
+**Tên dùng trong báo cáo:** S13 – Botnet-54 (malware family chưa xác nhận). `scenario-13-virut` chỉ là tên thư mục cũ; Lâm quyết định tên chính thức sau khi đối chiếu manifest.
 
 **Tài liệu chính:**
 - [`S04/packet_evidence.md`](../../../analysis/network-forensics/S04/packet_evidence.md): EVD-026 → 031
@@ -39,18 +41,18 @@ Thi đã nhận bản sớm (`early_handoff_thi.md`) với 3 luồng mỗi scena
 | 3 | S04 | UDP flood tới 147.32.96.69:161 bắt đầu 1.666 ms sau lệnh (10:32:37.251918Z), 255 277 packet IP, 0 phản hồi | 448 → 449; cuối 256169 | udp 8 | `ip.dst==147.32.96.69 && ip.proto==17 && !icmp` | EVD-028 | OBSERVED · Cao |
 | 4 | S04 | `.synflood` / `.tcpflood ack` **không phát packet** (bot báo `Send error <10004>`). Ghi "lệnh thất bại" | 354–375; 256494, 256503 | tcp 1, 82 | `ip.dst==147.32.96.69 && tcp` → 0 packet | EVD-029 | OBSERVED · Cao |
 | 5 | S04 | Kênh IRC Ping timeout lúc đang flood (10:40:17Z), bot kết nối lại 82.96.64.4 lúc 10:51:32Z | 107926, 107927, 256187 | tcp 1 → 82 | `tcp.stream eq 1 && irc.response contains "Ping timeout"` | EVD-030 | OBSERVED (sự kiện) · INFERRED (nguyên nhân) · Trung bình |
-| 6 | S13 | HTTP trên 6667 trả `CB2=212.117.171.138:65500`, bot mở 65500 ngay sau | 1670 → 1673 → 1904 | tcp 88 → 91 | `tcp.stream in {88 91}` (Decode As 6667 → HTTP) | EVD-034 | OBSERVED · Cao |
-| 7 | S13 | SOCKS5 CONNECT `smtp.aol.com:587` → bot mở 587 sau 0.554 s; AUTH → 235 → MAIL/RCPT/DATA; 693 RCPT / 124 domain / 43 lần `554` | 2600 → 2607; 2635–2702; 22772 | tcp 145 → 155; 1543 | `tcp.stream in {145 155}` | EVD-032, EVD-033 | OBSERVED · Cao |
+| 6 | S13 | HTTP trên 6667 trả `CB2=212.117.171.138:65500`, bot mở 65500 ngay sau | 1670 → 1673 → 1904 | tcp 88 → 91 | `tcp.stream in {88, 91}` (Decode As 6667 → HTTP) | EVD-034 | OBSERVED · Cao |
+| 7 | S13 | SOCKS5 CONNECT `smtp.aol.com:587` → bot mở 587 sau 0.554 s; AUTH → 235 → MAIL/RCPT/DATA; 693 RCPT / 124 domain / 43 lần `554` | 2600 → 2607; 2635–2702; 22772 | tcp 145 → 155; 1543 | `tcp.stream in {145, 155}` | EVD-032, EVD-033 | OBSERVED · Cao |
 | 8 | S13 | Tải PE giả đuôi `.jpg` qua `88.perfectexe.com:88`; 18 response PE / 12 SHA-256 (5 trùng S01) | 5972 → 7468; 205936 → 206163 | tcp 271; 16536 | `tcp.stream eq 271` (Decode As 88 → HTTP) | EVD-036 | OBSERVED · Cao |
 | 9 | S13 | 50 POST `/ajax.php` (UA rỗng, body mã hóa) tới 91.220.0.52; 3 response ≈ 209–249 KB | 709; 946 → 1331 | tcp 33, 46, 2743, 4434 | `ip.addr==91.220.0.52 && http` | EVD-035 | INFERRED · Trung bình |
 | 10 | S13 | HTTP webmail đi **ngược** trong SOCKS5 (C2 → bot); proxy request vào tcp/3389 | 5551; 205371 | tcp 246; 16510 | `tcp.srcport==65500 && http.request` | EVD-039 | OBSERVED · Cao |
-| 11 | S13 | 64 118 stream REJ tới 184.173.217.40:443 suốt 16 h | 6515 … 440623 | tcp 293 … 75870 | `ip.addr==184.173.217.40` | EVD-037 | OBSERVED (đếm) · INFERRED (C2 chết) · Trung bình |
+| 11 | S13 | 64 118 lần thử (64 070 stream REJ, 48 S0) tới 184.173.217.40:443 suốt 16 h | 6515 … 440623 | tcp 293 … 75870 | `ip.addr==184.173.217.40` | EVD-037 | OBSERVED (đếm) · INFERRED (C2 chết) · Trung bình |
 | 12 | S13 | UA Linux giả trên máy Windows XP, 1 726 request quảng cáo, ứng viên click-fraud | 140911 | tcp 10819 | `http.user_agent contains "Linux" && ip.src==147.32.84.165` | EVD-038 | INFERRED · Trung bình |
-| 13 | S13 | **Không thấy fast-flux** trên DNS dù tên file là `fast-flux-2` | 8 → 10 | udp 1 | `dns.qry.name in {"kto.gind.at" "jot.tasb.ru" "rcf.tanz.pl"}` | EVD-040 | UNCONFIRMED |
+| 13 | S13 | **Không thấy fast-flux** trên DNS dù tên file là `fast-flux-2` | 8 → 10 | udp 1 | `dns.qry.name in {"kto.gind.at", "jot.tasb.ru", "rcf.tanz.pl"}` | EVD-040 | UNCONFIRMED |
 
 **Khi viết so sánh S01/S13:**
 - Dùng bảng §2.2 của `cross_scenario_forensics.md`.
-- "Cùng họ mã độc" ở mức INFERRED · Trung bình (3 đặc trưng độc lập: giao thức CB2, 5 PE trùng SHA-256, chuỗi SOCKS5 → SMTP).
+- Chỉ kết luận **chia sẻ giao thức/hạ tầng/payload quan sát được**: CB2, 5 body PE trùng SHA-256, chuỗi SOCKS5 → SMTP. Quan hệ họ malware **UNCONFIRMED**, không có binary để xác nhận.
 - "Cùng người vận hành / cùng C2" ở mức **UNCONFIRMED**. Cả 3 scenario chạy trên cùng VM.
 
 ## 2. Lâm (Validation / Threat Intel)
@@ -72,10 +74,12 @@ Thi đã nhận bản sớm (`early_handoff_thi.md`) với 3 luồng mỗi scena
 |---|---|---|---|
 | 1 | Detector HTTP **không chạy được trên S04** (không có `http.log`); đường dẫn `scenario-01-neris` gắn cứng ở 4 file; `transaction_id` gắn cứng `S01-HTTP-` | `detector_validation.md` §3, §5 | OBSERVED |
 | 2 | Đề xuất rule: IRC C2 theo payload (NICK/JOIN + PRIVMSG lệnh `.`); DoS theo tỉ lệ packet ra/vào + phân mảnh + không phản hồi; SOCKS5 `05 01 00` trên port lạ; `/?<hex>` không có `=` | `cross_scenario_forensics.md` §4; `detector_validation.md` §5 | OBSERVED (đặc trưng) |
-| 3 | FN: 50 POST `/ajax.php` (S13) không có cảnh báo; 77 request CB2 (S01 33 + S13 44) lọt qua rule long-hex | EVD-035, EVD-034 | OBSERVED |
+| 3 | Ứng viên bỏ sót (chưa phải FN ground truth): 50 POST `/ajax.php` (S13) không có cảnh báo; 77 request CB2 (S01 33 + S13 44) lọt qua rule long-hex | EVD-035, EVD-034 | OBSERVED |
 | 4 | Heuristic flood tốc độ đơn thuần báo nhầm resolver DNS ở S01 và S13; chỉ S04 là DoS thật | `<SID>/flood_candidates.csv` | OBSERVED |
 
 ## 4. Ảnh Wireshark Thương phải chụp (W3)
+
+**Cập nhật review 2026-12-05:** đã thêm [ảnh và bản chữ TShark EVD-026–040](../../../evidence/thuong/README.md), link từng EVD từ `packet_evidence.md`, kiểm SHA-256/frame/stream và một số observation trực tiếp từ PCAP. Đây là bản trích được render, **chưa phải ảnh GUI Wireshark**. Danh sách dưới là kế hoạch GUI còn chờ; chỉ đóng mục review ảnh khi đã chụp GUI hoặc reviewer chấp nhận bản trích TShark.
 
 **Cài đặt chung:**
 - Mở đúng PCAP của từng scenario (bảng PCAP ở đầu file).
@@ -103,6 +107,11 @@ Thi đã nhận bản sớm (`early_handoff_thi.md`) với 3 luồng mỗi scena
 | `EVD-040_dns_kto_gind_at.png` | S13 · panel Answers (TTL) | 10 |
 
 ## 5. Giới hạn
+
+- Kết quả validator sau review: S01 **68 packet-supported / 69 cannot-verify**, S13 **126 / 26**, không có FP heuristic. Không phải TP/FP ground truth. Hai tín hiệu bổ sung phải nằm ngoài điều kiện rule; xem [detector validation](../../../analysis/network-forensics/detector_validation/detector_validation.md).
+- S04 là **detection coverage gap** của detector HTTP-only, không tự tính IRC/UDP thành FN/confusion matrix.
+- Kiểm tra remote ngày 2026-12-05: `dev` vẫn ở `4c08478`, #10 chưa merge. #11 còn 4 commit Week 2; chưa đồng bộ lịch sử khi điều kiện này chưa xảy ra. Sau khi #10 merge, cập nhật local từ `origin/dev`, xử lý merge/rebase theo cách merge của #10 và kiểm lại diff Week 3 trước khi push.
+- Các sửa review hiện nằm trong working tree `thuong/week3`, **chưa commit/push**. Các sửa Week 2 cần đưa vào #10 trước khi merge hoặc được xử lý rõ khi tích hợp #11; nhánh local `thuong/week2` chưa thay đổi. Link ảnh đã kiểm theo đường dẫn tương đối local; chỉ truy cập được trên GitHub sau khi các file được push.
 
 - **S04 chỉ có capture chính** (66 phút), thiếu phần ICMP.
 - **S13: 3 output lớn hơn 5 MB đã được nén `.gz`** (`network_connections`, `conversations_tcp`, `wireshark_zeek_crosscheck`). Các script tự đọc bản nén.

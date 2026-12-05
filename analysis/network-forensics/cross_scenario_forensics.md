@@ -44,14 +44,14 @@ MAC kiểm bằng `tshark -c 2000 -Y "ip.src==147.32.84.165" -T fields -e eth.sr
 
 **Khác nhau.**
 - Chỉ S01 có `212.117.174.7:4506` (902 stream S0).
-- Chỉ S13 có `184.173.217.40:443` (64 118 stream REJ) và `/ajax.php` tới `897234kjdsf4523234.com`.
+- Chỉ S13 có `184.173.217.40:443` (64 118 lần thử (64 070 stream REJ, 48 S0)) và `/ajax.php` tới `897234kjdsf4523234.com`.
 - Chỉ S13 có RDP vào từ 209.173.182.133.
 
 ### 2.2 Kết luận và mức nhận định
 
 | Nhận định | Đặc trưng độc lập ủng hộ | Đặc trưng chống / giới hạn | Mức · Conf. |
 |---|---|---|---|
-| S13 chạy **cùng họ mã độc** với S01 (Neris-like) | (1) cùng **giao thức** lấy C2: `POST /?<hex>` tới tcp/6667, trả `CB2=<ip:port>`; (2) cùng **5 file PE** (SHA-256 giống hệt); (3) cùng **chuỗi hành vi** SOCKS5 ngược → SMTP AUTH 587 → spam | README S13 ghi "Probable Name: ?", và không có mẫu binary để so | INFERRED · Trung bình |
+| S01/S13 **chia sẻ giao thức, hạ tầng và payload quan sát được**; quan hệ họ malware **chưa xác nhận** | (1) `POST /?<hex>` trên tcp/6667, trả `CB2=<ip:port>`; (2) **5 body PE** trùng SHA-256; (3) SOCKS5 ngược → SMTP AUTH 587 | README S13 ghi "Probable Name: ?"; cùng VM lab; không có binary để xác nhận family | OBSERVED (điểm trùng) · UNCONFIRMED (family) |
 | S01 và S13 **cùng người vận hành / cùng C2** | cùng endpoint CB2 và proxy 212.117.171.138:65500; cùng server PE 60.190.223.75 | Cùng đích có thể do mẫu malware nhúng sẵn đích, không nhất thiết cùng người. Lab dùng lại VM. Không có dữ liệu ngoài PCAP | UNCONFIRMED |
 | S04 **khác họ** với S01/S13 | (1) **IRC thật** (NICK/JOIN/PRIVMSG có lệnh `.`) thay vì HTTP-on-6667; (2) **0 IP ngoài chung** với S01/S13; (3) hành vi chính là **UDP DoS** theo lệnh, không spam, không tải PE | Chỉ có 1 PCAP 66 phút; thiếu `rbot-dos-icmp.pcap` | OBSERVED (đặc trưng) · INFERRED (kết luận) · Cao |
 | S13 là **fast-flux** như tên file | — | DNS không thấy nhiều A đổi liên tục kèm TTL thấp (EVD-040) | UNCONFIRMED (không thấy) |

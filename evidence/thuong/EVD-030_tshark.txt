@@ -1,0 +1,48 @@
+EVD-030 | S04 | IRC timeout and reconnect
+TShark packet evidence: rendered extraction, NOT a Wireshark GUI screenshot.
+PCAP: botnet-capture-20110815-rbot-dos.pcap
+SHA256: 6cdc582e723ef70eff0717d890e3ff62d96e21418cf934b14ad0a9b182781ee8
+Filter: frame.number in {107926, 107927, 256187}
+Decode As: default
+Redaction: queries hidden; IRC identities/login masked; SMTP AUTH values omitted.
+
+frame.number: 107926
+frame.time_epoch: 1313404817.570258000
+frame.time_relative: 1577.633310000
+ip.src: 86.65.39.15
+ip.dst: 147.32.84.165
+tcp.stream: 1
+tcp.srcport: 6667
+tcp.dstport: 1037
+tcp.flags: 0x0018
+ip.flags.mf: False
+ip.frag_offset: 0
+IRC (redacted): :Pepe...[len=10]!~ghn...[len=7]@mas15.felk.cvut.cz QUIT :Ping timeout: 276 seconds
+
+frame.number: 107927
+frame.time_epoch: 1313404817.570469000
+frame.time_relative: 1577.633521000
+ip.src: 86.65.39.15
+ip.dst: 147.32.84.165
+tcp.stream: 1
+tcp.srcport: 6667
+tcp.dstport: 1037
+tcp.flags: 0x0019
+ip.flags.mf: False
+ip.frag_offset: 0
+IRC (redacted): ERROR :Closing Link: mas15.felk.cvut.cz (Ping timeout: 276 seconds)
+
+frame.number: 256187
+frame.time_epoch: 1313405492.281023000
+frame.time_relative: 2252.344075000
+ip.src: 147.32.84.165
+ip.dst: 82.96.64.4
+tcp.stream: 82
+tcp.srcport: 1082
+tcp.dstport: 6667
+tcp.flags: 0x0018
+ip.flags.mf: False
+ip.frag_offset: 0
+IRC (redacted): NICK Pepe...[len=10]
+IRC (redacted): USER tzbz...[len=8] 0 0 :Pepe...[len=10]
+

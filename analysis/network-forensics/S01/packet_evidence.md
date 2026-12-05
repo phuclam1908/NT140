@@ -57,8 +57,8 @@ Không có bằng chứng nào ở đây được tạo bằng cách export/mở
 | Thời gian | 2294: `2011-08-10T09:09:22.395329Z` / 461.919537 · 2297: `09:09:23.040703Z` / 462.564911 · 2303: `09:09:23.086554Z` / 462.610762 · 2305: `09:09:23.109031Z` / 462.633239 · 2306: `09:09:23.109336Z` / 462.633544 |
 | Src → Dst | 147.32.84.165:1288 ↔ 200.171.4.222:6667; 147.32.84.165:1289 → 212.117.171.138:65500 |
 | Protocol | HTTP/1.1 — HTTP trên port 6667 (Wireshark nhận nhầm là IRC theo port) → TCP |
-| Display filter | `tcp.stream in {88 89} && frame.number <= 2308` (Decode As: TCP port 6667 → HTTP) |
-| Lệnh tái lập | `$T -r $P -n -d tcp.port==6667,http -Y "frame.number in {2294,2297,2303,2305,2306}" -T fields -e frame.number -e frame.time_epoch -e frame.time_relative -e tcp.stream -e tcp.flags.str -e http.request.method -e http.response.code -e http.request_in` (2297 → `request_in` = 2294; 2294/2297 cùng stream 88)<br>`$T -r $P -n -d tcp.port==6667,http -Y "frame.number==2297" -T fields -e http.file_data` → hex của `CB2=212.117.171.138:65500\n` |
+| Display filter | `tcp.stream in {88, 89} && frame.number <= 2308` (Decode As: TCP port 6667 → HTTP) |
+| Lệnh tái lập | `$T -r $P -n -d tcp.port==6667,http -Y "frame.number in {2294, 2297, 2303, 2305, 2306}" -T fields -e frame.number -e frame.time_epoch -e frame.time_relative -e tcp.stream -e tcp.flags.str -e http.request.method -e http.response.code -e http.request_in` (2297 → `request_in` = 2294; 2294/2297 cùng stream 88)<br>`$T -r $P -n -d tcp.port==6667,http -Y "frame.number==2297" -T fields -e http.file_data` → hex của `CB2=212.117.171.138:65500\n` |
 
 **Observation.** Frame 2294: `POST /?da84...[len=162] HTTP/1.1`, header `CB2: 1`, `User-Agent: Mozilla`, `Host: 200.171.4.222`. Frame 2297: `HTTP/1.1 200 OK`, Content-Length 26, body đúng 26 byte `CB2=212.117.171.138:65500\n`. Frame 2303 là SYN đầu tiên của stream 89 tới đúng IP:port đó; 2305 SYN/ACK; 2306 ACK. Δt(2297→2303) = 462.610762 − 462.564911 = **0.045851 s**. **Chuỗi 2294 → 2297 → 2303** đã kiểm: 2294 và 2297 cùng `tcp.stream 88` (147.32.84.165:1288 ↔ 200.171.4.222:6667), `http.request_in` của 2297 = **2294**; 2303 mở `tcp.stream 89` tới đúng `212.117.171.138:65500` nêu trong body của 2297. Request 2294 chính là request đầu tiên của kênh HTTP-over-6667 (EVD-024) ⇒ bot **nhận địa chỉ CB2 qua kênh HTTP trên port 6667** rồi kết nối ngay. Stream 88 kết thúc FIN (`EST_FIN`), stream 89 kéo dài tới frame 3288 (`EST_FIN`, 87.4 s). Trong PCAP có 31 POST CB2 tương tự tới 17 IP port 6667 (09:09:22Z → 13:46:46Z), 30 trả 200 — tổng hợp ở EVD-024.
 
@@ -387,7 +387,7 @@ Trên toàn PCAP: 321/321 stream tới 212.117.171.138:65500 bắt tay thành c�
 | Thời gian | 491 `2011-08-10T09:06:51.549292Z` / 311.073500 · 512 `09:06:51.564790Z` / 311.088998 |
 | Src → Dst | 147.32.84.165:1046 → 147.32.84.171:139 |
 | Display filter | `tcp.port == 139 || tcp.port == 445` |
-| Lệnh tái lập | `$T -r $P -n -Y "tcp.dstport in {139,445} && tcp.flags.syn==1 && tcp.flags.ack==0 && !tcp.analysis.retransmission" -T fields -e frame.number -e frame.time_relative -e ip.dst -e tcp.dstport` |
+| Lệnh tái lập | `$T -r $P -n -Y "tcp.dstport in {139, 445} && tcp.flags.syn==1 && tcp.flags.ack==0 && !tcp.analysis.retransmission" -T fields -e frame.number -e frame.time_relative -e ip.dst -e tcp.dstport` |
 
 **Observation.** Chỉ **6 stream** tới 139 (0 tới 445), **1 host nội bộ duy nhất** (147.32.84.171 = CAMNEP-SERVER), đều bắt tay đủ và `EST_FIN`, lặp khoảng 32 phút: frame 491 (09:06:51Z), 31262 (09:38:53Z), 61746 (10:10:57Z), 91928 (10:43:02Z), 223823 (12:19:12Z), 284724 (13:23:20Z). Nội dung là phiên null-session đọc danh sách máy chủ (Computer Browser).
 
@@ -402,8 +402,8 @@ Trên toàn PCAP: 321/321 stream tới 212.117.171.138:65500 bắt tay thành c�
 | Finding | FND-002/003(Thi/Lâm) (888, 2012), đề xuất NF-05 (kênh nhị phân) |
 | Frame(s) / stream | 95 (s1, →60.190.222.139:65520, nhị phân), 166/171 (s3, →60.190.223.75:2012, HTTP `/p/out/kp.exe`), 262 (s5, →60.190.223.75:888, `/sn.php`), 285/290 (s6, →122.224.6.164:82, HTTP `/hn.gif` = PE), 640/649 (s11, →61.147.99.179:81, HTTP `/gggg_r.jpg` = PE), 3815/3820 (s196, →60.190.223.75:88, HTTP `/bd.jpg` = PE, TShark gán nhầm KRB5), 4580/4586 (s215, →184.154.132.106:9541), 21474/21481 (s1246, →213.246.53.125:5296) |
 | Thời gian | 95 `09:06:23.148755Z`/282.672963 · 166 `09:06:38.391395Z`/297.915603 · 262 `09:06:42.509943Z`/302.034151 · 285 `09:06:44.036676Z`/303.560884 · 640 `09:06:53.910439Z`/313.434647 · 3815 `09:13:17.691742Z`/697.215950 · 4586 `09:14:07.138912Z`/746.663120 · 21481 `09:32:08.568799Z`/1828.093007 |
-| Display filter | `tcp.flags.syn==1 && tcp.flags.ack==0 && tcp.dstport in {65520 2012 888 82 81 88 9541 5296}` |
-| Lệnh tái lập | `$T -r $P -n -Y "tcp.stream in {1,3,6,11,196,215,1246} && tcp.len>0" -T fields -e frame.number -e tcp.stream -e ip.src -e tcp.len -e tcp.payload \| cut -c1-80` |
+| Display filter | `tcp.flags.syn==1 && tcp.flags.ack==0 && tcp.dstport in {65520, 2012, 888, 82, 81, 88, 9541, 5296}` |
+| Lệnh tái lập | `$T -r $P -n -Y "tcp.stream in {1, 3, 6, 11, 196, 215, 1246} && tcp.len>0" -T fields -e frame.number -e tcp.stream -e ip.src -e tcp.len -e tcp.payload \| cut -c1-80` |
 
 **Observation.** 65520: 2 stream (60.190.222.139, 94.63.149.150), payload nhị phân. 9541/5296: server gửi trước 1 byte (`e2`/`e0`) rồi chuỗi lặp `e2e2e2e2e4…`/`e0e0e0e0e6…` (giống XOR một byte), khối lượng 2.9–3.2 MB/IP (cao nhất PCAP theo packet). 2012/82/81/88: HTTP trả PE (EVD-010). 888: `/sn.php` (EVD-008).
 
@@ -451,7 +451,7 @@ Trên toàn PCAP: 321/321 stream tới 212.117.171.138:65500 bắt tay thành c�
 | Src → Dst | 147.32.84.165 → 200.171.4.222, 61.17.216.4, 211.157.110.34 … (**17 IP khác nhau**, tất cả port 6667) |
 | Protocol | HTTP trên port 6667 (Wireshark nhận nhầm là IRC theo port); TShark mặc định: `IRC` (`frame.protocols` = `eth:ethertype:ip:tcp:irc`) |
 | Display filter | `tcp.dstport == 6667 && http.request` (cần Analyze → Decode As: TCP 6667 → HTTP) |
-| Lệnh tái lập | `$T -r $P -n -d tcp.port==6667,http -Y "http.request && tcp.dstport==6667" -T fields -e frame.number -e frame.time_epoch -e tcp.stream -e ip.dst -e http.user_agent \| wc -l` → 31<br>`$T -r $P -n -Y "frame.number in {2294,3341,4556}" -T fields -e frame.number -e _ws.col.protocol` → `IRC` (không decode-as)<br>`$T -r $P -n -d tcp.port==6667,http -Y "http.response && tcp.srcport==6667" -T fields -e http.file_data` → 30 dòng cùng hex của `CB2=212.117.171.138:65500\n` |
+| Lệnh tái lập | `$T -r $P -n -d tcp.port==6667,http -Y "http.request && tcp.dstport==6667" -T fields -e frame.number -e frame.time_epoch -e tcp.stream -e ip.dst -e http.user_agent \| wc -l` → 31<br>`$T -r $P -n -Y "frame.number in {2294, 3341, 4556}" -T fields -e frame.number -e _ws.col.protocol` → `IRC` (không decode-as)<br>`$T -r $P -n -d tcp.port==6667,http -Y "http.response && tcp.srcport==6667" -T fields -e http.file_data` → 30 dòng cùng hex của `CB2=212.117.171.138:65500\n` |
 
 **Observation.**
 - 31 request `POST /?<query> HTTP/1.1`, header `CB2: 1`, `User-Agent: Mozilla` (chuỗi cụt), `Host` = IP đích, không có body (không `Content-Length`).
@@ -508,6 +508,8 @@ Nguồn số liệu: `reports/week2/thuong/` (`dns_findings.csv`, `dns_findings_
 
 ## EVD-041 — `nocomcom.com`: chính tả đúng, TTL 600, phân giải trước mọi lần tải PE
 
+**Bằng chứng TShark đã che:** [ảnh EVD-041](../../../evidence/thuong/EVD-041_tshark.png) · [bản chữ](../../../evidence/thuong/EVD-041_tshark.txt). Đây là bản trích từ PCAP, chưa thay thế ảnh GUI Wireshark yêu cầu trong review.
+
 | Trường | Giá trị |
 |---|---|
 | Finding | FND-003(Thi/Lâm) (tải PE) |
@@ -536,6 +538,8 @@ Nguồn số liệu: `reports/week2/thuong/` (`dns_findings.csv`, `dns_findings_
 
 ## EVD-042 — DNS của các Host `/sn.php` (`w.nucleardiscover.com`, `mewgost.com`): TTL giảm dần, hỏi lại trước khi hết hạn
 
+**Bằng chứng TShark đã che:** [ảnh EVD-042](../../../evidence/thuong/EVD-042_tshark.png) · [bản chữ](../../../evidence/thuong/EVD-042_tshark.txt). Đây là bản trích từ PCAP, chưa thay thế ảnh GUI Wireshark yêu cầu trong review.
+
 | Trường | Giá trị |
 |---|---|
 | Finding | FND-002(Thi/Lâm) (`/sn.php`) |
@@ -563,6 +567,8 @@ Nguồn số liệu: `reports/week2/thuong/` (`dns_findings.csv`, `dns_findings_
 
 ## EVD-043 — `finalcortex.com`: 14 lần phân giải, 12 lần hỏi lại đúng sau khi TTL 600 s hết hạn
 
+**Bằng chứng TShark đã che:** [ảnh EVD-043](../../../evidence/thuong/EVD-043_tshark.png) · [bản chữ](../../../evidence/thuong/EVD-043_tshark.txt). Đây là bản trích từ PCAP, chưa thay thế ảnh GUI Wireshark yêu cầu trong review.
+
 | Trường | Giá trị |
 |---|---|
 | Finding | FND-001(Quý) (POST `/snapbn/gate.php`) |
@@ -587,6 +593,8 @@ Nguồn số liệu: `reports/week2/thuong/` (`dns_findings.csv`, `dns_findings_
 ---
 
 ## EVD-044 — Kiểm chứng FND-001 cho Thi: kênh SOCKS5 tới 212.117.171.138:65500 (321 stream, 201 lệnh CONNECT)
+
+**Bằng chứng TShark đã che:** [ảnh EVD-044](../../../evidence/thuong/EVD-044_tshark.png) · [bản chữ](../../../evidence/thuong/EVD-044_tshark.txt). Đây là bản trích từ PCAP, chưa thay thế ảnh GUI Wireshark yêu cầu trong review.
 
 | Trường | Giá trị |
 |---|---|
@@ -618,6 +626,8 @@ Nguồn số liệu: `reports/week2/thuong/` (`dns_findings.csv`, `dns_findings_
 
 ## EVD-045 — Kiểm chứng cho Quý: 60.190.223.75:2012 `/p/out/kp.exe` (Decode As HTTP, `4D 5A`, Content-Length, TCP)
 
+**Bằng chứng TShark đã che:** [ảnh EVD-045](../../../evidence/thuong/EVD-045_tshark.png) · [bản chữ](../../../evidence/thuong/EVD-045_tshark.txt). Đây là bản trích từ PCAP, chưa thay thế ảnh GUI Wireshark yêu cầu trong review.
+
 | Trường | Giá trị |
 |---|---|
 | Finding | FND-003(Thi/Lâm); T1105 review của Quý |
@@ -627,7 +637,7 @@ Nguồn số liệu: `reports/week2/thuong/` (`dns_findings.csv`, `dns_findings_
 | Src → Dst | 147.32.84.165:1041 / :2018 → 60.190.223.75:2012 |
 | Protocol | HTTP/1.1 trên port 2012 (cần Decode As) |
 | Display filter | `ip.addr == 147.32.84.165 && ip.addr == 60.190.223.75 && tcp.port == 2012` (Decode As: TCP 2012 → HTTP) |
-| Lệnh tái lập | `$T -r $P -n -d tcp.port==2012,http -Y 'tcp.stream in {3 3265} && http' -T fields -e frame.number -e http.request.method -e http.host -e http.request.uri -e http.user_agent -e http.response.code -e http.content_type -e http.content_length`<br>`$T -r $P -n -d tcp.port==2012,http -Y 'tcp.stream==3 && http.response' -T fields -e tcp.reassembled.length -e http.file_data` → độ dài body + 2 byte đầu (tính trong bộ nhớ, không ghi đĩa)<br>`$T -r $P -n -Y 'tcp.stream==3 && tcp.analysis.retransmission' \| wc -l` (tương tự `lost_segment`, `ack_lost_segment`, `duplicate_ack`) |
+| Lệnh tái lập | `$T -r $P -n -d tcp.port==2012,http -Y 'tcp.stream in {3, 3265} && http' -T fields -e frame.number -e http.request.method -e http.host -e http.request.uri -e http.user_agent -e http.response.code -e http.content_type -e http.content_length`<br>`$T -r $P -n -d tcp.port==2012,http -Y 'tcp.stream==3 && http.response' -T fields -e tcp.reassembled.length -e http.file_data` → độ dài body + 2 byte đầu (tính trong bộ nhớ, không ghi đĩa)<br>`$T -r $P -n -Y 'tcp.stream==3 && tcp.analysis.retransmission' \| wc -l` (tương tự `lost_segment`, `ack_lost_segment`, `duplicate_ack`) |
 
 **Observation (theo 5 mục "Review tiếp theo" trong `t1105_evidence_review.md`).**
 1. **IP và port thực tế** đúng như giả định: 60.190.223.75:2012, `Host: shabi.coolnuff.com:2012`, `GET /p/out/kp.exe`, `User-Agent: Download`. Mỗi lần đều có DNS phân giải trước: TTL 600, SYN sau DNS 0.293 ms (lần 1) và 4.472 s (lần 2).
@@ -643,6 +653,8 @@ Nguồn số liệu: `reports/week2/thuong/` (`dns_findings.csv`, `dns_findings_
 ---
 
 ## EVD-046 — Phân nhóm toàn bộ external endpoint của máy nhiễm (C2 / Payload Delivery / DNS / Unknown)
+
+**Bằng chứng TShark đã che:** [ảnh EVD-046](../../../evidence/thuong/EVD-046_tshark.png) · [bản chữ](../../../evidence/thuong/EVD-046_tshark.txt). Đây là bản trích từ PCAP, chưa thay thế ảnh GUI Wireshark yêu cầu trong review.
 
 | Trường | Giá trị |
 |---|---|
@@ -679,6 +691,8 @@ Nguồn số liệu: `reports/week2/thuong/` (`dns_findings.csv`, `dns_findings_
 
 ## EVD-047 — Kết nối tới IP đã hết TTL mà không phân giải lại (`ii.ebatmoyhuy.com` → 94.63.149.152)
 
+**Bằng chứng TShark đã che:** [ảnh EVD-047](../../../evidence/thuong/EVD-047_tshark.png) · [bản chữ](../../../evidence/thuong/EVD-047_tshark.txt). Đây là bản trích từ PCAP, chưa thay thế ảnh GUI Wireshark yêu cầu trong review.
+
 | Trường | Giá trị |
 |---|---|
 | Finding | FND-003(Thi/Lâm) (tải PE `/rus.php`) |
@@ -704,7 +718,7 @@ Cài đặt chung: View → Time Display Format → **UTC Date and Time of Day**
 
 | EVD | File | Display filter | Frame chọn | Trường cần mở rộng |
 |---|---|---|---|---|
-| EVD-006 | `evidence/thuong/EVD-006_cb2_response_then_syn.png` | `tcp.stream in {88 89} && frame.number <= 2306` | 2297 | HTTP → Line-based text `CB2=212.117.171.138:65500`; cột Time của 2297 và 2303 |
+| EVD-006 | `evidence/thuong/EVD-006_cb2_response_then_syn.png` | `tcp.stream in {88, 89} && frame.number <= 2306` | 2297 | HTTP → Line-based text `CB2=212.117.171.138:65500`; cột Time của 2297 và 2303 |
 | EVD-007 | `evidence/thuong/EVD-007_socks5_connect_smtp_aol.png` | `(tcp.stream==89 \|\| tcp.stream==141) && tcp.len>0 && !tcp.analysis.retransmission && frame.number<=3242` | 3216 | Data (bytes) `05 01 00 03 0c 73 6d 74 70…02 4b`; **che chuỗi EHLO ở 3241** |
 | EVD-008 | `evidence/thuong/EVD-008_sn_php_requests.png` | `http.request.uri contains "/sn.php"` | 4491 | Hypertext Transfer Protocol → Request URI (**che giá trị `c` sau 4 ký tự** khi chia sẻ) |
 | EVD-009 | `evidence/thuong/EVD-009_nocomcom_3425exe_host_bytes.png` | `tcp.stream == 13 && http` | 718 | Host header + Packet Bytes offset 0xb0 (`nocomcom.com`) |
@@ -720,12 +734,12 @@ Cài đặt chung: View → Time Display Format → **UTC Date and Time of Day**
 | EVD-018 | `evidence/thuong/EVD-018_mx_direct_ru.png` | `frame.number >= 77436 && frame.number <= 77446` | 77439 | Queries MX + Authority `ns.ripn.net`; IP nguồn 192.93.0.4 |
 | EVD-019 | `evidence/thuong/EVD-019_wpad_nxdomain.png` | `frame.number >= 22 && frame.number <= 30` | 24 | Flags rcode = No such name |
 | EVD-020 | `evidence/thuong/EVD-020_netbios_camnep_browser.png` | `tcp.stream == 7` | 512 | NBSS Session request; LANMAN NetServerEnum2 |
-| EVD-021 | `evidence/thuong/EVD-021_nonstandard_ports.png` | `tcp.flags.syn==1 && tcp.flags.ack==0 && tcp.dstport in {65520 2012 888 82 81 88 9541 5296}` | 95 | Statistics → Conversations (TCP) lọc theo filter |
+| EVD-021 | `evidence/thuong/EVD-021_nonstandard_ports.png` | `tcp.flags.syn==1 && tcp.flags.ack==0 && tcp.dstport in {65520, 2012, 888, 82, 81, 88, 9541, 5296}` | 95 | Statistics → Conversations (TCP) lọc theo filter |
 | EVD-022 | `evidence/thuong/EVD-022_irc_label_is_http.png` | `irc` (**không** Decode As) | 2294 | Cột Protocol = IRC nhưng Packet Bytes bắt đầu `POST /?` |
 | EVD-023 | `evidence/thuong/EVD-023_capture_duplicates.png` | `tcp.stream == 1299` | 22807 | ip.id `0x2e22` giống 22718, Time delta |
 | EVD-024 | `evidence/thuong/EVD-024_http_post_6667_list.png` | `tcp.dstport == 6667 && http.request` (Decode As TCP 6667 → HTTP) | 3341 | danh sách 31 dòng; cột ip.dst; Request URI (**che sau 4 ký tự hex**); header `CB2: 1` |
 | EVD-025 | `evidence/thuong/EVD-025_bdjpg_port88_mz.png` | `tcp.stream == 196 && http` (Decode As TCP 88 → HTTP) | 3895 | Content-Type `image/jpeg`; File Data bắt đầu `4d 5a` (**không** Export Objects) |
-| EVD-041 | `evidence/thuong/EVD-041_dns_nocomcom_ttl_syn.png` | `frame.number in {195 213 214 689 691 692}` | 213 | Answers `nocomcom.com: type A … addr 195.88.191.59`, **Time to live 600**; cột Time 213 và 214 |
+| EVD-041 | `evidence/thuong/EVD-041_dns_nocomcom_ttl_syn.png` | `frame.number in {195, 213, 214, 689, 691, 692}` | 213 | Answers `nocomcom.com: type A … addr 195.88.191.59`, **Time to live 600**; cột Time 213 và 214 |
 | EVD-041 | `evidence/thuong/EVD-041_no_nomcom_string.png` | `frame contains "nomcom"` | — | thanh trạng thái `Displayed: 0` (chứng minh không có `nomcom`) |
 | EVD-042 | `evidence/thuong/EVD-042_dns_nucleardiscover_ttl.png` | `dns.qry.name == "w.nucleardiscover.com" && dns.flags.response == 1` | 4116 | thêm cột `dns.resp.ttl` (600/590/585/191) và `dns.a` |
 | EVD-043 | `evidence/thuong/EVD-043_dns_finalcortex_requery.png` | `dns.qry.name == "finalcortex.com" && dns.flags.response == 1` | 1866 | cột `dns.resp.ttl`; 14 dòng response |

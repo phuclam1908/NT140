@@ -1,0 +1,58 @@
+EVD-035 | S13 | ajax.php POST and large response
+TShark packet evidence: rendered extraction, NOT a Wireshark GUI screenshot.
+PCAP: botnet-capture-20110815-fast-flux-2.pcap
+SHA256: b04dfbdcb5735e64f64ea28ba801912c55395efca1c69ab0ac5c2672ebfd372a
+Filter: frame.number in {709, 946, 1331}
+Decode As: -d tcp.port==6667,http -d tcp.port==88,http -d tcp.port==2012,http
+Redaction: queries hidden; IRC identities/login masked; SMTP AUTH values omitted.
+
+frame.number: 709
+frame.time_epoch: 1313421691.771134000
+frame.time_relative: 266.420169000
+ip.src: 147.32.84.165
+ip.dst: 91.220.0.52
+tcp.stream: 33
+tcp.srcport: 1153
+tcp.dstport: 80
+tcp.flags: 0x0018
+ip.flags.mf: False
+ip.frag_offset: 0
+http.request.method: POST
+http.request.uri: /ajax.php
+http.host: 897234kjdsf4523234.com
+http.content_type: application/x-www-form-urlencoded; charset=UTF-8
+http.content_length: 217
+
+frame.number: 946
+frame.time_epoch: 1313421718.917819000
+frame.time_relative: 293.566854000
+ip.src: 147.32.84.165
+ip.dst: 91.220.0.52
+tcp.stream: 46
+tcp.srcport: 1255
+tcp.dstport: 80
+tcp.flags: 0x0018
+ip.flags.mf: False
+ip.frag_offset: 0
+http.request.method: POST
+http.request.uri: /ajax.php
+http.host: 897234kjdsf4523234.com
+http.content_type: application/x-www-form-urlencoded; charset=UTF-8
+http.content_length: 85
+
+frame.number: 1331
+frame.time_epoch: 1313421720.428339000
+frame.time_relative: 295.077374000
+ip.src: 91.220.0.52
+ip.dst: 147.32.84.165
+tcp.stream: 46
+tcp.srcport: 80
+tcp.dstport: 1255
+tcp.flags: 0x0010
+ip.flags.mf: False
+ip.frag_offset: 0
+http.request.uri: /ajax.php
+http.response.code: 200
+http.content_type: text/html
+http.content_length: 249254
+

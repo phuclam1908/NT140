@@ -82,7 +82,7 @@ Detector HTTP của Quý **không chạy** trên S04: `src/detection/*.py` báo 
 tshark -r "$P" -n -Y "tcp.srcport==6667 && tcp.len>0" -T fields -e frame.number -e frame.time_epoch -e tcp.payload \
  | python -c "import sys;[print(f,t,l) for f,t,h in (x.rstrip().split('\t') for x in sys.stdin) for l in bytes.fromhex(h).decode('latin1').split('\r\n') if ('PRIVMSG #' in l and ' :.' in l)]"
 # Lệnh → packet flood đầu
-tshark -r "$P" -n -Y "frame.number in {448 449 464}" -T fields -e frame.number -e frame.time_epoch -e ip.dst -e ip.flags.mf
+tshark -r "$P" -n -Y "frame.number in {448, 449, 464}" -T fields -e frame.number -e frame.time_epoch -e ip.dst -e ip.flags.mf
 # Flood theo phút
 tshark -r "$P" -q -z io,stat,60,"ip.dst==147.32.96.69"
 # Thành phần phân mảnh
