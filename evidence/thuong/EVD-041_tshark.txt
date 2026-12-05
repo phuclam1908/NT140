@@ -1,0 +1,66 @@
+EVD-041 | S01 | nocomcom DNS TTL then SYN
+TShark packet evidence: rendered extraction, NOT a Wireshark GUI screenshot.
+PCAP: botnet-capture-20110810-neris.pcap
+SHA256: b89cd5931f62d87ceff266568c97c6e36e56dd0330813cacadbc14a6c5576a36
+Filter: frame.number in {195, 213, 214, 691, 692}
+Decode As: -d tcp.port==6667,http -d tcp.port==88,http -d tcp.port==2012,http
+Redaction: queries hidden; IRC identities/login masked; SMTP AUTH values omitted.
+
+frame.number: 195
+frame.time_epoch: 1312967199.924935000
+frame.time_relative: 299.449143000
+ip.src: 147.32.84.165
+ip.dst: 147.32.80.9
+udp.stream: 1
+ip.flags.mf: False
+ip.frag_offset: 0
+dns.qry.name: nocomcom.com
+
+frame.number: 213
+frame.time_epoch: 1312967200.238344000
+frame.time_relative: 299.762552000
+ip.src: 147.32.80.9
+ip.dst: 147.32.84.165
+udp.stream: 1
+ip.flags.mf: False
+ip.frag_offset: 0
+dns.qry.name: nocomcom.com
+dns.a: 195.88.191.59
+dns.resp.ttl: 600
+
+frame.number: 214
+frame.time_epoch: 1312967200.238642000
+frame.time_relative: 299.762850000
+ip.src: 147.32.84.165
+ip.dst: 195.88.191.59
+tcp.stream: 4
+tcp.srcport: 1042
+tcp.dstport: 80
+tcp.flags: 0x0002
+ip.flags.mf: False
+ip.frag_offset: 0
+
+frame.number: 691
+frame.time_epoch: 1312967215.226510000
+frame.time_relative: 314.750718000
+ip.src: 147.32.80.9
+ip.dst: 147.32.84.165
+udp.stream: 1
+ip.flags.mf: False
+ip.frag_offset: 0
+dns.qry.name: nocomcom.com
+dns.a: 195.88.191.59
+dns.resp.ttl: 585
+
+frame.number: 692
+frame.time_epoch: 1312967215.227038000
+frame.time_relative: 314.751246000
+ip.src: 147.32.84.165
+ip.dst: 195.88.191.59
+tcp.stream: 13
+tcp.srcport: 1052
+tcp.dstport: 80
+tcp.flags: 0x0002
+ip.flags.mf: False
+ip.frag_offset: 0
+

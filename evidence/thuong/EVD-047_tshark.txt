@@ -1,0 +1,71 @@
+EVD-047 | S01 | Old DNS answer then HTTP after TTL expiry
+TShark packet evidence: rendered extraction, NOT a Wireshark GUI screenshot.
+PCAP: botnet-capture-20110810-neris.pcap
+SHA256: b89cd5931f62d87ceff266568c97c6e36e56dd0330813cacadbc14a6c5576a36
+Filter: frame.number in {117, 60606, 60613, 60643}
+Decode As: -d tcp.port==6667,http -d tcp.port==88,http -d tcp.port==2012,http
+Redaction: queries hidden; IRC identities/login masked; SMTP AUTH values omitted.
+
+frame.number: 117
+frame.time_epoch: 1312967196.077706000
+frame.time_relative: 295.601914000
+ip.src: 147.32.80.9
+ip.dst: 147.32.84.165
+udp.stream: 1
+ip.flags.mf: False
+ip.frag_offset: 0
+dns.qry.name: ii.ebatmoyhuy.com
+dns.a: 94.63.149.152
+dns.resp.ttl: 600
+
+frame.number: 60606
+frame.time_epoch: 1312970994.126087000
+frame.time_relative: 4093.650295000
+ip.src: 147.32.84.165
+ip.dst: 94.63.149.152
+tcp.stream: 3253
+tcp.srcport: 1996
+tcp.dstport: 80
+tcp.flags: 0x0002
+ip.flags.mf: False
+ip.frag_offset: 0
+
+frame.number: 60613
+frame.time_epoch: 1312970994.161957000
+frame.time_relative: 4093.686165000
+ip.src: 147.32.84.165
+ip.dst: 94.63.149.152
+tcp.stream: 3253
+tcp.srcport: 1996
+tcp.dstport: 80
+tcp.flags: 0x0018
+ip.flags.mf: False
+ip.frag_offset: 0
+http.request.method: GET
+http.request.uri: /rus.php
+http.host: ii.ebatmoyhuy.com
+http.user_agent: Download
+
+frame.number: 60643
+frame.time_epoch: 1312970994.307716000
+frame.time_relative: 4093.831924000
+ip.src: 94.63.149.152
+ip.dst: 147.32.84.165
+tcp.stream: 3253
+tcp.srcport: 80
+tcp.dstport: 1996
+tcp.flags: 0x0019
+ip.flags.mf: False
+ip.frag_offset: 0
+http.request.uri: /rus.php
+http.response.code: 200
+http.content_type: application/octet-stream
+http.content_length: 25600
+HTTP body prefix: 4d 5a 00 00 01 00 00 00
+HTTP body bytes: 25600
+HTTP body SHA256: 53dbaa68860c19ef0d50961fe11e71edaec54867826c10dd5ddd8f19ba3acf02
+
+Whole-capture DNS filter: dns.qry.name=="ii.ebatmoyhuy.com" => 3 frames
+frame.number=115 | frame.time_epoch=1312967195.618108000 | dns.flags.response=False
+frame.number=116 | frame.time_epoch=1312967195.618119000 | dns.flags.response=False
+frame.number=117 | frame.time_epoch=1312967196.077706000 | dns.flags.response=True | dns.a=94.63.149.152 | dns.resp.ttl=600
