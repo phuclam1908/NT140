@@ -37,25 +37,72 @@ def _cand(uri, epoch, frame):
     return {"uri_path": uri, "_epoch": epoch, "frame": frame}
 
 
-def test_match_transaction_requires_uri_not_just_tuple_and_time():
-    # Two requests of the same 5-tuple+method in one stream, close in time.
+def test_match_transaction_requires_exact_uri():
     cands = [_cand("/a.php", 100.0, "10"), _cand("/b.php", 100.4, "20")]
-    row, confident, _ = va.match_transaction("/b.php", 100.5, cands)
-    assert row["frame"] == "20" and confident is True          # picks the URI-matching request
-    row2, confident2, _ = va.match_transaction("/zzz.php", 100.5, cands)
-    assert row2 is not None and confident2 is False            # tuple+time only -> caller -> cannot-verify
+    row, basis = va.match_transaction("/b.php", 100.5, cands)
+    assert row["frame"] == "20" and basis == "uri+time"        # picks the URI-matching request
+    row2, basis2 = va.match_transaction("/zzz.php", 100.5, cands)
+    assert row2 is not None and basis2 == "uri-mismatch"       # caller -> cannot-verify
+
+
+def test_match_transaction_prefix_is_not_a_match():
+    # '/api' must NOT match '/api2' (regression: prefix loosening removed).
+    cands = [_cand("/api2", 5.0, "9")]
+    row, basis = va.match_transaction("/api", 5.0, cands)
+    assert basis == "uri-mismatch"
+
+
+def test_match_transaction_ambiguous_same_uri_and_time():
+    # Two requests with the same URI indistinguishable in time -> cannot confirm which frame.
+    cands = [_cand("/x", 50.00, "11"), _cand("/x", 50.01, "12")]
+    row, basis = va.match_transaction("/x", 50.0, cands)
+    assert basis == "ambiguous"
+
+
+def test_match_transaction_missing_timestamp_is_not_confident():
+    cands = [_cand("/x", 100.0, "10")]
+    row, basis = va.match_transaction("/x", None, cands)        # Zeek timestamp absent
+    assert basis == "missing-timestamp"
 
 
 def test_match_transaction_outside_window_is_unmapped():
     cands = [_cand("/a.php", 10.0, "10")]
-    row, confident, _ = va.match_transaction("/a.php", 20.0, cands)   # 10 s apart
-    assert row is None and confident is False
+    row, basis = va.match_transaction("/a.php", 20.0, cands)    # 10 s apart
+    assert row is None and basis == "out-of-window"
 
 
-def test_match_transaction_truncation_prefix_counts_as_match():
-    cands = [_cand("/very/long/path/truncated", 5.0, "7")]
-    row, confident, _ = va.match_transaction("/very/long/path", 5.1, cands)
-    assert row["frame"] == "7" and confident is True
+def test_match_transaction_truncation_at_200_still_matches():
+    long_path = "/" + "z" * 300
+    cands = [_cand(long_path, 5.0, "7")]                        # both sides truncated to 200 upstream
+    row, basis = va.match_transaction(long_path[:200], 5.1, cands)
+    assert row["frame"] == "7" and basis == "uri+time"
+
+
+def test_mask_uri_redacts_short_and_keyless_values():
+    assert va.mask_uri("/p?c=ab") == "/p?c=[redacted:2]"        # short value still masked
+    assert va.mask_uri("/?deadbeef") == "/?[redacted:8]"        # keyless /?<hex>
+    assert va.mask_uri("/p/out/kp.exe") == "/p/out/kp.exe"      # no query -> unchanged
+
+
+def test_triggered_signal_features_maps_detector_signals():
+    assert va.triggered_signal_features("repeated_long_hex_query") == {"long_hex_query"}
+    assert va.triggered_signal_features("repeated_post_with_low_to_moderate_cv") == {"repeated_post_same_uri"}
+    assert va.triggered_signal_features("repeated_long_hex_query;repeated_post") == {"long_hex_query", "repeated_post_same_uri"}
+    assert va.triggered_signal_features("") == set()
+
+
+def test_web_behavior_group_key_separates_destinations():
+    k1 = va.web_behavior_group_key("s", "1.1.1.1", "80", "h", "/p")
+    k2 = va.web_behavior_group_key("s", "2.2.2.2", "80", "h", "/p")   # same host/path, other dst
+    assert k1 != k2
+
+
+def test_t1071_group_triggered_by_long_hex_excludes_only_that_signal():
+    # A POST in a long-hex-triggered group: long_hex is the rule condition (excluded); its own
+    # non-browser UA remains a genuine extra signal.
+    excl = va.triggered_signal_features("repeated_long_hex_query")
+    feats = ["long_hex_query", "nonbrowser_or_empty_ua", "nonstandard_port"]
+    assert va.supplementary_features("T1071.001", "POST", feats, excl) == ["nonbrowser_or_empty_ua", "nonstandard_port"]
 
 
 def test_response_region_bounds_to_next_request_in_stream():
