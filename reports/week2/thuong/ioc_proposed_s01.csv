@@ -1,0 +1,76 @@
+ioc_value,ioc_type,first_seen_utc,last_seen_utc,category,related_finding,evidence_id,confidence,notes
+212.117.171.138:65500,IPv4:Port/TCP,2011-08-10T09:09:23.086554Z,2011-08-10T13:49:29.289628Z,C2,FND-001,EVD-007;EVD-044,High,SOCKS5-proxy-channel; streams=321; basis=socks5-payload:296
+31.192.109.167:80,IPv4:Port/TCP,2011-08-10T09:08:46.277098Z,2011-08-10T11:16:00.799111Z,C2,FND-001(Quý),EVD-011;EVD-043,Medium,HTTP-gate.php; streams=54; basis=gate.php-POST:53
+94.63.150.20:80,IPv4:Port/TCP,2011-08-10T09:06:54.135565Z,2011-08-10T12:10:42.325079Z,C2,FND-002,EVD-008;EVD-042,Medium,HTTP-checkin-sn.php; streams=10; basis=sn.php?c=<hex>:8
+60.190.223.75:888,IPv4:Port/TCP,2011-08-10T09:06:42.509943Z,2011-08-10T09:13:38.365883Z,C2,FND-002,EVD-008;EVD-042,Medium,HTTP-checkin-sn.php; streams=10; basis=sn.php?c=<hex>:8
+61.167.116.133:6667,IPv4:Port/TCP,2011-08-10T09:37:56.182910Z,2011-08-10T10:34:04.231587Z,C2,FND-001,EVD-006;EVD-024,High,HTTP-CB2-port6667; streams=5; basis=cb2-post(/?<hex>):5
+61.17.216.4:6667,IPv4:Port/TCP,2011-08-10T09:11:21.467005Z,2011-08-10T10:30:10.476382Z,C2,FND-001,EVD-006;EVD-024,High,HTTP-CB2-port6667; streams=5; basis=cb2-post(/?<hex>):5
+61.150.114.216:6667,IPv4:Port/TCP,2011-08-10T09:16:16.910281Z,2011-08-10T13:10:37.836200Z,C2,FND-001,EVD-006;EVD-024,High,HTTP-CB2-port6667; streams=4; basis=cb2-post(/?<hex>):4
+211.157.110.34:6667,IPv4:Port/TCP,2011-08-10T09:14:05.331263Z,2011-08-10T09:37:36.640364Z,C2,FND-001,EVD-006;EVD-024,High,HTTP-CB2-port6667; streams=2; basis=cb2-post(/?<hex>):1
+61.17.216.86:6667,IPv4:Port/TCP,2011-08-10T11:05:30.543319Z,2011-08-10T13:05:03.454494Z,C2,FND-001,EVD-006;EVD-024,High,HTTP-CB2-port6667; streams=2; basis=cb2-post(/?<hex>):2
+202.112.126.218:6667,IPv4:Port/TCP,2011-08-10T09:50:05.253738Z,2011-08-10T11:58:25.977657Z,C2,FND-001,EVD-006;EVD-024,High,HTTP-CB2-port6667; streams=2; basis=cb2-post(/?<hex>):2
+221.207.141.60:6667,IPv4:Port/TCP,2011-08-10T10:13:57.117285Z,2011-08-10T12:05:53.487573Z,C2,FND-001,EVD-006;EVD-024,High,HTTP-CB2-port6667; streams=2; basis=cb2-post(/?<hex>):2
+58.42.247.143:6667,IPv4:Port/TCP,2011-08-10T09:19:21.475519Z,2011-08-10T13:46:48.071582Z,C2,FND-001,EVD-006;EVD-024,High,HTTP-CB2-port6667; streams=5; basis=cb2-post(/?<hex>):1
+61.177.120.254:6667,IPv4:Port/TCP,2011-08-10T09:29:04.774538Z,2011-08-10T10:05:19.303293Z,C2,FND-001,EVD-006;EVD-024,High,HTTP-CB2-port6667; streams=3; basis=cb2-post(/?<hex>):1
+61.17.216.94:6667,IPv4:Port/TCP,2011-08-10T09:40:06.484204Z,2011-08-10T10:46:25.450420Z,C2,FND-001,EVD-006;EVD-024,High,HTTP-CB2-port6667; streams=2; basis=cb2-post(/?<hex>):1
+217.34.4.225:6667,IPv4:Port/TCP,2011-08-10T09:31:32.285092Z,2011-08-10T10:37:32.912666Z,C2,FND-001,EVD-006;EVD-024,High,HTTP-CB2-port6667; streams=2; basis=cb2-post(/?<hex>):1
+184.106.213.57:6667,IPv4:Port/TCP,2011-08-10T09:15:33.148247Z,2011-08-10T10:26:07.186108Z,C2,FND-001,EVD-006;EVD-024,High,HTTP-CB2-port6667; streams=2; basis=cb2-post(/?<hex>):1
+88.250.200.14:6667,IPv4:Port/TCP,2011-08-10T09:29:24.401060Z,2011-08-10T13:34:45.765811Z,C2,FND-001,EVD-006;EVD-024,High,HTTP-CB2-port6667; streams=2; basis=cb2-post(/?<hex>):1
+200.171.4.222:6667,IPv4:Port/TCP,2011-08-10T09:09:22.105170Z,2011-08-10T09:09:23.332702Z,C2,FND-001,EVD-006;EVD-024,High,HTTP-CB2-port6667; streams=1; basis=cb2-post(/?<hex>):1
+60.173.109.42:6667,IPv4:Port/TCP,2011-08-10T12:24:46.564576Z,2011-08-10T12:24:48.515111Z,C2,FND-001,EVD-006;EVD-024,High,HTTP-CB2-port6667; streams=1; basis=cb2-post(/?<hex>):1
+218.189.208.34:6667,IPv4:Port/TCP,2011-08-10T09:41:54.225557Z,2011-08-10T09:41:55.717374Z,C2,FND-001,EVD-006;EVD-024,High,HTTP-CB2-port6667; streams=1; basis=cb2-post(/?<hex>):1
+61.17.216.92:6667,IPv4:Port/TCP,2011-08-10T11:43:25.894584Z,2011-08-10T11:43:26.967802Z,C2,FND-001,EVD-006;EVD-024,High,HTTP-CB2-port6667; streams=1; basis=cb2-post(/?<hex>):1
+195.88.191.59:80,IPv4:Port/TCP,2011-08-10T09:06:40.238642Z,2011-08-10T10:10:38.682561Z,Payload Delivery,FND-003,EVD-010;EVD-009;EVD-041,High,HTTP-PE-masqueraded; streams=6; basis=http-response-MZ:6
+122.224.6.164:82,IPv4:Port/TCP,2011-08-10T09:06:44.036676Z,2011-08-10T09:13:30.658929Z,Payload Delivery,FND-003,EVD-010,High,HTTP-PE-masqueraded; streams=2; basis=http-response-MZ:2
+60.190.223.75:2012,IPv4:Port/TCP,2011-08-10T09:06:38.391395Z,2011-08-10T10:10:10.974941Z,Payload Delivery,FND-003,EVD-010;EVD-045,High,HTTP-PE; streams=2; basis=http-response-MZ:2
+94.63.149.152:80,IPv4:Port/TCP,2011-08-10T09:06:36.078254Z,2011-08-10T10:09:54.344228Z,Payload Delivery,FND-003,EVD-010,High,HTTP-PE; streams=3; basis=http-response-MZ:3
+61.147.99.179:81,IPv4:Port/TCP,2011-08-10T09:06:53.910439Z,2011-08-10T09:13:36.260583Z,Payload Delivery,FND-003,EVD-010,High,HTTP-PE-masqueraded; streams=2; basis=http-response-MZ:2
+60.190.223.75:88,IPv4:Port/TCP,2011-08-10T09:13:17.691742Z,2011-08-10T09:15:30.977108Z,Payload Delivery,FND-003,EVD-010;EVD-025,High,HTTP-PE-masqueraded; streams=1; basis=http-response-MZ:1
+212.117.171.138,IPv4,2011-08-10T09:09:23.086554Z,2011-08-10T13:49:29.289628Z,C2,FND-001,EVD-007;EVD-044,High,ports=TCP/65500; domains=none
+60.190.223.75,IPv4,2011-08-10T09:06:38.391395Z,2011-08-10T10:10:10.974941Z,C2,FND-002;FND-003,EVD-008;EVD-042;EVD-010;EVD-045;EVD-025,Medium,ports=TCP/2012;TCP/88;TCP/888; domains=88.perfectexe.com;shabi.coolnuff.com;w.nucleardiscover.com
+31.192.109.167,IPv4,2011-08-10T09:08:46.277098Z,2011-08-10T11:16:00.799111Z,C2,FND-001(Quý),EVD-011;EVD-043,Medium,ports=TCP/80; domains=finalcortex.com
+94.63.150.20,IPv4,2011-08-10T09:06:54.135565Z,2011-08-10T12:10:42.325079Z,C2,FND-002,EVD-008;EVD-042,Medium,ports=TCP/80; domains=mewgost.com
+61.167.116.133,IPv4,2011-08-10T09:37:56.182910Z,2011-08-10T10:34:04.231587Z,C2,FND-001,EVD-006;EVD-024,High,ports=TCP/6667; domains=none
+61.17.216.4,IPv4,2011-08-10T09:11:21.467005Z,2011-08-10T10:30:10.476382Z,C2,FND-001,EVD-006;EVD-024,High,ports=TCP/6667; domains=none
+61.150.114.216,IPv4,2011-08-10T09:16:16.910281Z,2011-08-10T13:10:37.836200Z,C2,FND-001,EVD-006;EVD-024,High,ports=TCP/6667; domains=none
+211.157.110.34,IPv4,2011-08-10T09:14:05.331263Z,2011-08-10T09:37:36.640364Z,C2,FND-001,EVD-006;EVD-024,High,ports=TCP/6667; domains=none
+61.17.216.86,IPv4,2011-08-10T11:05:30.543319Z,2011-08-10T13:05:03.454494Z,C2,FND-001,EVD-006;EVD-024,High,ports=TCP/6667; domains=none
+202.112.126.218,IPv4,2011-08-10T09:50:05.253738Z,2011-08-10T11:58:25.977657Z,C2,FND-001,EVD-006;EVD-024,High,ports=TCP/6667; domains=none
+221.207.141.60,IPv4,2011-08-10T10:13:57.117285Z,2011-08-10T12:05:53.487573Z,C2,FND-001,EVD-006;EVD-024,High,ports=TCP/6667; domains=none
+58.42.247.143,IPv4,2011-08-10T09:19:21.475519Z,2011-08-10T13:46:48.071582Z,C2,FND-001,EVD-006;EVD-024,High,ports=TCP/6667; domains=none
+61.177.120.254,IPv4,2011-08-10T09:29:04.774538Z,2011-08-10T10:05:19.303293Z,C2,FND-001,EVD-006;EVD-024,High,ports=TCP/6667; domains=none
+61.17.216.94,IPv4,2011-08-10T09:40:06.484204Z,2011-08-10T10:46:25.450420Z,C2,FND-001,EVD-006;EVD-024,High,ports=TCP/6667; domains=none
+217.34.4.225,IPv4,2011-08-10T09:31:32.285092Z,2011-08-10T10:37:32.912666Z,C2,FND-001,EVD-006;EVD-024,High,ports=TCP/6667; domains=none
+184.106.213.57,IPv4,2011-08-10T09:15:33.148247Z,2011-08-10T10:26:07.186108Z,C2,FND-001,EVD-006;EVD-024,High,ports=TCP/6667; domains=none
+88.250.200.14,IPv4,2011-08-10T09:29:24.401060Z,2011-08-10T13:34:45.765811Z,C2,FND-001,EVD-006;EVD-024,High,ports=TCP/6667; domains=none
+200.171.4.222,IPv4,2011-08-10T09:09:22.105170Z,2011-08-10T09:09:23.332702Z,C2,FND-001,EVD-006;EVD-024,High,ports=TCP/6667; domains=none
+60.173.109.42,IPv4,2011-08-10T12:24:46.564576Z,2011-08-10T12:24:48.515111Z,C2,FND-001,EVD-006;EVD-024,High,ports=TCP/6667; domains=none
+218.189.208.34,IPv4,2011-08-10T09:41:54.225557Z,2011-08-10T09:41:55.717374Z,C2,FND-001,EVD-006;EVD-024,High,ports=TCP/6667; domains=none
+61.17.216.92,IPv4,2011-08-10T11:43:25.894584Z,2011-08-10T11:43:26.967802Z,C2,FND-001,EVD-006;EVD-024,High,ports=TCP/6667; domains=none
+195.88.191.59,IPv4,2011-08-10T09:06:40.238642Z,2011-08-10T10:10:38.682561Z,Payload Delivery,FND-003,EVD-010;EVD-009;EVD-041,High,ports=TCP/80; domains=nocomcom.com
+122.224.6.164,IPv4,2011-08-10T09:06:44.036676Z,2011-08-10T09:13:30.658929Z,Payload Delivery,FND-003,EVD-010,High,ports=TCP/82; domains=hn.yigeyuming.com
+94.63.149.152,IPv4,2011-08-10T09:06:36.078254Z,2011-08-10T10:09:54.344228Z,Payload Delivery,FND-003,EVD-010,High,ports=TCP/80; domains=ii.ebatmoyhuy.com
+61.147.99.179,IPv4,2011-08-10T09:06:53.910439Z,2011-08-10T09:13:36.260583Z,Payload Delivery,FND-003,EVD-010,High,ports=TCP/81; domains=none
+88.perfectexe.com,Domain,2011-08-10T09:13:15.606019Z,2011-08-10T09:13:18.019578Z,Payload Delivery,FND-003,EVD-010;EVD-025,High,resolves-to=60.190.223.75; endpoint=60.190.223.75:88; pre-resolution=pre-resolved; seen = DNS + HTTP Host
+finalcortex.com,Domain,2011-08-10T09:08:45.828469Z,2011-08-10T11:23:01.058045Z,C2,FND-001(Quý),EVD-043;EVD-011,Medium,resolves-to=31.192.109.167; endpoint=31.192.109.167:80; pre-resolution=pre-resolved; seen = DNS + HTTP Host
+hn.yigeyuming.com,Domain,2011-08-10T09:06:43.475821Z,2011-08-10T09:13:23.324076Z,Payload Delivery,FND-003,EVD-010,High,resolves-to=122.224.6.164; endpoint=122.224.6.164:82; pre-resolution=pre-resolved; seen = DNS + HTTP Host
+ii.ebatmoyhuy.com,Domain,2011-08-10T09:06:35.618108Z,2011-08-10T10:09:54.161957Z,Payload Delivery,FND-003,EVD-010,High,resolves-to=94.63.149.152; endpoint=94.63.149.152:80; pre-resolution=pre-resolved; seen = DNS + HTTP Host
+mewgost.com,Domain,2011-08-10T09:06:53.711997Z,2011-08-10T12:10:41.593539Z,C2,FND-002,EVD-008;EVD-042,Medium,resolves-to=94.63.150.20; endpoint=94.63.150.20:80; pre-resolution=pre-resolved; seen = DNS + HTTP Host
+nocomcom.com,Domain,2011-08-10T09:06:39.924935Z,2011-08-10T10:10:17.149228Z,Payload Delivery,FND-003,EVD-041;EVD-009;EVD-010,High,resolves-to=195.88.191.59; endpoint=195.88.191.59:80; pre-resolution=pre-resolved; seen = DNS + HTTP Host
+shabi.coolnuff.com,Domain,2011-08-10T09:06:37.018968Z,2011-08-10T10:10:08.674689Z,Payload Delivery,FND-003,EVD-010;EVD-045,High,resolves-to=60.190.223.75; endpoint=60.190.223.75:2012; pre-resolution=pre-resolved; seen = DNS + HTTP Host
+w.nucleardiscover.com,Domain,2011-08-10T09:06:41.961241Z,2011-08-10T09:13:37.726494Z,C2,FND-002,EVD-042;EVD-008,Medium,resolves-to=60.190.223.75; endpoint=60.190.223.75:888; pre-resolution=pre-resolved; seen = DNS + HTTP Host
+94eac895ebbb0d4932d5b4d905729320e88970231369a7750673a76e6e373605,"SHA256(HTTP body, in-memory)",2011-08-10T09:06:36.258897Z,2011-08-10T09:06:36.258897Z,Payload Delivery,FND-003,EVD-010,High,responses=1; frames=153; host=ii.ebatmoyhuy.com; uri=/rus.php; content-type=application/octet-stream; body complete (observed == Content-Length)
+739bbb203d579a0848fb1ab998361d548ed12af74d18ece5f85d96208b6edb1b,"SHA256(HTTP body, in-memory)",2011-08-10T09:06:40.643373Z,2011-08-10T10:10:10.645564Z,Payload Delivery,FND-003,EVD-010,High,responses=2; frames=251;60954; host=shabi.coolnuff.com; uri=/p/out/kp.exe; content-type=application/octet-stream; body complete (observed == Content-Length)
+2bfd57e970852c3589a5fa49e28d2ff33a044311e322da09e6476608a48a549c,"SHA256(HTTP body, in-memory)",2011-08-10T09:06:47.281382Z,2011-08-10T09:13:26.314679Z,Payload Delivery,FND-003,EVD-010,High,responses=2; frames=447;4087; host=hn.yigeyuming.com; uri=/hn.gif; content-type=image/gif; body complete (observed == Content-Length)
+6fbc4d506f4d4e0a64ca09fd826408d3103c1a258c370553583a07a4cb9a6530,"SHA256(HTTP body, in-memory)",2011-08-10T09:06:53.232759Z,2011-08-10T10:10:32.255543Z,Payload Delivery,FND-003,EVD-010,High,responses=2; frames=617;61407; host=nocomcom.com; uri=/kx4.txt; content-type=text/plain; body complete (observed == Content-Length)
+03f2eb26d958ade793da344a7c2ec27aaa75d9d1fa26770eef0c753c89d7aa66,"SHA256(HTTP body, in-memory)",2011-08-10T09:06:56.039339Z,2011-08-10T09:13:35.630862Z,Payload Delivery,FND-003,EVD-010,High,responses=2; frames=732;4477; host=61.147.99.179; uri=/gggg_r.jpg; content-type=image/jpeg; body complete (observed == Content-Length)
+75be179dc3141dcfa10d034ee80109133b71418e686190c608b22cab72f15a0e,"SHA256(HTTP body, in-memory)",2011-08-10T09:06:57.882947Z,2011-08-10T09:06:57.882947Z,Payload Delivery,FND-003,EVD-010,High,responses=1; frames=840; host=ii.ebatmoyhuy.com; uri=/ff.exe; content-type=application/x-msdos-program; body complete (observed == Content-Length)
+2ed4a4ad94c6148b013aecacae783748d51d429de4f1d477a79bbf025d03d47a,"SHA256(HTTP body, in-memory)",2011-08-10T09:07:01.706830Z,2011-08-10T09:07:01.706830Z,Payload Delivery,FND-003,EVD-010,High,responses=1; frames=899; host=nocomcom.com; uri=/temp/3425.exe; content-type=application/octet-stream; body complete (observed == Content-Length)
+617520dbb4c29f0d072ffb6f9f637c558dc224441d235943957aaa8f5de8db6f,"SHA256(HTTP body, in-memory)",2011-08-10T09:08:07.673650Z,2011-08-10T09:08:07.673650Z,Payload Delivery,FND-003,EVD-010,High,responses=1; frames=1644; host=nocomcom.com; uri=/bl/chooseee.exe; content-type=application/octet-stream; body complete (observed == Content-Length)
+6d8353efda8438bf2dff79d6a4c174d5593450858c74c45c6f2718927546c1bd,"SHA256(HTTP body, in-memory)",2011-08-10T09:08:47.098250Z,2011-08-10T09:08:47.098250Z,Payload Delivery,FND-003,EVD-010,High,responses=1; frames=1918; host=nocomcom.com; uri=/bl/client.exe; content-type=application/octet-stream; body complete (observed == Content-Length)
+00f15e22ab95632fc51d09f179eb22f5a36e92f6e99390f08a4161f2f93e1717,"SHA256(HTTP body, in-memory)",2011-08-10T09:09:14.472709Z,2011-08-10T09:09:14.472709Z,Payload Delivery,FND-003,EVD-010,High,responses=1; frames=2241; host=nocomcom.com; uri=/sv/fjuivgfhurew.exe; content-type=application/octet-stream; body complete (observed == Content-Length)
+76d3d7c35ca21b967c9dcf0125300f56ec74e00e6a3d0a90ff0aa8659b2e3b2b,"SHA256(HTTP body, in-memory)",2011-08-10T09:13:19.990719Z,2011-08-10T09:13:19.990719Z,Payload Delivery,FND-003,EVD-010,High,responses=1; frames=3895; host=88.perfectexe.com; uri=/bd.jpg; content-type=image/jpeg; body complete (observed == Content-Length)
+53dbaa68860c19ef0d50961fe11e71edaec54867826c10dd5ddd8f19ba3acf02,"SHA256(HTTP body, in-memory)",2011-08-10T10:09:54.307716Z,2011-08-10T10:09:54.307716Z,Payload Delivery,FND-003,EVD-010,High,responses=1; frames=60643; host=ii.ebatmoyhuy.com; uri=/rus.php; content-type=application/octet-stream; body complete (observed == Content-Length)
+/sn.php,URI_Path,2011-08-10T09:06:51.928362Z,2011-08-10T09:13:37.726494Z,C2,FND-002,EVD-008,Medium,requests=16; dst=60.190.223.75:888;94.63.150.20:80
+/snapbn/gate.php,URI_Path,2011-08-10T09:08:49.527840Z,2011-08-10T11:16:00.632148Z,C2,FND-001(Quý),EVD-011,Medium,requests=53; dst=31.192.109.167:80
+"/?<hex> (POST, header CB2)",URI_Path,2011-08-10T09:09:22.395329Z,2011-08-10T13:46:46.039076Z,C2,FND-001,EVD-006;EVD-024,Medium,requests=31; dst=184.106.213.57:6667;200.171.4.222:6667;202.112.126.218:6667;211.157.110.34:6667;+13

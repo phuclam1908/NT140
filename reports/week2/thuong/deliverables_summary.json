@@ -1,0 +1,87 @@
+{
+  "scenario": "S01",
+  "pcap": "botnet-capture-20110810-neris.pcap",
+  "tshark": "TShark (Wireshark) 4.6.10 (v4.6.10-0-geac916f07299).",
+  "infected": [
+    "147.32.84.165"
+  ],
+  "dns": {
+    "answer_records_A": 4582,
+    "answer_rows": 51503,
+    "nxdomain_queries": 330,
+    "nxdomain_responses_raw": 330,
+    "orphan_responses": 4,
+    "queries_answered": 26142,
+    "queries_capture_dup": 15759,
+    "queries_no_response": 16527,
+    "queries_raw": 58428,
+    "queries_retransmission": 13469,
+    "queries_unique": 42669,
+    "responses_raw": 26146,
+    "rows_bulk_mx_external_only_in_gz": 26702,
+    "rows_full": 51503,
+    "rows_main_csv": 24801,
+    "socks5_connect_commands": 201,
+    "socks5_failure_replies_from_infected": 63
+  },
+  "dns_unique_query_names": 7212,
+  "dns_nxdomain_queries": 330,
+  "dns_external_direct_queries": 33396,
+  "dns_external_resolvers": 2189,
+  "dns_mx_queries": 27108,
+  "dns_queries_by_rcode": {
+    "NXDOMAIN": 330,
+    "NOERROR": 21222,
+    "no-response": 16527,
+    "SERVFAIL": 4457,
+    "REFUSED": 133
+  },
+  "packets_infected_total": 322248,
+  "bytes_infected_total": 53041658,
+  "dup_packets": 97746,
+  "external_rows": 4384,
+  "external_ips": 4235,
+  "internal_rows": 10,
+  "internal_packets": 23604,
+  "internal_bytes": 2278084,
+  "by_category": {
+    "C2": {
+      "rows": 21,
+      "ips": 21,
+      "streams": 437,
+      "packets": 26245,
+      "bytes": 14442892,
+      "bytes_dedup": 13808585
+    },
+    "Payload Delivery": {
+      "rows": 6,
+      "ips": 4,
+      "streams": 16,
+      "packets": 2063,
+      "bytes": 1252270,
+      "bytes_dedup": 1209650
+    },
+    "DNS": {
+      "rows": 2189,
+      "ips": 2189,
+      "streams": 2732,
+      "packets": 62279,
+      "bytes": 6955223,
+      "bytes_dedup": 6211297
+    },
+    "Unknown": {
+      "rows": 2168,
+      "ips": 2021,
+      "streams": 12192,
+      "packets": 208057,
+      "bytes": 28113189,
+      "bytes_dedup": 22484396
+    }
+  },
+  "preresolution_status": {
+    "pre-resolved": 58,
+    "ip-literal-no-dns": 21,
+    "no-dns-before-http": 2
+  },
+  "ioc_rows": 75
+}
