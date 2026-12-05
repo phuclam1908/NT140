@@ -111,7 +111,7 @@
         "evidence_id": "EVD-043"
       },
       {
-        "domain_suffix": "wpad",
+        "domain_prefix": "wpad",
         "related_finding": "NF-06",
         "evidence_id": "EVD-019"
       }

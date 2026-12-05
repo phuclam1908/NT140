@@ -272,6 +272,7 @@ def category_confidence(cat: str, basis: str) -> str:
 
 def match_rules(rules: list[dict], ctx: dict) -> tuple[str, str]:
     """Hợp related_finding / evidence_id của mọi rule khớp (khoá có mặt phải khớp hết)."""
+    # domain_suffix matches apex/subdomains; domain_prefix matches a leftmost label (e.g. wpad.*).
     fnd, evd = [], []
     for r in rules:
         ok = True
@@ -282,8 +283,11 @@ def match_rules(rules: list[dict], ctx: dict) -> tuple[str, str]:
             ok = False
         if "domain_suffix" in r:
             d = ctx.get("domain", "")
-            if not (d == r["domain_suffix"] or d.endswith("." + r["domain_suffix"]) or
-                    d.startswith(r["domain_suffix"] + ".")):
+            if not (d == r["domain_suffix"] or d.endswith("." + r["domain_suffix"])):
+                ok = False
+        if "domain_prefix" in r:
+            d = ctx.get("domain", "")
+            if not (d == r["domain_prefix"] or d.startswith(r["domain_prefix"] + ".")):
                 ok = False
         if ok:
             for v in r["related_finding"].split(";"):
@@ -458,13 +462,22 @@ def preresolution_rows(http, dns_rows, resolutions, stream_first, pe_by_host, do
                        requery_before_ttl_expiry=0, requery_after_ttl_expiry=0)
             out.append(_fill(row))
             continue
-        before = [d for d in by_name.get(host, []) if d["rtime"] <= t_http]
+        # A response between SYN and HTTP cannot establish DNS -> SYN -> HTTP.
+        # Missing SYN/time evidence must not be called pre-resolved either.
+        t_syn = sf.get("t")
+        before_http = [d for d in by_name.get(host, []) if d["rtime"] < t_http]
+        before = sorted((d for d in before_http
+                         if t_syn is not None and d["rtime"] < t_syn <= t_http),
+                        key=lambda d: (d["rtime"], int(d["response_frame"])))
         res = resolutions.get(host, [])
         rb, ra = requery_vs_ttl(res)
         row.update(resolutions_total=len({r["rframe"] for r in res}), distinct_ips=len({r["ip"] for r in res}),
                    requery_before_ttl_expiry=rb, requery_after_ttl_expiry=ra)
         if not before:
-            row.update(status="no-dns-before-http", dns_query_frame="", dns_response_frame="", dns_response_ts="",
+            status = ("syn-not-observed" if t_syn is None else
+                      "invalid-syn-http-order" if t_syn > t_http else
+                      "dns-after-syn" if before_http else "no-dns-before-http")
+            row.update(status=status, dns_query_frame="", dns_response_frame="", dns_response_ts="",
                        dns_answer_ips="", dns_ttl="", resolver_ip="", dst_ip_in_answer="", delay_dns_to_syn_s="",
                        delay_syn_to_http_s=_delay(sf.get("t"), t_http), delay_dns_to_http_s="")
             out.append(_fill(row))
@@ -964,9 +977,17 @@ def main(argv=None) -> int:
     # mọi frame TShark giải mã được là DNS (kể cả bản sao capture / gửi lại) -> căn cứ "payload DNS" cho port 53
     dns_raw = {p["frame.number"] for p in ts.fields(pcap, f"dns && !icmp && ({flt})", ["frame.number"])}
 
+    stream_first = {}
+
     def pk_iter2():
         for p in ts.fields(pcap, f"({flt})", PKT_FIELDS):
             p["_is_dns"] = p["frame.number"] in dns_raw
+            # Only an observed client SYN (not a midstream first frame) proves setup.
+            if (p["ip.proto"] == "6" and p["ip.src"] in infected and p["tcp.stream"]
+                    and int((lst(p["tcp.flags"]) or ["0"])[0], 16) & 0x12 == 0x02):
+                stream_first.setdefault(p["tcp.stream"], dict(
+                    frame=p["frame.number"], ts=fx.iso_utc(Decimal(p["frame.time_epoch"])),
+                    t=Decimal(p["frame.time_epoch"])))
             yield p
     agg, totals = build_endpoints(pk_iter2(), conns, labels, http, pe, infected, nets)
     # lệnh SOCKS5 CONNECT (theo byte, không theo dissector: kênh 65500 bắt tay "ngược" nên Wireshark báo Unknown)
@@ -991,12 +1012,9 @@ def main(argv=None) -> int:
 
     # index kết nối của máy nhiễm theo IP đích -> (epoch, first_frame) để tính first_conn sau DNS
     conn_index = defaultdict(list)
-    stream_first = {}
     for c in conns:
         if c["src_ip"] in infected and not (c["protocol"] == "UDP" and c["dst_port"] == "53"):
             conn_index[c["dst_ip"]].append((epoch_of(c["ts_utc"]), c["first_frame"], c["protocol"], c["stream"]))
-        if c["protocol"] == "TCP":
-            stream_first[c["stream"]] = dict(frame=c["first_frame"], ts=c["ts_utc"], t=epoch_of(c["ts_utc"]))
     for v in conn_index.values():
         v.sort()
 
