@@ -41,7 +41,7 @@
 
 **Không hồi quy S01:** 17 file output tuần 1 sinh lại giống từng byte. Kiểm bằng `git diff --quiet HEAD`.
 
-**Kiểm tra review 2026-12-05:** `pytest -q` **152 passed**; pyflakes các script/test thay đổi và `git diff --check` đều đạt. Có regression test DNS giữa SYN/HTTP, suffix/prefix domain, loại điều kiện rule khỏi tín hiệu bổ sung và che IRC/SMTP/query. Đã chạy lại pipeline deliverable S01, validator S01/S13 và script evidence trên cả ba PCAP; không chạy lại toàn bộ forensics/Zeek vì phần trích xuất đó không đổi.
+**Kiểm tra review 2026-12-05 (cập nhật 2026-12-06):** `pytest -q` **174 passed**; pyflakes các script/test thay đổi và `git diff --check` đều đạt. Có regression test DNS giữa SYN/HTTP, suffix/prefix domain, loại điều kiện rule khỏi tín hiệu bổ sung và che IRC/SMTP/query. Đã chạy lại pipeline deliverable S01, validator S01/S13 và script evidence trên cả ba PCAP; không chạy lại toàn bộ forensics/Zeek vì phần trích xuất đó không đổi.
 
 ## 3. Kết quả chính
 
