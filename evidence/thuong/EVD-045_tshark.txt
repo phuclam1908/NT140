@@ -1,0 +1,78 @@
+EVD-045 | S01 | Port 2012 HTTP PE
+TShark packet evidence: rendered extraction, NOT a Wireshark GUI screenshot.
+PCAP: botnet-capture-20110810-neris.pcap
+SHA256: b89cd5931f62d87ceff266568c97c6e36e56dd0330813cacadbc14a6c5576a36
+Filter: frame.number in {171, 251, 60845, 60954}
+Decode As: -d tcp.port==6667,http -d tcp.port==88,http -d tcp.port==2012,http
+Redaction: queries hidden; IRC identities/login masked; SMTP AUTH values omitted.
+
+frame.number: 171
+frame.time_epoch: 1312967198.707651000
+frame.time_relative: 298.231859000
+ip.src: 147.32.84.165
+ip.dst: 60.190.223.75
+tcp.stream: 3
+tcp.srcport: 1041
+tcp.dstport: 2012
+tcp.flags: 0x0018
+ip.flags.mf: False
+ip.frag_offset: 0
+http.request.method: GET
+http.request.uri: /p/out/kp.exe
+http.host: shabi.coolnuff.com:2012
+http.user_agent: Download
+
+frame.number: 251
+frame.time_epoch: 1312967200.643373000
+frame.time_relative: 300.167581000
+ip.src: 60.190.223.75
+ip.dst: 147.32.84.165
+tcp.stream: 3
+tcp.srcport: 2012
+tcp.dstport: 1041
+tcp.flags: 0x0019
+ip.flags.mf: False
+ip.frag_offset: 0
+http.request.uri: /p/out/kp.exe
+http.response.code: 200
+http.content_type: application/octet-stream
+http.content_length: 55808
+HTTP body prefix: 4d 5a 90 00 03 00 00 00
+HTTP body bytes: 55808
+HTTP body SHA256: 739bbb203d579a0848fb1ab998361d548ed12af74d18ece5f85d96208b6edb1b
+
+frame.number: 60845
+frame.time_epoch: 1312971008.674689000
+frame.time_relative: 4108.198897000
+ip.src: 147.32.84.165
+ip.dst: 60.190.223.75
+tcp.stream: 3265
+tcp.srcport: 2018
+tcp.dstport: 2012
+tcp.flags: 0x0018
+ip.flags.mf: False
+ip.frag_offset: 0
+http.request.method: GET
+http.request.uri: /p/out/kp.exe
+http.host: shabi.coolnuff.com:2012
+http.user_agent: Download
+
+frame.number: 60954
+frame.time_epoch: 1312971010.645564000
+frame.time_relative: 4110.169772000
+ip.src: 60.190.223.75
+ip.dst: 147.32.84.165
+tcp.stream: 3265
+tcp.srcport: 2012
+tcp.dstport: 2018
+tcp.flags: 0x0019
+ip.flags.mf: False
+ip.frag_offset: 0
+http.request.uri: /p/out/kp.exe
+http.response.code: 200
+http.content_type: application/octet-stream
+http.content_length: 55808
+HTTP body prefix: 4d 5a 90 00 03 00 00 00
+HTTP body bytes: 55808
+HTTP body SHA256: 739bbb203d579a0848fb1ab998361d548ed12af74d18ece5f85d96208b6edb1b
+

@@ -1,0 +1,120 @@
+{
+  "_comment": "Ánh xạ endpoint/domain -> related_finding / evidence_id cho scripts/network_deliverables.py. Mỗi rule khớp khi MỌI khoá có mặt đều khớp (ip, port, protocol_l4, category, subcategory, basis_contains, domain_suffix). Kết quả = hợp các rule khớp. FND-001/002/003 theo đánh số của Thi/Lâm (reports/week1/lam/ioc_report.csv); 'FND-00x(Quý)' = evidence/findings/FND-00x.md; NF-xx = nhãn tạm trong reports/week1/thuong/handoff.md §2, chưa được cấp FND.",
+  "S01": {
+    "endpoint_rules": [
+      {
+        "basis_contains": "cb2-post",
+        "related_finding": "FND-001",
+        "evidence_id": "EVD-006;EVD-024"
+      },
+      {
+        "basis_contains": "socks5-payload",
+        "related_finding": "FND-001",
+        "evidence_id": "EVD-007;EVD-044"
+      },
+      {
+        "basis_contains": "socks5-connect-target",
+        "related_finding": "FND-001",
+        "evidence_id": "EVD-044"
+      },
+      {
+        "basis_contains": "sn.php",
+        "related_finding": "FND-002",
+        "evidence_id": "EVD-008;EVD-042"
+      },
+      {
+        "basis_contains": "gate.php",
+        "related_finding": "FND-001(Quý)",
+        "evidence_id": "EVD-011;EVD-043"
+      },
+      {
+        "category": "Payload Delivery",
+        "related_finding": "FND-003",
+        "evidence_id": "EVD-010"
+      },
+      {
+        "ip": "195.88.191.59",
+        "related_finding": "FND-003",
+        "evidence_id": "EVD-009;EVD-041"
+      },
+      {
+        "ip": "60.190.223.75",
+        "port": "88",
+        "related_finding": "FND-003",
+        "evidence_id": "EVD-025"
+      },
+      {
+        "ip": "60.190.223.75",
+        "port": "2012",
+        "related_finding": "FND-003",
+        "evidence_id": "EVD-045"
+      },
+      {
+        "ip": "209.85.225.27",
+        "port": "25",
+        "related_finding": "FND-002(Quý)",
+        "evidence_id": "EVD-013"
+      },
+      {
+        "ip": "212.117.174.7",
+        "port": "4506",
+        "related_finding": "FND-003(Quý)",
+        "evidence_id": "EVD-014"
+      },
+      {
+        "subcategory": "SMTP-session",
+        "port": "587",
+        "related_finding": "NF-02",
+        "evidence_id": "EVD-017"
+      },
+      {
+        "subcategory": "SMTP-session",
+        "port": "25",
+        "related_finding": "NF-02",
+        "evidence_id": "EVD-017"
+      },
+      {
+        "subcategory": "SMTP-attempt-failed",
+        "related_finding": "NF-02",
+        "evidence_id": "EVD-013"
+      },
+      {
+        "category": "DNS",
+        "related_finding": "NF-03",
+        "evidence_id": "EVD-018"
+      },
+      {
+        "subcategory": "Benign-update",
+        "related_finding": "NF-06",
+        "evidence_id": "EVD-016"
+      },
+      {
+        "subcategory": "Binary-nonstandard-port",
+        "related_finding": "NF-05",
+        "evidence_id": "EVD-021"
+      }
+    ],
+    "domain_rules": [
+      {
+        "domain_suffix": "nocomcom.com",
+        "related_finding": "FND-003",
+        "evidence_id": "EVD-041"
+      },
+      {
+        "domain_suffix": "nucleardiscover.com",
+        "related_finding": "FND-002",
+        "evidence_id": "EVD-042"
+      },
+      {
+        "domain_suffix": "finalcortex.com",
+        "related_finding": "FND-001(Quý)",
+        "evidence_id": "EVD-043"
+      },
+      {
+        "domain_prefix": "wpad",
+        "related_finding": "NF-06",
+        "evidence_id": "EVD-019"
+      }
+    ]
+  }
+}

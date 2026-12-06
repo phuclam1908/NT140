@@ -1,0 +1,166 @@
+[
+  {
+    "evidence_id": "EVD-041",
+    "scenario": "S01",
+    "pcap": "botnet-capture-20110810-neris.pcap",
+    "pcap_sha256": "b89cd5931f62d87ceff266568c97c6e36e56dd0330813cacadbc14a6c5576a36",
+    "filter": "frame.number in {195, 213, 214, 691, 692}",
+    "frames": {
+      "195": null,
+      "213": null,
+      "214": 4,
+      "691": null,
+      "692": 13
+    },
+    "decode_as": [
+      "-d",
+      "tcp.port==6667,http",
+      "-d",
+      "tcp.port==88,http",
+      "-d",
+      "tcp.port==2012,http"
+    ],
+    "image": "EVD-041_tshark.png",
+    "text": "EVD-041_tshark.txt",
+    "source": "redacted TShark extraction; not GUI screenshot"
+  },
+  {
+    "evidence_id": "EVD-042",
+    "scenario": "S01",
+    "pcap": "botnet-capture-20110810-neris.pcap",
+    "pcap_sha256": "b89cd5931f62d87ceff266568c97c6e36e56dd0330813cacadbc14a6c5576a36",
+    "filter": "frame.number in {261, 4116}",
+    "frames": {
+      "261": null,
+      "4116": null
+    },
+    "decode_as": [
+      "-d",
+      "tcp.port==6667,http",
+      "-d",
+      "tcp.port==88,http",
+      "-d",
+      "tcp.port==2012,http"
+    ],
+    "image": "EVD-042_tshark.png",
+    "text": "EVD-042_tshark.txt",
+    "source": "redacted TShark extraction; not GUI screenshot"
+  },
+  {
+    "evidence_id": "EVD-043",
+    "scenario": "S01",
+    "pcap": "botnet-capture-20110810-neris.pcap",
+    "pcap_sha256": "b89cd5931f62d87ceff266568c97c6e36e56dd0330813cacadbc14a6c5576a36",
+    "filter": "frame.number in {1866, 1867}",
+    "frames": {
+      "1866": null,
+      "1867": 65
+    },
+    "decode_as": [
+      "-d",
+      "tcp.port==6667,http",
+      "-d",
+      "tcp.port==88,http",
+      "-d",
+      "tcp.port==2012,http"
+    ],
+    "image": "EVD-043_tshark.png",
+    "text": "EVD-043_tshark.txt",
+    "source": "redacted TShark extraction; not GUI screenshot"
+  },
+  {
+    "evidence_id": "EVD-044",
+    "scenario": "S01",
+    "pcap": "botnet-capture-20110810-neris.pcap",
+    "pcap_sha256": "b89cd5931f62d87ceff266568c97c6e36e56dd0330813cacadbc14a6c5576a36",
+    "filter": "frame.number in {2303, 3216, 3222}",
+    "frames": {
+      "2303": 89,
+      "3216": 89,
+      "3222": 141
+    },
+    "decode_as": [
+      "-d",
+      "tcp.port==6667,http",
+      "-d",
+      "tcp.port==88,http",
+      "-d",
+      "tcp.port==2012,http"
+    ],
+    "image": "EVD-044_tshark.png",
+    "text": "EVD-044_tshark.txt",
+    "source": "redacted TShark extraction; not GUI screenshot"
+  },
+  {
+    "evidence_id": "EVD-045",
+    "scenario": "S01",
+    "pcap": "botnet-capture-20110810-neris.pcap",
+    "pcap_sha256": "b89cd5931f62d87ceff266568c97c6e36e56dd0330813cacadbc14a6c5576a36",
+    "filter": "frame.number in {171, 251, 60845, 60954}",
+    "frames": {
+      "171": 3,
+      "251": 3,
+      "60845": 3265,
+      "60954": 3265
+    },
+    "decode_as": [
+      "-d",
+      "tcp.port==6667,http",
+      "-d",
+      "tcp.port==88,http",
+      "-d",
+      "tcp.port==2012,http"
+    ],
+    "image": "EVD-045_tshark.png",
+    "text": "EVD-045_tshark.txt",
+    "source": "redacted TShark extraction; not GUI screenshot"
+  },
+  {
+    "evidence_id": "EVD-046",
+    "scenario": "S01",
+    "pcap": "botnet-capture-20110810-neris.pcap",
+    "pcap_sha256": "b89cd5931f62d87ceff266568c97c6e36e56dd0330813cacadbc14a6c5576a36",
+    "filter": "frame.number in {2303, 2294, 166, 77439}",
+    "frames": {
+      "2303": 89,
+      "2294": 88,
+      "166": 3,
+      "77439": null
+    },
+    "decode_as": [
+      "-d",
+      "tcp.port==6667,http",
+      "-d",
+      "tcp.port==88,http",
+      "-d",
+      "tcp.port==2012,http"
+    ],
+    "image": "EVD-046_tshark.png",
+    "text": "EVD-046_tshark.txt",
+    "source": "redacted TShark extraction; not GUI screenshot"
+  },
+  {
+    "evidence_id": "EVD-047",
+    "scenario": "S01",
+    "pcap": "botnet-capture-20110810-neris.pcap",
+    "pcap_sha256": "b89cd5931f62d87ceff266568c97c6e36e56dd0330813cacadbc14a6c5576a36",
+    "filter": "frame.number in {117, 60606, 60613, 60643}",
+    "frames": {
+      "117": null,
+      "60606": 3253,
+      "60613": 3253,
+      "60643": 3253
+    },
+    "decode_as": [
+      "-d",
+      "tcp.port==6667,http",
+      "-d",
+      "tcp.port==88,http",
+      "-d",
+      "tcp.port==2012,http"
+    ],
+    "image": "EVD-047_tshark.png",
+    "text": "EVD-047_tshark.txt",
+    "source": "redacted TShark extraction; not GUI screenshot"
+  }
+]
