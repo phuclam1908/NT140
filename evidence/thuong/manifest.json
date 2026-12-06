@@ -1,5 +1,316 @@
 [
   {
+    "evidence_id": "EVD-026",
+    "scenario": "S04",
+    "pcap": "botnet-capture-20110815-rbot-dos.pcap",
+    "pcap_sha256": "6cdc582e723ef70eff0717d890e3ff62d96e21418cf934b14ad0a9b182781ee8",
+    "filter": "frame.number in {19, 34, 253, 261}",
+    "frames": {
+      "19": 1,
+      "34": 1,
+      "253": 1,
+      "261": 1
+    },
+    "decode_as": [],
+    "image": "EVD-026_tshark.png",
+    "text": "EVD-026_tshark.txt",
+    "source": "redacted TShark extraction; not GUI screenshot"
+  },
+  {
+    "evidence_id": "EVD-027",
+    "scenario": "S04",
+    "pcap": "botnet-capture-20110815-rbot-dos.pcap",
+    "pcap_sha256": "6cdc582e723ef70eff0717d890e3ff62d96e21418cf934b14ad0a9b182781ee8",
+    "filter": "frame.number in {290, 294, 354, 361, 371, 448}",
+    "frames": {
+      "290": 1,
+      "294": 1,
+      "354": 1,
+      "361": 1,
+      "371": 1,
+      "448": 1
+    },
+    "decode_as": [],
+    "image": "EVD-027_tshark.png",
+    "text": "EVD-027_tshark.txt",
+    "source": "redacted TShark extraction; not GUI screenshot"
+  },
+  {
+    "evidence_id": "EVD-028",
+    "scenario": "S04",
+    "pcap": "botnet-capture-20110815-rbot-dos.pcap",
+    "pcap_sha256": "6cdc582e723ef70eff0717d890e3ff62d96e21418cf934b14ad0a9b182781ee8",
+    "filter": "frame.number in {448, 449, 451, 464, 256169, 256476}",
+    "frames": {
+      "448": 1,
+      "449": null,
+      "451": null,
+      "464": 1,
+      "256169": null,
+      "256476": 82
+    },
+    "decode_as": [],
+    "image": "EVD-028_tshark.png",
+    "text": "EVD-028_tshark.txt",
+    "source": "redacted TShark extraction; not GUI screenshot"
+  },
+  {
+    "evidence_id": "EVD-029",
+    "scenario": "S04",
+    "pcap": "botnet-capture-20110815-rbot-dos.pcap",
+    "pcap_sha256": "6cdc582e723ef70eff0717d890e3ff62d96e21418cf934b14ad0a9b182781ee8",
+    "filter": "frame.number in {354, 355, 371, 372, 256494, 256503}",
+    "frames": {
+      "354": 1,
+      "355": 1,
+      "371": 1,
+      "372": 1,
+      "256494": 82,
+      "256503": 82
+    },
+    "decode_as": [],
+    "image": "EVD-029_tshark.png",
+    "text": "EVD-029_tshark.txt",
+    "source": "redacted TShark extraction; not GUI screenshot"
+  },
+  {
+    "evidence_id": "EVD-030",
+    "scenario": "S04",
+    "pcap": "botnet-capture-20110815-rbot-dos.pcap",
+    "pcap_sha256": "6cdc582e723ef70eff0717d890e3ff62d96e21418cf934b14ad0a9b182781ee8",
+    "filter": "frame.number in {107926, 107927, 256187}",
+    "frames": {
+      "107926": 1,
+      "107927": 1,
+      "256187": 82
+    },
+    "decode_as": [],
+    "image": "EVD-030_tshark.png",
+    "text": "EVD-030_tshark.txt",
+    "source": "redacted TShark extraction; not GUI screenshot"
+  },
+  {
+    "evidence_id": "EVD-031",
+    "scenario": "S04",
+    "pcap": "botnet-capture-20110815-rbot-dos.pcap",
+    "pcap_sha256": "6cdc582e723ef70eff0717d890e3ff62d96e21418cf934b14ad0a9b182781ee8",
+    "filter": "frame.number in {37, 256205}",
+    "frames": {
+      "37": null,
+      "256205": null
+    },
+    "decode_as": [],
+    "image": "EVD-031_tshark.png",
+    "text": "EVD-031_tshark.txt",
+    "source": "redacted TShark extraction; not GUI screenshot"
+  },
+  {
+    "evidence_id": "EVD-032",
+    "scenario": "S13",
+    "pcap": "botnet-capture-20110815-fast-flux-2.pcap",
+    "pcap_sha256": "b04dfbdcb5735e64f64ea28ba801912c55395efca1c69ab0ac5c2672ebfd372a",
+    "filter": "frame.number in {2600, 2607}",
+    "frames": {
+      "2600": 145,
+      "2607": 155
+    },
+    "decode_as": [
+      "-d",
+      "tcp.port==6667,http",
+      "-d",
+      "tcp.port==88,http",
+      "-d",
+      "tcp.port==2012,http"
+    ],
+    "image": "EVD-032_tshark.png",
+    "text": "EVD-032_tshark.txt",
+    "source": "redacted TShark extraction; not GUI screenshot"
+  },
+  {
+    "evidence_id": "EVD-033",
+    "scenario": "S13",
+    "pcap": "botnet-capture-20110815-fast-flux-2.pcap",
+    "pcap_sha256": "b04dfbdcb5735e64f64ea28ba801912c55395efca1c69ab0ac5c2672ebfd372a",
+    "filter": "frame.number in {2635, 2655, 2660, 2668, 2702, 22772}",
+    "frames": {
+      "2635": 155,
+      "2655": 155,
+      "2660": 155,
+      "2668": 155,
+      "2702": 155,
+      "22772": 1543
+    },
+    "decode_as": [
+      "-d",
+      "tcp.port==6667,http",
+      "-d",
+      "tcp.port==88,http",
+      "-d",
+      "tcp.port==2012,http"
+    ],
+    "image": "EVD-033_tshark.png",
+    "text": "EVD-033_tshark.txt",
+    "source": "redacted TShark extraction; not GUI screenshot"
+  },
+  {
+    "evidence_id": "EVD-034",
+    "scenario": "S13",
+    "pcap": "botnet-capture-20110815-fast-flux-2.pcap",
+    "pcap_sha256": "b04dfbdcb5735e64f64ea28ba801912c55395efca1c69ab0ac5c2672ebfd372a",
+    "filter": "frame.number in {1670, 1673, 1904}",
+    "frames": {
+      "1670": 88,
+      "1673": 88,
+      "1904": 91
+    },
+    "decode_as": [
+      "-d",
+      "tcp.port==6667,http",
+      "-d",
+      "tcp.port==88,http",
+      "-d",
+      "tcp.port==2012,http"
+    ],
+    "image": "EVD-034_tshark.png",
+    "text": "EVD-034_tshark.txt",
+    "source": "redacted TShark extraction; not GUI screenshot"
+  },
+  {
+    "evidence_id": "EVD-035",
+    "scenario": "S13",
+    "pcap": "botnet-capture-20110815-fast-flux-2.pcap",
+    "pcap_sha256": "b04dfbdcb5735e64f64ea28ba801912c55395efca1c69ab0ac5c2672ebfd372a",
+    "filter": "frame.number in {709, 946, 1331}",
+    "frames": {
+      "709": 33,
+      "946": 46,
+      "1331": 46
+    },
+    "decode_as": [
+      "-d",
+      "tcp.port==6667,http",
+      "-d",
+      "tcp.port==88,http",
+      "-d",
+      "tcp.port==2012,http"
+    ],
+    "image": "EVD-035_tshark.png",
+    "text": "EVD-035_tshark.txt",
+    "source": "redacted TShark extraction; not GUI screenshot"
+  },
+  {
+    "evidence_id": "EVD-036",
+    "scenario": "S13",
+    "pcap": "botnet-capture-20110815-fast-flux-2.pcap",
+    "pcap_sha256": "b04dfbdcb5735e64f64ea28ba801912c55395efca1c69ab0ac5c2672ebfd372a",
+    "filter": "frame.number in {5972, 7468, 205936, 206163}",
+    "frames": {
+      "5972": 271,
+      "7468": 271,
+      "205936": 16536,
+      "206163": 16536
+    },
+    "decode_as": [
+      "-d",
+      "tcp.port==6667,http",
+      "-d",
+      "tcp.port==88,http",
+      "-d",
+      "tcp.port==2012,http"
+    ],
+    "image": "EVD-036_tshark.png",
+    "text": "EVD-036_tshark.txt",
+    "source": "redacted TShark extraction; not GUI screenshot"
+  },
+  {
+    "evidence_id": "EVD-037",
+    "scenario": "S13",
+    "pcap": "botnet-capture-20110815-fast-flux-2.pcap",
+    "pcap_sha256": "b04dfbdcb5735e64f64ea28ba801912c55395efca1c69ab0ac5c2672ebfd372a",
+    "filter": "frame.number in {6515, 6527, 440623}",
+    "frames": {
+      "6515": 293,
+      "6527": 293,
+      "440623": 75870
+    },
+    "decode_as": [
+      "-d",
+      "tcp.port==6667,http",
+      "-d",
+      "tcp.port==88,http",
+      "-d",
+      "tcp.port==2012,http"
+    ],
+    "image": "EVD-037_tshark.png",
+    "text": "EVD-037_tshark.txt",
+    "source": "redacted TShark extraction; not GUI screenshot"
+  },
+  {
+    "evidence_id": "EVD-038",
+    "scenario": "S13",
+    "pcap": "botnet-capture-20110815-fast-flux-2.pcap",
+    "pcap_sha256": "b04dfbdcb5735e64f64ea28ba801912c55395efca1c69ab0ac5c2672ebfd372a",
+    "filter": "frame.number in {140911}",
+    "frames": {
+      "140911": 10819
+    },
+    "decode_as": [
+      "-d",
+      "tcp.port==6667,http",
+      "-d",
+      "tcp.port==88,http",
+      "-d",
+      "tcp.port==2012,http"
+    ],
+    "image": "EVD-038_tshark.png",
+    "text": "EVD-038_tshark.txt",
+    "source": "redacted TShark extraction; not GUI screenshot"
+  },
+  {
+    "evidence_id": "EVD-039",
+    "scenario": "S13",
+    "pcap": "botnet-capture-20110815-fast-flux-2.pcap",
+    "pcap_sha256": "b04dfbdcb5735e64f64ea28ba801912c55395efca1c69ab0ac5c2672ebfd372a",
+    "filter": "frame.number in {5551, 205371}",
+    "frames": {
+      "5551": 246,
+      "205371": 16510
+    },
+    "decode_as": [
+      "-d",
+      "tcp.port==6667,http",
+      "-d",
+      "tcp.port==88,http",
+      "-d",
+      "tcp.port==2012,http"
+    ],
+    "image": "EVD-039_tshark.png",
+    "text": "EVD-039_tshark.txt",
+    "source": "redacted TShark extraction; not GUI screenshot"
+  },
+  {
+    "evidence_id": "EVD-040",
+    "scenario": "S13",
+    "pcap": "botnet-capture-20110815-fast-flux-2.pcap",
+    "pcap_sha256": "b04dfbdcb5735e64f64ea28ba801912c55395efca1c69ab0ac5c2672ebfd372a",
+    "filter": "frame.number in {8, 10}",
+    "frames": {
+      "8": null,
+      "10": null
+    },
+    "decode_as": [
+      "-d",
+      "tcp.port==6667,http",
+      "-d",
+      "tcp.port==88,http",
+      "-d",
+      "tcp.port==2012,http"
+    ],
+    "image": "EVD-040_tshark.png",
+    "text": "EVD-040_tshark.txt",
+    "source": "redacted TShark extraction; not GUI screenshot"
+  },
+  {
     "evidence_id": "EVD-041",
     "scenario": "S01",
     "pcap": "botnet-capture-20110810-neris.pcap",

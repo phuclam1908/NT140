@@ -1,0 +1,53 @@
+EVD-034 | S13 | HTTP CB2 on port 6667 then SYN
+TShark packet evidence: rendered extraction, NOT a Wireshark GUI screenshot.
+PCAP: botnet-capture-20110815-fast-flux-2.pcap
+SHA256: b04dfbdcb5735e64f64ea28ba801912c55395efca1c69ab0ac5c2672ebfd372a
+Filter: frame.number in {1670, 1673, 1904}
+Decode As: -d tcp.port==6667,http -d tcp.port==88,http -d tcp.port==2012,http
+Redaction: queries hidden; IRC identities/login masked; SMTP AUTH values omitted.
+
+frame.number: 1670
+frame.time_epoch: 1313421764.542560000
+frame.time_relative: 339.191595000
+ip.src: 147.32.84.165
+ip.dst: 217.34.4.225
+tcp.stream: 88
+tcp.srcport: 1326
+tcp.dstport: 6667
+tcp.flags: 0x0018
+ip.flags.mf: False
+ip.frag_offset: 0
+http.request.method: POST
+http.request.uri: /?[query-redacted]
+http.host: 217.34.4.225
+http.user_agent: Mozilla
+
+frame.number: 1673
+frame.time_epoch: 1313421764.903961000
+frame.time_relative: 339.552996000
+ip.src: 217.34.4.225
+ip.dst: 147.32.84.165
+tcp.stream: 88
+tcp.srcport: 6667
+tcp.dstport: 1326
+tcp.flags: 0x0018
+ip.flags.mf: False
+ip.frag_offset: 0
+http.request.uri: /?[query-redacted]
+http.response.code: 200
+http.content_type: text/html; charset=UTF-8
+http.content_length: 26
+HTTP body CB2: CB2=212.117.171.138:65500
+
+frame.number: 1904
+frame.time_epoch: 1313421772.870376000
+frame.time_relative: 347.519411000
+ip.src: 147.32.84.165
+ip.dst: 212.117.171.138
+tcp.stream: 91
+tcp.srcport: 1327
+tcp.dstport: 65500
+tcp.flags: 0x0002
+ip.flags.mf: False
+ip.frag_offset: 0
+

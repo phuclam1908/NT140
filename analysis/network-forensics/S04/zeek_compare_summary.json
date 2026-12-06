@@ -1,0 +1,40 @@
+{
+  "zeek_conn_rows": 191,
+  "zeek_conn_by_proto": {
+    "ICMP": 1,
+    "TCP": 163,
+    "UDP": 27
+  },
+  "streams_by_match_type": {
+    "TCP:1:1": 155,
+    "TCP:1:2": 4,
+    "UDP:1:1": 9,
+    "UDP:1:2": 1,
+    "UDP:1:4": 2,
+    "UDP:1:8": 1
+  },
+  "zeek_conns_within_stream_spans": 190,
+  "http": {
+    "tshark_requests": 0,
+    "zeek_http_rows": 0,
+    "matched": 0,
+    "matched_path_differs": 0,
+    "tshark_only": 0,
+    "zeek_only": 0,
+    "tshark_only_by_label": {},
+    "zeek_rows_without_method": 0
+  },
+  "dns": {
+    "tshark_unique_queries": 272,
+    "zeek_dns_rows": 297,
+    "zeek_rows_with_query": 284,
+    "matched_by_5tuple_transid_query": 272,
+    "tshark_only": 0,
+    "zeek_only": 25,
+    "tshark_distinct_names": 2,
+    "zeek_distinct_names": 4,
+    "tshark_nxdomain": 0,
+    "zeek_nxdomain": 0,
+    "zeek_rejected": 0
+  }
+}

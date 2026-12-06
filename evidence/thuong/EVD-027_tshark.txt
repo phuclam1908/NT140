@@ -1,0 +1,86 @@
+EVD-027 | S04 | IRC operator commands
+TShark packet evidence: rendered extraction, NOT a Wireshark GUI screenshot.
+PCAP: botnet-capture-20110815-rbot-dos.pcap
+SHA256: 6cdc582e723ef70eff0717d890e3ff62d96e21418cf934b14ad0a9b182781ee8
+Filter: frame.number in {290, 294, 354, 361, 371, 448}
+Decode As: default
+Redaction: queries hidden; IRC identities/login masked; SMTP AUTH values omitted.
+
+frame.number: 290
+frame.time_epoch: 1313403650.862784000
+frame.time_relative: 410.925836000
+ip.src: 86.65.39.15
+ip.dst: 147.32.84.165
+tcp.stream: 1
+tcp.srcport: 6667
+tcp.dstport: 1037
+tcp.flags: 0x0018
+ip.flags.mf: False
+ip.frag_offset: 0
+IRC (redacted): :pepe...[len=6]!~kvi...[len=6]@cmpgw-27.felk.cvut.cz PRIVMSG #zar...[len=9] :.login [redacted]
+
+frame.number: 294
+frame.time_epoch: 1313403655.726312000
+frame.time_relative: 415.789364000
+ip.src: 86.65.39.15
+ip.dst: 147.32.84.165
+tcp.stream: 1
+tcp.srcport: 6667
+tcp.dstport: 1037
+tcp.flags: 0x0018
+ip.flags.mf: False
+ip.frag_offset: 0
+IRC (redacted): :pepe...[len=6]!~kvi...[len=6]@cmpgw-27.felk.cvut.cz PRIVMSG #zar...[len=9] :.netinfo
+
+frame.number: 354
+frame.time_epoch: 1313404079.558527000
+frame.time_relative: 839.621579000
+ip.src: 86.65.39.15
+ip.dst: 147.32.84.165
+tcp.stream: 1
+tcp.srcport: 6667
+tcp.dstport: 1037
+tcp.flags: 0x0018
+ip.flags.mf: False
+ip.frag_offset: 0
+IRC (redacted): :pepe...[len=6]!~kvi...[len=6]@cmpgw-27.felk.cvut.cz PRIVMSG #zar...[len=9] :.synflood 147.32.96.69 22 3600
+
+frame.number: 361
+frame.time_epoch: 1313404128.364245000
+frame.time_relative: 888.427297000
+ip.src: 86.65.39.15
+ip.dst: 147.32.84.165
+tcp.stream: 1
+tcp.srcport: 6667
+tcp.dstport: 1037
+tcp.flags: 0x0018
+ip.flags.mf: False
+ip.frag_offset: 0
+IRC (redacted): :pepe...[len=6]!~kvi...[len=6]@cmpgw-27.felk.cvut.cz PRIVMSG #zar...[len=9] :.synflood 147.32.96.69 22 3600
+
+frame.number: 371
+frame.time_epoch: 1313404186.279397000
+frame.time_relative: 946.342449000
+ip.src: 86.65.39.15
+ip.dst: 147.32.84.165
+tcp.stream: 1
+tcp.srcport: 6667
+tcp.dstport: 1037
+tcp.flags: 0x0018
+ip.flags.mf: False
+ip.frag_offset: 0
+IRC (redacted): :pepe...[len=6]!~kvi...[len=6]@cmpgw-27.felk.cvut.cz PRIVMSG #zar...[len=9] :.tcpflood ack 147.32.96.69 22 3600
+
+frame.number: 448
+frame.time_epoch: 1313404357.250252000
+frame.time_relative: 1117.313304000
+ip.src: 86.65.39.15
+ip.dst: 147.32.84.165
+tcp.stream: 1
+tcp.srcport: 6667
+tcp.dstport: 1037
+tcp.flags: 0x0018
+ip.flags.mf: False
+ip.frag_offset: 0
+IRC (redacted): :pepe...[len=6]!~kvi...[len=6]@cmpgw-27.felk.cvut.cz PRIVMSG #zar...[len=9] :.udpflood 147.32.96.69 100000 1500 10 161
+

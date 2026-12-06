@@ -12,13 +12,32 @@ from pathlib import Path
 import re
 import subprocess
 import textwrap
+from decimal import Decimal
 
 import forensics_extract as fx
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
 SPECS = {
-    # Week 2 branch carries only S01 (EVD-041..047); S04/S13 evidence lives on the week 3 branch.
+    'S04': {
+        26: ('IRC registration and JOIN', {19: 1, 34: 1, 253: 1, 261: 1}),
+        27: ('IRC operator commands', {290: 1, 294: 1, 354: 1, 361: 1, 371: 1, 448: 1}),
+        28: ('UDP flood: command, first fragment, and flood-end log', {448: 1, 449: None, 451: None, 464: 1, 256169: None, 256476: 82}),
+        29: ('TCP flood commands failed; zero TCP to target', {354: 1, 355: 1, 371: 1, 372: 1, 256494: 82, 256503: 82}),
+        30: ('IRC timeout and reconnect', {107926: 1, 107927: 1, 256187: 82}),
+        31: ('Inbound proxy probes', {37: None, 256205: None}),
+    },
+    'S13': {
+        32: ('SOCKS5 CONNECT then SMTP SYN', {2600: 145, 2607: 155}),
+        33: ('SMTP AUTH success and MAIL RCPT DATA', {2635: 155, 2655: 155, 2660: 155, 2668: 155, 2702: 155, 22772: 1543}),
+        34: ('HTTP CB2 on port 6667 then SYN', {1670: 88, 1673: 88, 1904: 91}),
+        35: ('ajax.php POST and large response', {709: 33, 946: 46, 1331: 46}),
+        36: ('JPEG URI and raw HTTP MZ body', {5972: 271, 7468: 271, 205936: 16536, 206163: 16536}),
+        37: ('Repeated SYN and rejection', {6515: 293, 6527: 293, 440623: 75870}),
+        38: ('Linux User-Agent', {140911: 10819}),
+        39: ('Inbound HTTP inside SOCKS5 and proxy probe', {5551: 246, 205371: 16510}),
+        40: ('DNS answers and TTL; no family/fast-flux attribution', {8: None, 10: None}),
+    },
     'S01': {
         41: ('nocomcom DNS TTL then SYN', {195: None, 213: None, 214: 4, 691: None, 692: 13}),
         42: ('nucleardiscover cached TTL', {261: None, 4116: None}),
@@ -125,6 +144,14 @@ def main():
         frames = sorted({n for _, expected in specs.values() for n in expected})
         flt = 'frame.number in {' + ', '.join(map(str, frames)) + '}'
         packets = {int(r['frame.number']): r for r in query(ts, pcap, flt, FIELDS, decode)}
+        if sid == 'S04':
+            assert Decimal(packets[449]['frame.time_epoch']) - Decimal(packets[448]['frame.time_epoch']) == Decimal('0.001666')
+            assert b'.udpflood' in bytes.fromhex(packets[448]['tcp.payload'])
+        if sid == 'S13':
+            assert packets[2655]['smtp.response.code'] == '235'
+            assert bytes.fromhex(packets[1673]['http.file_data']).startswith(b'CB2=212.117.171.138:65500')
+            assert packets[1331]['http.content_length'] == '249254'
+            assert 'Linux' in packets[140911]['http.user_agent']
         if sid == 'S01':
             assert packets[213]['dns.a'] == '195.88.191.59' and packets[213]['dns.resp.ttl'] == '600'
             for n in (251, 60954):

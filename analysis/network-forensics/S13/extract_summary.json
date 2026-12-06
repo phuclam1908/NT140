@@ -1,0 +1,48 @@
+{
+  "pcap": "botnet-capture-20110815-fast-flux-2.pcap",
+  "sha256": "b04dfbdcb5735e64f64ea28ba801912c55395efca1c69ab0ac5c2672ebfd372a",
+  "packets": 440625,
+  "first_utc": "2011-08-15T15:17:05.350965Z",
+  "last_utc": "2011-08-16T07:35:10.798352Z",
+  "tcp_streams": 75871,
+  "udp_streams": 2782,
+  "tcp_states": {
+    "EST_FIN": 2256,
+    "EST_OPEN": 6,
+    "EST_RST": 1219,
+    "PARTIAL": 50,
+    "REJ": 64794,
+    "S0": 7543,
+    "SYN_ACK_NO_ACK": 3
+  },
+  "dup_suspect_packets": {
+    "TCP": 130818,
+    "UDP": 7858
+  },
+  "dns": {
+    "nxdomain_queries": 128,
+    "nxdomain_responses_raw": 128,
+    "orphan_responses": 0,
+    "queries_answered": 7524,
+    "queries_capture_dup": 7545,
+    "queries_no_response": 123,
+    "queries_raw": 15192,
+    "queries_retransmission": 123,
+    "queries_unique": 7647,
+    "responses_raw": 7524
+  },
+  "http_requests": 2659,
+  "http_requests_from_infected": 2596,
+  "http_requests_by_detection": {
+    "dissector": 2609,
+    "payload_heuristic": 50
+  },
+  "http_payload_heuristic_by_label_port": {
+    "IRC/6667": 44,
+    "KRB5/88": 6
+  },
+  "smtp_request_rows": 1489,
+  "smtp_response_rows": 2195,
+  "irc_rows": 126,
+  "warnings": []
+}

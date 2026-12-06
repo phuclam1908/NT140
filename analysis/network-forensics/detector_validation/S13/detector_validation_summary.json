@@ -1,0 +1,41 @@
+{
+  "scenario": "S13",
+  "seed": 20261123,
+  "alerts": 152,
+  "alert_transactions": 112,
+  "transactions_in_matrix": 2586,
+  "transactions_mapped_to_frame": 2586,
+  "by_rule": {
+    "T1105": {
+      "checked": 20,
+      "field_present": 20,
+      "packet-supported": 14,
+      "FP": 0,
+      "cannot-verify": 6,
+      "manual_review_sample": 20
+    },
+    "T1571": {
+      "checked": 87,
+      "field_present": 87,
+      "packet-supported": 82,
+      "FP": 0,
+      "cannot-verify": 5,
+      "manual_review_sample": 32
+    },
+    "T1071.001": {
+      "checked": 45,
+      "field_present": 45,
+      "packet-supported": 30,
+      "FP": 0,
+      "cannot-verify": 15,
+      "manual_review_sample": 20
+    }
+  },
+  "fn_candidates": {
+    "alerted_by_other_rule_only": 44,
+    "http_inside_reverse_tunnel": 61,
+    "inbound_http_not_in_matrix": 1,
+    "non_http_channel_out_of_scope": 6,
+    "suspicious_not_alerted": 50
+  }
+}

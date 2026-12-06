@@ -1,0 +1,23 @@
+dst_port,wireshark_label,payload_label,streams,distinct_dst_ips,label_mismatch,example_frames,wireshark_filter
+80,HTTP,HTTP,2046,104,no,103;161;233,tcp.port==80 && tcp.len>0
+65500,TCP,SOCKS5,650,1,yes,1911;1966;2085,tcp.port==65500 && tcp.len>0
+443,SSLv2,TLS,281,41,no,41183;41409;41621,tcp.port==443 && tcp.len>0
+587,SMTP,SMTP,140,7,no,2621;3148;3227,tcp.port==587 && tcp.len>0
+443,TLSv1,TLS,86,22,no,4884;5124;16900,tcp.port==443 && tcp.len>0
+3389,RDP,binary,70,1,no,323781;323956;324113,tcp.port==3389 && tcp.len>0
+80,TCP,HTTP,52,13,yes,5552;6039;6675,tcp.port==80 && tcp.len>0
+6667,IRC,HTTP,44,25,yes,1670;1944;5004,tcp.port==6667 && tcp.len>0
+888,HTTP,HTTP,30,1,no,8894;59576;116928,tcp.port==888 && tcp.len>0
+139,NBSS,SMB,28,1,no,38;47116;113193,tcp.port==139 && tcp.len>0
+65500,TCP,binary,21,1,no,2355;4228;5645,tcp.port==65500 && tcp.len>0
+88,KRB5,HTTP,6,1,yes,5521;5848;5972,tcp.port==88 && tcp.len>0
+6667,IRC,text-other,4,1,no,4180;58760;128934,tcp.port==6667 && tcp.len>0
+443,SSLv3,TLS,3,1,no,2082;209749;435280,tcp.port==443 && tcp.len>0
+80,TCP,binary,2,1,no,76;205750,tcp.port==80 && tcp.len>0
+81,HTTP,HTTP,2,1,no,127623;206567,tcp.port==81 && tcp.len>0
+82,HTTP,HTTP,2,1,no,117017;205936,tcp.port==82 && tcp.len>0
+2011,HTTP,HTTP,2,1,no,205531;206259,tcp.port==2011 && tcp.len>0
+53,DNS,binary,1,1,no,78433,tcp.port==53 && tcp.len>0
+2012,HTTP,HTTP,1,1,no,205817,tcp.port==2012 && tcp.len>0
+3389,HTTP,HTTP,1,1,no,205371,tcp.port==3389 && tcp.len>0
+65500,TCP,text-other,1,1,no,205676,tcp.port==65500 && tcp.len>0

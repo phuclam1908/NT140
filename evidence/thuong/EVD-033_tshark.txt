@@ -1,0 +1,89 @@
+EVD-033 | S13 | SMTP AUTH success and MAIL RCPT DATA
+TShark packet evidence: rendered extraction, NOT a Wireshark GUI screenshot.
+PCAP: botnet-capture-20110815-fast-flux-2.pcap
+SHA256: b04dfbdcb5735e64f64ea28ba801912c55395efca1c69ab0ac5c2672ebfd372a
+Filter: frame.number in {2635, 2655, 2660, 2668, 2702, 22772}
+Decode As: -d tcp.port==6667,http -d tcp.port==88,http -d tcp.port==2012,http
+Redaction: queries hidden; IRC identities/login masked; SMTP AUTH values omitted.
+
+frame.number: 2635
+frame.time_epoch: 1313421852.445749000
+frame.time_relative: 427.094784000
+ip.src: 147.32.84.165
+ip.dst: 205.188.186.137
+tcp.stream: 155
+tcp.srcport: 1463
+tcp.dstport: 587
+tcp.flags: 0x0018
+ip.flags.mf: False
+ip.frag_offset: 0
+smtp.req.command: AUTH
+smtp.req.parameter: LOGIN
+
+frame.number: 2655
+frame.time_epoch: 1313421852.968915000
+frame.time_relative: 427.617950000
+ip.src: 205.188.186.137
+ip.dst: 147.32.84.165
+tcp.stream: 155
+tcp.srcport: 587
+tcp.dstport: 1463
+tcp.flags: 0x0018
+ip.flags.mf: False
+ip.frag_offset: 0
+smtp.response.code: 235
+
+frame.number: 2660
+frame.time_epoch: 1313421853.013257000
+frame.time_relative: 427.662292000
+ip.src: 147.32.84.165
+ip.dst: 205.188.186.137
+tcp.stream: 155
+tcp.srcport: 1463
+tcp.dstport: 587
+tcp.flags: 0x0018
+ip.flags.mf: False
+ip.frag_offset: 0
+smtp.req.command: MAIL
+smtp.req.parameter: FROM: <j***@aol.com>
+
+frame.number: 2668
+frame.time_epoch: 1313421853.257957000
+frame.time_relative: 427.906992000
+ip.src: 147.32.84.165
+ip.dst: 205.188.186.137
+tcp.stream: 155
+tcp.srcport: 1463
+tcp.dstport: 587
+tcp.flags: 0x0018
+ip.flags.mf: False
+ip.frag_offset: 0
+smtp.req.command: RCPT
+smtp.req.parameter: TO: <b***@arcor.de>
+
+frame.number: 2702
+frame.time_epoch: 1313421854.085912000
+frame.time_relative: 428.734947000
+ip.src: 147.32.84.165
+ip.dst: 205.188.186.137
+tcp.stream: 155
+tcp.srcport: 1463
+tcp.dstport: 587
+tcp.flags: 0x0018
+ip.flags.mf: False
+ip.frag_offset: 0
+smtp.req.command: DATA
+
+frame.number: 22772
+frame.time_epoch: 1313423084.687927000
+frame.time_relative: 1659.336962000
+ip.src: 64.12.168.40
+ip.dst: 147.32.84.165
+tcp.stream: 1543
+tcp.srcport: 587
+tcp.dstport: 3455
+tcp.flags: 0x0018
+ip.flags.mf: False
+ip.frag_offset: 0
+smtp.response.code: 554
+
