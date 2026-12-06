@@ -90,8 +90,9 @@ def csv_write(path: Path, columns: list[str], records: list[dict]):
         writer.writerows(records)
 
 
-def run(repo: Path, source_ip: str, min_body_bytes: int = 1):
-    logs = repo / "data/processed/scenario-01-neris/zeek"
+def run(repo: Path, source_ip: str, min_body_bytes: int = 1, *, logs: Path | None = None, outdir: Path | None = None):
+    source_ips = {source_ip} if isinstance(source_ip, str) else set(source_ip)
+    logs = logs or repo / "data/processed/scenario-01-neris/zeek"
     conn_path, http_path, files_path = (logs / name for name in ("conn.log", "http.log", "files.log"))
     if not conn_path.is_file() or not http_path.is_file():
         raise FileNotFoundError(f"Need both conn.log and http.log in {logs}")
@@ -122,7 +123,8 @@ def run(repo: Path, source_ip: str, min_body_bytes: int = 1):
         if conn is None:
             counters["uid_join_misses"] += 1
             continue
-        if str(conn.get("id.orig_h") or "") != source_ip:
+        origin = str(conn.get("id.orig_h") or "")
+        if origin not in source_ips:
             continue
         counters["source_http_records"] += 1
         body_len = number_or_none(http.get("response_body_len"))
@@ -167,7 +169,7 @@ def run(repo: Path, source_ip: str, min_body_bytes: int = 1):
             "reason": reason,
             "timestamp_utc": timestamp,
             "zeek_uid": str(uid),
-            "src_ip": source_ip,
+            "src_ip": origin,
             "src_port": conn.get("id.orig_p", ""),
             "dst_ip": str(conn.get("id.resp_h") or ""),
             "dst_port": dst_port,
@@ -232,7 +234,7 @@ def run(repo: Path, source_ip: str, min_body_bytes: int = 1):
     summaries.sort(key=lambda r: (-r["pe_mime_transaction_count"], -r["http_request_count"],
                                   r["dst_ip"], r["uri_path"]))
 
-    outdir = repo / "reports/week2/quy/generated"
+    outdir = outdir or repo / "reports/week2/quy/generated"
     csv_write(outdir / "executable_ingress_events.csv", EVENT_COLUMNS, events)
     csv_write(outdir / "executable_ingress_candidates.csv", GROUP_COLUMNS, summaries)
     print(f"HTTP records: {counters['http_records']}")
@@ -243,7 +245,7 @@ def run(repo: Path, source_ip: str, min_body_bytes: int = 1):
     print(f"  Zeek PE MIME transactions: {counters['pe_mime_transaction_count']}")
     print(f"  URI-extension-only transactions: {counters['extension_only_transaction_count']}")
     print(f"Candidate groups: {len(summaries)}")
-    print(f"Outputs: {outdir.relative_to(repo)}/executable_ingress_{{events,candidates}}.csv")
+    print(f"Outputs: {outdir}/executable_ingress_{{events,candidates}}.csv")
     for row in summaries[:10]:
         print(f"  {row['dst_ip']}:{row['dst_port']} {row['http_host']} {row['uri_path']} "
               f"requests={row['http_request_count']} PE_MIME={row['pe_mime_transaction_count']} "
@@ -253,14 +255,21 @@ def run(repo: Path, source_ip: str, min_body_bytes: int = 1):
 
 
 def main():
+    # Support both direct script and python -m invocation.
+    if __package__ in (None, ""):
+        import sys
+        sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+    from src.week3_cli import add_paths, paths, require_logs
+
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--repo", type=Path, default=Path.cwd())
-    parser.add_argument("--source-ip", default="147.32.84.165")
+    add_paths(parser)
     parser.add_argument("--min-body-bytes", type=int, default=1)
     options = parser.parse_args()
     if options.min_body_bytes < 1:
         parser.error("--min-body-bytes must be positive")
-    run(options.repo.expanduser().resolve(), options.source_ip, options.min_body_bytes)
+    repo, logs, out, hosts = paths(parser, options)
+    require_logs(parser, logs, hosts)
+    run(repo, hosts, options.min_body_bytes, logs=logs, outdir=out)
 
 
 if __name__ == "__main__":

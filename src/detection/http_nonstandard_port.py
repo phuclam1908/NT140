@@ -31,8 +31,9 @@ def utc(ts: float) -> str:
     return datetime.fromtimestamp(ts, tz=timezone.utc).isoformat(timespec="microseconds")
 
 
-def run(repo: Path, src: str, standard_ports: set[int]) -> None:
-    logs = repo / "data/processed/scenario-01-neris/zeek"
+def run(repo: Path, src: str, standard_ports: set[int], *, logs: Path | None = None, outdir: Path | None = None) -> None:
+    source_ips = {src} if isinstance(src, str) else set(src)
+    logs = logs or repo / "data/processed/scenario-01-neris/zeek"
     conns_file, http_file = logs / "conn.log", logs / "http.log"
     if not conns_file.is_file() or not http_file.is_file():
         raise FileNotFoundError("Expected conn.log and http.log in " + str(logs))
@@ -56,7 +57,8 @@ def run(repo: Path, src: str, standard_ports: set[int]) -> None:
         if c is None:
             missing_join += 1
             continue
-        if str(c.get("id.orig_h", "")) != src:
+        origin = str(c.get("id.orig_h", ""))
+        if origin not in source_ips:
             continue
         infected_http += 1
         try:
@@ -83,7 +85,6 @@ def run(repo: Path, src: str, standard_ports: set[int]) -> None:
             "method": str(h.get("method") or ""),
             "status": str(h.get("status_code") or ""),
             "conn_state": str(c.get("conn_state") or ""),
-            "uri": uri,
         })
 
     header = [
@@ -113,7 +114,7 @@ def run(repo: Path, src: str, standard_ports: set[int]) -> None:
         })
     rows.sort(key=lambda r: (-r["http_request_count"], r["dst_ip"], r["dst_port"], r["uri_path"]))
 
-    out = repo / "reports/week2/quy/generated/nonstandard_http_port_alerts.csv"
+    out = (outdir or repo / "reports/week2/quy/generated") / "nonstandard_http_port_alerts.csv"
     out.parent.mkdir(parents=True, exist_ok=True)
     with out.open("w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=header)
@@ -125,21 +126,28 @@ def run(repo: Path, src: str, standard_ports: set[int]) -> None:
     print(f"HTTP records from {src}: {infected_http}")
     print(f"Non-standard-port HTTP requests: {unusual_http}")
     print(f"Alert candidate groups: {len(rows)}")
-    print(f"Output: {out.relative_to(repo)}")
+    print(f"Output: {out}")
     print("Note: these are candidate observations, not confirmed malware or FP/TP metrics.")
 
 
 def main():
+    # Support both direct script and python -m invocation.
+    if __package__ in (None, ""):
+        import sys
+        sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+    from src.week3_cli import add_paths, paths, require_logs
+
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--repo", type=Path, default=Path.cwd())
-    parser.add_argument("--source-ip", default="147.32.84.165")
+    add_paths(parser)
     parser.add_argument("--standard-ports", default="80,443,8080",
                         help="Comma-separated HTTP port allowlist for the Week 2 exploratory rule")
     args = parser.parse_args()
     ports = {int(p.strip()) for p in args.standard_ports.split(",") if p.strip()}
     if not ports or any(p < 1 or p > 65535 for p in ports):
         parser.error("Invalid --standard-ports")
-    run(args.repo.expanduser().resolve(), args.source_ip, ports)
+    repo, logs, out, hosts = paths(parser, args)
+    require_logs(parser, logs, hosts)
+    run(repo, hosts, ports, logs=logs, outdir=out)
 
 
 if __name__ == "__main__":

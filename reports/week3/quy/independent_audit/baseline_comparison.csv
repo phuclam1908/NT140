@@ -1,0 +1,20 @@
+scenario,metric,reference_source,reference_value,codex_baseline,independent_replay,experimental_value,status,notes
+S01,http_transactions_infected_origin,Week 2 Quy / Lam PR #12,1377,1377,1377,1377,MATCH,"Exact match across Week 2, Codex verified, and independent replay"
+S01,http_unique_zeek_uids,Week 2 Quy / Lam PR #12,1236,1236,1236,1236,MATCH,141 transactions share persistent connection UIDs
+S01,t1571_hits,Week 2 Quy / Lam PR #12,52,52,52,52,MATCH,"52 direct, 0 overlap"
+S01,t1071_001_hits,Week 2 Quy / Lam PR #12,69,69,69,100,MATCH,Baseline 68 direct + 1 overlap; experimental adds +31 CB2 tcp/6667 (already flagged by T1571)
+S01,t1105_hits,Week 2 Quy / Lam PR #12,16,16,16,16,MATCH,"16 direct, 2 Week 2 MZ ledger matches"
+S01,total_rule_hits,Week 2 Quy / Lam PR #12,137,137,137,168,MATCH,15 transactions trigger 2 rules in baseline
+S01,unique_alerted_transactions,Week 2 Quy / Lam PR #12,122,122,122,122,MATCH,Experimental adds 0 new unique transactions on S01
+S01,argus_direct_transactions,Week 2 Quy / Lam PR #12,1336,1336,1336,1336,MATCH_COUNTS_ROWNUM_DIFF,"Same 1336 direct + 41 overlap (1195/41 UIDs), but argus_row_number shifts from neris_labeled_flows.csv to full capture20110810.binetflow"
+S01,web_behavior_csv_byte_parity,Week 2 generated CSV,burst_gap_s=60.0,burst_gap_s=60,burst_gap_s=60,burst_gap_s=60,MISMATCH_FORMAT,Not byte-identical to Week 2 due to int 60 vs float 60.0 in week3_detection.py:106; contradicts IMPLEMENTATION_HANDOFF.md byte-match claim
+S04,http_transactions_infected_origin,Thuong PR #11 + independent Zeek/TShark,0 (NOT_APPLICABLE),0 (NOT_APPLICABLE),0 (NOT_APPLICABLE),0 (NOT_APPLICABLE),MATCH,"Verified via independent Zeek 9.0.1 extraction (conn=191, dns=297, irc=12, http.log absent) and TShark (0 http.request frames)"
+S04,rule_hits_all_http_rules,Thuong PR #11,NOT_APPLICABLE,0 (NOT_APPLICABLE),0 (NOT_APPLICABLE),0 (NOT_APPLICABLE),MATCH,Header-only CSVs emitted; HTTP rules inapplicable to IRC/UDP DoS capture
+S13,http_transactions_infected_origin,Thuong PR #11 detector_outputs_S13,2586,2586,2586,2586,MATCH,2587 total http.log rows minus 1 inbound open-proxy GET http://www.yahoo.com/ on tcp/3389 from 90.177.113.3
+S13,http_unique_zeek_uids,Thuong PR #11 detector_outputs_S13,2185,2185,2185,2185,MATCH,Exact match
+S13,t1571_hits,Thuong PR #11 detector_outputs_S13,87,87,87,87,MATCH,32 groups; exact match
+S13,t1071_001_hits,Thuong PR #11 detector_outputs_S13,45,45,45,139,MATCH,Baseline 4 groups (/sn.php and /list.php); experimental adds +44 CB2 tcp/6667 and +50 /ajax.php
+S13,t1105_hits,Thuong PR #11 detector_outputs_S13,20,20,20,20,MATCH,13 groups; all 20 zeek_pe_mime (includes 2 down.360safe.com/inst.exe requiring adjudication); 0 MZ ledger matches
+S13,total_rule_hits,Thuong PR #11 detector_outputs_S13,152,152,152,246,MATCH,Exact match in baseline
+S13,unique_alerted_transactions,Thuong PR #11 detector_outputs_S13,112,112,112,162,MATCH,Experimental adds +50 unique transactions (exclusively /ajax.php); transaction_id fixed from S01-HTTP- to S13-HTTP-
+S13,argus_alignment,MCFP capture20110815-3.binetflow,INPUT_MISSING,INPUT_MISSING,INPUT_MISSING,INPUT_MISSING,BLOCKED_BY_DATA,Full 262.67 MB file unavailable locally; 3.65 MB partial prefix yielded 0 directed 5-tuple matches under UTC and Europe/Prague
