@@ -22,8 +22,8 @@ Trong bảng, flags theo thứ tự **R1/R2/R3**. Các frame/stream là **source
 |---|---|---|---|---|---|
 | LAM-TC-01 | L000029 | 2294 / 2297; 88 | 1/0/0 | 1/0/0 | HTTP CB2/6667 được R1 bắt; ghi gap R2 |
 | LAM-TC-02 | L000076 | 4491 / 4495; 208 | 1/1/0 | 1/1/0 | `/sn.php` trên 888; periodicity chưa xác nhận |
-| LAM-TC-03 | L000015 | Chưa nối frame; EVD-008/033 | 0/1/0 | 0/1/0 | `/sn.php` trên port 80; giữ R1=0 |
-| LAM-TC-04 | L000021 | EVD-011/032; chưa nối frame | 0/0/0 | 0/0/0 | GET `/snapbn/ip.php` là control ngoài nhóm POST |
+| LAM-TC-03 | L000015 | Chưa nối frame; EVD-008/055 | 0/1/0 | 0/1/0 | `/sn.php` trên port 80; giữ R1=0 |
+| LAM-TC-04 | L000021 | EVD-011/054; chưa nối frame | 0/0/0 | 0/0/0 | GET `/snapbn/ip.php` là control ngoài nhóm POST |
 | LAM-TC-05 | L000014 | 718 / 899; 13 | 0/0/1 | 0/0/1 | `/temp/3425.exe`; reported executable-like body |
 | LAM-TC-06 | L000022 | 1744 / 1918; 63 | 0/0/1 | 0/0/1 | `/bl/client.exe`; reported response 93.696 bytes |
 | LAM-TC-07 | L000026 | 2024 / 2241; 81 | 0/0/1 | 0/0/1 | `/sv/fjuivgfhurew.exe`; reported response 93.184 bytes |

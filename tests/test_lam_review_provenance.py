@@ -2,6 +2,7 @@
 import csv
 import hashlib
 import json
+import re
 import shutil
 import sys
 import tempfile
@@ -99,6 +100,15 @@ class LamReviewProvenanceTests(unittest.TestCase):
                 handle.write("\n## EVD-048 — Another scenario's evidence\n")
             result = catalog_collisions(self.registry, self.aliases, catalogs)
             self.assertTrue(any(row["evidence_id"] == "EVD-048" for row in result["conflicts"]))
+
+    def test_markdown_evidence_references_include_slash_shorthand(self):
+        known = {row["canonical_id"] for row in self.registry}
+        for filename in ("attack_mapping.md", "test_matrix.md"):
+            content = (REPORT / filename).read_text(encoding="utf-8")
+            chains = re.findall(r"\bEVD-(\d{3}(?:/\d{3})*)\b", content)
+            self.assertTrue(chains, filename + " contains no evidence references")
+            references = {"EVD-" + number for chain in chains for number in chain.split("/")}
+            self.assertEqual(references - known, set(), filename + " has stale or unknown evidence IDs")
 
     def test_packet_join_uses_tuple_time_and_http_fields_instead_of_run_uid(self):
         case = self.cases()["LAM-TC-11"]
