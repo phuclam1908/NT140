@@ -195,3 +195,31 @@ def test_hex_group_thresholds(tmp_path, logs, count, unique, named, expected):
     baseline = detect(tmp_path, HOST, **WEEK2_PARAMETERS, logs=logs, outdir=tmp_path / "baseline")
     assert bool(experimental) is expected
     assert bool(baseline) is (expected and named)
+
+def test_argus_alignment_accepts_complete_explicit_inputs_for_unknown_scenario(tmp_path, logs):
+    matrix = tmp_path / "matrix.csv"
+    argus = tmp_path / "argus.csv"
+    out = tmp_path / "review"
+    write_csv(matrix, COLUMNS, [
+        {"transaction_id": "S99-HTTP-L000001", "zeek_uid": "uid", "src_ip": HOST,
+         "src_port": 1234, "dst_ip": "192.0.2.2", "dst_port": 888, "proto": "tcp",
+         "t1571": "1", "t1071_001": "0", "t1105": "0"},
+    ])
+    argus.write_text("StartTime,Dur,Proto,SrcAddr,Sport,DstAddr,Dport,Label\n"
+                     "1970/01/01 00:01:40.000000,1,tcp,192.0.2.1,1234,192.0.2.2,888,example\n")
+    command = [sys.executable, str(REPO / "src/evaluation/align_http_argus.py"),
+               "--repo", str(tmp_path), "--scenario", "S99", "--outdir", str(out)]
+    inputs = {"--matrix": matrix.name, "--conn": "zeek/conn.log",
+              "--argus": argus.name, "--argus-timezone": "UTC"}
+    for missing in inputs:
+        flags = [item for flag, value in inputs.items() if flag != missing for item in (flag, value)]
+        rejected = subprocess.run([*command, *flags], capture_output=True, text=True)
+        assert rejected.returncode == 2
+        assert "Unknown scenario S99" in rejected.stderr
+        assert not out.exists()
+    flags = [item for pair in inputs.items() for item in pair]
+    accepted = subprocess.run([*command, *flags], capture_output=True, text=True)
+    assert accepted.returncode == 0, accepted.stderr
+    [association] = read_csv(out / "http_argus_alignment_review.csv")
+    assert association["transaction_id"] == "S99-HTTP-L000001"
+    assert association["match_status"] == "direct_unique_start"
