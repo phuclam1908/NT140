@@ -1,9 +1,9 @@
-# NT140 Week 3 — Final Acceptance Checklist (Updated After Independent Re-Review)
+# NT140 Week 3 — Final Acceptance Checklist
 
-- **Target:** Week 3 Implementation for Nguyễn Đình Quý (`feature/dquy-week3` @ `89162e8` + post-fix Codex work)
+- **Target:** Week 3 Implementation for Nguyễn Đình Quý (`feature/dquy-week3`, verified merge commit `4f80c3c2d92bf43160880b0d20f22b2fc2e01d4e`)
 - **Integration Reference:** `origin/dev` @ `6dd698c` (PR #12 merged); Thi PR #13 @ `ff9bd9c` (OPEN / UNMERGED)
 - **Final Re-Review Date (UTC):** 2026-12-06
-- **Final Decision:** **`ACCEPTED_WITH_LIMITATIONS`** *(All 12 implementation/QA findings verified RESOLVED; branch sync with `origin/dev` pending at commit/PR step; quantitative 3×3 Precision/Recall/F1/FPR metrics remain **`BLOCKED_BY_DATA`**.)*
+- **Final Decision:** **`ACCEPTED_WITH_LIMITATIONS`**. 13 findings resolved after local integration. `AUD-W3-014` and unsupported 3×3 metrics remain **`BLOCKED_BY_DATA`**.
 
 ---
 
@@ -27,13 +27,14 @@
 
 ---
 
-## Part B — Remaining Integration & Minor Documentation Actions (At Commit / PR Time)
+## Part B — Post-Integration Verification
 
-| ID | Item | Status | Classification | Action Required Before PR Merge |
-|---|---|---|---|---|
-| INT-ACT-01 | Sync `feature/dquy-week3` (`89162e8`) with `origin/dev` (`6dd698c`, PR #12) (`AUD-W3-008`) | **PARTIAL** | Integration defect (intentionally deferred during read-only review) | Commit Week 3 files cleanly, merge `origin/dev` into `feature/dquy-week3`, re-run `env -u PYTHONPATH .venv/bin/python -m pytest -q` (expect `225 passed, 11 subtests passed`), then push & open PR to `dev`. |
-| INT-ACT-02 | Exclude 4 legacy untracked files from Week 3 commit (`AUD-W3-008`) | **PARTIAL** | Integration hygiene | Do NOT stage `README_DAY7.md`, `README_T1105.md`, `docs/an toàn mạng 2-3_extend.docx`, or `reports/week2/quy/handoff_to_lam.md`. |
-| DOC-ACT-01 | Minor doc sync in `IMPLEMENTATION_HANDOFF.md:17,32` & `cross_scenario_detection.md:53,308` | **MINOR** | Documentation defect (non-blocking) | Optional pre-commit sync: update pre-fix `179`/`213` counts to `191`/`225`, update verdict reference to `ACCEPTED_WITH_LIMITATIONS`, and note Thi PR #13 is open/unmerged at `ff9bd9c`. |
+| ID | Item | Status | Evidence |
+|---|---|---|---|
+| INT-ACT-01 | Local integration from `origin/dev@6dd698c` | **PASS** | Merge `4f80c3c2d92bf43160880b0d20f22b2fc2e01d4e`. 226 tests and 11 subtests passed. Lâm’s tests and validation scripts unchanged against dev. |
+| INT-ACT-02 | Exclude four legacy untracked files | **PASS** | The four pre-existing files remain untracked. Both whitespace checks passed. |
+| DOC-ACT-01 | Final report, handoff and CLI polish | **PASS** | Acceptance and PR #13 status updated. New S99 explicit-input regression passed. |
+| REPLAY-01 | Post-merge isolated replay | **PASS** | 12/12 alerts and matrices match all three historical runs byte-for-byte. S01 source-row equivalence rechecked at 1,377/1,377. |
 
 ---
 
@@ -51,4 +52,4 @@
 
 ## Final Acceptance Decision
 
-**`ACCEPTED_WITH_LIMITATIONS`** — Ready for selective commit, `origin/dev` merge, and PR to `dev` (following Section 6 of [`FINAL_REVIEW.md`](FINAL_REVIEW.md)), with quantitative 3×3 Precision/Recall/F1/FPR scoring transparently documented as **`BLOCKED_BY_DATA`**.
+**`ACCEPTED_WITH_LIMITATIONS`** — Local integration and validation complete. Publication awaits approval. Quantitative Precision/Recall/F1/FPR scoring remains **`BLOCKED_BY_DATA`**.

@@ -2,7 +2,7 @@
 
 - **Phụ trách kỹ thuật:** Nguyễn Đình Quý (Traffic Analytics & Detection Engineer)
 - **Kiểm định độc lập & rà soát:** Independent Technical Audit (2026-12-06 UTC)
-- **Nhánh làm việc:** `feature/dquy-week3` (nền `89162e8`; `origin/dev` hiện tại `6dd698c` đã hợp nhất PR #12 của Lâm)
+- **Nhánh làm việc:** `feature/dquy-week3` (merge cục bộ `4f80c3c` từ `origin/dev@6dd698c`, đã bao gồm PR #12 của Lâm)
 - **Phạm vi kịch bản chính thức:** CTU-13 **S01 (Neris)**, **S04 (Rbot)** và **S13 (Botnet-54 — malware family chưa xác nhận)**
 - **Tài liệu đối chiếu đi kèm:** [`dataset_inventory.md`](dataset_inventory.md), [`README.md`](README.md), [`detection_gap_cases.csv`](detection_gap_cases.csv), [`independent_validation_report.md`](independent_validation_report.md), [`REVIEW_FINDINGS.md`](REVIEW_FINDINGS.md), [`final_acceptance_checklist.md`](final_acceptance_checklist.md), và các bảng kiểm toán độc lập trong [`independent_audit/`](independent_audit/)
 
@@ -49,8 +49,8 @@ Phạm vi chính thức được khóa tại [`configs/scenarios.json`](../../..
 | PR #4 (Quý Week 1–2 detectors & evaluation) | `eb70b38`, merge `742efdd` | Đã merge vào `dev` & `main` |
 | PR #8, #10, #11 (Thương Week 1–3 forensics & alert validator) | `adc2586`, `84e03f6`, `8b90142` (merge `89162e8`) | Đã merge vào `dev` và `HEAD` nhánh hiện tại |
 | PR #9 (Thi Week 2 behavior evidence) | `d43c9dd`, merge `4c08478` | Đã merge vào `dev` |
-| PR #12 (Lâm Week 2 validation, ID registry `EVD-048..055`, boundary tests) | `a73efb0`, merge `6dd698c` | Đã merge vào `origin/dev`, **chưa đồng bộ vào nhánh cục bộ `feature/dquy-week3`** |
-| Bản cài đặt Tuần 3 của Quý (Codex) | Working tree chưa commit trên nền `89162e8` | **`ACCEPTED_WITH_LIMITATIONS`** theo Antigravity |
+| PR #12 (Lâm Week 2 validation, ID registry `EVD-048..055`, boundary tests) | `a73efb0`, merge `6dd698c` | Đã merge vào `dev` và tích hợp cục bộ qua `4f80c3c` |
+| Bản cài đặt Tuần 3 của Quý (Codex) | Commit triển khai `e57d0cc`, đã tích hợp cục bộ | **`ACCEPTED_WITH_LIMITATIONS`** theo Antigravity |
 
 ---
 
@@ -288,7 +288,7 @@ Baseline Tuần 2 (`--version baseline`) được giữ đóng băng hoàn toàn
    - Thiếu file Argus đầy đủ cho S13 (`capture20110815-3.binetflow`, 262,67 MB).
    - Thiếu bản PCAP ICMP của S04 (`botnet-capture-20110815-rbot-dos-icmp.pcap`).
    - Không có tập HTTP `From-Normal` độc lập (0 giao dịch ở S01; botnet-only PCAP ở S04/S13) và chưa có adjudication ledger theo từng rule.
-4. **Giới hạn tích hợp:** Code đã qua full suite với snapshot `origin/dev`. Việc đồng bộ nhánh làm việc vẫn chờ bước tích hợp riêng. [Trạng thái review](review_resolution.md)
+4. **Giới hạn tích hợp:** Merge cục bộ đã qua 226 tests và 11 subtests. Các đầu việc đánh giá và tích hợp nhóm vẫn mở. [Trạng thái review](review_resolution.md)
 5. **Giới hạn ảnh bằng chứng:** Các ảnh `EVD-026..047` trong `evidence/thuong/` là bản trích TShark có che thông tin nhạy cảm (không phải ảnh chụp Wireshark GUI); báo cáo không mô tả chúng như ảnh GUI.
 
 ---
@@ -300,7 +300,7 @@ Baseline Tuần 2 (`--version baseline`) được giữ đóng băng hoàn toàn
 - **Bảng đối chiếu packet độc lập & danh sách điểm nghẽn tích hợp toàn nhóm:** [`independent_audit/evidence_crosscheck.csv`](independent_audit/evidence_crosscheck.csv), [`independent_audit/integration_blockers.csv`](independent_audit/integration_blockers.csv), [`independent_audit/independent_run_manifest.json`](independent_audit/independent_run_manifest.json).
 
 ### 13.2. Các lưu ý tương thích bắt buộc khi Lâm tích hợp
-1. **Hệ quy chiếu Evidence ID (đã xử lý collision trên `origin/dev`):** PR #12 (`6dd698c`) đã chuyển 8 ID của Lâm từ `EVD-026..033` sang **`EVD-048..055`**, giữ nguyên `EVD-026..031` (S04), `EVD-032..040` (S13) và `EVD-041..047` (S01 Thương). Nhánh `feature/dquy-week3` cần đồng bộ `origin/dev` trước khi mở PR.
+1. **Hệ quy chiếu Evidence ID (đã xử lý collision trên `origin/dev`):** PR #12 (`6dd698c`) đã chuyển 8 ID của Lâm từ `EVD-026..033` sang **`EVD-048..055`**, giữ nguyên `EVD-026..031` (S04), `EVD-032..040` (S13) và `EVD-041..047` (S01 Thương). Nhánh `feature/dquy-week3` đã tích hợp registry và tests của Lâm qua merge commit `4f80c3c`.
 2. **Tương thích `source_lock.json` Tuần 2:** Tuần 3 chỉnh sửa 6 file trong `src/detection/*` và `src/evaluation/*`, làm thay đổi git blob SHA so với khóa Tuần 2 (`4c084785`). Bộ test của Lâm không truyền `--source-root` vẫn chạy bình thường; khi chạy tái kiểm Tuần 2 có `--source-root`, cần trỏ về commit Tuần 2 `4c084785`.
 3. **Thay đổi chỉ số dòng `argus_row_number` ở S01:** Pipeline Tuần 3 đối chiếu trực tiếp file `capture20110810.binetflow` đầy đủ (row `675879`, …) thay vì tập con `neris_labeled_flows.csv` (row `12`, …). Khi nối dữ liệu giữa Tuần 2 và Tuần 3, dùng khóa `transaction_id` hoặc `(5-tuple, timestamp)` thay vì `argus_row_number`.
 4. **Các đầu mục tích hợp nhóm còn mở (xem `integration_blockers.csv`):**
@@ -316,9 +316,9 @@ Baseline Tuần 2 (`--version baseline`) được giữ đóng băng hoàn toàn
 ### Kết luận
 - Hệ thống phát hiện HTTP baseline của Tuần 2 tái lập chính xác số lượng phát hiện trên **S01 (`1.377` tx · `52/69/16` hits · `122` unique)** và **S13 (`2.586` tx · `87/45/20` hits · `112` unique)**, đồng thời phân loại trung thực **S04** là **`NOT_APPLICABLE`** (0 HTTP, IRC + UDP DoS) thay vì bịa đặt lỗi 0%.
 - Phiên bản thực nghiệm xác nhận nguyên nhân bỏ sót `31` (S01) + `44` (S13) giao dịch CB2 `tcp/6667` (lỗi parser bare-hex) và cô lập nhóm `50` giao dịch `/ajax.php` (S13), nhưng chưa thể công nhận là detector đã kiểm chứng do rò rỉ dữ liệu phát triển và thiếu mẫu âm độc lập.
-- Bản sửa đã xử lý các lỗi cài đặt tái lập được và sẵn sàng tái kiểm độc lập. Việc đồng bộ nhánh vẫn mở. Precision/Recall/F1/FPR vẫn `BLOCKED_BY_DATA`. [Trạng thái chấp nhận sau sửa](review_resolution.md)
+- Antigravity chấp nhận **ACCEPTED_WITH_LIMITATIONS**. Tích hợp cục bộ đã qua kiểm thử. Precision/Recall/F1/FPR vẫn `BLOCKED_BY_DATA`. [Trạng thái chấp nhận sau sửa](review_resolution.md)
 
 ### Hướng phát triển (Tuần 4 / Giai đoạn tiếp theo)
-1. **Tái kiểm và tích hợp:** Kiểm tra các thay đổi sau review, đồng bộ nhánh ở bước tích hợp và xác nhận phạm vi file trước khi mở PR.
+1. **Tái kiểm và tích hợp:** Đối chiếu commit merge đã kiểm thử và chờ phê duyệt công bố PR.
 2. **Hoàn thiện dữ liệu đánh giá:** Tải đủ `capture20110815-3.binetflow` (kiểm SHA-256 và múi giờ độc lập), bổ sung tập HTTP lành tính (benign automated APIs, software updaters, normal browsing) và thiết lập adjudication ledger theo từng rule với Lâm.
 3. **Mở rộng phạm vi giao thức ngoài HTTP (tách ma trận đánh giá riêng):** Thiết kế detector riêng có đơn vị và ground truth tương ứng cho **IRC C2** (payload `NICK/JOIN/PRIVMSG` lệnh `.`), **DoS flood** (xét hướng, tỷ lệ phản hồi = 0, IP fragmentation và loại trừ DNS resolver) và **SOCKS5 proxy** (`05 01 00` trên cổng phi chuẩn), không trộn chung vào ma trận HTTP.

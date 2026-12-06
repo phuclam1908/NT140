@@ -1,6 +1,6 @@
 # Bàn giao Week 3 cho Lâm và Antigravity
 
-Nhánh review là `feature/dquy-week3`, base `89162e8de2ed307f486b883358b428f0d6fb6709`. Sau fetch, `origin/dev` là `6dd698c9d8ee9bdae64b709a8cb539dad93c40af` và đã chứa PR #12. Test tích hợp dùng một snapshot riêng của `origin/dev` với các file Week 3 được chép vào thư mục tạm. Worktree hiện tại không merge PR #12. Chưa commit, push hoặc tạo PR.
+Antigravity chấp nhận **ACCEPTED_WITH_LIMITATIONS**. Nhánh `feature/dquy-week3` đã tích hợp `origin/dev@6dd698c9d8ee9bdae64b709a8cb539dad93c40af` (PR #12) tại merge commit cục bộ `4f80c3c2d92bf43160880b0d20f22b2fc2e01d4e`. Suite trên commit merge đạt **226 tests và 11 subtests**. PR #13 của Thi đang mở tại `ff9bd9c`. Chờ phê duyệt trước khi công bố PR.
 
 ## Checklist
 
@@ -14,13 +14,13 @@ Nhánh review là `feature/dquy-week3`, base `89162e8de2ed307f486b883358b428f0d6
 | 6. Ground truth / evaluation readiness | PARTIAL | S01 có 1.336 direct và 41 overlap-only. S13 thiếu Argus đầy đủ. Malware-performance cần adjudication độc lập. |
 | 7. Gap analysis | DONE | Đối chiếu CB2, parser bare token, AJAX, IRC/UDP, reverse tunnel, inbound, duplication và MIME. |
 | 8. Experimental | DONE | T1071.001 tăng thêm 31 hits S01 và 94 S13. IRC/flood prototype là NOT_APPLICABLE đối với ma trận HTTP. |
-| 9. Regression và integration tests | DONE | Antigravity xác minh 191 passed trên nhánh review và 225 passed, 11 subtests passed trên snapshot tích hợp. Năm tests Week 2 đều qua. |
+| 9. Regression và integration tests | DONE | Antigravity xác minh 191 passed trên nhánh review và 225 passed, 11 subtests passed trên snapshot. Lượt sau merge đạt 226 passed, 11 subtests passed. Năm tests Week 2 đều qua. |
 | 10. Tài liệu và tái lập | DONE | Report tiếng Việt, schema, lệnh, nguồn và generated artifacts. |
 | 11. Antigravity independent review | DONE | ACCEPTED_WITH_LIMITATIONS. Đối chiếu byte 12/12 CSV và provenance Argus 1.377/1.377 transactions. |
 
 ## Các điểm cần Lâm và Antigravity kiểm tra
 
-1. Kiểm tra hashes, SHA của code trong manifest và chấp nhận các ID dựa trên dòng log khi cùng extraction. Đối chiếu code trên snapshot `origin/dev` trước khi mở PR.
+1. Kiểm tra hashes, SHA của code trong manifest và chấp nhận các ID dựa trên dòng log khi cùng extraction. Đối chiếu merge commit đã kiểm thử trước khi mở PR.
 2. Ghi S04 là **NOT_APPLICABLE** cho HTTP. Dùng EVD-026/027/028 làm evidence cho IRC/UDP theo registry của Lâm. Giữ đơn vị PCAP frame, TCP stream và Zeek record.
 3. Kiểm tra 31 HTTP tcp/6667 S01 và 44 S13 đã có R1, vì vậy R2 thêm hits chồng lấp. Xác minh 50 `/ajax.php` là candidates trong cùng capture phát triển rule. Review negative controls và cả những groups vốn không được alert.
 4. Kiểm tra direct/overlap riêng, Argus claimant duy nhất và ID nguồn. Khi nhận đủ Argus S13, xác minh StartTime bằng directed 5-tuple và capture clocks trước khi chạy label association. Xác lập TP/FP/TN/FN chỉ khi có verdict độc lập theo rule và đầy đủ mẫu số. Giữ S13 family ở mức chưa xác nhận.
@@ -34,3 +34,5 @@ Antigravity xác minh 191 tests trên nhánh review và 225 tests, 11 subtests t
 [Cross-scenario detection](cross_scenario_detection.md) · [Reproduction và CSV schemas](README.md) · [Data inventory](dataset_inventory.md) · [Gap cases](detection_gap_cases.csv)
 
 Kết quả sau sửa được lưu cục bộ ở `generated/review-resolution/`. Kết quả `verified/` và `independent_replay/` giữ làm đối chiếu. `source_lock.json` của Lâm kiểm chứng source Week 2 ở commit `4c084785`; khi dùng `--source-root`, trỏ vào snapshot đó. Candidate `argus_row_number` trong full binetflow khác số dòng trong bản trích Week 2. [Xử lý từng finding](review_resolution.md) · [Bàn giao tích hợp](handoff_to_lam.md)
+
+Log cuối ở đường dẫn cục bộ `generated/final-integration.tAMf6p/final_pytest.log`. Replay sau merge xác minh 12/12 CSV alert/matrix theo byte và 1.377/1.377 Argus source rows của S01. Kiểm tra checksum xác nhận các output lịch sử được giữ nguyên.
