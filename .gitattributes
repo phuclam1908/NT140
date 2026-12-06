@@ -1,0 +1,2 @@
+# Preserve the exact bytes used by Lam's source-lock hashes on every checkout.
+reports/week2/lam/sources/** -text

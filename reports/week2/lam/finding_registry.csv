@@ -1,0 +1,12 @@
+canonical_id,kind,scenario_id,title,status,evidence_ids,scope_limit
+FND-001,finding,S01,"CB2 endpoint discovery, HTTP-over-6667 và SOCKS5/SMTP relay",OBSERVED_WITH_INFERRED_ROLE,EVD-001;EVD-002;EVD-006;EVD-007;EVD-024,Endpoint handover được xác nhận trong hồ sơ cũ; vai trò C2/proxy mở rộng còn cần kiểm chứng độc lập.
+FND-002,finding,S01,HTTP /sn.php lặp với tham số hex dài,PROVISIONAL_NOT_PERIODICALLY_VALIDATED,EVD-003;EVD-008;EVD-055,"Hai endpoint, mỗi endpoint 8 request; CV 2.354637 và 1.196438; chưa xác nhận periodic beaconing/C2/exfiltration."
+FND-003,finding,S01,HTTP response chứa executable-like content,OBSERVED_TRANSFER_EXECUTION_UNCONFIRMED,EVD-004;EVD-009;EVD-010;EVD-025;EVD-053,16 candidate transactions; forensic inventory có 12 body hash được báo cáo; MZ không tự chứng minh đầy đủ cấu trúc PE hoặc thực thi.
+FND-004,finding,S01,HTTP GET/POST finalcortex.com,DATASET_C2_ASSOCIATION_REQUIRES_REVIEW,EVD-011;EVD-012;EVD-048;EVD-049;EVD-050,54 transactions: 1 GET + 53 POST; 53 direct + 1 overlap. Giữ tách hai cohort.
+FND-005,finding,S01,TCP SYN không phản hồi tới 209.85.225.27:25,OBSERVED_FAILED_ATTEMPTS,EVD-013;EVD-051,1930 Zeek conn; forensic report đếm 965 TCP stream; quan hệ 1:2 cần đối chiếu logs gốc. Không xác nhận SMTP thành công.
+FND-006,finding,S01,TCP SYN không phản hồi tới 212.117.174.7:4506,OBSERVED_FAILED_ATTEMPTS,EVD-014;EVD-052,1804 Zeek conn; forensic report đếm 902 TCP stream; chưa xác nhận C2.
+FND-007,finding,S01,SMTP AUTH và DATA trên port 587,SOURCE_REPORTED_NEEDS_RAW_REVIEW,EVD-007;EVD-017,Tách SMTP 587 khỏi SYN thất bại trên port 25. AUTH 235 hoặc DATA không tự chứng minh thư đã được giao tới người nhận.
+FND-008,finding,S01,DNS/MX trực tiếp tới máy chủ bên ngoài,SOURCE_REPORTED_NEEDS_RAW_REVIEW,EVD-015;EVD-018,33396/42669 query sau khử trùng theo report; vai trò spam engine là suy luận.
+FND-009,finding,S01,Các kênh TCP nhị phân chưa rõ chức năng,UNDER_INVESTIGATION,EVD-021,Giữ trạng thái điều tra; không nâng thành C2 hay exfiltration từ volume.
+NOTE-001,note,S01,Đính chính nhãn IRC/KRB5 theo port và chất lượng capture,DATA_QUALITY_NOTE,EVD-022;EVD-023;EVD-024;EVD-025,HTTP-over-6667 và HTTP-over-88; packet trùng capture ảnh hưởng số liệu.
+NOTE-002,note,S01,"Google Update, WPAD, SMB browser có lời giải thích hợp lệ",CONTEXTUAL_NOT_VERIFIED_NORMAL,EVD-016;EVD-019;EVD-020,Dùng làm bối cảnh điều tra; không tự đổi thành ground-truth Normal.
