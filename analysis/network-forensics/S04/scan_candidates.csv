@@ -1,0 +1,2 @@
+scan_type,src_ip,protocol,key_field,key_value,distinct_targets,internal_targets,external_targets,streams,no_response,rej,no_response_ratio,failed_ratio,ts_utc,rel_time,last_seen_utc,last_rel_time,duration_s,targets_per_min,sample_targets,wireshark_filter
+vertical,85.190.0.3,TCP,dst_ip,147.32.84.165,28,,,138,0,138,0.000,1.000,2011-08-15T10:15:29.155630Z,89.218682,2011-08-15T10:51:32.416717Z,2252.479769,2163.261087,0.8,8000;3128;80;1080;8080,ip.src==85.190.0.3 && ip.dst==147.32.84.165 && tcp

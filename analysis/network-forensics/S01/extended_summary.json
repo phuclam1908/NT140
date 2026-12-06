@@ -1,0 +1,45 @@
+{
+  "scenario": "S01",
+  "pcap": "botnet-capture-20110810-neris.pcap",
+  "settings": {
+    "infected": [
+      "147.32.84.165"
+    ],
+    "resolver": "147.32.80.9",
+    "internal_networks": "147.32.0.0/16",
+    "http_decode_ports_setting": "6667,88",
+    "http_decode_ports_used": [
+      6667,
+      88
+    ],
+    "http_decode_ports_auto": [
+      88,
+      6667
+    ],
+    "irc_decode_ports_setting": "auto",
+    "irc_decode_ports_used": [],
+    "irc_decode_ports_auto": [],
+    "flood_min_pps": 100,
+    "flood_min_packets": 500,
+    "scan_min_targets": 20
+  },
+  "tcp_streams_with_payload": 1701,
+  "tcp_streams_by_payload_label": {
+    "HTTP": 1236,
+    "SMB": 6,
+    "SMTP": 64,
+    "SOCKS5": 296,
+    "TLS": 63,
+    "binary": 32,
+    "text-other": 4
+  },
+  "tcp_streams_label_mismatch": 331,
+  "irc_keyword_packets": 0,
+  "irc_rows_real": 0,
+  "flood_groups": 31,
+  "flood_candidates": 2,
+  "scan_candidates_by_type": {
+    "horizontal": 5
+  },
+  "zeek": true
+}

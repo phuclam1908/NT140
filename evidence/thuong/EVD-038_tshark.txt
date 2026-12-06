@@ -1,0 +1,24 @@
+EVD-038 | S13 | Linux User-Agent
+TShark packet evidence: rendered extraction, NOT a Wireshark GUI screenshot.
+PCAP: botnet-capture-20110815-fast-flux-2.pcap
+SHA256: b04dfbdcb5735e64f64ea28ba801912c55395efca1c69ab0ac5c2672ebfd372a
+Filter: frame.number in {140911}
+Decode As: -d tcp.port==6667,http -d tcp.port==88,http -d tcp.port==2012,http
+Redaction: queries hidden; IRC identities/login masked; SMTP AUTH values omitted.
+
+frame.number: 140911
+frame.time_epoch: 1313431141.443634000
+frame.time_relative: 9716.092669000
+ip.src: 147.32.84.165
+ip.dst: 98.126.71.122
+tcp.stream: 10819
+tcp.srcport: 1141
+tcp.dstport: 80
+tcp.flags: 0x0018
+ip.flags.mf: False
+ip.frag_offset: 0
+http.request.method: GET
+http.request.uri: /gen.php
+http.host: www.generalamuse.com
+http.user_agent: Mozilla/5.0 (X11; U; Linux x86_64; en-US; rv:1.9.0.14) Gecko/2009090217 Ubuntu/9.04 (jaunty) Firefox/3.0.14
+

@@ -1,0 +1,75 @@
+EVD-043 | S01 | finalcortex DNS and SYN
+TShark packet evidence: rendered extraction, NOT a Wireshark GUI screenshot.
+PCAP: botnet-capture-20110810-neris.pcap
+SHA256: b89cd5931f62d87ceff266568c97c6e36e56dd0330813cacadbc14a6c5576a36
+Filter: frame.number in {1866, 1867}
+Decode As: -d tcp.port==6667,http -d tcp.port==88,http -d tcp.port==2012,http
+Redaction: queries hidden; IRC identities/login masked; SMTP AUTH values omitted.
+
+frame.number: 1866
+frame.time_epoch: 1312967326.276283000
+frame.time_relative: 425.800491000
+ip.src: 147.32.80.9
+ip.dst: 147.32.84.165
+udp.stream: 1
+ip.flags.mf: False
+ip.frag_offset: 0
+dns.qry.name: finalcortex.com
+dns.a: 31.192.109.167
+dns.resp.ttl: 600
+
+frame.number: 1867
+frame.time_epoch: 1312967326.277098000
+frame.time_relative: 425.801306000
+ip.src: 147.32.84.165
+ip.dst: 31.192.109.167
+tcp.stream: 65
+tcp.srcport: 1272
+tcp.dstport: 80
+tcp.flags: 0x0002
+ip.flags.mf: False
+ip.frag_offset: 0
+
+Whole-capture DNS filter: dns.qry.name=="finalcortex.com" => 42 frames
+frame.number=1837 | frame.time_epoch=1312967325.828469000 | dns.flags.response=False
+frame.number=1838 | frame.time_epoch=1312967325.828474000 | dns.flags.response=False
+frame.number=1866 | frame.time_epoch=1312967326.276283000 | dns.flags.response=True | dns.a=31.192.109.167 | dns.resp.ttl=600
+frame.number=4878 | frame.time_epoch=1312967689.935717000 | dns.flags.response=False
+frame.number=4879 | frame.time_epoch=1312967689.935724000 | dns.flags.response=False
+frame.number=4880 | frame.time_epoch=1312967689.936423000 | dns.flags.response=True | dns.a=31.192.109.167 | dns.resp.ttl=236
+frame.number=7285 | frame.time_epoch=1312967935.529105000 | dns.flags.response=False
+frame.number=7286 | frame.time_epoch=1312967935.529114000 | dns.flags.response=False
+frame.number=7287 | frame.time_epoch=1312967935.955144000 | dns.flags.response=True | dns.a=31.192.109.167 | dns.resp.ttl=600
+frame.number=17375 | frame.time_epoch=1312968547.847986000 | dns.flags.response=False
+frame.number=17376 | frame.time_epoch=1312968547.847995000 | dns.flags.response=False
+frame.number=17382 | frame.time_epoch=1312968548.214953000 | dns.flags.response=True | dns.a=31.192.109.167 | dns.resp.ttl=600
+frame.number=31862 | frame.time_epoch=1312969179.565609000 | dns.flags.response=False
+frame.number=31863 | frame.time_epoch=1312969179.565619000 | dns.flags.response=False
+frame.number=31866 | frame.time_epoch=1312969179.923784000 | dns.flags.response=True | dns.a=31.192.109.167 | dns.resp.ttl=600
+frame.number=42337 | frame.time_epoch=1312969813.336399000 | dns.flags.response=False
+frame.number=42338 | frame.time_epoch=1312969813.336411000 | dns.flags.response=False
+frame.number=42345 | frame.time_epoch=1312969813.849668000 | dns.flags.response=True | dns.a=31.192.109.167 | dns.resp.ttl=600
+frame.number=52550 | frame.time_epoch=1312970430.324175000 | dns.flags.response=False
+frame.number=52551 | frame.time_epoch=1312970430.324180000 | dns.flags.response=False
+frame.number=52559 | frame.time_epoch=1312970430.667766000 | dns.flags.response=True | dns.a=31.192.109.167 | dns.resp.ttl=600
+frame.number=61644 | frame.time_epoch=1312971049.796485000 | dns.flags.response=False
+frame.number=61645 | frame.time_epoch=1312971049.796493000 | dns.flags.response=False
+frame.number=61646 | frame.time_epoch=1312971050.129735000 | dns.flags.response=True | dns.a=31.192.109.167 | dns.resp.ttl=600
+frame.number=70291 | frame.time_epoch=1312971662.096774000 | dns.flags.response=False
+frame.number=70292 | frame.time_epoch=1312971662.096783000 | dns.flags.response=False
+frame.number=70294 | frame.time_epoch=1312971662.475856000 | dns.flags.response=True | dns.a=31.192.109.167 | dns.resp.ttl=600
+frame.number=80743 | frame.time_epoch=1312972277.725117000 | dns.flags.response=False
+frame.number=80801 | frame.time_epoch=1312972277.805520000 | dns.flags.response=False
+frame.number=80876 | frame.time_epoch=1312972278.138372000 | dns.flags.response=True | dns.a=31.192.109.167 | dns.resp.ttl=600
+frame.number=90378 | frame.time_epoch=1312972893.322152000 | dns.flags.response=False
+frame.number=90379 | frame.time_epoch=1312972893.322161000 | dns.flags.response=False
+frame.number=90380 | frame.time_epoch=1312972893.693116000 | dns.flags.response=True | dns.a=31.192.109.167 | dns.resp.ttl=600
+frame.number=101266 | frame.time_epoch=1312973693.187723000 | dns.flags.response=False
+frame.number=101267 | frame.time_epoch=1312973693.187732000 | dns.flags.response=False
+frame.number=101268 | frame.time_epoch=1312973693.568372000 | dns.flags.response=True | dns.a=31.192.109.167 | dns.resp.ttl=600
+frame.number=123606 | frame.time_epoch=1312974539.003289000 | dns.flags.response=False
+frame.number=123607 | frame.time_epoch=1312974539.003297000 | dns.flags.response=False
+frame.number=123613 | frame.time_epoch=1312974539.331253000 | dns.flags.response=True | dns.a=31.192.109.167 | dns.resp.ttl=600
+frame.number=149112 | frame.time_epoch=1312975380.736024000 | dns.flags.response=False
+frame.number=149113 | frame.time_epoch=1312975380.736029000 | dns.flags.response=False
+frame.number=149123 | frame.time_epoch=1312975381.058045000 | dns.flags.response=True | dns.a=31.192.109.167 | dns.resp.ttl=600

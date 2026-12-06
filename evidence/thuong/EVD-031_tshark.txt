@@ -1,0 +1,32 @@
+EVD-031 | S04 | Inbound proxy probes
+TShark packet evidence: rendered extraction, NOT a Wireshark GUI screenshot.
+PCAP: botnet-capture-20110815-rbot-dos.pcap
+SHA256: 6cdc582e723ef70eff0717d890e3ff62d96e21418cf934b14ad0a9b182781ee8
+Filter: frame.number in {37, 256205}
+Decode As: default
+Redaction: queries hidden; IRC identities/login masked; SMTP AUTH values omitted.
+
+frame.number: 37
+frame.time_epoch: 1313403329.155630000
+frame.time_relative: 89.218682000
+ip.src: 85.190.0.3
+ip.dst: 147.32.84.165
+tcp.stream: 3
+tcp.srcport: 56380
+tcp.dstport: 8000
+tcp.flags: 0x0002
+ip.flags.mf: False
+ip.frag_offset: 0
+
+frame.number: 256205
+frame.time_epoch: 1313405492.404581000
+frame.time_relative: 2252.467633000
+ip.src: 85.190.0.3
+ip.dst: 147.32.84.165
+tcp.stream: 84
+tcp.srcport: 60163
+tcp.dstport: 8000
+tcp.flags: 0x0002
+ip.flags.mf: False
+ip.frag_offset: 0
+

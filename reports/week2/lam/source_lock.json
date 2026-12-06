@@ -77,5 +77,35 @@
       "original_path": "NT140_S01_WEEK1_WEEK2_HANDOFF_LAM/reports/week2/quy/review_with_lam.md",
       "sha256": "893fe8f34caeb308daf6c0891347161dded37311a0482b4f12941282e1c116f3"
     }
+  },
+  "integration_commit": "89162e8de2ed307f486b883358b428f0d6fb6709",
+  "integration_snapshots": {
+    "sources/catalogs/S01_packet_evidence.md": {
+      "upstream_path": "analysis/network-forensics/S01/packet_evidence.md",
+      "git_blob_sha": "5655c70335281a1445489f6f070968f95d68887a"
+    },
+    "sources/catalogs/S04_packet_evidence.md": {
+      "upstream_path": "analysis/network-forensics/S04/packet_evidence.md",
+      "git_blob_sha": "c5799bdb746abdfd02e62f8b79151e6db54d8914"
+    },
+    "sources/catalogs/S13_packet_evidence.md": {
+      "upstream_path": "analysis/network-forensics/S13/packet_evidence.md",
+      "git_blob_sha": "5e65247520167a6592f695d27d0c28720eb99416"
+    },
+    "sources/catalogs/S13_ground_truth.md": {
+      "upstream_path": "analysis/network-forensics/S13/ground_truth_from_readme.md",
+      "git_blob_sha": "89a0063c77e82b6f5c0af1663c95bbf131925640"
+    },
+    "sources/catalogs/S01_alert_packet_validation.csv": {
+      "upstream_path": "analysis/network-forensics/detector_validation/S01/alert_packet_validation.csv",
+      "git_blob_sha": "b455ff363e9b126e330e7da9404c715274514c2a"
+    },
+    "sources/frame_reference.csv": {
+      "sha256": "1122c153285c8ffbec7af93c415cf5a41045747bbcfa5af2359f460eb48dd94e",
+      "derived_from": [
+        "catalogs/S01_alert_packet_validation.csv",
+        "catalogs/S01_packet_evidence.md#EVD-016"
+      ]
+    }
   }
 }

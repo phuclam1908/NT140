@@ -29,9 +29,9 @@ def build(report, handoff):
     def first_observation(row, selected, supporting_evidence):
         observed = min(selected, key=lambda r: datetime.fromisoformat(r["http_ts_utc"]))
         timestamp = datetime.fromisoformat(observed["http_ts_utc"]).astimezone(timezone.utc).isoformat(timespec="microseconds").replace("+00:00", "Z")
-        row.update(first_seen_utc=timestamp, verification_source="HTTP matrix " + observed["transaction_id"] + " at " + timestamp + "; EVD-032; supporting context: " + supporting_evidence)
+        row.update(first_seen_utc=timestamp, verification_source="HTTP matrix " + observed["transaction_id"] + " at " + timestamp + "; EVD-054; supporting context: " + supporting_evidence)
         evidence = row["related_evidence_id"].split(";")
-        row["related_evidence_id"] = ";".join(dict.fromkeys(evidence + ["EVD-032"]))
+        row["related_evidence_id"] = ";".join(dict.fromkeys(evidence + ["EVD-054"]))
 
     def annotate(row, scope="network_observation", maliciousness="not_established", ports=""):
         row.update(scenario_id="S01", confidence_scope=scope, maliciousness_status=maliciousness, ports=ports, review_basis="supplied_artifacts_and_pinned_team_reports", independent_raw_review="PENDING", reputation_lookup="NOT_PERFORMED", source_pcap_sha256=source_sha)
@@ -64,8 +64,8 @@ def build(report, handoff):
             row["maliciousness_status"] = "suspected_from_behavioral_chain"
         if row["ioc_id"] == "IOC-002": row["related_evidence_id"] = "EVD-002;EVD-007"
         if row["ioc_id"] == "IOC-004":
-            row.update(related_finding_id="FND-002;FND-003", related_evidence_id="EVD-008;EVD-010;EVD-025;EVD-031")
-            first_observation(row, peers("60.190.223.75"), "EVD-031 transfer; EVD-008/025 later HTTP behavior")
+            row.update(related_finding_id="FND-002;FND-003", related_evidence_id="EVD-008;EVD-010;EVD-025;EVD-053")
+            first_observation(row, peers("60.190.223.75"), "EVD-053 transfer; EVD-008/025 later HTTP behavior")
         if row["ioc_id"] == "IOC-005":
             first_observation(row, [r for r in matrix if urlsplit("//" + r["http_host"]).hostname == row["ioc_value"]], "EVD-003/008 later /sn.php, frame 4491")
         if row["ioc_id"] == "IOC-006":
@@ -90,12 +90,12 @@ def build(report, handoff):
         row = dict(ioc_id=f"IOC-{len(rows)+1:03d}", ioc_type=kind, ioc_value=value, category=category, confidence=confidence, related_finding_id=finding, related_evidence_id=evidence, first_seen_utc=timestamp, verification_source=source, description=description)
         rows.append(annotate(row, scope, maliciousness, ports))
 
-    add("Domain", "finalcortex.com", "FND-004", "EVD-011;EVD-027", "Dataset_C2_Associated_HTTP_Host", first(peers("31.192.109.167")), "HTTP matrix and supplied Argus associations", "54 HTTP transactions; 53 direct and one overlap association. Label association is not transaction-level proof.", ports="80", maliciousness="dataset_c2_association")
+    add("Domain", "finalcortex.com", "FND-004", "EVD-011;EVD-049", "Dataset_C2_Associated_HTTP_Host", first(peers("31.192.109.167")), "HTTP matrix and supplied Argus associations", "54 HTTP transactions; 53 direct and one overlap association. Label association is not transaction-level proof.", ports="80", maliciousness="dataset_c2_association")
     add("IPv4", "31.192.109.167", "FND-004", "EVD-011;EVD-012", "Dataset_C2_Associated_Peer", first(peers("31.192.109.167")), "HTTP matrix and supplied Argus associations", "Peer of finalcortex HTTP GET/POST sequence.", ports="80", maliciousness="dataset_c2_association")
     for path in ("/snapbn/ip.php", "/snapbn/gate.php"):
-        add("URL_Path", path, "FND-004", "EVD-011;EVD-027", "Contextual_HTTP_Path", first([r for r in peers("31.192.109.167") if r["uri_path"] == path]), "HTTP matrix", "Use with finalcortex Host and destination context.", ports="80", maliciousness="dataset_c2_association")
+        add("URL_Path", path, "FND-004", "EVD-011;EVD-049", "Contextual_HTTP_Path", first([r for r in peers("31.192.109.167") if r["uri_path"] == path]), "HTTP matrix", "Use with finalcortex Host and destination context.", ports="80", maliciousness="dataset_c2_association")
     for kind, value in (("Domain", "mewgost.com"), ("IPv4", "94.63.150.20")):
-        add(kind, value, "FND-002", "EVD-008;EVD-033", "Suspicious_HTTP_Peer", first([r for r in peers("94.63.150.20") if r["uri_path"] == "/sn.php"]), "HTTP matrix + /sn.php timing", "Eight /sn.php requests; periodicity/C2/exfiltration unconfirmed.", ports="80")
+        add(kind, value, "FND-002", "EVD-008;EVD-055", "Suspicious_HTTP_Peer", first([r for r in peers("94.63.150.20") if r["uri_path"] == "/sn.php"]), "HTTP matrix + /sn.php timing", "Eight /sn.php requests; periodicity/C2/exfiltration unconfirmed.", ports="80")
     for ip in sorted({r["dst_ip"] for r in matrix if r["dst_port"] == "6667"}, key=ipaddress.ip_address):
         add("IPv4", ip, "FND-001", "EVD-024", "CB2_Discovery_Endpoint", first([r for r in peers(ip) if r["dst_port"] == "6667"]), "HTTP matrix + team EVD-024", "Member of 17-peer HTTP-over-6667 cohort; individual peer role remains contextual to observed exchanges.", ports="6667", maliciousness="suspected_from_behavioral_chain")
     for host in sorted({r["host"] for r in pe}):
@@ -111,7 +111,7 @@ def build(report, handoff):
         add("SHA256", sha, "FND-003", "EVD-010", "Reported_HTTP_Body_Hash", min(r["ts_utc"] for r in group), "sources/http_pe_responses.csv; response frames " + ";".join(r["response_frame"] for r in group), "Body SHA-256 reported by forensic inventory; not recomputed without PCAP. No live reputation or execution claim.", confidence="Confirmed", scope="reported_body_hash")
     bd = next(r for r in pe if urlsplit(r["uri"]).path == "/bd.jpg")
     add("URL", "http://" + bd["host"] + bd["uri"], "FND-003", "EVD-025", "MIME_Content_Mismatch_URL", first([r for r in matrix if r["uri_path"] == "/bd.jpg"]), "Request frame 3820 / response frame 3895", "Declared image/jpeg; reported MZ-prefixed body. ATT&CK interpretation needs incident context.", confidence="Confirmed", ports="88")
-    for ip, port, finding, evidence in (("209.85.225.27", "25", "FND-005", "EVD-013;EVD-029"), ("212.117.174.7", "4506", "FND-006", "EVD-014;EVD-030")):
+    for ip, port, finding, evidence in (("209.85.225.27", "25", "FND-005", "EVD-013;EVD-051"), ("212.117.174.7", "4506", "FND-006", "EVD-014;EVD-052")):
         add("IPv4_Port", ip + ":" + port, finding, evidence, "Unanswered_TCP_Attempt_Peer", "2011-08-10T09:17:58.456138Z" if port == "25" else "2011-08-10T09:28:00.380446Z", "Pinned forensic " + evidence.replace(";", "; supporting "), "Repeated SYN attempts with no observed reply; this does not establish that the destination is malicious.", ports=port)
     fields = original_fields + ["scenario_id", "confidence_scope", "maliciousness_status", "ports", "review_basis", "independent_raw_review", "reputation_lookup", "source_pcap_sha256"]
     for row in rows:

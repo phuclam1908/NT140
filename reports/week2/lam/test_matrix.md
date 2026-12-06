@@ -29,13 +29,13 @@ Trong bảng, flags theo thứ tự **R1/R2/R3**. Các frame/stream là **source
 | LAM-TC-07 | L000026 | 2024 / 2241; 81 | 0/0/1 | 0/0/1 | `/sv/fjuivgfhurew.exe`; reported response 93.184 bytes |
 | LAM-TC-08 | L000070 | 3820 / 3895; 196 | 1/0/1 | 1/0/1 | `/bd.jpg` trên 88; reported MIME/content mismatch |
 | LAM-TC-09 | L000003 | 171 / 251; 3 | 1/0/1 | 1/0/1 | `/p/out/kp.exe`; UID/FUID/MZ ledger của Quý |
-| LAM-TC-10 | L000001 | 37 / 50; 0 | 0/0/0 | 0/0/0 | Google Update control; chưa gán TN |
-| LAM-TC-11 | L000512 | 63221; 3405 | 0/1/0 | 0/1/0 | POST sport 2275: direct association |
-| LAM-TC-12 | L000656 | 81158; 4302 | 0/1/0 | 0/1/0 | POST sport 2275 tái sử dụng: overlap-only |
+| LAM-TC-10 | L000001 | 45 / 48; 0 | 0/0/0 | 0/0/0 | Google Update control; chưa gán TN |
+| LAM-TC-11 | L000512 | 63228 / 63231; 3405 | 0/1/0 | 0/1/0 | POST sport 2275: direct association |
+| LAM-TC-12 | L000656 | 81166 / 81169; 4302 | 0/1/0 | 0/1/0 | POST sport 2275 tái sử dụng: overlap-only |
 
 Prefix transaction đầy đủ là `S01-HTTP-`. **12/12 PASS_ARTIFACT**. Frame 4491 được nối với `S01-HTTP-L000076` qua request timestamp `2011-08-10T09:13:36.790287Z` và hai endpoint từ [timeline Thi](sources/thi_malware_timeline.csv); request `/sn.php` đầu của endpoint trong CSV là một transaction khác.
 
-Expected flags là hợp đồng hành vi kỹ thuật, không phải TP/FP/TN/FN. Các trường confusion class giữ **N/A** đến khi có truth phù hợp với target từng rule. Không dùng Google Update hoặc HTTP-Ad/WEB làm verified Normal chỉ từ tên hoạt động.
+Một case chỉ PASS khi rule flags và frame reference đều khớp; sai request/response frame hoặc stream bị FAIL dù flags vẫn đúng. Frame references được nối bằng tuple/time/method/host/path với nguồn packet độc lập, không dựa vào UID của Zeek run khác. Expected flags là hợp đồng hành vi kỹ thuật, không phải TP/FP/TN/FN. Các trường confusion class giữ **N/A** đến khi có truth phù hợp với target từng rule. Không dùng Google Update hoặc HTTP-Ad/WEB làm verified Normal chỉ từ tên hoạt động.
 
 ## Đối chiếu toàn bộ kết quả đã nhận
 
@@ -51,7 +51,7 @@ Expected flags là hợp đồng hành vi kỹ thuật, không phải TP/FP/TN/F
 | Negative availability | Chỉ dùng Normal có provenance/visibility phù hợp | 0 From-Normal HTTP associations trong gói | DOCUMENTED_NA cho malware metrics |
 | Review từng rule hit | Một dòng cho mỗi cặp alerted transaction/rule | 137 dòng, 122 transactions | PASS_ARTIFACT |
 
-[review_checks.csv](artifacts/review_checks.csv) chứa **37 checks pass, 0 fail**; [alert_review.csv](artifacts/alert_review.csv) giữ label, match status, evidence và quyết định phạm vi cho từng rule hit.
+[review_checks.csv](artifacts/review_checks.csv) chứa **38 checks pass, 0 fail**; [alert_review.csv](artifacts/alert_review.csv) giữ label, match status, evidence và quyết định phạm vi cho từng rule hit.
 
 ## Kết luận của Lâm và dữ liệu bổ sung
 

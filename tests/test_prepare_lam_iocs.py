@@ -51,14 +51,14 @@ class LamIocProvenanceTests(unittest.TestCase):
                 self.assertEqual(rows[key]["first_seen_utc"], timestamp)
                 self.assertIn(timestamp, rows[key]["verification_source"])
                 self.assertIn(transaction, rows[key]["verification_source"])
-                self.assertIn("EVD-032", rows[key]["related_evidence_id"].split(";"))
+                self.assertIn("EVD-054", rows[key]["related_evidence_id"].split(";"))
         self.assertIn("later /sn.php, frame 4491", rows["IOC-005"]["verification_source"])
 
     def test_failed_syn_sources_reference_the_correct_evidence(self):
         rows = self.generate()
         for key, peer, included, excluded in (
-            ("IOC-057", "209.85.225.27:25", ("EVD-013", "EVD-029"), ("EVD-014", "EVD-030")),
-            ("IOC-058", "212.117.174.7:4506", ("EVD-014", "EVD-030"), ("EVD-013", "EVD-029")),
+            ("IOC-057", "209.85.225.27:25", ("EVD-013", "EVD-051"), ("EVD-014", "EVD-052")),
+            ("IOC-058", "212.117.174.7:4506", ("EVD-014", "EVD-052"), ("EVD-013", "EVD-051")),
         ):
             with self.subTest(ioc=key):
                 self.assertEqual(rows[key]["ioc_value"], peer)
@@ -91,7 +91,7 @@ class LamIocProvenanceTests(unittest.TestCase):
             self.assertEqual(review(HANDOFF, REPORT, out), 0)
         self.assertEqual(before, {name: (out / name).read_bytes() for name in names})
         summary = json.loads((out / "review_summary.json").read_text())
-        self.assertEqual(summary["artifact_checks"], {"PASS_ARTIFACT": 37})
+        self.assertEqual(summary["artifact_checks"], {"PASS_ARTIFACT": 38})
         for key in ("upstream_synthetic_tests", "lam_synthetic_tests"):
             self.assertEqual(summary[key][0]["status"], "NOT_RUN")
 

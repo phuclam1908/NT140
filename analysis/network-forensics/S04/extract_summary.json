@@ -1,0 +1,39 @@
+{
+  "pcap": "botnet-capture-20110815-rbot-dos.pcap",
+  "sha256": "6cdc582e723ef70eff0717d890e3ff62d96e21418cf934b14ad0a9b182781ee8",
+  "packets": 256712,
+  "first_utc": "2011-08-15T10:13:59.936948Z",
+  "last_utc": "2011-08-15T11:20:10.945482Z",
+  "tcp_streams": 159,
+  "udp_streams": 13,
+  "tcp_states": {
+    "EST_FIN": 5,
+    "EST_OPEN": 1,
+    "PARTIAL": 1,
+    "REJ": 149,
+    "S0": 3
+  },
+  "dup_suspect_packets": {
+    "TCP": 160,
+    "UDP": 21
+  },
+  "dns": {
+    "nxdomain_queries": 0,
+    "orphan_responses": 0,
+    "queries_answered": 64,
+    "queries_capture_dup": 1,
+    "queries_no_response": 208,
+    "queries_raw": 273,
+    "queries_retransmission": 231,
+    "queries_unique": 272,
+    "responses_raw": 64
+  },
+  "http_requests": 0,
+  "http_requests_from_infected": 0,
+  "http_requests_by_detection": {},
+  "http_payload_heuristic_by_label_port": {},
+  "smtp_request_rows": 0,
+  "smtp_response_rows": 0,
+  "irc_rows": 101,
+  "warnings": []
+}

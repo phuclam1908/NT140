@@ -1,0 +1,19 @@
+%% Sinh bởi scripts/comm_graph.py — đơn vị: TCP/UDP stream (TShark). Nét đứt = INFERRED.
+flowchart LR
+  H["Máy nhiễm 147.32.84.165<br/>S04"]
+  N0["IRC freenode tcp/6667 (86.65.39.15, 82.96.64.4)<br/><i>IRC C2 (kênh #zar…, lệnh .udpflood…)</i>"]
+  H -->|"2 stream · 2 IP · 10:15–11:18 UTC"| N0
+  N1["147.32.96.69 UDP/161<br/><i>đích UDP flood (theo lệnh .udpflood)</i>"]
+  H -->|"1 stream · 1 IP · 10:32–10:51 UTC"| N1
+  N2["Resolver nội bộ 147.32.80.9 (UDP/53)<br/><i>DNS (irc.freenode.net)</i>"]
+  H -->|"1 stream · 1 IP · 10:15–10:51 UTC"| N2
+  N3["85.190.0.3 → máy nhiễm (28 port proxy)<br/><i>ứng viên dò proxy từ phía mạng IRC</i>"]
+  N3 -.->|"138 stream · 1 IP · 10:15–10:51 UTC"| H
+  N4["IRC server → máy nhiễm tcp/113 (identd)<br/><i>ident lookup của IRC server</i>"]
+  N4 -->|"2 stream · 2 IP · 10:15–10:51 UTC"| H
+  N5["147.32.84.171 tcp/139<br/><i>SMB/NetBIOS nội bộ (nền)</i>"]
+  H -.->|"2 stream · 1 IP · 10:31–11:03 UTC"| N5
+  N6["147.32.96.45 → máy nhiễm tcp/21<br/><i>kết nối vào FTP bị từ chối (nền, nội bộ)</i>"]
+  N6 -.->|"8 stream · 1 IP · 10:39–11:12 UTC"| H
+  N7["Khác<br/><i>không phân loại</i>"]
+  H -.->|"18 stream · 7 IP · 10:13–11:18 UTC"| N7

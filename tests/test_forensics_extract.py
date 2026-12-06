@@ -255,6 +255,17 @@ def test_crosscheck_one_stream_two_zeek_conns():
          dict(uid="C2", ts=19.0, proto="TCP", orig_h=A, orig_p="1566", resp_h=B, resp_p="25", conn_state="S0", history="S")]
     out = fx.crosscheck_zeek([conn], z)[0]
     assert out["zeek_start_match_uid"] == "C1" and out["zeek_conns_in_stream_span"] == 2 and out["match_type"] == "1:2"
+    assert out["zeek_orientation"] == "same"
+
+
+def test_crosscheck_zeek_flipped_direction():
+    # gói lẻ từ server:80 tới cổng cao: TShark lấy chiều gói đầu, Zeek đảo orig/resp (history '^hR')
+    conn = dict(conn_id="S13-TCP396", protocol="TCP", stream="396", ts_start_utc="x", src_ip=B, src_port="80",
+                dst_ip=A, dst_port="43744", tcp_state="PARTIAL", _t0="10.0", _t1="10.0")
+    z = [dict(uid="C9", ts=10.0, proto="TCP", orig_h=A, orig_p="43744", resp_h=B, resp_p="80", conn_state="OTH",
+              history="^hR")]
+    out = fx.crosscheck_zeek([conn], z)[0]
+    assert out["match_type"] == "1:1" and out["zeek_orientation"] == "flipped"
 
 
 # ------------------------------------------------------- xử lý lỗi công cụ
@@ -393,3 +404,332 @@ def test_http_rows_detection_columns():
     assert set(fx.HTTP_HEADER) >= {"detection", "wireshark_label"}
     # không truyền tập mặc định (vd. --http-decode-ports "") -> coi như dissector
     assert fx.http_rows(reqs[:1], [], "x.pcap", {"10.0.0.1"})[0]["detection"] == "dissector"
+
+
+# ======================================================== tuần 2: đa scenario
+# ------------------------------------------------------- giao thức theo payload
+@pytest.mark.parametrize("data,label", [
+    (b"GET /a HTTP/1.1\r\nHost: x\r\n\r\n", "HTTP-request"),
+    (b"POST /?ab12 HTTP/1.1\r\n", "HTTP-request"),
+    (b"HTTP/1.0 200 OK\r\n", "HTTP-response"),
+    (b"NICK bot123\r\nUSER a b c :d\r\n", "IRC"),
+    (b":irc.example.net 001 bot :Welcome\r\n", "IRC"),
+    (b"PING :irc.example.net\r\n", "IRC"),
+    (b"USER anonymous\r\n", "text-other"),          # FTP USER (1 tham số) không phải IRC
+    (b"EHLO host\r\n", "SMTP-client"),
+    (b"220 mx.example.com ESMTP Postfix\r\n", "SMTP-banner"),
+    (b"220 ProFTPD Server ready\r\n", "text-other"),
+    (bytes.fromhex("1603010050010000"), "TLS-handshake"),
+    (bytes.fromhex("050100"), "SOCKS5"),
+    (bytes.fromhex("05020002"), "SOCKS5"),
+    (bytes.fromhex("0401005001020304") + b"\x00", "SOCKS4"),
+    (bytes.fromhex("00000054ff534d42"), "SMB"),
+    (bytes.fromhex("7e0091"), "binary"),
+    (b"~", "text-other"),
+    (b"", ""),
+])
+def test_classify_payload(data, label):
+    assert fx.classify_payload(data) == label
+
+
+def test_stream_payload_label_and_side_label_uses_later_segment():
+    assert fx.stream_payload_label("HTTP-request", "") == "HTTP"
+    assert fx.stream_payload_label("binary", "IRC") == "IRC"
+    assert fx.stream_payload_label("", "SMTP-banner") == "SMTP"
+    assert fx.stream_payload_label("", "") == "no-payload"
+    # S01: server 65500 gửi byte 7e trước rồi mới tới SOCKS5 greeting 05 02 00 02
+    side = dict(frame="10", data=b"\x7e", segs=[("10", b"\x7e"), ("12", bytes.fromhex("05020002"))])
+    assert fx.side_label(side) == ("SOCKS5", "12")
+    assert fx.side_label(dict(frame="3", data=b"\x01\x02", segs=[("3", b"\x01\x02")])) == ("binary", "3")
+    assert fx.side_label(None) == ("", "")
+
+
+def test_payload_bytes_strips_separators_and_limits():
+    assert fx.payload_bytes("47:45:54:20", limit=2) == b"GE"
+    assert fx.payload_bytes("474554|ffff", limit=None) == bytes.fromhex("474554ffff")
+    assert fx.payload_bytes("", limit=4) == b""
+
+
+def _srow(port, wl, pl, stream="0", dst="192.0.2.1"):
+    return dict(stream=stream, dst_port=port, dst_ip=dst, wireshark_label=wl, payload_label=pl,
+                wireshark_label_frame="1")
+
+
+def test_auto_decode_ports_skips_ports_dissector_already_handles():
+    rows = [_srow("80", "HTTP", "HTTP"), _srow("80", "TCP", "HTTP"),     # segment đầu của PDU nhiều segment
+            _srow("6667", "IRC", "HTTP"), _srow("88", "KRB5", "HTTP"), _srow("7000", "TCP", "IRC")]
+    assert fx.auto_decode_ports(rows, "HTTP") == [88, 6667]
+    assert fx.auto_decode_ports(rows, "IRC") == [7000]
+
+
+def test_protocol_by_payload_flags_mismatch_per_port():
+    rows = [_srow("6667", "IRC", "HTTP", "1"), _srow("6667", "IRC", "HTTP", "2", "192.0.2.2"),
+            _srow("80", "HTTP", "HTTP", "3"), _srow("5296", "TCP", "binary", "4")]
+    out = {(r["dst_port"], r["payload_label"]): r for r in fx.protocol_by_payload(rows)}
+    assert out[("6667", "HTTP")]["streams"] == 2 and out[("6667", "HTTP")]["distinct_dst_ips"] == 2
+    assert out[("6667", "HTTP")]["label_mismatch"] == "yes"
+    assert out[("80", "HTTP")]["label_mismatch"] == "no" and out[("5296", "binary")]["label_mismatch"] == "no"
+
+
+# ------------------------------------------------------------- flood / scan
+def _ip_pkt(t, src, dst, proto, **kw):
+    p = {k: "" for k in fx.IP_FIELDS}
+    p.update({"frame.time_epoch": f"{t:.6f}", "ip.src": src, "ip.dst": dst, "ip.proto": proto, "frame.len": "100"})
+    p.update(kw)
+    return p
+
+
+def test_flood_counter_per_second_peak_and_ports():
+    fc = fx.FloodCounter()
+    for i in range(150):                       # 150 gói UDP trong cùng giây 1000
+        fc.add(_ip_pkt(1000 + i / 1000, "10.0.0.5", "198.51.100.7", "17",
+                       **{"udp.srcport": str(1024 + i % 30), "udp.dstport": "53"}))
+    for i in range(5):                         # vài gói ở giây sau
+        fc.add(_ip_pkt(1001.5, "10.0.0.5", "198.51.100.7", "17", **{"udp.srcport": "2000", "udp.dstport": "53"}))
+    fc.add(_ip_pkt(1002, "10.0.0.5", "198.51.100.8", "6", **{"tcp.flags.syn": "1", "tcp.flags.ack": "1"}))  # SYN-ACK
+    rows = fx.flood_rows(fc, {"10.0.0.5"}, fx.Decimal("999"), min_pps=100, min_packets=10)
+    assert len(rows) == 1
+    r = rows[0]
+    assert (r["kind"], r["packets"], r["peak_pps"], r["active_seconds"]) == ("UDP", 155, 150, 2)
+    assert r["flood_candidate"] == "yes" and r["seconds_ge_min_pps"] == 1 and r["distinct_src_ports"] == 31
+    assert r["from_infected_packets"] == 155 and r["rel_time"] == "1.000000"
+    assert r["wireshark_filter"] == "ip.dst==198.51.100.7 && ip.proto==17 && !icmp"
+
+
+def test_packet_kind_icmp_quoted_inner_values_ignored():
+    p = _ip_pkt(1, "10.0.0.1|10.0.0.9", "10.0.0.2|8.8.8.8", "1|17", **{"icmp.type": "3", "udp.srcport": "53"})
+    assert fx.packet_kind(p) == "ICMP-3"
+    assert fx.packet_kind(_ip_pkt(1, "a", "b", "2")) == "IGMP"
+    assert fx.packet_kind(_ip_pkt(1, "a", "b", "6", **{"tcp.flags.syn": "1", "tcp.flags.ack": "0"})) == "TCP-SYN"
+
+
+def _conn(i, src, dst, dport, state="S0", proto="TCP", back=0):
+    return dict(src_ip=src, dst_ip=dst, dst_port=str(dport), protocol=proto, tcp_state=state if proto == "TCP" else "-",
+                bytes_dst_to_src=str(back), rel_start=f"{i:.6f}", ts_start_utc=f"T{i}")
+
+
+def test_scan_rows_horizontal_vertical_and_icmp_sweep():
+    nets = fx.parse_networks("147.32.0.0/16")
+    conns = [_conn(i, "147.32.84.165", f"147.32.{i // 200}.{i % 200}", 445, "S0" if i % 4 else "REJ")
+             for i in range(30)]
+    conns += [_conn(100 + p, "147.32.84.165", "203.0.113.9", 1000 + p, "REJ") for p in range(25)]
+    conns += [_conn(200 + i, "147.32.84.165", f"198.51.100.{i}", 53, proto="UDP", back=(i % 2) * 60) for i in range(5)]
+    fc = fx.FloodCounter()
+    for i in range(22):
+        fc.add(_ip_pkt(10 + i, "147.32.84.165", f"147.32.9.{i}", "1", **{"icmp.type": "8"}))
+    rows = fx.scan_rows(conns, nets, 20, fc, fx.Decimal("0"))
+    h = next(r for r in rows if r["scan_type"] == "horizontal")
+    assert (h["key_value"], h["distinct_targets"], h["internal_targets"], h["external_targets"]) == ("445", 30, 30, 0)
+    assert h["no_response"] == 22 and h["rej"] == 8 and h["failed_ratio"] == "1.000"
+    v = next(r for r in rows if r["scan_type"] == "vertical")
+    assert (v["key_value"], v["distinct_targets"], v["rej"]) == ("203.0.113.9", 25, 25)
+    s = next(r for r in rows if r["scan_type"] == "icmp_sweep")
+    assert s["distinct_targets"] == 22 and s["internal_targets"] == 22
+    assert not any(r["key_value"] == "53" for r in rows)          # 5 đích < ngưỡng
+
+
+# ----------------------------------------------------- cấu hình / resolver / IRC
+def test_load_config_precedence_and_pcap_candidates(tmp_path):
+    cfgp = tmp_path / "s.json"
+    cfgp.write_text(json.dumps({"defaults": {"resolver": "147.32.80.9", "internal_networks": ["147.32.0.0/16"],
+                                             "http_decode_ports": "auto", "flood_min_pps": 100,
+                                             "flood_min_packets": 500, "scan_min_targets": 20},
+                                "scenarios": {"SX": {"slug": "scenario-99-x", "pcap_file": "x.pcap",
+                                                     "infected": ["10.0.0.1", "10.0.0.2"], "out": "o/SX"}}}),
+                    encoding="utf-8")
+    cfg = fx.load_scenario_config(str(cfgp), "SX")
+    assert cfg["resolver"] == "147.32.80.9" and cfg["slug"] == "scenario-99-x"
+    assert fx.load_scenario_config(str(cfgp), "NOPE") == {} and fx.load_scenario_config(None, "SX") == {}
+    c = fx.pcap_candidates(cfg, "R")
+    assert c == [os.path.join("R", "data", "raw", "scenario-99-x", "pcap", "x.pcap"),
+                 os.path.join("R", "datasets", "scenario-99-x", "pcap", "x.pcap")]
+    a = fx.parse_args(["--scenario", "SX", "--infected", "10.9.9.9", "--scan-min-targets", "5"])
+    st = fx.effective_settings(a, cfg)
+    assert st["infected"] == {"10.9.9.9"} and st["scan_min_targets"] == 5 and st["flood_min_pps"] == 100
+    assert st["http_decode_ports"] == "auto" and st["out"] == os.path.join(fx.REPO_ROOT, "o/SX")
+    st2 = fx.effective_settings(fx.parse_args(["--scenario", "SX"]), cfg)
+    assert st2["infected"] == {"10.0.0.1", "10.0.0.2"}
+    st3 = fx.effective_settings(fx.parse_args(["--scenario", "T", "--out", "x"]), {})
+    assert st3["resolver"] == "" and st3["http_decode_ports"] == "auto" and st3["out"] == "x"
+
+
+def test_resolver_type_declared_or_internal_networks():
+    nets = fx.parse_networks(["147.32.0.0/16"])
+    assert fx.resolver_type("147.32.80.9", "147.32.80.9", nets) == "internal"
+    assert fx.resolver_type("147.32.80.10", "147.32.80.9", nets) == "external_direct"   # giữ ngữ nghĩa tuần 1
+    assert fx.resolver_type("147.32.80.10", "", nets) == "internal"
+    assert fx.resolver_type("8.8.8.8", "", nets) == "external_direct"
+    assert fx.resolver_type("8.8.8.8", "147.32.80.9,8.8.8.8", nets) == "internal"
+
+
+def test_redact_irc_masks_nick_user_and_welcome_target():
+    assert fx.redact_irc("NICK [USA|XP|123456]") == "NICK [USA...[len=15]"
+    assert fx.redact_irc("USER abcdefgh 0 0 :x").startswith("USER abcd...[len=8]")
+    assert fx.redact_irc(":srv 001 botnick123 :Welcome") == ":srv 001 botn...[len=10] :Welcome"
+    assert fx.redact_irc("JOIN #abc") == "JOIN #abc"          # tên kênh <= 4 ký tự giữ nguyên
+    assert fx.redact_irc("JOIN #channel9") == "JOIN #cha...[len=9]"
+
+
+def test_redact_irc_masks_userhost_prefix_channel_login():
+    assert fx.redact_irc("USERHOST Bot0123456") == "USERHOST Bot0...[len=10]"
+    assert fx.redact_irc("MODE Bot0123456 -x") == "MODE Bot0...[len=10] -x"
+    assert fx.redact_irc(":srv.net 302 Bot0123456 :Bot0123456=+~identx@10.0.0.1 ") == \
+        ":srv.net 302 Bot0...[len=10] :Bot0...[len=10]=+~ide...[len=7]@10.0.0.1 "
+    assert fx.redact_irc(":Bot0123456!~gxyzab@host.example.cz QUIT :Ping timeout") == \
+        ":Bot0...[len=10]!~gxy...[len=7]@host.example.cz QUIT :Ping timeout"
+    assert fx.redact_irc("PRIVMSG #channel9 :[x]: User: operator1") == "PRIVMSG #cha...[len=9] :[x]: User: oper...[len=9]"
+    assert fx.redact_irc(":op!~u@h PRIVMSG #channel9 :.login s3cr3t") == ":op!~u@h PRIVMSG #cha...[len=9] :.login [redacted]"
+    assert fx.redact_irc("PING :pratchett.freenode.net") == "PING :pratchett.freenode.net"
+    assert fx.redact_irc(".net 372 Bot0123456 :- motd") == ".net 372 Bot0...[len=10] :- motd"   # segment cắt mất ":"
+    assert fx.redact_irc(":B!~u@h QUIT :Ping timeout: 276 seconds").endswith("Ping timeout: 276 seconds")
+    assert fx.redact_irc("PRIVMSG #channel9 :[UDP]: Sending 100000 packets to: 147.32.96.69.") == \
+        "PRIVMSG #cha...[len=9] :[UDP]: Sending 100000 packets to: 147.32.96.69."
+
+
+def test_choose_and_parse_ports():
+    assert fx.choose_ports("auto", [88, 6667]) == [88, 6667]
+    assert fx.choose_ports("6667, 88", [1]) == [6667, 88]
+    assert fx.choose_ports("", [1]) == []
+    assert fx.decode_args([88], "http") == ["-d", "tcp.port==88,http"]
+
+
+# -------------------------------------------------------------- Zeek compare
+def test_zeek_http_compare_matches_by_tuple_and_order():
+    base = dict(src_ip="10.0.0.1", src_port="1100", dst_ip="192.0.2.1", dst_port="80", method="GET",
+                detection="dissector", wireshark_label="HTTP", tcp_stream="0", ts_utc="t")
+    http = [dict(base, frame="1", uri_path="/a%3Ab"), dict(base, frame="2", uri_path="/c"),
+            dict(base, frame="3", uri_path="*", src_port="", dst_port="", method="M-SEARCH", wireshark_label="SSDP")]
+    z = {"id.orig_h": "10.0.0.1", "id.orig_p": 1100, "id.resp_h": "192.0.2.1", "id.resp_p": 80, "method": "GET"}
+    zhttp = [dict(z, ts=2.0, uid="C1", uri="/c"), dict(z, ts=1.0, uid="C1", uri="/a:b"),
+             dict(z, ts=3.0, uid="C2", uri="/z", **{"id.orig_p": 1200})]
+    rows, st = fx.zeek_http_compare(http, zhttp)
+    assert (st["matched"], st["matched_path_differs"], st["tshark_only"], st["zeek_only"]) == (2, 0, 1, 1)
+    assert st["tshark_only_by_label"] == {"SSDP": 1}
+    assert {r["side"] for r in rows} == {"tshark_only", "zeek_only"}
+
+
+def test_zeek_dns_compare_hex_vs_decimal_trans_id():
+    dns_full = [dict(src_ip="10.0.0.1", src_port="1025", dns_server="147.32.80.9", dns_id="0x6f4c", query="wpad",
+                     rcode="NXDOMAIN")]
+    zrow = {"id.orig_h": "10.0.0.1", "id.orig_p": 1025, "id.resp_h": "147.32.80.9", "trans_id": 28492,
+            "query": "wpad", "rcode_name": "NXDOMAIN"}
+    st = fx.zeek_dns_compare(dns_full, [zrow, dict(zrow)])
+    assert st["matched_by_5tuple_transid_query"] == 1 and st["zeek_only"] == 1 and st["zeek_nxdomain"] == 2
+
+
+def test_zeek_service_compare_verdicts():
+    cc = [dict(protocol="TCP", stream="1", dst_port="6667", zeek_start_match_uid="C1"),
+          dict(protocol="TCP", stream="2", dst_port="65500", zeek_start_match_uid="C2"),
+          dict(protocol="TCP", stream="3", dst_port="25", zeek_start_match_uid="")]
+    srows = [dict(stream="1", wireshark_label="IRC", payload_label="HTTP"),
+             dict(stream="2", wireshark_label="TCP", payload_label="SOCKS5")]
+    zeek = [dict(uid="C1", service="http"), dict(uid="C2", service="gssapi,dce_rpc")]
+    out = {r["dst_port"]: r for r in fx.zeek_service_compare(cc, srows, zeek)}
+    assert out["6667"]["verdict"] == "zeek-matches-payload"
+    assert out["65500"]["verdict"] == "zeek-differs" and out["65500"]["zeek_service"] == "gssapi/dce_rpc"
+    assert out["25"]["verdict"] == "both-unknown" and out["25"]["zeek_service"] == "(no-zeek-match)"
+
+
+# ------------------------------------------------------------ đọc output theo luồng
+def test_stream_yields_lines_and_checks_errors():
+    t = _fake_tshark()
+    assert list(t._stream([sys.executable, "-c", "print('a\\tb'); print('c')"])) == ["a\tb", "c"]
+    with pytest.raises(fx.ToolError, match="returncode=3"):
+        list(t._stream([sys.executable, "-c", "import sys; print('x'); sys.stderr.write('bad\\n'); sys.exit(3)"]))
+    t.timeout = 1
+    with pytest.raises(fx.ToolError, match="quá thời gian"):
+        list(t._stream([sys.executable, "-c", "import time; time.sleep(5)"]))
+    with pytest.raises(fx.ToolError, match="Không chạy được"):
+        list(t._stream([str(Path("/nonexistent/tshark_xyz"))]))
+
+
+def test_stream_early_close_kills_process():
+    t = _fake_tshark()
+    gen = t._stream([sys.executable, "-c", "import time\nfor i in range(100000): print(i)\ntime.sleep(30)"])
+    assert next(gen) == "0"
+    gen.close()                                  # không được treo 30 s
+
+
+# ------------------------------------- tích hợp: HTTP trên 6667, IRC trên 7000, UDP flood
+def test_integration_payload_detection_auto_ports(tmp_path):
+    scapy_all = pytest.importorskip("scapy.all")
+    if not fx.find_tool("tshark", "TSHARK"):
+        pytest.skip("không có tshark")
+    Ether, IP, TCP, UDP, Raw = scapy_all.Ether, scapy_all.IP, scapy_all.TCP, scapy_all.UDP, scapy_all.Raw
+    inf, srv, irc, victim = "147.32.84.165", "93.184.216.34", "198.51.100.20", "203.0.113.50"
+    e = Ether(src="08:00:27:b5:b7:19", dst="00:1e:49:db:19:c3")
+    pk = []
+
+    def add(p, t):
+        p.time = t
+        pk.append(p)
+
+    def tcp_session(t, sport, dst, dport, c_data, s_data, ipid):
+        add(e / IP(src=inf, dst=dst, id=ipid) / TCP(sport=sport, dport=dport, flags="S", seq=100), t)
+        add(e / IP(src=dst, dst=inf, id=ipid + 1) / TCP(sport=dport, dport=sport, flags="SA", seq=900, ack=101), t + .01)
+        add(e / IP(src=inf, dst=dst, id=ipid + 2) / TCP(sport=sport, dport=dport, flags="A", seq=101, ack=901), t + .02)
+        add(e / IP(src=inf, dst=dst, id=ipid + 3) / TCP(sport=sport, dport=dport, flags="PA", seq=101, ack=901)
+            / Raw(c_data), t + .03)
+        add(e / IP(src=dst, dst=inf, id=ipid + 4) / TCP(sport=dport, dport=sport, flags="PA", seq=901,
+                                                          ack=101 + len(c_data)) / Raw(s_data), t + .04)
+    tcp_session(1000, 1500, srv, 6667,
+                b"POST /?0123456789abcdef0123 HTTP/1.1\r\nHost: x\r\nContent-Length: 0\r\n\r\n",
+                b"HTTP/1.1 200 OK\r\nContent-Length: 3\r\n\r\nCB2", 10)
+    tcp_session(1010, 1600, irc, 7000, b"NICK [USA|XP|SP2|123456]\r\nUSER bot 0 0 :bot\r\n",
+                b":irc.test 001 [USA|XP|SP2|123456] :Welcome\r\n", 20)
+    for i in range(120):
+        add(e / IP(src=inf, dst=victim, id=1000 + i) / UDP(sport=3000 + i, dport=80) / Raw(b"x" * 32), 1020 + i / 1000)
+    pcap = tmp_path / "w2.pcap"
+    scapy_all.wrpcap(str(pcap), pk)
+    out = tmp_path / "out"
+    rc = fx.main([str(pcap), "--config", str(tmp_path / "none.json"), "--scenario", "T", "--infected", inf,
+                  "--out", str(out), "--internal-networks", "147.32.0.0/16", "--flood-min-packets", "50"])
+    assert rc == 0
+    ext = json.loads((out / "extended_summary.json").read_text(encoding="utf-8"))
+    assert ext["settings"]["http_decode_ports_used"] == [6667] and ext["settings"]["irc_decode_ports_used"] == [7000]
+    assert ext["tcp_streams_by_payload_label"] == {"HTTP": 1, "IRC": 1} and ext["irc_keyword_packets"] == 1
+    pbp = {r["dst_port"]: r for r in csv.DictReader(open(out / "protocol_by_payload.csv", encoding="utf-8"))}
+    assert pbp["6667"]["wireshark_label"] == "IRC" and pbp["6667"]["label_mismatch"] == "yes"
+    http = list(csv.DictReader(open(out / "http_requests.csv", encoding="utf-8")))
+    assert len(http) == 1 and http[0]["detection"] == "payload_heuristic" and http[0]["uri"] == "/?0123...[len=20]"
+    misc = list(csv.DictReader(open(out / "irc_smtp_activity.csv", encoding="utf-8")))
+    real_irc = [m for m in misc if m["proto"] == "IRC" and not m["note"]]
+    assert real_irc and all("123456" not in m["detail"] for m in misc)
+    fl = list(csv.DictReader(open(out / "flood_candidates.csv", encoding="utf-8")))
+    assert fl[0]["dst_ip"] == victim and fl[0]["peak_pps"] == "120" and fl[0]["flood_candidate"] == "yes"
+
+
+def test_compress_large_outputs_gzips_only_big_text_and_is_deterministic(tmp_path):
+    import gzip as _gz
+    big = tmp_path / "network_connections.csv"
+    big.write_text("a,b\n" + "1,2\n" * 5000, encoding="utf-8")            # 20 004 byte
+    small = tmp_path / "metadata.txt"
+    small.write_text("x\n", encoding="utf-8")
+    (tmp_path / "graph.png").write_bytes(b"\x89PNG" + b"0" * 50000)        # ảnh: không nén
+    (tmp_path / "metadata.txt.gz").write_bytes(b"stale")                  # .gz cũ của file nay đã nhỏ -> xoá
+    done = fx.compress_large_outputs(str(tmp_path), 10_000)
+    assert done == ["network_connections.csv"]
+    assert not big.exists() and (tmp_path / "network_connections.csv.gz").exists()
+    assert small.exists() and not (tmp_path / "metadata.txt.gz").exists()
+    assert (tmp_path / "graph.png").exists() and not (tmp_path / "graph.png.gz").exists()
+    first = (tmp_path / "network_connections.csv.gz").read_bytes()
+    assert _gz.decompress(first).decode("utf-8").count("\n") == 5001
+    big.write_text("a,b\n" + "1,2\n" * 5000, encoding="utf-8")
+    fx.compress_large_outputs(str(tmp_path), 10_000)
+    assert (tmp_path / "network_connections.csv.gz").read_bytes() == first   # mtime=0 -> cùng byte
+    assert fx.compress_large_outputs(str(tmp_path), 0) == []                 # 0 = tắt
+
+
+def test_resolve_maybe_gz_and_open_text(tmp_path):
+    import gzip as _gz
+    p = tmp_path / "x.csv"
+    assert fx.resolve_maybe_gz(str(p)) == str(p)                             # không có gì: trả nguyên
+    with _gz.open(str(p) + ".gz", "wt", encoding="utf-8", newline="") as f:
+        f.write("h\nv\n")
+    assert fx.resolve_maybe_gz(str(p)) == str(p) + ".gz"
+    with fx.open_text(str(p)) as f:
+        assert f.read() == "h\nv\n"
+    p.write_bytes(b"plain\n")                                                # có bản thường -> ưu tiên
+    assert fx.resolve_maybe_gz(str(p)) == str(p)
+    with fx.open_text(str(p)) as f:
+        assert f.read() == "plain\n"

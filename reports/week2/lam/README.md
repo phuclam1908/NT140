@@ -16,7 +16,7 @@ Bộ này thực hiện phần Lâm theo kế hoạch: review kết quả Quý b
 | ATT&CK mapping | [attack_mapping.md](attack_mapping.md) | Mapping có điều kiện theo evidence; giữ rõ phần quan sát và suy luận |
 | Tích hợp ID/evidence và tám yêu cầu review của Quý | [id_registry.md](id_registry.md), [review_decisions.csv](artifacts/review_decisions.csv) | Đã ghi tám quyết định, gồm phần còn thiếu căn cứ chấm điểm |
 
-**Kiểm tra hiện tại: 37 PASS_ARTIFACT, 0 fail.** Đây là kiểm tra trên dữ liệu bàn giao; kết quả không tự xác nhận TP/FP hoặc hiệu quả phát hiện malware.
+**Kiểm tra hiện tại: 38 PASS_ARTIFACT, 0 fail.** Đây là kiểm tra trên dữ liệu bàn giao; kết quả không tự xác nhận TP/FP hoặc hiệu quả phát hiện malware.
 
 ## Quyết định đánh giá của Lâm
 
@@ -38,7 +38,7 @@ python scripts/prepare_lam_iocs.py
 python scripts/lam_week2_review.py --out reports/week2/lam/artifacts
 ```
 
-Runner kiểm CSV/ID/evidence, tính lại CV/coverage và tạo các bảng review. Chỉ cần Python standard library; các CSV đầu vào cần thiết được giữ nguyên trong `sources/handoff/`, kèm SHA-256 trong source lock. `.gitattributes` đặt `sources/**` của Lâm thành `-text` để giữ đúng byte LF/CRLF cả khi checkout với `core.autocrlf=true`. `--handoff-root` vẫn nhận gói ngoài theo cấu trúc cũ khi cần. Có thể truyền `--handoff-root`, `--report-root` hoặc `--out` khi lưu ở nơi khác. Lượt hiện tại chỉ đọc kết quả bàn giao, không chạy detector hoặc pipeline nguồn.
+Runner kiểm CSV/ID/evidence, tính lại CV/coverage và tạo các bảng review. Chỉ cần Python standard library; các CSV đầu vào cần thiết được giữ nguyên trong `sources/handoff/`, kèm SHA-256 trong source lock. `.gitattributes` giữ byte của snapshot nguồn; source-lock checker cũng nhận chuyển đổi LF/CRLF khi và chỉ khi khôi phục được đúng hash đã khóa, gồm code upstream khi dùng `--source-root`. Các thay đổi nội dung thực sự vẫn bị từ chối. `--handoff-root` vẫn nhận gói ngoài theo cấu trúc cũ khi cần. Có thể truyền `--handoff-root`, `--report-root` hoặc `--out` khi lưu ở nơi khác. Lượt hiện tại chỉ đọc kết quả bàn giao, không chạy detector hoặc pipeline nguồn.
 
 IOC generator cũng hỗ trợ `python -m scripts.prepare_lam_iocs`. Kiểm tra regression về first-seen/provenance, cách gọi script/module và log side effects bằng `python -m unittest discover -s tests -p test_prepare_lam_iocs.py -v`. Khi không truyền `--source-root`, summary ghi synthetic tests là `NOT_RUN` và runner không tạo/ghi đè hai synthetic log.
 
@@ -50,6 +50,13 @@ Các tests tổng hợp đã chạy ở lượt trước được giữ trong [p
 
 Bộ tài liệu review tuần 2 của Lâm đã được làm lại trên đầu vào hiện có. Báo cáo metrics có kết luận N/A rõ ràng; chưa có số đo hiệu quả malware hợp lệ. Lâm tiếp tục đối chiếu khi nhận được ledger nhãn/verdict và cohort đánh giá phù hợp từ nhóm. Phần chuẩn bị dữ liệu, vận hành detector và điều tra forensic do thành viên phụ trách bàn giao.
 
-Phạm vi review hiện tại là [PR #12](https://github.com/phuclam1908/NT140/pull/12). [PR #10](https://github.com/phuclam1908/NT140/pull/10) thuộc role Thương / Network Forensics và cần được review riêng; dữ liệu/đề xuất IOC của PR đó không được tích hợp vào lượt cập nhật này.
 
 Bộ này được chuẩn bị cho branch riêng và PR review vào `dev`. `Confirmed` trong IOC chỉ có nghĩa trong `confidence_scope`; 58 records không đồng nghĩa 58 IOC độc hại được xác nhận. Frames, body/hash và application semantics lấy từ evidence thành viên; phải giữ phân biệt với số liệu Lâm tự đếm/tính lại từ CSV.
+
+## Kiểm tra bổ sung theo review
+
+EVD-048..055 được đối chiếu với catalog S01/S04/S13 tại `integration_commit=89162e8`; dữ liệu HTTP S01 vẫn theo source commit `4c084785`. [frame_reference.csv](sources/frame_reference.csv) khóa request/response HTTP và stream cho 10 cases có frame; hai cases còn lại ghi NOT_JOINED. UID khác Zeek run không được dùng để join frame; kiểm tuple có hướng, request timestamp, method, host và path.
+
+Input manifest dùng đường dẫn POSIX tương đối, không có đường dẫn máy cá nhân. `source-root/` là alias của `--source-root`; hash các nguồn đã khóa dùng đúng byte gốc, các input UTF-8 khác dùng LF-normalized bytes với `hash_basis` rõ ràng.
+
+Chạy regression mới bằng `python -m unittest discover -s tests -p test_lam_review_provenance.py -v`; có test đưa SYN/nhầm frame trở lại và test tạo EVD collision để xác nhận chúng bị chặn. S13 được gọi là **Botnet-54, malware family chưa xác nhận**, theo [ground truth nguồn](sources/catalogs/S13_ground_truth.md).

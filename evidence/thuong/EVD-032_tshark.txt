@@ -1,0 +1,33 @@
+EVD-032 | S13 | SOCKS5 CONNECT then SMTP SYN
+TShark packet evidence: rendered extraction, NOT a Wireshark GUI screenshot.
+PCAP: botnet-capture-20110815-fast-flux-2.pcap
+SHA256: b04dfbdcb5735e64f64ea28ba801912c55395efca1c69ab0ac5c2672ebfd372a
+Filter: frame.number in {2600, 2607}
+Decode As: -d tcp.port==6667,http -d tcp.port==88,http -d tcp.port==2012,http
+Redaction: queries hidden; IRC identities/login masked; SMTP AUTH values omitted.
+
+frame.number: 2600
+frame.time_epoch: 1313421850.929615000
+frame.time_relative: 425.578650000
+ip.src: 212.117.171.138
+ip.dst: 147.32.84.165
+tcp.stream: 145
+tcp.srcport: 65500
+tcp.dstport: 1443
+tcp.flags: 0x0018
+ip.flags.mf: False
+ip.frag_offset: 0
+SOCKS5 raw prefix (max 24 bytes): 05 01 00 03 0c 73 6d 74 70 2e 61 6f 6c 2e 63 6f 6d 02 4b
+
+frame.number: 2607
+frame.time_epoch: 1313421851.483583000
+frame.time_relative: 426.132618000
+ip.src: 147.32.84.165
+ip.dst: 205.188.186.137
+tcp.stream: 155
+tcp.srcport: 1463
+tcp.dstport: 587
+tcp.flags: 0x0002
+ip.flags.mf: False
+ip.frag_offset: 0
+

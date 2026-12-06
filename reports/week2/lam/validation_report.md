@@ -6,7 +6,7 @@ Nguồn: `dev@4c084785baf200cba5547b4e7e5e207cd8ad2ca2`, báo cáo tuần 1 củ
 
 ## 1. Phạm vi đã kiểm tra
 
-Đã đối chiếu transaction IDs, rule flags, alert membership, direct/overlap association, reference giữa registry/IOC và tính lại CV từ event CSV. Lượt làm lại có **37 artifact checks pass**, **12 test cases cụ thể** và **137 dòng review transaction/rule** trên 122 alerted transactions. Tám yêu cầu review của Quý có quyết định trong [review_decisions.csv](artifacts/review_decisions.csv). Kết quả cụ thể ở [test_matrix.md](test_matrix.md).
+Đã đối chiếu transaction IDs, rule flags, alert membership, direct/overlap association, reference giữa registry/IOC và tính lại CV từ event CSV. Lượt làm lại có **38 artifact checks pass**, **12 test cases cụ thể** và **137 dòng review transaction/rule** trên 122 alerted transactions. Tám yêu cầu review của Quý có quyết định trong [review_decisions.csv](artifacts/review_decisions.csv). Kết quả cụ thể ở [test_matrix.md](test_matrix.md).
 
 Snapshot GitHub đã kiểm tra ngày 2026-12-06: `dev@4c084785baf200cba5547b4e7e5e207cd8ad2ca2`, `main@5b879b2e9658d82c5bd9a960d9402aec0ec20d4a`. Lượt làm lại dùng gói bàn giao và CSV nguồn đã khóa; không chạy pipeline/detector hoặc sửa code detection. Kết quả 26 synthetic tests của lượt trước giữ riêng trong [history](artifacts/prior_synthetic_summary.json), không cộng vào kết quả lượt hiện tại.
 
@@ -43,7 +43,7 @@ Lượt làm việc này chưa có PCAP, `.binetflow`, `conn.log`, `http.log`, `
 | PCAP botnet-only = mọi hoạt động trong PCAP đều độc hại | Máy nhiễm vẫn có thể phát sinh Google Update/WPAD/SMB có lời giải thích hợp lệ; cần xét từng event |
 | `ground_truth_notes.md` ghi start `09:10:48 UTC` | Theo forensic metadata: packet đầu `09:01:40.475792Z`, hoạt động bot đầu được report ghi `09:04:23.241037Z`; giữ tách hai mốc |
 | Nhận định quét SMB/NetBIOS 139/445 | Report hiện có 6 SMB browser sessions tới một host:139 và 0 tới 445; chưa đủ căn cứ gọi scan |
-| README/notes ghi S05, kế hoạch mới ghi S04 | Hồ sơ tuần 2 theo kế hoạch hiện tại: S01/Neris, S04/Rbot, S13/Virut; cần cập nhật tài liệu chung khi tích hợp repo |
+| README/notes ghi S05, kế hoạch mới ghi S04 | Hồ sơ tuần 2 theo kế hoạch hiện tại: S01/Neris, S04/Rbot, S13 Botnet-54 (malware family chưa xác nhận); cần cập nhật tài liệu chung khi tích hợp repo |
 
 Nguồn đính chính: [handoff Thương tại commit đã khóa](https://github.com/phuclam1908/NT140/blob/4c084785baf200cba5547b4e7e5e207cd8ad2ca2/reports/week1/thuong/handoff.md), [behavior evidence của Thi](https://github.com/phuclam1908/NT140/blob/4c084785baf200cba5547b4e7e5e207cd8ad2ca2/reports/week1/thi/behavior_evidence.md), [forensic metadata](https://github.com/phuclam1908/NT140/blob/4c084785baf200cba5547b4e7e5e207cd8ad2ca2/analysis/network-forensics/S01/extract_summary.json).
 
@@ -63,3 +63,10 @@ R1 có 52 hits, R2 có 69 hits, R3 có 16 hits. R2 không trigger 31 CB2 transac
 - **Detection metrics:** nhận alert CSV, nhãn và cohort đánh giá phù hợp từ Quý; đối chiếu TP/FP/TN/FN, tính chỉ số khi đủ căn cứ, phân tích FP/FN và đề xuất cải thiện rule.
 - **FND-002 / IOC / ATT&CK:** giữ kết luận hiện có theo CV; cập nhật IOC và mapping từ DNS/behavior evidence bổ sung của Thương/Thi.
 - **Tổng hợp tuần 3:** nhận kết quả S04/S13 từ nhóm để so sánh hành vi, mapping và metrics. Thu thập dataset, chạy pipeline/detector và điều tra forensic thuộc các thành viên phụ trách; đó là đầu vào của báo cáo Lâm.
+
+## 6. Sửa theo review trên dev đã cập nhật
+
+- EVD-026..033 cũ của Lâm chuyển sang EVD-048..055; giữ alias theo namespace và kiểm collision với catalog S01/S04/S13.
+- LAM-TC-10: HTTP GET/response **45/48**; LAM-TC-11: **63228/63231**; LAM-TC-12: **81166/81169**. Các frame 37/50 và 63221/81158 không được dùng làm HTTP request/response. Nguồn là catalog và packet-validation CSV đã khóa ở dev `89162e8`.
+- Chuẩn hóa đường dẫn/hash basis trong input manifest; kiểm lock chấp nhận thay đổi line ending thuần túy nhưng vẫn từ chối sửa nội dung code/CSV.
+- S13 là **Botnet-54; malware family chưa xác nhận**, theo [nguồn README đã bàn giao](sources/catalogs/S13_ground_truth.md). Đối chiếu DNS/HTTP first-seen mở rộng, S04/S13 evaluation và bổ sung ground truth nằm ngoài đợt sửa comment này.

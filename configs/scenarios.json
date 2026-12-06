@@ -1,0 +1,106 @@
+{
+  "_comment": "Cấu hình scenario cho scripts/forensics_extract.py và scripts/consistency_check.py. Giá trị CLI ghi đè. infected/thời gian phải lấy từ README.md chính thức của capture (xem analysis/network-forensics/<SID>/ground_truth_from_readme.md).",
+  "defaults": {
+    "internal_networks": [
+      "147.32.0.0/16"
+    ],
+    "resolver": "147.32.80.9",
+    "pcap_roots": [
+      "data/raw",
+      "datasets"
+    ],
+    "http_decode_ports": "auto",
+    "irc_decode_ports": "auto",
+    "flood_min_pps": 100,
+    "flood_min_packets": 500,
+    "scan_min_targets": 20
+  },
+  "scenarios": {
+    "S01": {
+      "ctu13_scenario": 1,
+      "botnet": "Neris",
+      "capture": "CTU-Malware-Capture-Botnet-42",
+      "slug": "scenario-01-neris",
+      "pcap_file": "botnet-capture-20110810-neris.pcap",
+      "pcap_sha256": "b89cd5931f62d87ceff266568c97c6e36e56dd0330813cacadbc14a6c5576a36",
+      "infected": [
+        "147.32.84.165"
+      ],
+      "http_decode_ports": "6667,88",
+      "out": "analysis/network-forensics/S01",
+      "zeek_dir": "data/processed/scenario-01-neris/zeek",
+      "consistency": {
+        "zeek_split_checks": [
+          {
+            "dst": "209.85.225.27",
+            "port": "25",
+            "zeek_conns": 1930,
+            "source": "Zeek conn.log của Quý (FND-002/003)"
+          },
+          {
+            "dst": "212.117.174.7",
+            "port": "4506",
+            "zeek_conns": 1804,
+            "source": "Zeek conn.log của Quý (FND-002/003)"
+          }
+        ],
+        "external_refs": [
+          {
+            "label": "reports/week1/lam/dataset_manifest.csv",
+            "path": "reports/week1/lam/dataset_manifest.csv",
+            "kind": "csv",
+            "match_column": "scenario_id",
+            "match_value": "Scenario-01",
+            "sha256_column": "pcap_sha256",
+            "packets_column": "packet_count"
+          },
+          {
+            "label": "evidence/findings/FND-001.md",
+            "path": "evidence/findings/FND-001.md",
+            "kind": "regex_sha256"
+          }
+        ]
+      },
+      "readme": "datasets/scenario-01-neris/pcap/README.md"
+    },
+    "S04": {
+      "ctu13_scenario": 4,
+      "botnet": "Rbot",
+      "capture": "CTU-Malware-Capture-Botnet-45",
+      "slug": "scenario-04-rbot",
+      "pcap_file": "botnet-capture-20110815-rbot-dos.pcap",
+      "infected": [
+        "147.32.84.165"
+      ],
+      "out": "analysis/network-forensics/S04",
+      "zeek_dir": "data/processed/scenario-04-rbot/zeek",
+      "consistency": {
+        "zeek_split_checks": [],
+        "external_refs": []
+      },
+      "pcap_sha256": "6cdc582e723ef70eff0717d890e3ff62d96e21418cf934b14ad0a9b182781ee8",
+      "readme": "datasets/scenario-04-rbot/pcap/README",
+      "_note": "Nhóm chốt 2026-11-24: S04 = CTU-13 Scenario 4 = Botnet-45 rbot-dos (prompt ghi nhầm Botnet-44/20110812-rbot = Scenario 3)."
+    },
+    "S13": {
+      "ctu13_scenario": 13,
+      "botnet": "Unconfirmed",
+      "display_name": "S13 – Botnet-54 (malware family chưa xác nhận)",
+      "_note": "README Botnet-54: Probable Name: ?. scenario-13-virut là tên thư mục cũ theo quy ước nhóm, không phải kết luận family. Manifest tuần 1 ghi bộ dữ liệu khác; Lâm quyết định tên chính thức.",
+      "capture": "CTU-Malware-Capture-Botnet-54",
+      "slug": "scenario-13-virut",
+      "pcap_file": "botnet-capture-20110815-fast-flux-2.pcap",
+      "infected": [
+        "147.32.84.165"
+      ],
+      "out": "analysis/network-forensics/S13",
+      "zeek_dir": "data/processed/scenario-13-virut/zeek",
+      "consistency": {
+        "zeek_split_checks": [],
+        "external_refs": []
+      },
+      "pcap_sha256": "b04dfbdcb5735e64f64ea28ba801912c55395efca1c69ab0ac5c2672ebfd372a",
+      "readme": "datasets/scenario-13-virut/pcap/README"
+    }
+  }
+}

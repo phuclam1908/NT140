@@ -40,3 +40,19 @@ streams 209.85.225.27:25,965,965,yes,tshark tcp.stream distinct,
 zeek-like conns 209.85.225.27:25 (tách khi gói > start+5s),1930,1930,yes,Zeek conn.log của Quý (FND-002/003),khớp => mỗi stream = 2 Zeek conn
 streams 212.117.174.7:4506,902,902,yes,tshark tcp.stream distinct,
 zeek-like conns 212.117.174.7:4506 (tách khi gói > start+5s),1804,1804,yes,Zeek conn.log của Quý (FND-002/003),khớp => mỗi stream = 2 Zeek conn
+sha256 configs/scenarios.json,b89cd5931f62d87ceff266568c97c6e36e56dd0330813cacadbc14a6c5576a36,b89cd5931f62d87ceff266568c97c6e36e56dd0330813cacadbc14a6c5576a36,yes,so với hash tính lại,
+zeek-like conns 209.85.225.27:25 vs conn.log (Zeek tự chạy),1930,1930,yes,đếm conn.log (Docker zeek/zeek:lts) cùng resp_h/resp_p,
+zeek-like conns 212.117.174.7:4506 vs conn.log (Zeek tự chạy),1804,1804,yes,đếm conn.log (Docker zeek/zeek:lts) cùng resp_h/resp_p,
+tcp_streams_with_payload,1701,1701,yes,tshark -Y 'tcp.len>0 && tcp.flags.reset==0 && !icmp' -e tcp.stream | sort -u,kể cả gói RST mang dữ liệu (TShark không xuất tcp.payload cho RST) và ICMP-quoted: 1705
+protocol_by_payload sum(streams),1701,1701,yes,extended_summary tcp_streams_with_payload,
+streams payload=HTTP trên port 6667+88,32,32,yes,"tshark -d tcp.port==6667,http -d tcp.port==88,http -Y 'http.request && tcp.dstport in {6667,88}' -e tcp.stream | sort -u",
+flood packets [147.32.84.165 UDP],26265,26265,yes,tshark -Y 'ip.dst==147.32.84.165 && ip.proto==17 && !icmp' | wc -l,peak_pps=248
+flood packets [147.32.80.9 UDP],14870,14870,yes,tshark -Y 'ip.dst==147.32.80.9 && ip.proto==17 && !icmp' | wc -l,peak_pps=115
+flood packets [194.85.105.17 UDP],2320,2320,yes,tshark -Y 'ip.dst==194.85.105.17 && ip.proto==17 && !icmp' | wc -l,peak_pps=81
+scan distinct dst [147.32.84.165 tcp/25],1469,1469,yes,tshark -Y 'ip.src==147.32.84.165 && tcp.flags.syn==1 && tcp.flags.ack==0 && tcp.dstport==25 && !icmp' -e ip.dst | sort -u,"script đếm theo stream (initiator); tshark đếm IP nhận SYN, loại bản trích trong ICMP error"
+scan distinct dst [147.32.84.165 tcp/6667],478,478,yes,tshark -Y 'ip.src==147.32.84.165 && tcp.flags.syn==1 && tcp.flags.ack==0 && tcp.dstport==6667 && !icmp' -e ip.dst | sort -u,"script đếm theo stream (initiator); tshark đếm IP nhận SYN, loại bản trích trong ICMP error"
+scan distinct dst [147.32.84.165 tcp/80],82,82,yes,tshark -Y 'ip.src==147.32.84.165 && tcp.flags.syn==1 && tcp.flags.ack==0 && tcp.dstport==80 && !icmp' -e ip.dst | sort -u,"script đếm theo stream (initiator); tshark đếm IP nhận SYN, loại bản trích trong ICMP error"
+zeek conn.log rows,31735,31735,yes,đếm dòng conn.log,
+zeek conn ghép được vào TCP/UDP stream + zeek conn ICMP,31735,31735,yes,"wireshark_zeek_crosscheck.csv (dung sai ts 1 ms, không phụ thuộc chiều)",mỗi Zeek conn TCP/UDP thuộc đúng 1 stream TShark; ICMP không có stream
+zeek http.log rows,1377,1377,yes,đếm dòng http.log (Zeek không tạo file khi không có giao dịch HTTP → 0),
+zeek dns.log rows,59413,59413,yes,đếm dòng dns.log,

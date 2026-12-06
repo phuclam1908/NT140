@@ -1,0 +1,26 @@
+category,endpoint,label,bytes,streams,style,confidence
+C2,212.117.171.138,"212.117.171.138 | port 65500 · SOCKS5 · 321 stream · 14,237 kB",14236984,321,solid,High
+C2,60.190.223.75,"60.190.223.75  (88.perfectexe.com) | port 88,888,2012 · HTTP · 13 stream · 208 kB",208247,13,dashed,Medium
+C2,31.192.109.167,31.192.109.167  (finalcortex.com) | port 80 · HTTP · 54 stream · 83 kB,83014,54,dashed,Medium
+C2,94.63.150.20,94.63.150.20  (mewgost.com) | port 80 · HTTP · 10 stream · 39 kB,38688,10,dashed,Medium
+C2,61.167.116.133,61.167.116.133 | port 6667 · HTTP · 5 stream · 9 kB,8840,5,solid,High
+C2,61.17.216.4,61.17.216.4 | port 6667 · HTTP · 5 stream · 9 kB,8716,5,solid,High
+C2,+15 endpoint,,43046,32,dotted,mixed
+Payload Delivery,195.88.191.59,195.88.191.59  (nocomcom.com) | port 80 · HTTP · 6 stream · 606 kB,606099,6,solid,High
+Payload Delivery,122.224.6.164,122.224.6.164  (hn.yigeyuming.com) | port 82 · HTTP · 2 stream · 279 kB,278588,2,solid,High
+Payload Delivery,94.63.149.152,94.63.149.152  (ii.ebatmoyhuy.com) | port 80 · HTTP · 3 stream · 106 kB,105964,3,solid,High
+Payload Delivery,61.147.99.179,61.147.99.179 | port 81 · HTTP · 2 stream · 77 kB,76976,2,solid,High
+DNS,193.232.128.6,193.232.128.6 | port 53 · DNS · 2 stream · 326 kB,326127,2,solid,Low
+DNS,194.85.105.17,194.85.105.17 | port 53 · DNS · 2 stream · 326 kB,325997,2,solid,Low
+DNS,194.85.252.62,194.85.252.62  (ns9.ripn.net) | port 53 · DNS · 2 stream · 311 kB,310597,2,solid,Low
+DNS,193.232.142.17,193.232.142.17  (e.dns.ripn.net) | port 53 · DNS · 2 stream · 309 kB,309251,2,solid,Low
+DNS,192.93.0.4,192.93.0.4 | port 53 · DNS · 2 stream · 283 kB,282802,2,solid,Low
+DNS,193.232.156.17,193.232.156.17  (f.dns.ripn.net) | port 53 · DNS · 2 stream · 282 kB,281957,2,solid,Low
+DNS,+2183 endpoint,,5320023,3116,dotted,mixed
+Unknown,65.55.196.251,"65.55.196.251 | port 443 · TLS · 26 stream · 3,676 kB",3676486,26,solid,Low
+Unknown,213.246.53.125,"213.246.53.125  (fgjikcfd.com) | port 5296 · binary · 5 stream · 3,210 kB",3209787,5,solid,Low
+Unknown,184.154.132.106,"184.154.132.106  (fgiiawee.com) | port 9541 · binary · 3 stream · 2,869 kB",2868974,3,solid,Low
+Unknown,78.129.163.119,"78.129.163.119 | port 6251 · binary · 2 stream · 2,591 kB",2591130,2,solid,Low
+Unknown,78.129.227.128,"78.129.227.128 | port 5231 · binary · 2 stream · 2,260 kB",2259651,2,solid,Low
+Unknown,65.55.16.187,"65.55.16.187 | port 443 · TLS · 13 stream · 1,760 kB",1759841,13,solid,Low
+Unknown,+2015 endpoint,,11545789,11745,dotted,mixed
