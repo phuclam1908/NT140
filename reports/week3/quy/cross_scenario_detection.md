@@ -1,5 +1,7 @@
 # NT140 Tuần 3 — Phát hiện và Phân tích Lưu lượng HTTP Đa kịch bản (S01, S04, S13)
 
+> **Phạm vi phiên bản.** Các số liệu experimental trong tài liệu này thuộc checkpoint Week 3 `96fbf8a` (S01 100, S13 139 R2 hits). Chạy `--version experimental` trên nhánh `feature/dquy-r2-v2` dùng bản R2-v2 (83/57). Baseline giữ 69/45. [So sánh ba phiên bản và tái lập](r2_v2_notes.md)
+
 - **Phụ trách kỹ thuật:** Nguyễn Đình Quý (Traffic Analytics & Detection Engineer)
 - **Kiểm định độc lập & rà soát:** Independent Technical Audit (2026-12-06 UTC)
 - **Nhánh làm việc:** `feature/dquy-week3` (merge cục bộ `4f80c3c` từ `origin/dev@6dd698c`, đã bao gồm PR #12 của Lâm)

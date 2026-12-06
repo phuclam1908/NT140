@@ -34,9 +34,9 @@ WEEK2_PARAMETERS = dict(min_requests=4, min_hex_len=64, min_hex_fraction=0.75,
 def validate_experiment(config):
     if config is None:
         return
-    integer_mins = {"distributed_min_destinations": 2, "irregular_post_min_requests": 2,
+    integer_mins = {"irregular_post_min_requests": 2,
                     "irregular_post_min_large_responses": 1, "irregular_post_min_response_bytes": 1}
-    fractions = {"irregular_post_min_fraction", "irregular_post_min_missing_ua_fraction"}
+    fractions = {"irregular_post_min_fraction", "irregular_post_min_blank_ua_fraction"}
     if not isinstance(config, dict) or set(config) != set(integer_mins) | fractions:
         raise ValueError("Experimental config must specify exactly the supported threshold keys")
     for key, minimum in integer_mins.items():
@@ -86,7 +86,10 @@ def query_features(uri: str, min_hex_len: int, *, include_bare=False):
                 if len(val) >= min_hex_len and HEX_RE.fullmatch(val)]
     names = [key for key, _ in pairs]
     if include_bare:
-        tokens = (unquote_plus(part) for part in parsed.query.split("&") if "=" not in part)
+        # urlsplit strips literal tabs/newlines. Validate bare tokens from the
+        # original query so malformed input cannot become hex during parsing.
+        raw_query = uri.split("#", 1)[0].partition("?")[2]
+        tokens = (unquote_plus(part) for part in raw_query.split("&") if "=" not in part)
         bare_values = {token for token in tokens if len(token) >= min_hex_len and HEX_RE.fullmatch(token)}
         long_hex.extend(("(bare)", token) for token in sorted(bare_values))
         names = ["(bare)" if name in bare_values else name for name in names]
@@ -159,9 +162,10 @@ def detect(repo: Path, source_ip: str, min_requests: int,
             reply_packets = float(conn.get("resp_pkts") or 0)
         except (TypeError, ValueError):
             reply_packets = 0.0
+        ua = http.get("user_agent")
         groups[key].append({
             "ts": ts, "uid": str(uid),
-            "missing_ua": not str(http.get("user_agent") or "").strip(),
+            "blank_ua": isinstance(ua, str) and not ua.strip(),
             "response_body_len": http.get("response_body_len") or 0,
             "method": str(http.get("method") or "").upper(),
             "http_status": str(http.get("status_code") or ""),
@@ -170,22 +174,6 @@ def detect(repo: Path, source_ip: str, min_requests: int,
             "hex_params": long_hex_pairs,
             "param_names": query_names,
         })
-
-    distributed_members = set()
-    if experiment is not None:
-        pools = defaultdict(list)
-        for key, events in groups.items():
-            src, dst, port, proto, host, path = key
-            bare_posts = [e for e in events if e["method"] == "POST"
-                          and any(k == "(bare)" for k, _ in e["hex_params"])]
-            if len(bare_posts) / len(events) >= min_hex_fraction:
-                pools[src, port, proto, path].append((key, bare_posts))
-        for members in pools.values():
-            destinations = {key[1] for key, _ in members}
-            values = {v for _, events in members for e in events for k, v in e["hex_params"] if k == "(bare)"}
-            if (len(destinations) >= experiment["distributed_min_destinations"]
-                    and sum(len(events) for _, events in members) >= min_requests and len(values) >= 3):
-                distributed_members.update(key for key, _ in members)
 
     rows = []
     for key, events in groups.items():
@@ -208,19 +196,18 @@ def detect(repo: Path, source_ip: str, min_requests: int,
         irregular_flag = False
         # Too few positive intervals give no evidence of irregular timing.
         if (experiment is not None and cv is not None and cv > max_post_cv
-                and post_count >= experiment["irregular_post_min_requests"]
-                and post_ratio >= experiment["irregular_post_min_fraction"]):
+                and post_count >= max(min_post_requests, experiment["irregular_post_min_requests"])
+                and post_ratio >= max(min_post_fraction, experiment["irregular_post_min_fraction"])):
             posts = [event for event in events if event["method"] == "POST"]
             large = sum(event["http_status"] in SUCCESS_STATUSES
                         and response_bytes(event["response_body_len"]) >= experiment["irregular_post_min_response_bytes"]
                         for event in posts)
             irregular_flag = (
                 large >= experiment["irregular_post_min_large_responses"]
-                and sum(event["missing_ua"] for event in posts) / post_count
-                >= experiment["irregular_post_min_missing_ua_fraction"]
+                and sum(event["blank_ua"] for event in posts) / post_count
+                >= experiment["irregular_post_min_blank_ua_fraction"]
             )
-        distributed_flag = key in distributed_members
-        if not (hex_flag or post_flag or irregular_flag or distributed_flag):
+        if not (hex_flag or post_flag or irregular_flag):
             continue
         bursts = consecutive_burst_sizes(events, burst_gap_s)
         triggers = []
@@ -229,9 +216,7 @@ def detect(repo: Path, source_ip: str, min_requests: int,
         if post_flag:
             triggers.append("repeated_post_with_low_to_moderate_cv")
         if irregular_flag:
-            triggers.append("irregular_post_with_large_successful_responses_and_missing_ua")
-        if distributed_flag:
-            triggers.append("distributed_bare_hex_post")
+            triggers.append("irregular_post_with_large_successful_responses_and_blank_ua")
         unique_uids = list(dict.fromkeys(e["uid"] for e in events))
         rows.append({
             "rule_id": "HTTP_WEB_BEHAVIOR_W3_EXPERIMENTAL" if experiment is not None else "HTTP_WEB_BEHAVIOR_V1",
