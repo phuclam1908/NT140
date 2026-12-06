@@ -1,0 +1,111 @@
+{
+  "repository": "phuclam1908/NT140",
+  "commit": "4c084785baf200cba5547b4e7e5e207cd8ad2ca2",
+  "git_blobs": {
+    "src/detection/executable_ingress_detector.py": "ad20c6191ae0ba80543a008a2beb4cce83bf619f",
+    "src/detection/http_nonstandard_port.py": "58546799c2dd157d9caca1b165a77cad7f7e57ee",
+    "src/detection/http_web_behavior_detector.py": "9902d2abd3af77f953775cad18766d1cb98e7f11",
+    "src/evaluation/align_http_argus.py": "5b2de47b1624b24071f984512451f00b3939bc36",
+    "src/evaluation/label_coverage_report.py": "65f6ac71434256ac5e5cdae3b7e41f5491ad30ba",
+    "src/evaluation/normalize_http_alerts.py": "f8872b2ec51ae104e96a0991c83305e777fa875d",
+    "tests/test_align_http_argus.py": "49b5a296489bcdfffc9adaf843067601cf5b1597",
+    "tests/test_executable_ingress_detector.py": "35db0c0c129e078a2cca36c7011ffb25a27e1b14",
+    "tests/test_normalize_http_alerts.py": "52310f986f392d5735778b094d14107232aaf19a"
+  },
+  "source_snapshots": {
+    "sources/week1_ioc_report.csv": {
+      "upstream_path": "reports/week1/lam/ioc_report.csv",
+      "git_blob_sha": "b0af752e7d61b76d3c5e9090174501a925ff5238"
+    },
+    "sources/http_pe_responses.csv": {
+      "upstream_path": "analysis/network-forensics/S01/http_pe_responses.csv",
+      "git_blob_sha": "c9f67eff3bac89f900ed8d657de8ece3bf87d34c"
+    },
+    "sources/thi_malware_timeline.csv": {
+      "upstream_path": "reports/week1/thi/malware_timeline.csv",
+      "git_blob_sha": "4b491c0ecde05a83879d1cb367c53723c23a94f3"
+    }
+  },
+  "handoff_snapshots": {
+    "http_transaction_alert_matrix.csv": {
+      "local_path": "sources/handoff/http_transaction_alert_matrix.csv",
+      "original_path": "NT140_S01_WEEK1_WEEK2_HANDOFF_LAM/reports/week2/quy/generated/http_transaction_alert_matrix.csv",
+      "sha256": "9999d7c6a2bc7646d7c703cabd6f671b6c3f08944842e817453b0b41f830c3a0"
+    },
+    "http_argus_alignment_review.csv": {
+      "local_path": "sources/handoff/http_argus_alignment_review.csv",
+      "original_path": "NT140_S01_WEEK1_WEEK2_HANDOFF_LAM/reports/week2/quy/generated/http_argus_alignment_review.csv",
+      "sha256": "0599cf89c032125cd38d2f55ba82f104d13b477526ff6552418a654862ecded1"
+    },
+    "label_audit_for_lam.csv": {
+      "local_path": "sources/handoff/label_audit_for_lam.csv",
+      "original_path": "NT140_S01_WEEK1_WEEK2_HANDOFF_LAM/reports/week2/quy/generated/label_audit_for_lam.csv",
+      "sha256": "40f8bcac302c564d0450bb4124491fafaa4f6622e2791e54f04e08c14acef239"
+    },
+    "http_alerts_long.csv": {
+      "local_path": "sources/handoff/http_alerts_long.csv",
+      "original_path": "NT140_S01_WEEK1_WEEK2_HANDOFF_LAM/reports/week2/quy/generated/http_alerts_long.csv",
+      "sha256": "f1e9ef393ca693c25ad6300549c03bb21748c30eea17e42c28f7c76615a7fbec"
+    },
+    "sn_php_http_events.csv": {
+      "local_path": "sources/handoff/sn_php_http_events.csv",
+      "original_path": "NT140_S01_WEEK1_WEEK2_HANDOFF_LAM/reports/week2/quy/generated/sn_php_http_events.csv",
+      "sha256": "1d715b08656d5670b812b364426a53a88ef3a6f8ef34d7dabf7c2873362e744c"
+    },
+    "sn_php_beaconing_summary.csv": {
+      "local_path": "sources/handoff/sn_php_beaconing_summary.csv",
+      "original_path": "NT140_S01_WEEK1_WEEK2_HANDOFF_LAM/reports/week2/quy/generated/sn_php_beaconing_summary.csv",
+      "sha256": "b0a0fb5d6c1881bbef2c0508f7e0c7c8fbe1972b9708d19e3fccc8f787481648"
+    },
+    "executable_ingress_events.csv": {
+      "local_path": "sources/handoff/executable_ingress_events.csv",
+      "original_path": "NT140_S01_WEEK1_WEEK2_HANDOFF_LAM/reports/week2/quy/generated/executable_ingress_events.csv",
+      "sha256": "a3bce404ea437cba1802408b4b0374cc8afe542d84cb11c746328a8f68f9d61b"
+    },
+    "packet_mz_evidence.csv": {
+      "local_path": "sources/handoff/packet_mz_evidence.csv",
+      "original_path": "NT140_S01_WEEK1_WEEK2_HANDOFF_LAM/reports/week2/quy/packet_mz_evidence.csv",
+      "sha256": "dac2643725eccf91519cbf46e9a09c8022952a8fa3240b026cd54143f85fdf26"
+    },
+    "handoff_to_lam.md": {
+      "local_path": "sources/handoff/handoff_to_lam.md",
+      "original_path": "NT140_S01_WEEK1_WEEK2_HANDOFF_LAM/reports/week2/quy/handoff_to_lam.md",
+      "sha256": "e49508cb9a781ac7c6a1e720c964c2aa966a016710a8807328b658398bb19a4e"
+    },
+    "review_with_lam.md": {
+      "local_path": "sources/handoff/review_with_lam.md",
+      "original_path": "NT140_S01_WEEK1_WEEK2_HANDOFF_LAM/reports/week2/quy/review_with_lam.md",
+      "sha256": "893fe8f34caeb308daf6c0891347161dded37311a0482b4f12941282e1c116f3"
+    }
+  },
+  "integration_commit": "89162e8de2ed307f486b883358b428f0d6fb6709",
+  "integration_snapshots": {
+    "sources/catalogs/S01_packet_evidence.md": {
+      "upstream_path": "analysis/network-forensics/S01/packet_evidence.md",
+      "git_blob_sha": "5655c70335281a1445489f6f070968f95d68887a"
+    },
+    "sources/catalogs/S04_packet_evidence.md": {
+      "upstream_path": "analysis/network-forensics/S04/packet_evidence.md",
+      "git_blob_sha": "c5799bdb746abdfd02e62f8b79151e6db54d8914"
+    },
+    "sources/catalogs/S13_packet_evidence.md": {
+      "upstream_path": "analysis/network-forensics/S13/packet_evidence.md",
+      "git_blob_sha": "5e65247520167a6592f695d27d0c28720eb99416"
+    },
+    "sources/catalogs/S13_ground_truth.md": {
+      "upstream_path": "analysis/network-forensics/S13/ground_truth_from_readme.md",
+      "git_blob_sha": "89a0063c77e82b6f5c0af1663c95bbf131925640"
+    },
+    "sources/catalogs/S01_alert_packet_validation.csv": {
+      "upstream_path": "analysis/network-forensics/detector_validation/S01/alert_packet_validation.csv",
+      "git_blob_sha": "b455ff363e9b126e330e7da9404c715274514c2a"
+    },
+    "sources/frame_reference.csv": {
+      "sha256": "1122c153285c8ffbec7af93c415cf5a41045747bbcfa5af2359f460eb48dd94e",
+      "derived_from": [
+        "catalogs/S01_alert_packet_validation.csv",
+        "catalogs/S01_packet_evidence.md#EVD-016"
+      ]
+    }
+  }
+}

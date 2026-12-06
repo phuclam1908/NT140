@@ -1,0 +1,69 @@
+ioc_id,field,previous,current
+IOC-001,category,C2_Endpoint,CB2_Discovery_Endpoint
+IOC-001,related_evidence_id,EVD-001,EVD-001;EVD-024
+IOC-001,first_seen_utc,2011-08-10T09:09:23.040703Z,2011-08-10T09:09:22.395329Z
+IOC-001,verification_source,"TCP Stream 88, Frame 2297",Request frame 2294 / response 2297; EVD-024
+IOC-001,description,Máy chủ C2 Stage-1 nhận POST request có header CB2: 1 và phản hồi chỉ định endpoint tiếp theo,Observed HTTP CB2 exchange on port 6667; C2 role inferred from the chain.
+IOC-002,category,C2_Endpoint,SOCKS5_Relay_Peer
+IOC-002,related_evidence_id,EVD-002,EVD-002;EVD-007
+IOC-002,description,Endpoint C2 Stage-2 được chỉ định qua phản hồi CB2; máy nhiễm lập tức khởi tạo bắt tay 3 bước TCP sau 45.85ms,Endpoint returned by CB2; SOCKS5 CONNECT and SMTP relay described by team evidence. Full C2 function remains inferred.
+IOC-003,category,Non_Standard_Port,Contextual_Port
+IOC-003,confidence,Suspicious,Contextual
+IOC-003,description,Cổng dịch vụ bất thường ở dải port cao được malware sử dụng để kết nối tới C2 212.117.171.138,TCP 65500 is contextual to 212.117.171.138 and SOCKS5 evidence; the port alone is not a malicious signature.
+IOC-004,category,HTTP_C2_Host,HTTP_Checkin_And_Content_Delivery_Peer
+IOC-004,related_finding_id,FND-002,FND-002;FND-003
+IOC-004,related_evidence_id,EVD-003,EVD-008;EVD-010;EVD-025;EVD-053;EVD-054
+IOC-004,first_seen_utc,2011-08-10T09:13:36.790287Z,2011-08-10T09:06:38.707651Z
+IOC-004,verification_source,"TCP Stream 208, Frame 4491",HTTP matrix S01-HTTP-L000003 at 2011-08-10T09:06:38.707651Z; EVD-054; supporting context: EVD-053 transfer; EVD-008/025 later HTTP behavior
+IOC-004,description,Máy chủ bên ngoài tiếp nhận nhiều HTTP GET /sn.php có cấu trúc chuỗi hex dài bất thường,Same IP receives /sn.php on 888 and serves executable-like HTTP content on 2012/88; /sn.php C2 remains unconfirmed.
+IOC-005,category,C2_Domain,Suspicious_HTTP_Host
+IOC-005,related_evidence_id,EVD-003,EVD-003;EVD-054
+IOC-005,first_seen_utc,2011-08-10T09:13:36.790287Z,2011-08-10T09:06:42.826290Z
+IOC-005,verification_source,"HTTP Host Header, Frame 4491","HTTP matrix S01-HTTP-L000004 at 2011-08-10T09:06:42.826290Z; EVD-054; supporting context: EVD-003/008 later /sn.php, frame 4491"
+IOC-005,description,Tên miền được cấu hình trong Host header của các phiên kết nối /sn.php port 888,Host of repeated /sn.php requests with long hexadecimal parameters; periodicity/C2/exfiltration unconfirmed.
+IOC-006,category,Non_Standard_Port,Contextual_Port
+IOC-006,confidence,Suspicious,Contextual
+IOC-006,related_evidence_id,EVD-003,EVD-003;EVD-054
+IOC-006,first_seen_utc,2011-08-10T09:13:36.790287Z,2011-08-10T09:06:42.826290Z
+IOC-006,verification_source,"TCP Stream 208, Frame 4491","HTTP matrix S01-HTTP-L000004 at 2011-08-10T09:06:42.826290Z; EVD-054; supporting context: EVD-003/008 later /sn.php, frame 4491"
+IOC-006,description,Cổng dịch vụ phi chuẩn được dùng cho giao thức web HTTP GET /sn.php,HTTP on TCP 888 in this capture; a port alone does not establish maliciousness.
+IOC-007,category,C2_URI,Suspicious_HTTP_Path
+IOC-007,related_evidence_id,EVD-003,EVD-003;EVD-054
+IOC-007,first_seen_utc,2011-08-10T09:13:36.790287Z,2011-08-10T09:06:51.928362Z
+IOC-007,verification_source,"HTTP Request URI, Frame 4491","HTTP matrix S01-HTTP-L000006 at 2011-08-10T09:06:51.928362Z; EVD-054; supporting context: EVD-003/008 later /sn.php, frame 4491"
+IOC-007,description,Script tiếp nhận tham số 'c' chứa chuỗi hex dài; nghi vấn kênh truyền beaconing/state của botnet,Repeated /sn.php with long hex query parameters at two peers; not independently confirmed as C2.
+IOC-008,category,Payload_Delivery_Server,Executable_Like_Content_Peer
+IOC-008,related_evidence_id,EVD-004,EVD-009;EVD-010;EVD-054
+IOC-008,first_seen_utc,2011-08-10T09:06:55.810698Z,2011-08-10T09:06:43.758813Z
+IOC-008,verification_source,"TCP Stream 13, Frame 718",HTTP matrix S01-HTTP-L000007 at 2011-08-10T09:06:43.758813Z; EVD-054; supporting context: EVD-010 body inventory; EVD-009 later response at frame 899
+IOC-008,description,Máy chủ HTTP lưu trữ và phân phối các tệp thực thi PE Windows (.exe) cho botnet,Peer serves MZ-prefixed HTTP response bodies according to supplied forensic inventory; execution and file maliciousness not established.
+IOC-009,ioc_value,nomcom.com,nocomcom.com
+IOC-009,category,Payload_Domain,Executable_Like_Content_Host
+IOC-009,related_evidence_id,EVD-004,EVD-009;EVD-010;EVD-054
+IOC-009,first_seen_utc,2011-08-10T09:06:55.810698Z,2011-08-10T09:06:43.758813Z
+IOC-009,verification_source,"HTTP Host Header, Frame 718",HTTP matrix S01-HTTP-L000007 at 2011-08-10T09:06:43.758813Z; EVD-054; supporting context: EVD-010 body inventory; EVD-009 later response at frame 899
+IOC-009,description,Tên miền lưu trữ payload độc hại được máy nhiễm truy vấn tải file,Corrected Host nocomcom.com; response-body evidence supports executable-like content delivery.
+IOC-010,ioc_value,http://nomcom.com/temp/3425.exe?t=0.3419458,http://nocomcom.com/temp/3425.exe?t=0.3419458
+IOC-010,category,Malicious_URL,Executable_Like_Content_URL
+IOC-010,description,Đường dẫn tải file thực thi Windows PE; máy chủ trả về 28160 bytes có chữ ký MZ,Request frame 718 and response 899; body length 28160 and MZ prefix reported. No execution claim.
+IOC-011,ioc_value,http://nomcom.com/bl/client.exe,http://nocomcom.com/bl/client.exe?t=0.9562799
+IOC-011,category,Malicious_URL,Executable_Like_Content_URL
+IOC-011,confidence,Suspicious,Confirmed
+IOC-011,related_evidence_id,EVD-004,EVD-010
+IOC-011,first_seen_utc,2011-08-10T09:08:44.000000Z,2011-08-10T09:08:36.589166Z
+IOC-011,verification_source,"HTTP Request, Frame 1744",Reported request/response frames 1744/1918
+IOC-011,description,Đường dẫn yêu cầu tài nguyên .exe bổ sung từ cùng máy chủ phân phối payload 195.88.191.59,Request frame 1744 and response 1918; reported MZ body of 93696 bytes; corrected full URL and request timestamp.
+IOC-012,ioc_value,http://nomcom.com/sv/fjuivgfhurew.exe,http://nocomcom.com/sv/fjuivgfhurew.exe?t=0.3069879
+IOC-012,category,Malicious_URL,Executable_Like_Content_URL
+IOC-012,confidence,Suspicious,Confirmed
+IOC-012,related_evidence_id,EVD-004,EVD-010
+IOC-012,first_seen_utc,2011-08-10T09:09:02.000000Z,2011-08-10T09:09:00.057057Z
+IOC-012,verification_source,"HTTP Request, Frame 2024",Reported request/response frames 2024/2241
+IOC-012,description,Đường dẫn yêu cầu tài nguyên .exe có tên ngẫu nhiên từ cùng máy chủ phân phối payload 195.88.191.59,Request frame 2024 and response 2241; reported MZ body of 93184 bytes; corrected full URL and request timestamp.
+IOC-013,category,Contextual_Indicator,Contextual_User_Agent
+IOC-013,description,Chuỗi User-Agent giả lập trình duyệt IE 6 trên Windows XP được mã độc nhúng sẵn trong mã nguồn,IE6-like User-Agent observed at frame 4491. The string alone does not prove browser spoofing or malware authorship.
+IOC-014,category,Malware_Signature,CB2_HTTP_Header
+IOC-014,related_evidence_id,EVD-001,EVD-001;EVD-024
+IOC-014,first_seen_utc,2011-08-10T09:09:23.040703Z,2011-08-10T09:09:22.395329Z
+IOC-014,verification_source,"TCP Stream 88, Frame 2297",Request frame 2294 / response 2297; EVD-024
+IOC-014,description,Header HTTP tùy chỉnh độc quyền được botnet Neris sử dụng để yêu cầu địa chỉ endpoint C2 mới,CB2: 1 observed in HTTP requests on 6667. Its exclusivity to Neris has not been independently established.

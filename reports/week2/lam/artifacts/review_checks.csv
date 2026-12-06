@@ -1,0 +1,39 @@
+case_id,description,expected,actual,status,source
+DATA-01,HTTP transaction universe and unique IDs,"[1377, 1377]","[1377, 1377]",PASS_ARTIFACT,http_transaction_alert_matrix.csv
+DATA-02,Binary flags and single infected originator,true,true,PASS_ARTIFACT,http_transaction_alert_matrix.csv
+DATA-03,Transaction IDs agree across matrix/alignment/audit,true,true,PASS_ARTIFACT,matrix + alignment + audit
+DATA-04,Flags unchanged during alignment and label audit,true,true,PASS_ARTIFACT,matrix + alignment + audit
+DATA-07,Audit preserves association and recomputes any-alert correctly,true,true,PASS_ARTIFACT,alignment + label_audit_for_lam.csv
+DATA-05,Rule-hit and transaction totals,"{""alerted"": 122, ""double"": 15, ""hits"": 137, ""unalerted"": 1255}","{""alerted"": 122, ""double"": 15, ""hits"": 137, ""unalerted"": 1255}",PASS_ARTIFACT,http_transaction_alert_matrix.csv
+DATA-06,Long alert table preserves every transaction/rule pair once,true,true,PASS_ARTIFACT,http_alerts_long.csv
+R1-01,Nonstandard HTTP port flag matches configured allowlist,"{""hits"": 52, ""mismatches"": 0}","{""hits"": 52, ""mismatches"": 0}",PASS_ARTIFACT,http_transaction_alert_matrix.csv
+R1-02,HTTP-over-6667 cohort,"[31, 17, 31]","[31, 17, 31]",PASS_ARTIFACT,matrix; EVD-024
+R2-01,Repeated finalcortex POST cohort triggers R2,"[53, 53]","[53, 53]",PASS_ARTIFACT,matrix; EVD-011/EVD-050
+R2-02,Initial GET does not satisfy repeated POST rule,"[1, [[0, 0, 0]]]","[1, [[0, 0, 0]]]",PASS_ARTIFACT,matrix; EVD-011
+R2-03,Long-hex HTTP cohorts trigger independently of low CV,"[16, 16, 8]","[16, 16, 8]",PASS_ARTIFACT,matrix; EVD-008/EVD-055
+GAP-01,Current R2 has no alert for the distributed CB2 cohort,"[31, 0]","[31, 0]",PASS_ARTIFACT,"matrix; EVD-024; coverage gap, no FN assignment"
+R3-01,JPEG-named executable-like response alerts on R1 and R3,"[1, [[1, 0, 1]]]","[1, [[1, 0, 1]]]",PASS_ARTIFACT,matrix; EVD-025
+R3-02,Executable candidate events equal normalized R3 events,"[16, true]","[16, true]",PASS_ARTIFACT,executable_ingress_events.csv + matrix
+R3-03,Supplied executable metadata has success/body/FUID/zero missing bytes,true,true,PASS_ARTIFACT,executable_ingress_events.csv; raw files.log not re-read
+R3-04,Detector metadata keeps packet verification and execution separate,true,true,PASS_ARTIFACT,executable_ingress_events.csv
+R3-05,Manual two-response MZ ledger joins without expanding scope,"[2, true, [251, 60954]]","[2, true, [251, 60954]]",PASS_ARTIFACT,packet_mz_evidence.csv + matrix; EVD-053
+R3-06,Forensic response inventory has 16 bodies and 12 reported hashes,"[16, 12, true]","[16, 12, true]",PASS_ARTIFACT,sources/http_pe_responses.csv; body bytes not recomputed
+GT-01,Direct and overlap transaction cohorts stay separate,"{""direct_unique_start"": 1336, ""overlap_association_only"": 41}","{""direct_unique_start"": 1336, ""overlap_association_only"": 41}",PASS_ARTIFACT,http_argus_alignment_review.csv
+GT-02,Transaction count is not connection count,"[1236, 1195, 41]","[1236, 1195, 41]",PASS_ARTIFACT,alignment; one connection may hold multiple HTTP transactions
+GT-03,Each direct Argus row is claimed by one Zeek connection,true,true,PASS_ARTIFACT,http_argus_alignment_review.csv
+GT-04,Source-port reuse keeps later POST as overlap association,"[2, [""direct_unique_start"", ""overlap_association_only""], 1]","[2, [""direct_unique_start"", ""overlap_association_only""], 1]",PASS_ARTIFACT,alignment; EVD-012
+GT-05,Actual handoff contains zero From-Normal HTTP associations,"[1377, 0]","[1377, 0]",PASS_ARTIFACT,alignment; dataset labels are not rule-specific truth
+TIME-888,Recompute /sn.php CV at 60.190.223.75,true,true,PASS_ARTIFACT,sn_php_http_events.csv + sn_php_beaconing_summary.csv
+TIME-80,Recompute /sn.php CV at 94.63.150.20,true,true,PASS_ARTIFACT,sn_php_http_events.csv + sn_php_beaconing_summary.csv
+ID-FND,Unique canonical registry IDs,true,true,PASS_ARTIFACT,FND registry
+ID-EVD,Unique canonical registry IDs,true,true,PASS_ARTIFACT,EVD registry
+ALIAS-FND,Namespace + legacy ID resolves uniquely to known canonical ID,true,true,PASS_ARTIFACT,FND aliases
+ALIAS-EVD,Namespace + legacy ID resolves uniquely to known canonical ID,true,true,PASS_ARTIFACT,EVD aliases
+ID-LINKS,Finding/evidence references are complete,true,true,PASS_ARTIFACT,finding_registry.csv + evidence_registry.csv
+ID-CATALOG,Lam allocations do not collide with merged S01/S04/S13 catalogs,"[[], []]","[[], []]",PASS_ARTIFACT,sources/catalogs/*_packet_evidence.md; integration_commit=89162e8de2ed307f486b883358b428f0d6fb6709
+IOC-IDS,IOC IDs unique and original 14 IDs preserved,true,true,PASS_ARTIFACT,ioc_report.csv
+IOC-LINKS,IOC references resolve through canonical registries,true,true,PASS_ARTIFACT,ioc_report.csv
+IOC-CORRECTION,Corrected payload domain is used in values,true,true,PASS_ARTIFACT,ioc_report.csv
+LAM-CASES,Twelve Lam cases match rule flags and independent HTTP frame references,"[12, 0]","[12, 0]",PASS_ARTIFACT,artifacts/lam_test_cases.csv + sources/frame_reference.csv
+LAM-ALERTS,Every alerted transaction/rule pair has one contextual review entry,true,true,PASS_ARTIFACT,artifacts/alert_review.csv + HTTP matrix
+LAM-FRAME,Frame 4491 joins by request timestamp and endpoints to L000076,true,true,PASS_ARTIFACT,sources/thi_malware_timeline.csv + HTTP matrix
