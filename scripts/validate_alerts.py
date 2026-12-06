@@ -142,11 +142,22 @@ def supplementary_features(rule, method, features, excluded=None):
     return sorted({f for f in features if f not in excl and not f.startswith("wireshark_mislabel")})
 
 
-def web_behavior_group_key(src_ip, dst_ip, dst_port, http_host, uri_path):
-    """Detector's grouping key for the web-behavior rule (T1071.001): traffic is grouped
-    per (src, dst, dst_port, host, path), so the same host/path to different dst is a
-    different group."""
-    return (src_ip, dst_ip, dst_port, http_host, uri_path)
+def web_behavior_group_key(src_ip, dst_ip, dst_port, proto, http_host, uri_path):
+    """Same key as the detector (`normalize_http_alerts.group_key` / `http_web_behavior_detector`):
+    (src, dst, int(dst_port), proto, host.lower(), path). Same host/path to a different dst,
+    port or proto is a different group; host case does not split a group."""
+    return (str(src_ip), str(dst_ip), int(dst_port), str(proto or "tcp").lower(),
+            str(http_host or "").lower(), str(uri_path))
+
+
+T1071_RULE_CONDITIONS = {"long_hex_query", "repeated_post_same_uri"}
+
+
+def t1071_excluded_features(triggered_signals):
+    """Every T1071.001 firing condition is a rule predicate, whether or not it triggered this
+    group: validator's own long-hex / repeated-POST approximations (different thresholds from
+    the detector) must never count as independent corroboration."""
+    return T1071_RULE_CONDITIONS | triggered_signal_features(triggered_signals)
 
 
 def triggered_signal_features(triggered_signals):
@@ -206,13 +217,36 @@ def match_transaction(zpath, z_epoch, candidates, window=2.0, tie=0.05):
     return best_h, "uri+time"
 
 
-def response_region(req_frames_sorted, frame):
-    """(lo, hi) frame bounds of THIS request's response: hi = next request frame on the
-    same stream (None if last). Prevents reading a different response's bytes in a
-    keep-alive stream with several HTTP transactions."""
+def pick_response(req_frames, frame, server_segs):
+    """Pick THIS request's response from raw server->client segments of one TCP stream.
+
+    HTTP/1.x answers requests in order (FIFO), also under pipelining, so the k-th request
+    maps to the k-th segment starting with an HTTP status line. `server_segs` is a sorted list
+    of (frame:int, payload:bytes). Returns ((resp_frame, hdr_ok, body_is_mz, prefix_hex), None)
+    when the mapping is certain, else (None, reason) -> caller returns cannot-verify.
+    """
+    reqs = sorted({int(x) for x in req_frames})
     f = int(frame)
-    hi = next((x for x in req_frames_sorted if x > f), None)
-    return f, hi
+    if f not in reqs:
+        return None, "request không nằm trong danh sách request của stream"
+    starts = [i for i, (_, pl) in enumerate(server_segs) if pl.startswith(b"HTTP/1.")]
+    if not starts:
+        return None, "không có HTTP status line nào từ server trong stream"
+    if len(starts) != len(reqs):
+        return None, (f"stream có {len(reqs)} request nhưng {len(starts)} status line → "
+                      f"không ghép FIFO chắc chắn")
+    for j, i in enumerate(starts):
+        if server_segs[i][0] <= reqs[j]:
+            return None, "status line xuất hiện trước request tương ứng → thứ tự không nhất quán"
+    k = reqs.index(f)
+    i = starts[k]
+    end = starts[k + 1] if k + 1 < len(starts) else len(server_segs)
+    data = b"".join(pl for _, pl in server_segs[i:min(end, i + 3)])
+    cut = data.find(b"\r\n\r\n")
+    if cut < 0:
+        return None, "chưa thấy hết header HTTP của response trong 3 segment đầu"
+    bodyb = data[cut + 4:]
+    return (server_segs[i][0], True, bodyb[:2] == b"MZ", bodyb[:8].hex()), None
 
 
 def packet_verdict(ok, no_response, benign, rule, method, features, value, excluded=None):
@@ -250,7 +284,8 @@ def main():
     matrix = {m["transaction_id"]: m for m in rows(os.path.join(a.alerts_dir, "http_transaction_alert_matrix.csv"))}
     # Detector's own web-behavior groups (T1071.001 fires per group, not per request).
     wb_path = os.path.join(a.alerts_dir, "web_behavior_alerts.csv")
-    wb_groups = {web_behavior_group_key(g["src_ip"], g["dst_ip"], g["dst_port"], g["http_host"], g["uri_path"]): g
+    wb_groups = {web_behavior_group_key(g["src_ip"], g["dst_ip"], g["dst_port"], g.get("proto"),
+                                        g["http_host"], g["uri_path"]): g
                  for g in (rows(wb_path) if os.path.exists(wb_path) else [])}
     http = rows(os.path.join(a.forensics_dir, "http_requests.csv"))
     ext = json.load(open(os.path.join(a.forensics_dir, "extended_summary.json"), encoding="utf-8"))
@@ -344,21 +379,16 @@ def main():
             f.append(f"wireshark_mislabel_{h['wireshark_label'] or 'none'}")
         return f
 
-    def raw_server_payload(ts_, pcap_, stream, server_ip, lo, hi):
-        """Server->client data của ĐÚNG response này (frame trong khoảng (lo, hi)): (frame, status line HTTP,
-        body bắt đầu MZ, prefix). Giới hạn theo frame để không đọc nhầm response khác trong cùng TCP stream."""
-        flt = f"tcp.stream=={stream} && ip.src=={server_ip} && tcp.len>0 && !icmp && frame.number>{lo}"
-        if hi is not None:
-            flt += f" && frame.number<{hi}"
-        segs = tshark_fields(ts_, pcap_, flt, ["frame.number", "tcp.payload"], [])
-        segs = [x for x in segs if x["tcp.payload"]]
+    def raw_server_payload(ts_, pcap_, stream, server_ip, frame):
+        """Response thô của ĐÚNG request này: đọc mọi segment server->client của stream (bỏ retransmission)
+        rồi ghép FIFO theo thứ tự request (đúng cả khi pipelining). Trả (kết quả, lý do)."""
+        flt = (f"tcp.stream=={stream} && ip.src=={server_ip} && tcp.len>0 && !icmp "
+               f"&& !tcp.analysis.retransmission")
+        segs = [(int(x["frame.number"]), bytes.fromhex(x["tcp.payload"].split("|")[0]))
+                for x in tshark_fields(ts_, pcap_, flt, ["frame.number", "tcp.payload"], []) if x["tcp.payload"]]
         if not segs:
-            return None
-        data = b"".join(bytes.fromhex(x["tcp.payload"].split("|")[0]) for x in segs[:3])
-        hdr_ok = data.startswith(b"HTTP/1.")
-        cut = data.find(b"\r\n\r\n")
-        bodyb = data[cut + 4:] if cut >= 0 else b""
-        return segs[0]["frame.number"], hdr_ok, bodyb[:2] == b"MZ", bodyb[:8].hex()
+            return None, "không có dữ liệu server trong stream"
+        return pick_response(reqs_by_stream.get(stream, []), frame, sorted(segs))
 
     # request frames theo stream (để giới hạn vùng response của ĐÚNG request trong stream keep-alive)
     reqs_by_stream = defaultdict(list)
@@ -392,11 +422,12 @@ def main():
             value = f"{p['http.request.method'].split('|')[0]} tcp/{p['tcp.dstport']} (nhãn mặc định {h['wireshark_label']})"
         elif rule == "T1071.001":
             # Dựa vào quyết định NHÓM của detector (web_behavior_alerts), không tự tính lại per-request.
-            gkey = web_behavior_group_key(m["src_ip"], m["dst_ip"], m["dst_port"], m["http_host"], m["uri_path"])
+            gkey = web_behavior_group_key(m["src_ip"], m["dst_ip"], m["dst_port"], m.get("proto"),
+                                          m["http_host"], m["uri_path"])
             g = wb_groups.get(gkey)
             trig = (g or {}).get("triggered_signals", "")
             ok = bool(g) and bool(trig)
-            excluded = triggered_signal_features(trig)   # loại đúng tín hiệu đã kích hoạt nhóm này
+            excluded = t1071_excluded_features(trig)   # mọi điều kiện của rule, không chỉ tín hiệu đã kích hoạt
             if ok:
                 checked = (f"transaction thuộc nhóm web_behavior {m['dst_ip']}:{m['dst_port']} "
                            f"{m['http_host']}{m['uri_path']}; triggered_signals={trig}")
@@ -407,6 +438,8 @@ def main():
                 checked = "đối chiếu nhóm web_behavior của detector theo khóa (src,dst,dstport,host,path)"
                 value = (f"không tìm thấy nhóm web_behavior khớp khóa "
                          f"{m['dst_ip']}:{m['dst_port']} {m['http_host']}{m['uri_path']}")
+                # Thiếu bằng chứng nhóm -> không đủ căn cứ, KHÔNG gọi FP.
+                force_cv = f"không đối chiếu được nhóm kích hoạt của detector ({value})"
         else:   # T1105
             checked = "body HTTP response bắt đầu 4D 5A (MZ), đọc trực tiếp từ packet"
             ok = bool(rs and rs["mz"])
@@ -415,16 +448,15 @@ def main():
             if not rs:
                 # TShark không dựng được HTTP response -> đọc segment thô server->client CỦA CHÍNH request này
                 # (giới hạn frame trong vùng (request, request kế tiếp) để không lấy MZ của response khác trong stream)
-                lo, hi = response_region(reqs_by_stream.get(p["tcp.stream"], []), h["frame"])
-                raw = raw_server_payload(ts, a.pcap, p["tcp.stream"], p["ip.dst"], lo, hi)
-                region = f"(f{lo},{'f' + str(hi) if hi else 'cuối stream'})"
+                raw, why = raw_server_payload(ts, a.pcap, p["tcp.stream"], p["ip.dst"], h["frame"])
+                n_req = len(reqs_by_stream.get(p["tcp.stream"], []))
                 if raw is None:
-                    force_cv = f"không có dữ liệu server trong vùng response {region} của chính request này"
+                    force_cv = f"không xác định chắc response của chính request này: {why}"
                     value = force_cv
                 else:
                     rframe, hdr_ok, mz_ok, prefix = raw
                     rf = rframe
-                    value = (f"resp_frame={rframe} (segment TCP thô trong vùng {region}, "
+                    value = (f"resp_frame={rframe} (segment TCP thô, ghép FIFO trong stream {n_req} request, "
                              f"http_status_line={'yes' if hdr_ok else 'no'} body_prefix={prefix})")
                     if hdr_ok and mz_ok:
                         ok = True
@@ -432,9 +464,8 @@ def main():
                         if not re.search(r"\.(exe|dll|scr|sys)$", h["uri_path"], re.I):
                             feats.append("pe_masquerade_ext")
                     else:
-                        # Không chắc đây là response của chính request -> cannot-verify, KHÔNG dùng MZ, KHÔNG gọi FP.
-                        force_cv = ("segment đầu không có HTTP status line → không chắc là response của request này"
-                                    if not hdr_ok else "response của request này không bắt đầu MZ trong segment đầu")
+                        # Response của request này không bắt đầu MZ -> cannot-verify, KHÔNG gọi FP.
+                        force_cv = "response của request này không bắt đầu MZ trong các segment đầu"
         benign = BENIGN_HOSTS.search((h["host"] or "").split(":")[0])
         extra = supplementary_features(rule, h["method"], feats, excluded)
         basis = tx_basis.get(tid, "")

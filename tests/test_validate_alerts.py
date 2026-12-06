@@ -92,25 +92,83 @@ def test_triggered_signal_features_maps_detector_signals():
 
 
 def test_web_behavior_group_key_separates_destinations():
-    k1 = va.web_behavior_group_key("s", "1.1.1.1", "80", "h", "/p")
-    k2 = va.web_behavior_group_key("s", "2.2.2.2", "80", "h", "/p")   # same host/path, other dst
+    k1 = va.web_behavior_group_key("s", "1.1.1.1", "80", "tcp", "h", "/p")
+    k2 = va.web_behavior_group_key("s", "2.2.2.2", "80", "tcp", "h", "/p")   # same host/path, other dst
     assert k1 != k2
+    # Same normalisation as the detector: int port, host case-insensitive.
+    assert va.web_behavior_group_key("s", "1.1.1.1", "80", "tcp", "H.example", "/p") ==         va.web_behavior_group_key("s", "1.1.1.1", 80, "tcp", "h.example", "/p")
+    assert va.web_behavior_group_key("s", "1.1.1.1", "80", "tcp", "h", "/p") !=         va.web_behavior_group_key("s", "1.1.1.1", "8080", "tcp", "h", "/p")
 
 
-def test_t1071_group_triggered_by_long_hex_excludes_only_that_signal():
-    # A POST in a long-hex-triggered group: long_hex is the rule condition (excluded); its own
-    # non-browser UA remains a genuine extra signal.
-    excl = va.triggered_signal_features("repeated_long_hex_query")
-    feats = ["long_hex_query", "nonbrowser_or_empty_ua", "nonstandard_port"]
+def test_t1071_group_triggered_by_long_hex_excludes_every_rule_condition():
+    # Long-hex-triggered group, POST that the validator also sees as repeated-POST:
+    # both are T1071.001 conditions -> neither may count as extra corroboration.
+    excl = va.t1071_excluded_features("repeated_long_hex_query")
+    feats = ["long_hex_query", "repeated_post_same_uri", "nonbrowser_or_empty_ua", "nonstandard_port"]
     assert va.supplementary_features("T1071.001", "POST", feats, excl) == ["nonbrowser_or_empty_ua", "nonstandard_port"]
 
 
-def test_response_region_bounds_to_next_request_in_stream():
-    # Keep-alive stream with three requests: response of req 50 must not read req 90's bytes.
-    reqs = [10, 50, 90]
-    assert va.response_region(reqs, "50") == (50, 90)
-    assert va.response_region(reqs, "90") == (90, None)
-    assert va.response_region([10], "10") == (10, None)
+def test_t1071_post_without_long_hex_in_long_hex_group():
+    excl = va.t1071_excluded_features("repeated_long_hex_query")
+    feats = ["repeated_post_same_uri", "nonbrowser_or_empty_ua"]
+    assert va.supplementary_features("T1071.001", "POST", feats, excl) == ["nonbrowser_or_empty_ua"]
+    assert va.packet_verdict(True, False, False, "T1071.001", "POST", feats, "", excl)[0] == "cannot-verify"
+
+
+def test_t1071_group_with_both_triggers():
+    excl = va.t1071_excluded_features("repeated_long_hex_query;repeated_post_with_low_to_moderate_cv")
+    assert excl == {"long_hex_query", "repeated_post_same_uri"}
+
+
+def _resp(mz=True, status=b"HTTP/1.1 200 OK"):
+    body = b"MZ\x90\x00" if mz else b"NO\x00\x00"
+    return status + b"\r\nContent-Type: x\r\n\r\n" + body
+
+
+def test_pick_response_single_request():
+    got, why = va.pick_response([10], "10", [(12, _resp(True))])
+    assert why is None and got[0] == 12 and got[2] is True
+
+
+def test_pick_response_keepalive_sequential():
+    segs = [(12, _resp(False)), (22, _resp(True))]
+    assert va.pick_response([10, 20], "10", segs)[0][2] is False
+    assert va.pick_response([10, 20], "20", segs)[0][:3] == (22, True, True)
+
+
+def test_pick_response_pipelining_uses_fifo_not_first_after_request():
+    # Pipelined: requests 10 and 11 sent before any response. The first segment after
+    # request 11 is request 10's MZ response; request 11's own response (31) is NO.
+    segs = [(30, _resp(True)), (31, _resp(False))]
+    got, why = va.pick_response([10, 11], "11", segs)
+    assert why is None and got[0] == 31 and got[2] is False
+    got, _ = va.pick_response([10, 11], "10", segs)
+    assert got[0] == 30 and got[2] is True
+
+
+def test_pick_response_continuation_segments_are_not_responses():
+    full = _resp(True)
+    segs = [(12, full[:20]), (13, full[20:]), (22, _resp(False))]
+    got, why = va.pick_response([10, 20], "10", segs)
+    assert why is None and got[0] == 12 and got[2] is True
+
+
+def test_pick_response_missing_response_is_cannot_verify():
+    got, why = va.pick_response([10, 20], "20", [(12, _resp(True))])
+    assert got is None and "status line" in why
+
+
+def test_pick_response_no_server_data_or_no_status_line():
+    assert va.pick_response([10], "10", [])[0] is None
+    assert va.pick_response([10], "10", [(12, b"MZ\x90\x00raw")])[0] is None
+
+
+def test_pick_response_status_before_request_is_inconsistent():
+    assert va.pick_response([10, 20], "20", [(5, _resp(True)), (22, _resp(False))])[0] is None
+
+
+def test_pick_response_incomplete_header():
+    assert va.pick_response([10], "10", [(12, b"HTTP/1.1 200 OK\r\nX: y")])[0] is None
 
 
 def test_t1071_post_with_both_conditions_excludes_both_from_corroboration():
