@@ -1,0 +1,181 @@
+{
+  "audit_timestamp_utc": "2026-12-06T04:58:18+00:00",
+  "auditor_role": "Independent Network Security Researcher, Detection Validation Engineer, Software QA Engineer, Technical Reviewer",
+  "repository": "https://github.com/phuclam1908/NT140",
+  "git_state": {
+    "working_branch": "feature/dquy-week3",
+    "head_commit": "89162e8de2ed307f486b883358b428f0d6fb6709",
+    "origin_dev_commit": "6dd698c9d8ee9bdae64b709a8cb539dad93c40af",
+    "commits_behind_origin_dev": 5,
+    "working_tree_dirty": true,
+    "modified_tracked_files": [
+      "src/detection/executable_ingress_detector.py",
+      "src/detection/http_nonstandard_port.py",
+      "src/detection/http_web_behavior_detector.py",
+      "src/evaluation/align_http_argus.py",
+      "src/evaluation/label_coverage_report.py",
+      "src/evaluation/normalize_http_alerts.py"
+    ]
+  },
+  "merged_pr_reference_commits": {
+    "PR_4_quy_week2": {
+      "head": "eb70b3827456192309f98e123c850d880ed99dc6",
+      "merge": "742efdd47d543211b0475c0fa925a45403f91517",
+      "status": "merged_to_dev_and_main"
+    },
+    "PR_8_thuong_week1": {
+      "head": "adc2586aeee63316c304d3b6e58646d16106a21d",
+      "merge": "fb797ea",
+      "status": "merged_to_dev"
+    },
+    "PR_9_thi_week2": {
+      "head": "d43c9dd3402fcf4d7cf91776c6c902b0e246b534",
+      "merge": "4c084785baf200cba5547b4e7e5e207cd8ad2ca2",
+      "status": "merged_to_dev"
+    },
+    "PR_10_thuong_week2": {
+      "head": "84e03f612fc0149dc9f6837d7e7a11affb32a07d",
+      "merge": "ffbf92b",
+      "status": "merged_to_dev"
+    },
+    "PR_11_thuong_week3": {
+      "head": "8b90142e021da1bb7bd7d39c08b3ba1969290b6a",
+      "merge": "89162e8de2ed307f486b883358b428f0d6fb6709",
+      "status": "merged_to_dev_and_head"
+    },
+    "PR_12_lam_week2": {
+      "head": "a73efb0a49de05c6a6984f6f298059fc5ddacba1",
+      "merge": "6dd698c9d8ee9bdae64b709a8cb539dad93c40af",
+      "status": "merged_to_origin_dev_NOT_in_local_branch"
+    },
+    "week3_quy_codex_draft": {
+      "head": "UNCOMMITTED_WORKTREE",
+      "merge": null,
+      "status": "uncommitted_unmerged_proposal"
+    }
+  },
+  "tool_versions": {
+    "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+    "tshark": "TShark (Wireshark) 4.6.4.",
+    "capinfos": "Capinfos (Wireshark) 4.6.4.",
+    "zeek_docker_image": "zeek/zeek@sha256:524cb0ce29f26a6a954fb9c357a8f92b95812476d8240f0ece26617ace249dd0",
+    "zeek_version": "zeek version 9.0.1"
+  },
+  "verified_inputs": {
+    "S01": {
+      "path": "data/raw/scenario-01-neris/pcap/botnet-capture-20110810-neris.pcap",
+      "size_bytes": 58266506,
+      "sha256": "b89cd5931f62d87ceff266568c97c6e36e56dd0330813cacadbc14a6c5576a36"
+    },
+    "S04": {
+      "path": "data/raw/scenario-04-rbot/pcap/botnet-capture-20110815-rbot-dos.pcap",
+      "size_bytes": 222379082,
+      "sha256": "6cdc582e723ef70eff0717d890e3ff62d96e21418cf934b14ad0a9b182781ee8"
+    },
+    "S13": {
+      "path": "data/raw/scenario-13-virut/pcap/botnet-capture-20110815-fast-flux-2.pcap",
+      "size_bytes": 114572014,
+      "sha256": "b04dfbdcb5735e64f64ea28ba801912c55395efca1c69ab0ac5c2672ebfd372a"
+    },
+    "S01_argus": {
+      "path": "data/raw/scenario-01-neris/labeled-flows/capture20110810.binetflow",
+      "size_bytes": 386629271,
+      "sha256": "be09f7f6a06beef0134152dc88bff85f0027db4affe07b3fbe956bbb49be5430"
+    },
+    "S04_argus": {
+      "status": "NOT_PRESENT_HTTP_NOT_APPLICABLE"
+    },
+    "S13_argus": {
+      "status": "INPUT_MISSING_FULL_FILE_262668288_BYTES_NOT_DOWNLOADED"
+    }
+  },
+  "audited_code_sha256": {
+    "configs/scenarios.json": "ab8b80645c71d2eeb04859748922026422da6ab0e9fa6fb34da70812433a50b6",
+    "configs/week3_http_experimental.json": "b24f8dcbb359dc021dd75512dcf6c863085ee0a9180216f6dc496800d3896794",
+    "datasets/dataset_manifest.csv": "b7183f3528ce578968f69334303990f7ff452f8cc8daeb3f2015cef5f63f4f1a",
+    "scripts/extract_week3_zeek.sh": "dc7bee843a1b7495ced3af618eb88b2eb9104ef9aa8be2456b924b46eabaf56c",
+    "src/detection/http_nonstandard_port.py": "72b2b4326a5887681d3571b7544eb02aee815483cd26c93f2a10aed0d63cdb66",
+    "src/detection/http_web_behavior_detector.py": "18bc447c964d0acebab97ff356347e5a0847654e1947af4c0de554348a914991",
+    "src/detection/executable_ingress_detector.py": "53aa9add0ec7ef1cf6109f3fcc51b751ee7c39fe2cc59d8d14214149eb2edbc8",
+    "src/evaluation/normalize_http_alerts.py": "9f0843096555ac2f96a8c7f45ce2ac6222b93671c0758b81d8f77dd2e7d7e462",
+    "src/evaluation/align_http_argus.py": "e44881fca42eeeae7dfbb9bf9bb0245540859bda0080b178546a1dcf4cc3c78e",
+    "src/evaluation/label_coverage_report.py": "ae3417ad841ee04e99c0f61807fc98ca4fe79d59abb3bac33e2ac34ecb8919d9",
+    "src/analysis/week3_detection.py": "ceae2881710ef3e6bbbddbe72022bce645351e3f2f058ee7de529104543274b1",
+    "src/analysis/week3_traffic.py": "c8551e41d7f2a02d3d665e048e0f268b6818f44a8b3720bcb7d0252491275c06",
+    "tests/test_week3_detection.py": "2d3685edcaad59e8f4981634e86ec76b4b9d96a7be03033cd17ea92e1145b865"
+  },
+  "independent_executions": [
+    {
+      "name": "independent_week3_baseline",
+      "command": ".venv/bin/python -m src.analysis.week3_detection --out reports/week3/quy/generated/independent_replay --version baseline",
+      "output_dir": "reports/week3/quy/generated/independent_replay/baseline",
+      "exit_code": 0,
+      "result_summary": "S01=SUCCESS_WITH_ALERTS/ASSOCIATED_FOR_REVIEW; S04=NOT_APPLICABLE/NOT_APPLICABLE; S13=SUCCESS_WITH_ALERTS/INPUT_MISSING"
+    },
+    {
+      "name": "independent_week3_experimental",
+      "command": ".venv/bin/python -m src.analysis.week3_detection --out reports/week3/quy/generated/independent_replay --version experimental",
+      "output_dir": "reports/week3/quy/generated/independent_replay/experimental",
+      "exit_code": 0,
+      "result_summary": "S01=SUCCESS_WITH_ALERTS/ASSOCIATED_FOR_REVIEW; S04=NOT_APPLICABLE/NOT_APPLICABLE; S13=SUCCESS_WITH_ALERTS/INPUT_MISSING"
+    },
+    {
+      "name": "independent_week3_traffic",
+      "command": ".venv/bin/python -m src.analysis.week3_traffic --run reports/week3/quy/generated/independent_replay/baseline --experimental-run reports/week3/quy/generated/independent_replay/experimental",
+      "output_dir": "reports/week3/quy/generated/independent_replay/baseline",
+      "exit_code": 0,
+      "result_summary": "Generated traffic_comparison.csv, connection_distributions.csv, beaconing_comparison.csv, before_after.csv, and 2 PNG charts; all CSV/PNG match Codex verified outputs byte-for-byte"
+    },
+    {
+      "name": "independent_s04_zeek_reextraction",
+      "command": "bash scripts/extract_week3_zeek.sh data/raw/scenario-04-rbot/pcap/botnet-capture-20110815-rbot-dos.pcap reports/week3/quy/generated/independent_replay/zeek_s04_verify",
+      "output_dir": "reports/week3/quy/generated/independent_replay/zeek_s04_verify",
+      "exit_code": 0,
+      "result_summary": "conn.log=191, dns.log=297, irc.log=12, http.log=absent, files.log=absent, tshark_http_frames.txt=0"
+    },
+    {
+      "name": "pytest_with_tmp_deps",
+      "command": "PYTHONPATH=/tmp/nt140-week3-test-deps .venv/bin/python -m pytest -v",
+      "exit_code": 0,
+      "result_summary": "179 passed in 26.74s (requires ephemeral /tmp/nt140-week3-test-deps)"
+    },
+    {
+      "name": "unittest_discover_venv_clean",
+      "command": ".venv/bin/python -m unittest discover -s tests -v",
+      "exit_code": 1,
+      "result_summary": "FAILED (errors=2): ModuleNotFoundError: No module named 'pytest' in test_forensics_extract.py and test_network_deliverables.py"
+    },
+    {
+      "name": "unittest_quy_tests_only",
+      "command": ".venv/bin/python -m unittest tests/test_align_http_argus.py tests/test_executable_ingress_detector.py tests/test_normalize_http_alerts.py tests/test_week3_detection.py -v",
+      "exit_code": 0,
+      "result_summary": "10 passed in 0.197s (no /tmp dependency)"
+    },
+    {
+      "name": "lam_origin_dev_r2_boundary_tests",
+      "command": "NT140_SOURCE_ROOT=/home/nguyendinhquy/NT140 .venv/bin/python -m unittest discover -s <temp_origin_dev_test> -v",
+      "exit_code": 0,
+      "result_summary": "21/21 passed in 0.083s against Codex-modified http_web_behavior_detector.py"
+    }
+  ],
+  "codex_vs_independent_replay_parity": {
+    "baseline_identical_files": 29,
+    "baseline_total_files": 33,
+    "baseline_expected_path_diffs": [
+      "S01/execution.log",
+      "S04/execution.log",
+      "S13/execution.log",
+      "run_manifest.json"
+    ],
+    "experimental_identical_files": 25,
+    "experimental_total_files": 29,
+    "experimental_expected_path_diffs": [
+      "S01/execution.log",
+      "S04/execution.log",
+      "S13/execution.log",
+      "run_manifest.json"
+    ]
+  },
+  "acceptance_decision": "CHANGES_REQUIRED",
+  "data_blocker_note": "Quantitative 3x3 Precision/Recall/F1/FPR scoring is additionally BLOCKED_BY_DATA (missing full S13 Argus, 0 verified From-Normal HTTP controls, no rule-specific adjudication ledger)."
+}

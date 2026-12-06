@@ -52,10 +52,10 @@ def read_csv(path: Path):
         return list(csv.DictReader(f))
 
 
-def write_csv(path: Path, columns, rows):
+def write_csv(path: Path, columns, rows, *, lineterminator="\r\n"):
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", newline="", encoding="utf-8") as f:
-        writer = csv.DictWriter(f, columns, extrasaction="ignore")
+        writer = csv.DictWriter(f, columns, extrasaction="ignore", lineterminator=lineterminator)
         writer.writeheader()
         writer.writerows(rows)
 
@@ -80,20 +80,16 @@ def semis(values):
     return str(values)
 
 
-def main():
-    p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--repo", type=Path, default=Path.cwd())
-    p.add_argument("--source-ip", default="147.32.84.165")
-    p.add_argument("--mz-ledger", type=Path, default=None, help="Optional manually reviewed PCAP MZ ledger CSV")
-    args = p.parse_args()
-    repo = args.repo.expanduser().resolve()
-    logs = repo / "data/processed/scenario-01-neris/zeek"
-    outdir = repo / "reports/week2/quy/generated"
+def normalize(repo: Path, source_ip, *, scenario="S01", logs=None, outdir=None,
+              mz_ledger=None, standard_ports=WEB_STANDARD_PORTS):
+    source_ips = {source_ip} if isinstance(source_ip, str) else set(source_ip)
+    logs = logs or repo / "data/processed/scenario-01-neris/zeek"
+    outdir = outdir or repo / "reports/week2/quy/generated"
     connpath, httppath = logs / "conn.log", logs / "http.log"
     inputs = {rule: outdir / fname for rule, fname in RULES.items()}
     for file in [connpath, httppath, *inputs.values()]:
         if not file.is_file():
-            p.error(f"Missing required input: {file}")
+            raise FileNotFoundError(f"Missing required input: {file}")
 
     conn = {}
     for _, r in read_json_lines(connpath):
@@ -118,8 +114,8 @@ def main():
         raise ValueError("Duplicate T1105 event keys; inspect executable_ingress_events.csv")
 
     ledger = {}
-    if args.mz_ledger:
-        ledger_path = args.mz_ledger.expanduser()
+    if mz_ledger:
+        ledger_path = mz_ledger.expanduser()
         if not ledger_path.is_absolute():
             ledger_path = repo / ledger_path
         for r in read_csv(ledger_path):
@@ -141,7 +137,7 @@ def main():
         if c is None:
             join_missing += 1
             continue
-        if str(c.get("id.orig_h") or "") != args.source_ip:
+        if str(c.get("id.orig_h") or "") not in source_ips:
             continue
         ts_utc = iso_utc(h["ts"])
         src_ip, dst_ip = str(c["id.orig_h"]), str(c["id.resp_h"])
@@ -150,26 +146,29 @@ def main():
         host = str(h.get("host") or "").lower()
         uri_path = urlsplit(str(h.get("uri") or "")).path or "/"
         key = group_key(src_ip, dst_ip, dst_port, proto, host, uri_path)
-        is_t1571 = key in t1571_keys
+        t1571_key = (*key[:-1], str(h.get("uri") or "").split("?", 1)[0])
+        is_t1571 = t1571_key in t1571_keys
         is_t1071 = key in t1071_keys
         event_key = (uid, ts_utc, src_ip, dst_ip, dst_port, host, uri_path)
         is_t1105 = t1105_events[event_key] > 0
         if is_t1105:
             matched_t1105[event_key] += 1
         if is_t1571:
-            matched_groups["t1571"][key] += 1
+            matched_groups["t1571"][t1571_key] += 1
         if is_t1071:
             matched_groups["t1071_001"][key] += 1
-        if is_t1571 and dst_port in WEB_STANDARD_PORTS:
+        if is_t1571 and dst_port in standard_ports:
             raise ValueError(f"T1571 group on standard port: {key}")
         match_ledger_key = (uid, dst_ip, dst_port, uri_path)
         evidence = ledger.get(match_ledger_key)
         if evidence:
             if not is_t1105:
                 raise ValueError(f"MZ evidence UID {uid} not detected by T1105")
+            if match_ledger_key in matched_ledger:
+                raise ValueError(f"MZ ledger is ambiguous for UID {uid}")
             matched_ledger.add(match_ledger_key)
         rules = [name for flag, name in ((is_t1571, "T1571"), (is_t1071, "T1071.001"), (is_t1105, "T1105")) if flag]
-        transaction_id = f"S01-HTTP-L{line_no:06d}"
+        transaction_id = f"{scenario}-HTTP-L{line_no:06d}"
         item = {
             "transaction_id": transaction_id, "http_log_line": line_no,
             "http_ts_utc": ts_utc, "zeek_uid": uid,
@@ -212,16 +211,35 @@ def main():
 
     write_csv(outdir / "http_transaction_alert_matrix.csv", COLUMNS, rows)
     write_csv(outdir / "http_alerts_long.csv", LONG_COLUMNS, triggered)
-    print(f"HTTP transactions from {args.source_ip}: {len(rows)}")
+    print(f"HTTP transactions from {source_ip}: {len(rows)}")
     print(f"T1571 transaction alerts: {sum(r['t1571'] for r in rows)}")
     print(f"T1071.001 transaction alerts: {sum(r['t1071_001'] for r in rows)}")
     print(f"T1105 transaction alerts: {sum(r['t1105'] for r in rows)}")
     print(f"Unique transactions with at least one alert: {sum(bool(r['triggered_rules']) for r in rows)}")
     print(f"MZ evidence matched: {len(matched_ledger)}")
     print(f"T1571 groups verified: {len(t1571_rows)}, T1071.001 groups verified: {len(t1071_rows)}")
-    print(f"Outputs: {outdir.relative_to(repo)}/http_transaction_alert_matrix.csv")
-    print(f"         {outdir.relative_to(repo)}/http_alerts_long.csv")
+    print(f"Outputs: {outdir}/http_transaction_alert_matrix.csv")
+    print(f"         {outdir}/http_alerts_long.csv")
     print("No ground-truth labels or TP/FP/Precision/Recall metrics assigned.")
+
+
+    return rows, triggered
+
+
+def main():
+    # Support both direct script and python -m invocation.
+    if __package__ in (None, ""):
+        import sys
+        sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+    from src.week3_cli import add_paths, paths, require_logs
+
+    p = argparse.ArgumentParser(description=__doc__)
+    add_paths(p)
+    p.add_argument("--mz-ledger", type=Path, default=None, help="Optional manually reviewed PCAP MZ ledger CSV")
+    args = p.parse_args()
+    repo, logs, out, hosts = paths(p, args)
+    require_logs(p, logs, hosts)
+    normalize(repo, hosts, scenario=args.scenario, logs=logs, outdir=out, mz_ledger=args.mz_ledger)
 
 
 if __name__ == "__main__":

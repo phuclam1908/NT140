@@ -20,9 +20,43 @@ from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 from statistics import mean, pstdev, median
-from urllib.parse import urlsplit, parse_qsl
+from urllib.parse import urlsplit, parse_qsl, unquote_plus
 
+SUCCESS_STATUSES = {str(code) for code in range(200, 300)}
 HEX_RE = re.compile(r"^[0-9A-Fa-f]+$")
+
+
+WEEK2_PARAMETERS = dict(min_requests=4, min_hex_len=64, min_hex_fraction=0.75,
+                        min_post_requests=10, min_post_fraction=0.8, max_post_cv=0.8,
+                        burst_gap_s=60.0)
+
+
+def validate_experiment(config):
+    if config is None:
+        return
+    integer_mins = {"distributed_min_destinations": 2, "irregular_post_min_requests": 2,
+                    "irregular_post_min_large_responses": 1, "irregular_post_min_response_bytes": 1}
+    fractions = {"irregular_post_min_fraction", "irregular_post_min_missing_ua_fraction"}
+    if not isinstance(config, dict) or set(config) != set(integer_mins) | fractions:
+        raise ValueError("Experimental config must specify exactly the supported threshold keys")
+    for key, minimum in integer_mins.items():
+        if type(config[key]) is not int or config[key] < minimum:
+            raise ValueError(f"{key} must be an integer >= {minimum}")
+    for key in fractions:
+        if type(config[key]) not in (int, float) or not 0 <= config[key] <= 1:
+            raise ValueError(f"{key} must be between 0 and 1")
+
+
+def response_bytes(value):
+    # Only non-negative integral Zeek lengths qualify as size evidence.
+    if type(value) is int:
+        return max(value, 0)
+    if isinstance(value, str) and value.isascii() and value.isdecimal():
+        try:
+            return int(value)
+        except ValueError:
+            pass
+    return 0
 
 
 def read_json_lines(path: Path):
@@ -43,14 +77,20 @@ def iso_utc(ts):
     return datetime.fromtimestamp(ts, tz=timezone.utc).isoformat(timespec="microseconds")
 
 
-def query_features(uri: str, min_hex_len: int):
+def query_features(uri: str, min_hex_len: int, *, include_bare=False):
     """Returns long-hex (name, value) pairs, parameter names and URI path."""
     parsed = urlsplit(uri)
     path = parsed.path or "/"
     pairs = parse_qsl(parsed.query, keep_blank_values=True)
     long_hex = [(key, val) for key, val in pairs
                 if len(val) >= min_hex_len and HEX_RE.fullmatch(val)]
-    return path, long_hex, [key for key, _ in pairs]
+    names = [key for key, _ in pairs]
+    if include_bare:
+        tokens = (unquote_plus(part) for part in parsed.query.split("&") if "=" not in part)
+        bare_values = {token for token in tokens if len(token) >= min_hex_len and HEX_RE.fullmatch(token)}
+        long_hex.extend(("(bare)", token) for token in sorted(bare_values))
+        names = ["(bare)" if name in bare_values else name for name in names]
+    return path, long_hex, names
 
 
 def consecutive_burst_sizes(events, gap_seconds: float):
@@ -76,8 +116,10 @@ def summary_counts(values):
 def detect(repo: Path, source_ip: str, min_requests: int,
            min_hex_len: int, min_hex_fraction: float,
            min_post_requests: int, min_post_fraction: float,
-           max_post_cv: float, burst_gap_s: float):
-    logs = repo / "data/processed/scenario-01-neris/zeek"
+           max_post_cv: float, burst_gap_s: float, *, logs: Path | None = None, outdir: Path | None = None, experiment: dict | None = None):
+    validate_experiment(experiment)
+    source_ips = {source_ip} if isinstance(source_ip, str) else set(source_ip)
+    logs = logs or repo / "data/processed/scenario-01-neris/zeek"
     conn_path, http_path = logs / "conn.log", logs / "http.log"
     if not conn_path.is_file() or not http_path.is_file():
         raise FileNotFoundError(f"Missing {conn_path} or {http_path}")
@@ -99,7 +141,8 @@ def detect(repo: Path, source_ip: str, min_requests: int,
         if conn is None:
             counts["uid_join_misses"] += 1
             continue
-        if str(conn.get("id.orig_h") or "") != source_ip:
+        origin = str(conn.get("id.orig_h") or "")
+        if origin not in source_ips:
             continue
         counts["source_http_records"] += 1
         try:
@@ -108,8 +151,8 @@ def detect(repo: Path, source_ip: str, min_requests: int,
         except (TypeError, ValueError, KeyError) as e:
             raise ValueError(f"Invalid timestamp/port in HTTP UID={uid}") from e
         uri = str(http.get("uri") or "")
-        path, long_hex_pairs, query_names = query_features(uri, min_hex_len)
-        key = (source_ip, str(conn.get("id.resp_h") or ""), dst_port,
+        path, long_hex_pairs, query_names = query_features(uri, min_hex_len, include_bare=experiment is not None)
+        key = (origin, str(conn.get("id.resp_h") or ""), dst_port,
                str(conn.get("proto") or ""),
                str(http.get("host") or "").lower(), path)
         try:
@@ -118,6 +161,8 @@ def detect(repo: Path, source_ip: str, min_requests: int,
             reply_packets = 0.0
         groups[key].append({
             "ts": ts, "uid": str(uid),
+            "missing_ua": not str(http.get("user_agent") or "").strip(),
+            "response_body_len": http.get("response_body_len") or 0,
             "method": str(http.get("method") or "").upper(),
             "http_status": str(http.get("status_code") or ""),
             "conn_state": str(conn.get("conn_state") or ""),
@@ -126,8 +171,25 @@ def detect(repo: Path, source_ip: str, min_requests: int,
             "param_names": query_names,
         })
 
+    distributed_members = set()
+    if experiment is not None:
+        pools = defaultdict(list)
+        for key, events in groups.items():
+            src, dst, port, proto, host, path = key
+            bare_posts = [e for e in events if e["method"] == "POST"
+                          and any(k == "(bare)" for k, _ in e["hex_params"])]
+            if len(bare_posts) / len(events) >= min_hex_fraction:
+                pools[src, port, proto, path].append((key, bare_posts))
+        for members in pools.values():
+            destinations = {key[1] for key, _ in members}
+            values = {v for _, events in members for e in events for k, v in e["hex_params"] if k == "(bare)"}
+            if (len(destinations) >= experiment["distributed_min_destinations"]
+                    and sum(len(events) for _, events in members) >= min_requests and len(values) >= 3):
+                distributed_members.update(key for key, _ in members)
+
     rows = []
-    for (src, dst, port, proto, host, path), events in groups.items():
+    for key, events in groups.items():
+        src, dst, port, proto, host, path = key
         events.sort(key=lambda e: (e["ts"], e["uid"]))
         n = len(events)
         hex_requests = sum(bool(e["hex_params"]) for e in events)
@@ -143,7 +205,22 @@ def detect(repo: Path, source_ip: str, min_requests: int,
         hex_flag = n >= min_requests and hex_ratio >= min_hex_fraction and len(unique_hex_values) >= 3
         post_flag = (post_count >= min_post_requests and post_ratio >= min_post_fraction
                      and cv is not None and cv <= max_post_cv)
-        if not (hex_flag or post_flag):
+        irregular_flag = False
+        # Too few positive intervals give no evidence of irregular timing.
+        if (experiment is not None and cv is not None and cv > max_post_cv
+                and post_count >= experiment["irregular_post_min_requests"]
+                and post_ratio >= experiment["irregular_post_min_fraction"]):
+            posts = [event for event in events if event["method"] == "POST"]
+            large = sum(event["http_status"] in SUCCESS_STATUSES
+                        and response_bytes(event["response_body_len"]) >= experiment["irregular_post_min_response_bytes"]
+                        for event in posts)
+            irregular_flag = (
+                large >= experiment["irregular_post_min_large_responses"]
+                and sum(event["missing_ua"] for event in posts) / post_count
+                >= experiment["irregular_post_min_missing_ua_fraction"]
+            )
+        distributed_flag = key in distributed_members
+        if not (hex_flag or post_flag or irregular_flag or distributed_flag):
             continue
         bursts = consecutive_burst_sizes(events, burst_gap_s)
         triggers = []
@@ -151,9 +228,13 @@ def detect(repo: Path, source_ip: str, min_requests: int,
             triggers.append("repeated_long_hex_query")
         if post_flag:
             triggers.append("repeated_post_with_low_to_moderate_cv")
+        if irregular_flag:
+            triggers.append("irregular_post_with_large_successful_responses_and_missing_ua")
+        if distributed_flag:
+            triggers.append("distributed_bare_hex_post")
         unique_uids = list(dict.fromkeys(e["uid"] for e in events))
         rows.append({
-            "rule_id": "HTTP_WEB_BEHAVIOR_V1",
+            "rule_id": "HTTP_WEB_BEHAVIOR_W3_EXPERIMENTAL" if experiment is not None else "HTTP_WEB_BEHAVIOR_V1",
             "attack_technique_hypothesis": "T1071.001",
             "classification": "candidate_needs_review",
             "validation_status": "unvalidated",
@@ -169,7 +250,8 @@ def detect(repo: Path, source_ip: str, min_requests: int,
             "long_hex_value_unique_count": len(unique_hex_values),
             "long_hex_value_max_length": max(hex_lengths, default=0),
             "long_hex_parameter_names": ";".join(hex_param_names),
-            "all_query_parameter_names": ";".join(sorted({k for e in events for k in e["param_names"]})),
+            "all_query_parameter_names": ";".join(sorted({k for e in events for k in e["param_names"]
+                                                                  if not (len(k) >= min_hex_len and HEX_RE.fullmatch(k))})),
             "post_request_count": post_count, "post_request_fraction": round(post_ratio, 6),
             "positive_interval_count": len(positive),
             "duplicate_or_nonpositive_interval_count": len(intervals) - len(positive),
@@ -187,7 +269,7 @@ def detect(repo: Path, source_ip: str, min_requests: int,
         })
 
     rows.sort(key=lambda r: (-r["request_count"], r["dst_ip"], r["dst_port"], r["uri_path"]))
-    out = repo / "reports/week2/quy/generated/web_behavior_alerts.csv"
+    out = (outdir or repo / "reports/week2/quy/generated") / "web_behavior_alerts.csv"
     out.parent.mkdir(parents=True, exist_ok=True)
     fieldnames = [
         "rule_id", "attack_technique_hypothesis", "classification", "validation_status",
@@ -213,7 +295,7 @@ def detect(repo: Path, source_ip: str, min_requests: int,
     print(f"T1071.001 candidate groups: {len(rows)}")
     print(f"  long-hex signal groups: {sum('repeated_long_hex_query' in r['triggered_signals'] for r in rows)}")
     print(f"  repeated-POST signal groups: {sum('repeated_post_with_low_to_moderate_cv' in r['triggered_signals'] for r in rows)}")
-    print(f"Output: {out.relative_to(repo)}")
+    print(f"Output: {out}")
     for r in rows[:12]:
         print(f"  {r['dst_ip']}:{r['dst_port']} {r['http_host']} {r['uri_path']} "
               f"requests={r['request_count']} CV={r['cv_population']} "
@@ -223,16 +305,22 @@ def detect(repo: Path, source_ip: str, min_requests: int,
 
 
 def main():
+    # Support both direct script and python -m invocation.
+    if __package__ in (None, ""):
+        import sys
+        sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+    from src.week3_cli import add_paths, paths, require_logs
+
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--repo", type=Path, default=Path.cwd())
-    p.add_argument("--source-ip", default="147.32.84.165")
-    p.add_argument("--min-requests", type=int, default=4)
-    p.add_argument("--min-hex-len", type=int, default=64)
-    p.add_argument("--min-hex-fraction", type=float, default=0.75)
-    p.add_argument("--min-post-requests", type=int, default=10)
-    p.add_argument("--min-post-fraction", type=float, default=0.8)
-    p.add_argument("--max-post-cv", type=float, default=0.8)
-    p.add_argument("--burst-gap-s", type=float, default=60.0)
+    add_paths(p)
+    p.add_argument("--min-requests", type=int, default=WEEK2_PARAMETERS["min_requests"])
+    p.add_argument("--min-hex-len", type=int, default=WEEK2_PARAMETERS["min_hex_len"])
+    p.add_argument("--min-hex-fraction", type=float, default=WEEK2_PARAMETERS["min_hex_fraction"])
+    p.add_argument("--min-post-requests", type=int, default=WEEK2_PARAMETERS["min_post_requests"])
+    p.add_argument("--min-post-fraction", type=float, default=WEEK2_PARAMETERS["min_post_fraction"])
+    p.add_argument("--max-post-cv", type=float, default=WEEK2_PARAMETERS["max_post_cv"])
+    p.add_argument("--burst-gap-s", type=float, default=WEEK2_PARAMETERS["burst_gap_s"])
+    p.add_argument("--experiment", type=Path, help="Experimental rule config JSON")
     a = p.parse_args()
     if a.min_requests < 2 or a.min_hex_len < 2 or a.min_post_requests < 2:
         p.error("min request/hex thresholds must be >= 2")
@@ -240,9 +328,13 @@ def main():
         p.error("fractions must be in [0, 1]")
     if a.max_post_cv < 0 or a.burst_gap_s <= 0:
         p.error("max-post-cv must be nonnegative and burst-gap-s positive")
-    detect(a.repo.expanduser().resolve(), a.source_ip, a.min_requests,
+    repo, logs, out, hosts = paths(p, a)
+    require_logs(p, logs, hosts)
+    experiment = json.loads((repo / a.experiment).read_text()) if a.experiment else None
+    detect(repo, hosts, a.min_requests,
            a.min_hex_len, a.min_hex_fraction, a.min_post_requests,
-           a.min_post_fraction, a.max_post_cv, a.burst_gap_s)
+           a.min_post_fraction, a.max_post_cv, a.burst_gap_s,
+           logs=logs, outdir=out, experiment=experiment)
 
 
 if __name__ == "__main__":

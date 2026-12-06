@@ -86,13 +86,13 @@ def display_utc(timestamp):
     return datetime.fromtimestamp(timestamp, tz=timezone.utc).isoformat(timespec='microseconds')
 
 
-def parse_prague(raw):
+def parse_prague(raw, timezone_name="Europe/Prague"):
     text = str(raw).strip()
     try:
         dt = datetime.strptime(text, '%Y/%m/%d %H:%M:%S.%f')
     except ValueError:
         dt = datetime.strptime(text, '%Y/%m/%d %H:%M:%S')
-    return epoch(dt.replace(tzinfo=ZoneInfo('Europe/Prague')).astimezone(timezone.utc))
+    return epoch(dt.replace(tzinfo=ZoneInfo(timezone_name)).astimezone(timezone.utc))
 
 
 def load_zeek_connections(path: Path, uids):
@@ -121,7 +121,7 @@ def load_zeek_connections(path: Path, uids):
     return found
 
 
-def load_argus(path, interesting_keys):
+def load_argus(path, interesting_keys, timezone_name="Europe/Prague"):
     flows = []
     malformed_relevant = []
     relevant_endpoints = {(k[0], k[2], k[4]) for k in interesting_keys}
@@ -141,7 +141,7 @@ def load_argus(path, interesting_keys):
                 key = argus_key(row)
                 if key not in interesting_keys:
                     continue
-                start = parse_prague(row['StartTime'])
+                start = parse_prague(row['StartTime'], timezone_name)
                 dur = float(row['Dur'])
                 if dur < 0:
                     raise ValueError('negative duration')
@@ -182,8 +182,8 @@ def classify_connections(conns, bykey, starts, window_s):
         hi = bisect.bisect_right(stamps, c['start'] + window_s)
         hits = list(group[lo:hi])
         by_uid[uid] = {'start_hits': hits}
-        if len(hits) == 1:
-            claims[hits[0]['id']].append(uid)
+        for hit in hits:
+            claims[hit['id']].append(uid)
     for uid, c in conns.items():
         item = by_uid[uid]
         direct = item['start_hits']
@@ -195,7 +195,7 @@ def classify_connections(conns, bykey, starts, window_s):
                         note='Several Zeek connections claim same Argus start-time match')
         elif len(direct) == 1:
             item.update(status='direct_unique_start', chosen=direct[0], candidates=1,
-                        note='Exact directed 5-tuple + start within window; Prague timezone assumption')
+                        note='Exact directed 5-tuple + start within window')
         else:
             # No close start: check if long Argus interval overlaps this Zeek connection.
             # This is lower confidence and is never an independent direct match.
@@ -213,7 +213,7 @@ def classify_connections(conns, bykey, starts, window_s):
     return by_uid
 
 
-def align(matrix_rows, conns, aligned):
+def align(matrix_rows, conns, aligned, *, use_s01_policy=True):
     out = []
     for row in matrix_rows:
         uid = str(row['zeek_uid'])
@@ -225,7 +225,7 @@ def align(matrix_rows, conns, aligned):
         status = m['status']
         direct = status == 'direct_unique_start'
         label = a['label'] if a else ''
-        policy = policy_candidate(label) if a else 'no_label'
+        policy = (policy_candidate(label) if use_s01_policy else 'requires_scenario_policy_review') if label else 'no_label'
         gate = ('provisional_direct_needs_label_policy_and_negative_coverage'
                 if direct else 'exclude_from_strict_evaluation_pending_review')
         out.append({
@@ -248,7 +248,7 @@ def align(matrix_rows, conns, aligned):
     return out
 
 
-def analyze(rows, aligned_conn, argus_count):
+def analyze(rows, aligned_conn, argus_count, *, scenario="S01", timezone_name="Europe/Prague"):
     status_tx = Counter(r['match_status'] for r in rows)
     status_conn = Counter(item['status'] for item in aligned_conn.values())
     policy_tx = Counter(r['provisional_label_policy'] for r in rows)
@@ -261,7 +261,7 @@ def analyze(rows, aligned_conn, argus_count):
                           'unmatched_or_ambiguous': sum(r['match_status'] not in ('direct_unique_start', 'overlap_association_only') for r in hits)}
     http_c2 = [r for r in rows if r['dst_ip']=='31.192.109.167' and str(r['dst_port'])=='80' and r.get('uri_path','').startswith('/snapbn/')]
     return {
-        'timezone_hypothesis': 'Argus StartTime interpreted as Europe/Prague, converted to UTC',
+        'timezone_hypothesis': f'Argus StartTime interpreted as {timezone_name}, converted to UTC',
         'time_window_seconds': 2.0,
         'time_reference': 'Zeek conn.log connection start (NOT HTTP request timestamp)',
         'matching_unit': 'Zeek connection, then label ASSOCIATED with HTTP transactions',
@@ -271,38 +271,52 @@ def analyze(rows, aligned_conn, argus_count):
         'alignment_status_unique_zeek_connections': dict(status_conn),
         'provisional_label_policy_transactions': dict(policy_tx),
         'per_rule': per_rule,
-        'http_c2_snapbn_sanity_check': {
+        **({'http_c2_snapbn_sanity_check': {
             'http_transactions': len(http_c2),
             'direct_unique_start': sum(r['match_status']=='direct_unique_start' for r in http_c2),
             'overlap_association_only': sum(r['match_status']=='overlap_association_only' for r in http_c2),
             'other': sum(r['match_status'] not in ('direct_unique_start','overlap_association_only') for r in http_c2),
             'week1_reference': '54 Zeek HTTP connections, 53 direct + 1 overlap (same PCAP/logs expected)'
         },
+        } if scenario == 'S01' else {}),
         'evaluation_status': 'NOT SCORED - no TP/FP/TN/FN or Precision/Recall/F1/FPR',
         'cautions': [
             'CTU-13 Background/To-Background is not a confirmed normal label.',
             'Full-payload PCAP does not necessarily include confirmed-normal HTTP traffic.',
             'Overlap association is lower confidence and NOT a second direct Argus flow match.',
             'One Zeek connection may contain multiple HTTP transactions; labels can repeat across transactions.',
-            'Near-start time window and Prague timezone hypothesis need validation beyond HTTP-C2 endpoint.',
+            'Near-start time window and timezone hypothesis require scenario-specific validation.',
         ]
     }
 
 
 def main():
+    # Support both direct script and python -m invocation.
+    if __package__ in (None, ""):
+        import sys
+        sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+    from src.week3_cli import add_paths, paths
+
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--repo', type=Path, default=Path.cwd())
-    p.add_argument('--matrix', type=Path, default=Path('reports/week2/quy/generated/http_transaction_alert_matrix.csv'))
-    p.add_argument('--argus', type=Path, default=Path('reports/week1/generated/neris_labeled_flows.csv'))
-    p.add_argument('--conn', type=Path, default=Path('data/processed/scenario-01-neris/zeek/conn.log'))
+    add_paths(p)
+    p.add_argument('--matrix', type=Path)
+    p.add_argument('--argus', type=Path)
+    p.add_argument('--conn', type=Path)
+    p.add_argument('--argus-timezone', help='Verified IANA timezone of Argus StartTime')
     p.add_argument('--window-seconds', type=float, default=2.0)
     args = p.parse_args()
     if args.window_seconds <= 0:
         p.error('--window-seconds must be positive')
-    repo = args.repo.expanduser().resolve()
-    def here(pth):
-        return pth if pth.is_absolute() else repo / pth
-    matrix_path, argus_path, conn_path = map(here, (args.matrix, args.argus, args.conn))
+    repo, logs, outdir, hosts = paths(p, args)
+    matrix_path = repo / args.matrix if args.matrix else outdir / 'http_transaction_alert_matrix.csv'
+    if args.conn is None and logs is None:
+        p.error('Specify --conn or --zeek-dir')
+    conn_path = repo / args.conn if args.conn else logs / 'conn.log'
+    if args.scenario != 'S01' and (not args.argus or not args.argus_timezone):
+        p.error('Provide --argus and --argus-timezone for non-S01 alignment')
+    argus_path = repo / (args.argus or 'reports/week1/generated/neris_labeled_flows.csv')
+    zone = args.argus_timezone or 'Europe/Prague'
+    ZoneInfo(zone)
     for path in (matrix_path, argus_path, conn_path):
         if not path.is_file():
             p.error(f'Required input not found: {path}')
@@ -310,19 +324,22 @@ def main():
     absent = REQUIRED_MATRIX - cols
     if absent:
         p.error(f'Matrix missing required columns: {sorted(absent)}')
+    if args.source_ip:
+        matrix = [row for row in matrix if row['src_ip'] in hosts]
+    if args.scenario != 'S01' and any(not row['transaction_id'].startswith(f'{args.scenario}-HTTP-') for row in matrix):
+        p.error('Matrix transaction IDs do not match --scenario')
     ids = [r['transaction_id'] for r in matrix]
     if len(ids) != len(set(ids)):
         p.error('Duplicate transaction IDs in normalized matrix')
     conn_uids = {r['zeek_uid'] for r in matrix}
     connections = load_zeek_connections(conn_path, conn_uids)
     interesting_keys = {c['key'] for c in connections.values()}
-    argus, bykey, starts = load_argus(argus_path, interesting_keys)
+    argus, bykey, starts = load_argus(argus_path, interesting_keys, zone)
     aligned_conn = classify_connections(connections, bykey, starts, args.window_seconds)
-    rows = align(matrix, connections, aligned_conn)
-    outdir = repo / 'reports/week2/quy/generated'
+    rows = align(matrix, connections, aligned_conn, use_s01_policy=args.scenario == "S01")
     output = outdir / 'http_argus_alignment_review.csv'
     write_csv(output, OUTPUT_FIELDS, rows)
-    summary = analyze(rows, aligned_conn, len(argus))
+    summary = analyze(rows, aligned_conn, len(argus), scenario=args.scenario, timezone_name=zone)
     summary['time_window_seconds'] = args.window_seconds
     output_json = outdir / 'http_argus_alignment_summary.json'
     with output_json.open('w', encoding='utf-8') as f:
@@ -331,9 +348,10 @@ def main():
     print(f'Relevant directed Argus flows: {len(argus)}')
     print('Zeek CONNECTION alignment status:', dict(Counter(x['status'] for x in aligned_conn.values())))
     print('Transaction provisional label policy:', dict(Counter(r['provisional_label_policy'] for r in rows)))
-    print('HTTP-C2 sanity check:', summary['http_c2_snapbn_sanity_check'])
+    if 'http_c2_snapbn_sanity_check' in summary:
+        print('HTTP-C2 sanity check:', summary['http_c2_snapbn_sanity_check'])
     print('Per-rule review:', summary['per_rule'])
-    print(f'Outputs: {output.relative_to(repo)}; {output_json.relative_to(repo)}')
+    print(f'Outputs: {output}; {output_json}')
     print('NOT evaluation metrics. Review with Lam before computing TP/FP/TN/FN.')
 
 

@@ -1,0 +1,8 @@
+{
+  "distributed_min_destinations": 2,
+  "irregular_post_min_requests": 10,
+  "irregular_post_min_fraction": 0.8,
+  "irregular_post_min_large_responses": 3,
+  "irregular_post_min_response_bytes": 131072,
+  "irregular_post_min_missing_ua_fraction": 0.8
+}

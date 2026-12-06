@@ -1,0 +1,10 @@
+scenario,case,category,unit,baseline_observations,baseline_rule_hits,experimental_rule_hits,evidence
+S01,CB2 HTTP tcp/6667,implementation bug,Zeek HTTP transaction,31,0,31,EVD-006/024; native Zeek DPD and explicit TShark HTTP decode
+S13,CB2 HTTP tcp/6667,implementation bug,Zeek HTTP transaction,44,0,44,EVD-034; baseline T1571 already fires
+S13,Repeated POST /ajax.php,heuristic limitation,Zeek HTTP transaction,50,0,50,EVD-035; same-capture development
+S04,Actual IRC,unsupported protocol,Zeek irc.log record,12,,,EVD-026/027; two TCP streams in forensic reference
+S04,UDP flood,unsupported protocol,TShark packet fragment,255277,,,EVD-028; forensic reference; includes IP fragments
+S01/S13,HTTP inside reverse SOCKS5,observation limitation,packet review candidate,,,,Thương detector validation and EVD-032/033/039
+S13,Inbound HTTP,observation limitation,Zeek HTTP transaction,1,,,2.587 all origin vs 2.586 infected origin
+S01/S13,Duplicate packet or retransmission,observation limitation,packet,,,,Thương crosscheck; counts depend on observation unit
+S01/S13,Executable-like response MIME or URL,unresolved ground truth,Zeek HTTP transaction,,,,T1105 evidence levels; separate MZ and verdict
