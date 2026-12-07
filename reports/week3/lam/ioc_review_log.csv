@@ -1,0 +1,80 @@
+source_batch,proposed_type,proposed_value,scenario_id,decision,mapped_ioc_id,rationale
+thuong_w2_proposed_s01,IPv4:Port/TCP,212.117.171.138:65500,S01,NORMALIZED_INTO_IP_AND_PORTS,IOC-002,Consolidated into IOC-002 (IPv4 212.117.171.138 with ports=65500) to avoid duplicate IP/port inflation.
+thuong_w2_proposed_s01,IPv4:Port/TCP,31.192.109.167:80,S01,NORMALIZED_INTO_IP_AND_PORTS,IOC-016,Consolidated into IOC-016 (IPv4 31.192.109.167 with ports=80) to avoid duplicate IP/port inflation.
+thuong_w2_proposed_s01,IPv4:Port/TCP,94.63.150.20:80,S01,NORMALIZED_INTO_IP_AND_PORTS,IOC-020,Consolidated into IOC-020 (IPv4 94.63.150.20 with ports=80) to avoid duplicate IP/port inflation.
+thuong_w2_proposed_s01,IPv4:Port/TCP,60.190.223.75:888,S01,NORMALIZED_INTO_IP_AND_PORTS,IOC-004,Consolidated into IOC-004 (IPv4 60.190.223.75 with ports=88;888;2011;2012) to avoid duplicate IP/port inflation.
+thuong_w2_proposed_s01,IPv4:Port/TCP,61.167.116.133:6667,S01,NORMALIZED_INTO_IP_AND_PORTS,IOC-028,Consolidated into IOC-028 (IPv4 61.167.116.133 with ports=6667) to avoid duplicate IP/port inflation.
+thuong_w2_proposed_s01,IPv4:Port/TCP,61.17.216.4:6667,S01,NORMALIZED_INTO_IP_AND_PORTS,IOC-023,Consolidated into IOC-023 (IPv4 61.17.216.4 with ports=6667) to avoid duplicate IP/port inflation.
+thuong_w2_proposed_s01,IPv4:Port/TCP,61.150.114.216:6667,S01,NORMALIZED_INTO_IP_AND_PORTS,IOC-027,Consolidated into IOC-027 (IPv4 61.150.114.216 with ports=6667) to avoid duplicate IP/port inflation.
+thuong_w2_proposed_s01,IPv4:Port/TCP,211.157.110.34:6667,S01,NORMALIZED_INTO_IP_AND_PORTS,IOC-033,Consolidated into IOC-033 (IPv4 211.157.110.34 with ports=6667) to avoid duplicate IP/port inflation.
+thuong_w2_proposed_s01,IPv4:Port/TCP,61.17.216.86:6667,S01,NORMALIZED_INTO_IP_AND_PORTS,IOC-024,Consolidated into IOC-024 (IPv4 61.17.216.86 with ports=6667) to avoid duplicate IP/port inflation.
+thuong_w2_proposed_s01,IPv4:Port/TCP,202.112.126.218:6667,S01,NORMALIZED_INTO_IP_AND_PORTS,IOC-032,Consolidated into IOC-032 (IPv4 202.112.126.218 with ports=6667) to avoid duplicate IP/port inflation.
+thuong_w2_proposed_s01,IPv4:Port/TCP,221.207.141.60:6667,S01,NORMALIZED_INTO_IP_AND_PORTS,IOC-036,Consolidated into IOC-036 (IPv4 221.207.141.60 with ports=6667) to avoid duplicate IP/port inflation.
+thuong_w2_proposed_s01,IPv4:Port/TCP,58.42.247.143:6667,S01,NORMALIZED_INTO_IP_AND_PORTS,IOC-021,Consolidated into IOC-021 (IPv4 58.42.247.143 with ports=6667) to avoid duplicate IP/port inflation.
+thuong_w2_proposed_s01,IPv4:Port/TCP,61.177.120.254:6667,S01,NORMALIZED_INTO_IP_AND_PORTS,IOC-029,Consolidated into IOC-029 (IPv4 61.177.120.254 with ports=6667) to avoid duplicate IP/port inflation.
+thuong_w2_proposed_s01,IPv4:Port/TCP,61.17.216.94:6667,S01,NORMALIZED_INTO_IP_AND_PORTS,IOC-026,Consolidated into IOC-026 (IPv4 61.17.216.94 with ports=6667) to avoid duplicate IP/port inflation.
+thuong_w2_proposed_s01,IPv4:Port/TCP,217.34.4.225:6667,S01,NORMALIZED_INTO_IP_AND_PORTS,IOC-034,Consolidated into IOC-034 (IPv4 217.34.4.225 with ports=6667) to avoid duplicate IP/port inflation.
+thuong_w2_proposed_s01,IPv4:Port/TCP,184.106.213.57:6667,S01,NORMALIZED_INTO_IP_AND_PORTS,IOC-031,Consolidated into IOC-031 (IPv4 184.106.213.57 with ports=6667) to avoid duplicate IP/port inflation.
+thuong_w2_proposed_s01,IPv4:Port/TCP,88.250.200.14:6667,S01,NORMALIZED_INTO_IP_AND_PORTS,IOC-030,Consolidated into IOC-030 (IPv4 88.250.200.14 with ports=6667) to avoid duplicate IP/port inflation.
+thuong_w2_proposed_s01,IPv4:Port/TCP,200.171.4.222:6667,S01,NORMALIZED_INTO_IP_AND_PORTS,IOC-001,Consolidated into IOC-001 (IPv4 200.171.4.222 with ports=6667) to avoid duplicate IP/port inflation.
+thuong_w2_proposed_s01,IPv4:Port/TCP,60.173.109.42:6667,S01,NORMALIZED_INTO_IP_AND_PORTS,IOC-022,Consolidated into IOC-022 (IPv4 60.173.109.42 with ports=6667) to avoid duplicate IP/port inflation.
+thuong_w2_proposed_s01,IPv4:Port/TCP,218.189.208.34:6667,S01,NORMALIZED_INTO_IP_AND_PORTS,IOC-035,Consolidated into IOC-035 (IPv4 218.189.208.34 with ports=6667) to avoid duplicate IP/port inflation.
+thuong_w2_proposed_s01,IPv4:Port/TCP,61.17.216.92:6667,S01,NORMALIZED_INTO_IP_AND_PORTS,IOC-025,Consolidated into IOC-025 (IPv4 61.17.216.92 with ports=6667) to avoid duplicate IP/port inflation.
+thuong_w2_proposed_s01,IPv4:Port/TCP,195.88.191.59:80,S01,NORMALIZED_INTO_IP_AND_PORTS,IOC-008,Consolidated into IOC-008 (IPv4 195.88.191.59 with ports=80) to avoid duplicate IP/port inflation.
+thuong_w2_proposed_s01,IPv4:Port/TCP,122.224.6.164:82,S01,NORMALIZED_INTO_IP_AND_PORTS,IOC-043,Consolidated into IOC-043 (IPv4 122.224.6.164 with ports=82) to avoid duplicate IP/port inflation.
+thuong_w2_proposed_s01,IPv4:Port/TCP,60.190.223.75:2012,S01,NORMALIZED_INTO_IP_AND_PORTS,IOC-004,Consolidated into IOC-004 (IPv4 60.190.223.75 with ports=88;888;2011;2012) to avoid duplicate IP/port inflation.
+thuong_w2_proposed_s01,IPv4:Port/TCP,94.63.149.152:80,S01,NORMALIZED_INTO_IP_AND_PORTS,IOC-042,Consolidated into IOC-042 (IPv4 94.63.149.152 with ports=80) to avoid duplicate IP/port inflation.
+thuong_w2_proposed_s01,IPv4:Port/TCP,61.147.99.179:81,S01,NORMALIZED_INTO_IP_AND_PORTS,IOC-041,Consolidated into IOC-041 (IPv4 61.147.99.179 with ports=81) to avoid duplicate IP/port inflation.
+thuong_w2_proposed_s01,IPv4:Port/TCP,60.190.223.75:88,S01,NORMALIZED_INTO_IP_AND_PORTS,IOC-004,Consolidated into IOC-004 (IPv4 60.190.223.75 with ports=88;888;2011;2012) to avoid duplicate IP/port inflation.
+thuong_w2_proposed_s01,IPv4,212.117.171.138,S01,ALREADY_IN_W2,IOC-002,Exact IPv4 already tracked as IOC-002; DNS pre-resolution and cross-scenario metadata reconciled.
+thuong_w2_proposed_s01,IPv4,60.190.223.75,S01,ALREADY_IN_W2,IOC-004,Exact IPv4 already tracked as IOC-004; DNS pre-resolution and cross-scenario metadata reconciled.
+thuong_w2_proposed_s01,IPv4,31.192.109.167,S01,ALREADY_IN_W2,IOC-016,Exact IPv4 already tracked as IOC-016; DNS pre-resolution and cross-scenario metadata reconciled.
+thuong_w2_proposed_s01,IPv4,94.63.150.20,S01,ALREADY_IN_W2,IOC-020,Exact IPv4 already tracked as IOC-020; DNS pre-resolution and cross-scenario metadata reconciled.
+thuong_w2_proposed_s01,IPv4,61.167.116.133,S01,ALREADY_IN_W2,IOC-028,Exact IPv4 already tracked as IOC-028; DNS pre-resolution and cross-scenario metadata reconciled.
+thuong_w2_proposed_s01,IPv4,61.17.216.4,S01,ALREADY_IN_W2,IOC-023,Exact IPv4 already tracked as IOC-023; DNS pre-resolution and cross-scenario metadata reconciled.
+thuong_w2_proposed_s01,IPv4,61.150.114.216,S01,ALREADY_IN_W2,IOC-027,Exact IPv4 already tracked as IOC-027; DNS pre-resolution and cross-scenario metadata reconciled.
+thuong_w2_proposed_s01,IPv4,211.157.110.34,S01,ALREADY_IN_W2,IOC-033,Exact IPv4 already tracked as IOC-033; DNS pre-resolution and cross-scenario metadata reconciled.
+thuong_w2_proposed_s01,IPv4,61.17.216.86,S01,ALREADY_IN_W2,IOC-024,Exact IPv4 already tracked as IOC-024; DNS pre-resolution and cross-scenario metadata reconciled.
+thuong_w2_proposed_s01,IPv4,202.112.126.218,S01,ALREADY_IN_W2,IOC-032,Exact IPv4 already tracked as IOC-032; DNS pre-resolution and cross-scenario metadata reconciled.
+thuong_w2_proposed_s01,IPv4,221.207.141.60,S01,ALREADY_IN_W2,IOC-036,Exact IPv4 already tracked as IOC-036; DNS pre-resolution and cross-scenario metadata reconciled.
+thuong_w2_proposed_s01,IPv4,58.42.247.143,S01,ALREADY_IN_W2,IOC-021,Exact IPv4 already tracked as IOC-021; DNS pre-resolution and cross-scenario metadata reconciled.
+thuong_w2_proposed_s01,IPv4,61.177.120.254,S01,ALREADY_IN_W2,IOC-029,Exact IPv4 already tracked as IOC-029; DNS pre-resolution and cross-scenario metadata reconciled.
+thuong_w2_proposed_s01,IPv4,61.17.216.94,S01,ALREADY_IN_W2,IOC-026,Exact IPv4 already tracked as IOC-026; DNS pre-resolution and cross-scenario metadata reconciled.
+thuong_w2_proposed_s01,IPv4,217.34.4.225,S01,ALREADY_IN_W2,IOC-034,Exact IPv4 already tracked as IOC-034; DNS pre-resolution and cross-scenario metadata reconciled.
+thuong_w2_proposed_s01,IPv4,184.106.213.57,S01,ALREADY_IN_W2,IOC-031,Exact IPv4 already tracked as IOC-031; DNS pre-resolution and cross-scenario metadata reconciled.
+thuong_w2_proposed_s01,IPv4,88.250.200.14,S01,ALREADY_IN_W2,IOC-030,Exact IPv4 already tracked as IOC-030; DNS pre-resolution and cross-scenario metadata reconciled.
+thuong_w2_proposed_s01,IPv4,200.171.4.222,S01,ALREADY_IN_W2,IOC-001,Exact IPv4 already tracked as IOC-001; DNS pre-resolution and cross-scenario metadata reconciled.
+thuong_w2_proposed_s01,IPv4,60.173.109.42,S01,ALREADY_IN_W2,IOC-022,Exact IPv4 already tracked as IOC-022; DNS pre-resolution and cross-scenario metadata reconciled.
+thuong_w2_proposed_s01,IPv4,218.189.208.34,S01,ALREADY_IN_W2,IOC-035,Exact IPv4 already tracked as IOC-035; DNS pre-resolution and cross-scenario metadata reconciled.
+thuong_w2_proposed_s01,IPv4,61.17.216.92,S01,ALREADY_IN_W2,IOC-025,Exact IPv4 already tracked as IOC-025; DNS pre-resolution and cross-scenario metadata reconciled.
+thuong_w2_proposed_s01,IPv4,195.88.191.59,S01,ALREADY_IN_W2,IOC-008,Exact IPv4 already tracked as IOC-008; DNS pre-resolution and cross-scenario metadata reconciled.
+thuong_w2_proposed_s01,IPv4,122.224.6.164,S01,ALREADY_IN_W2,IOC-043,Exact IPv4 already tracked as IOC-043; DNS pre-resolution and cross-scenario metadata reconciled.
+thuong_w2_proposed_s01,IPv4,94.63.149.152,S01,ALREADY_IN_W2,IOC-042,Exact IPv4 already tracked as IOC-042; DNS pre-resolution and cross-scenario metadata reconciled.
+thuong_w2_proposed_s01,IPv4,61.147.99.179,S01,ALREADY_IN_W2,IOC-041,Exact IPv4 already tracked as IOC-041; DNS pre-resolution and cross-scenario metadata reconciled.
+thuong_w2_proposed_s01,Domain,88.perfectexe.com,S01,ALREADY_IN_W2,IOC-037,Exact Domain already tracked as IOC-037; DNS pre-resolution and cross-scenario metadata reconciled.
+thuong_w2_proposed_s01,Domain,finalcortex.com,S01,ALREADY_IN_W2,IOC-015,Exact Domain already tracked as IOC-015; DNS pre-resolution and cross-scenario metadata reconciled.
+thuong_w2_proposed_s01,Domain,hn.yigeyuming.com,S01,ALREADY_IN_W2,IOC-038,Exact Domain already tracked as IOC-038; DNS pre-resolution and cross-scenario metadata reconciled.
+thuong_w2_proposed_s01,Domain,ii.ebatmoyhuy.com,S01,ALREADY_IN_W2,IOC-039,Exact Domain already tracked as IOC-039; DNS pre-resolution and cross-scenario metadata reconciled.
+thuong_w2_proposed_s01,Domain,mewgost.com,S01,ALREADY_IN_W2,IOC-019,Exact Domain already tracked as IOC-019; DNS pre-resolution and cross-scenario metadata reconciled.
+thuong_w2_proposed_s01,Domain,nocomcom.com,S01,ALREADY_IN_W2,IOC-009,Exact Domain already tracked as IOC-009; DNS pre-resolution and cross-scenario metadata reconciled.
+thuong_w2_proposed_s01,Domain,shabi.coolnuff.com,S01,ALREADY_IN_W2,IOC-040,Exact Domain already tracked as IOC-040; DNS pre-resolution and cross-scenario metadata reconciled.
+thuong_w2_proposed_s01,Domain,w.nucleardiscover.com,S01,ALREADY_IN_W2,IOC-005,Exact Domain already tracked as IOC-005; DNS pre-resolution and cross-scenario metadata reconciled.
+thuong_w2_proposed_s01,"SHA256(HTTP body, in-memory)",94eac895ebbb0d4932d5b4d905729320e88970231369a7750673a76e6e373605,S01,ALREADY_IN_W2,IOC-055,Exact body SHA-256 already tracked as IOC-055; enriched with S01/S13 overlap status.
+thuong_w2_proposed_s01,"SHA256(HTTP body, in-memory)",739bbb203d579a0848fb1ab998361d548ed12af74d18ece5f85d96208b6edb1b,S01,ALREADY_IN_W2,IOC-052,Exact body SHA-256 already tracked as IOC-052; enriched with S01/S13 overlap status.
+thuong_w2_proposed_s01,"SHA256(HTTP body, in-memory)",2bfd57e970852c3589a5fa49e28d2ff33a044311e322da09e6476608a48a549c,S01,ALREADY_IN_W2,IOC-046,Exact body SHA-256 already tracked as IOC-046; enriched with S01/S13 overlap status.
+thuong_w2_proposed_s01,"SHA256(HTTP body, in-memory)",6fbc4d506f4d4e0a64ca09fd826408d3103c1a258c370553583a07a4cb9a6530,S01,ALREADY_IN_W2,IOC-051,Exact body SHA-256 already tracked as IOC-051; enriched with S01/S13 overlap status.
+thuong_w2_proposed_s01,"SHA256(HTTP body, in-memory)",03f2eb26d958ade793da344a7c2ec27aaa75d9d1fa26770eef0c753c89d7aa66,S01,ALREADY_IN_W2,IOC-045,Exact body SHA-256 already tracked as IOC-045; enriched with S01/S13 overlap status.
+thuong_w2_proposed_s01,"SHA256(HTTP body, in-memory)",75be179dc3141dcfa10d034ee80109133b71418e686190c608b22cab72f15a0e,S01,ALREADY_IN_W2,IOC-053,Exact body SHA-256 already tracked as IOC-053; enriched with S01/S13 overlap status.
+thuong_w2_proposed_s01,"SHA256(HTTP body, in-memory)",2ed4a4ad94c6148b013aecacae783748d51d429de4f1d477a79bbf025d03d47a,S01,ALREADY_IN_W2,IOC-047,Exact body SHA-256 already tracked as IOC-047; enriched with S01/S13 overlap status.
+thuong_w2_proposed_s01,"SHA256(HTTP body, in-memory)",617520dbb4c29f0d072ffb6f9f637c558dc224441d235943957aaa8f5de8db6f,S01,ALREADY_IN_W2,IOC-049,Exact body SHA-256 already tracked as IOC-049; enriched with S01/S13 overlap status.
+thuong_w2_proposed_s01,"SHA256(HTTP body, in-memory)",6d8353efda8438bf2dff79d6a4c174d5593450858c74c45c6f2718927546c1bd,S01,ALREADY_IN_W2,IOC-050,Exact body SHA-256 already tracked as IOC-050; enriched with S01/S13 overlap status.
+thuong_w2_proposed_s01,"SHA256(HTTP body, in-memory)",00f15e22ab95632fc51d09f179eb22f5a36e92f6e99390f08a4161f2f93e1717,S01,ALREADY_IN_W2,IOC-044,Exact body SHA-256 already tracked as IOC-044; enriched with S01/S13 overlap status.
+thuong_w2_proposed_s01,"SHA256(HTTP body, in-memory)",76d3d7c35ca21b967c9dcf0125300f56ec74e00e6a3d0a90ff0aa8659b2e3b2b,S01,ALREADY_IN_W2,IOC-054,Exact body SHA-256 already tracked as IOC-054; enriched with S01/S13 overlap status.
+thuong_w2_proposed_s01,"SHA256(HTTP body, in-memory)",53dbaa68860c19ef0d50961fe11e71edaec54867826c10dd5ddd8f19ba3acf02,S01,ALREADY_IN_W2,IOC-048,Exact body SHA-256 already tracked as IOC-048; enriched with S01/S13 overlap status.
+thuong_w2_proposed_s01,URI_Path,/sn.php,S01,ALREADY_IN_W2,IOC-007,URI path already tracked as IOC-007.
+thuong_w2_proposed_s01,URI_Path,/snapbn/gate.php,S01,ALREADY_IN_W2,IOC-018,URI path already tracked as IOC-018.
+thuong_w2_proposed_s01,URI_Path,"/?<hex> (POST, header CB2)",S01,CONTEXTUAL_PATTERN_LINKED_TO_IOC_014,IOC-014,Behavioral query pattern (POST /?<hex> with CB2: 1) linked to IOC-014 rather than minted as a literal URI path.
+thuong_w3_handoff_s04,IPv4:Port/UDP,147.32.96.69:161,S04,REJECTED_INTERNAL_VICTIM,NONE,"CTU internal UDP DoS target/victim (147.32.0.0/16), not an external threat IOC."
+thuong_w3_handoff_s04,IPv4:Port/TCP,86.65.39.15:6667,S04,ACCEPTED_CONTEXTUAL_ONLY,IOC-059,Public freenode IRC server; valid only with channel #zar...[len=9] and '.' command context.
+thuong_w3_handoff_s04,IPv4:Port/TCP,82.96.64.4:6667,S04,ACCEPTED_CONTEXTUAL_ONLY,IOC-060,Public freenode IRC reconnect server; valid only with S04 channel context.
+thuong_w3_s13_pe,Domain+SHA256,down.360safe.com/inst.exe,S13,ACCEPTED_ADJUDICATION_PENDING,IOC-076,"Observed executable download (566920 bytes, 2 hits); retained as Contextual with adjudication_pending_possible_benign_installer."

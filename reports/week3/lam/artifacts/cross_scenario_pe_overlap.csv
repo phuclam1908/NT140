@@ -1,0 +1,20 @@
+body_sha256,in_s01,in_s13,shared,s01_responses,s13_responses,hosts,uris,adjudication_note
+00f15e22ab95632fc51d09f179eb22f5a36e92f6e99390f08a4161f2f93e1717,yes,no,no,1,0,nocomcom.com,/sv/fjuivgfhurew.exe,S01-only reported MZ body; execution unconfirmed
+03749e4d64249c5444295e7f3b19cca93eda2b0ad063d1ac04a2f3c6efa325b6,no,yes,no,0,2,ii.ebatmoyhuy.com,/rus.php,S13-only reported MZ body; execution unconfirmed
+03f2eb26d958ade793da344a7c2ec27aaa75d9d1fa26770eef0c753c89d7aa66,yes,yes,yes,2,2,61.147.99.179:81,/gggg_r.jpg,Observed in both S01 and S13; shared payload does not confirm family/operator
+05312841a1dcb19740edc38b2c400b26e28e975fd1b7354f3a2ec5e158774a80,no,yes,no,0,1,nocomcom.com,/temp/int.exe,S13-only reported MZ body; execution unconfirmed
+2bfd57e970852c3589a5fa49e28d2ff33a044311e322da09e6476608a48a549c,yes,yes,yes,2,1,hn.yigeyuming.com:82,/hn.gif,Observed in both S01 and S13; shared payload does not confirm family/operator
+2ed4a4ad94c6148b013aecacae783748d51d429de4f1d477a79bbf025d03d47a,yes,yes,yes,1,1,nocomcom.com,/temp/3425.exe,Observed in both S01 and S13; shared payload does not confirm family/operator
+53dbaa68860c19ef0d50961fe11e71edaec54867826c10dd5ddd8f19ba3acf02,yes,no,no,1,0,ii.ebatmoyhuy.com,/rus.php,S01-only reported MZ body; execution unconfirmed
+617520dbb4c29f0d072ffb6f9f637c558dc224441d235943957aaa8f5de8db6f,yes,no,no,1,0,nocomcom.com,/bl/chooseee.exe,S01-only reported MZ body; execution unconfirmed
+6d8353efda8438bf2dff79d6a4c174d5593450858c74c45c6f2718927546c1bd,yes,no,no,1,0,nocomcom.com,/bl/client.exe,S01-only reported MZ body; execution unconfirmed
+6fbc4d506f4d4e0a64ca09fd826408d3103c1a258c370553583a07a4cb9a6530,yes,yes,yes,2,2,nocomcom.com,/kx4.txt,Observed in both S01 and S13; shared payload does not confirm family/operator
+739bbb203d579a0848fb1ab998361d548ed12af74d18ece5f85d96208b6edb1b,yes,no,no,2,0,shabi.coolnuff.com:2012,/p/out/kp.exe,S01-only reported MZ body; execution unconfirmed
+75be179dc3141dcfa10d034ee80109133b71418e686190c608b22cab72f15a0e,yes,no,no,1,0,ii.ebatmoyhuy.com,/ff.exe,S01-only reported MZ body; execution unconfirmed
+76d3d7c35ca21b967c9dcf0125300f56ec74e00e6a3d0a90ff0aa8659b2e3b2b,yes,yes,yes,1,2,88.perfectexe.com:88,/bd.jpg,Observed in both S01 and S13; shared payload does not confirm family/operator
+94eac895ebbb0d4932d5b4d905729320e88970231369a7750673a76e6e373605,yes,no,no,1,0,ii.ebatmoyhuy.com,/rus.php,S01-only reported MZ body; execution unconfirmed
+96831f92f82f6719dd47d9d03edf4e688dfb0c0754bc4c7a24edf123dc05e7bf,no,yes,no,0,1,shabi.coolnuff.com:2012,/p/out/kp.exe,S13-only reported MZ body; execution unconfirmed
+ad423949ea2a8716166c35442e1bd682189810e69a726c1f552562311c611958,no,yes,no,0,1,duo-tonspur.de,/new.exe,S13-only reported MZ body; execution unconfirmed
+e00411558cfbc33288e7aea05b7c2b49d5bf30cfe358ec7ce10ee9b0fc4d2c26,no,yes,no,0,2,down.360safe.com,/inst.exe,Adjudication pending (possible benign software installer /inst.exe)
+e8c8b20e0ab9af1e5c9494e733687e19abbf2def438c424944e212a05013f1db,no,yes,no,0,1,nocomcom.com,/bl/client.exe,S13-only reported MZ body; execution unconfirmed
+f5ccc3d188d825129fd806ac2d0f6f14d73690a68adc9c4b4a1003ea450cf7d2,no,yes,no,0,2,ru.coolnuff.com:2011,/w.jpg,S13-only reported MZ body; execution unconfirmed

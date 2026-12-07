@@ -1,0 +1,63 @@
+{
+  "artifact_checks": {
+    "PASS_ARTIFACT": 18
+  },
+  "integration_commit": "19bef66b31fba72bf0c4dac941a3d9aebba88428",
+  "ioc_totals": {
+    "by_scenarios_observed": {
+      "S01": 25,
+      "S01;S13": 33,
+      "S04": 2,
+      "S13": 29
+    },
+    "review_log_entries": 79,
+    "total": 89
+  },
+  "metrics_status": "DOCUMENTED_NA: S01 lacks transaction adjudication & benign controls; S04 NOT_APPLICABLE (0 HTTP); S13 lacks full Argus, benign controls & /inst.exe verdict",
+  "packet_validation": {
+    "S01": {
+      "alerts": 137,
+      "cannot_verify": 69,
+      "heuristic_fp": 0,
+      "packet_supported": 68
+    },
+    "S13": {
+      "alerts": 152,
+      "cannot_verify": 26,
+      "heuristic_fp": 0,
+      "packet_supported": 126
+    }
+  },
+  "pe_overlap": {
+    "s01_only": 7,
+    "s13_only": 7,
+    "shared": 5,
+    "unique_hashes": 19
+  },
+  "scenarios": {
+    "S01": {
+      "baseline_hits": {
+        "T1071.001": 69,
+        "T1105": 16,
+        "T1571": 52
+      },
+      "http_transactions": 1377,
+      "r2_v2_hits": 83,
+      "unique_alerted_tx": 122
+    },
+    "S04": {
+      "applicability": "NOT_APPLICABLE",
+      "http_transactions": 0
+    },
+    "S13": {
+      "baseline_hits": {
+        "T1071.001": 45,
+        "T1105": 20,
+        "T1571": 87
+      },
+      "http_transactions": 2586,
+      "r2_v2_hits": 57,
+      "unique_alerted_tx": 112
+    }
+  }
+}

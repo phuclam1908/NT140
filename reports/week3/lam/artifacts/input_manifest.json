@@ -1,0 +1,192 @@
+{
+  "hash_policy": "Pinned git_blob_sha for dev@19bef66 upstream inputs; CRLF-to-LF normalization for Lam scripts and registries",
+  "inputs": [
+    {
+      "hash_basis": "source-lock",
+      "path": "analysis/network-forensics/S01/http_pe_responses.csv",
+      "sha256": "7702f4df97e52af0d331034c992a47e4cfc97c9bd140512a354473f628fcaa44",
+      "size_bytes": 4233
+    },
+    {
+      "hash_basis": "source-lock",
+      "path": "analysis/network-forensics/S01/packet_evidence.md",
+      "sha256": "e07fe4c0bdae59c519643f379b7e07ab451ea26138e7105d7f9fa4bb2ce42516",
+      "size_bytes": 84833
+    },
+    {
+      "hash_basis": "source-lock",
+      "path": "analysis/network-forensics/S04/packet_evidence.md",
+      "sha256": "2def17c55ed47927ad491b457d11037aa68d9cc7536acbf8973121e52fa22ec9",
+      "size_bytes": 15607
+    },
+    {
+      "hash_basis": "source-lock",
+      "path": "analysis/network-forensics/S13/ground_truth_from_readme.md",
+      "sha256": "c5a062d5fa6bbf98eeacfed23ca7f49683ed5b817cfd78b05737545fb52d923f",
+      "size_bytes": 3930
+    },
+    {
+      "hash_basis": "source-lock",
+      "path": "analysis/network-forensics/S13/http_pe_responses.csv",
+      "sha256": "15876915520738b8f0f41ab2abd7954d7d0a7da6648cf68862f2f282e4e35eb5",
+      "size_bytes": 4822
+    },
+    {
+      "hash_basis": "source-lock",
+      "path": "analysis/network-forensics/S13/packet_evidence.md",
+      "sha256": "582da5118324b7ddef1cc008fbc49de489036d9d05c74a62efba5fc4b773bf23",
+      "size_bytes": 20492
+    },
+    {
+      "hash_basis": "source-lock",
+      "path": "analysis/network-forensics/detector_validation/S01/detector_validation_summary.json",
+      "sha256": "80ae0e7fdd951221a1adf387a101b3f7354387de1abd8af5d9598d3d0e6de0fe",
+      "size_bytes": 850
+    },
+    {
+      "hash_basis": "source-lock",
+      "path": "analysis/network-forensics/detector_validation/S13/detector_outputs_S13/http_transaction_alert_matrix.csv",
+      "sha256": "20c16581b60d175d96842f6630f96ef854b8ef30ab562a52e4d7a324b4a7098d",
+      "size_bytes": 684295
+    },
+    {
+      "hash_basis": "source-lock",
+      "path": "analysis/network-forensics/detector_validation/S13/detector_validation_summary.json",
+      "sha256": "be7e14afa77d71b263664ffb002808584788a1e8df4f56d7562d13dc43cab1f1",
+      "size_bytes": 922
+    },
+    {
+      "hash_basis": "source-lock",
+      "path": "configs/scenarios.json",
+      "sha256": "ab8b80645c71d2eeb04859748922026422da6ab0e9fa6fb34da70812433a50b6",
+      "size_bytes": 3869
+    },
+    {
+      "hash_basis": "source-lock",
+      "path": "datasets/dataset_manifest.csv",
+      "sha256": "b7183f3528ce578968f69334303990f7ff452f8cc8daeb3f2015cef5f63f4f1a",
+      "size_bytes": 795
+    },
+    {
+      "hash_basis": "source-lock",
+      "path": "reports/week2/lam/evidence_registry.csv",
+      "sha256": "9c04df96993c3aabca8169e95218963f101b5af0979b2943665b43e8683eee0b",
+      "size_bytes": 7831
+    },
+    {
+      "hash_basis": "source-lock",
+      "path": "reports/week2/lam/finding_registry.csv",
+      "sha256": "e6db069fc557340cc37df0befa3e0693e839a2944b5c492ce4475fca7f4c17e0",
+      "size_bytes": 2636
+    },
+    {
+      "hash_basis": "source-lock",
+      "path": "reports/week2/lam/ioc_report.csv",
+      "sha256": "69e8c4ab4b30b48819a277447af159c02bfca58c7d7efb7a1f7576eb2a28eae9",
+      "size_bytes": 26510
+    },
+    {
+      "hash_basis": "source-lock",
+      "path": "reports/week2/thuong/dns_preresolution.csv",
+      "sha256": "7ec512f68e4f1afa67f764606ea6c0d137ccb233d9dbd8d8de9435bef2d5d9e8",
+      "size_bytes": 25112
+    },
+    {
+      "hash_basis": "source-lock",
+      "path": "reports/week2/thuong/ioc_proposed_s01.csv",
+      "sha256": "b04819884ae896fdd527114042ea3c1ee82778a4779002657213d8da15cb85f9",
+      "size_bytes": 14883
+    },
+    {
+      "hash_basis": "lf-normalized-utf8",
+      "path": "reports/week3/lam/evidence_registry.csv",
+      "sha256": "6015e2ce8522b90629a8c54dc3c73d2a179e1c92c869a25addef9326a8a85e70",
+      "size_bytes": 15278
+    },
+    {
+      "hash_basis": "lf-normalized-utf8",
+      "path": "reports/week3/lam/finding_aliases.csv",
+      "sha256": "06093ec0865c6d1645e8da2d4d2866dec22a2c15bf72331444b08d05b8f4d903",
+      "size_bytes": 7313
+    },
+    {
+      "hash_basis": "lf-normalized-utf8",
+      "path": "reports/week3/lam/finding_registry.csv",
+      "sha256": "971e3fbfc99e4716d48f9bf5b597b563cc0a2dd4743b15306d4ccc5d49eb0173",
+      "size_bytes": 7136
+    },
+    {
+      "hash_basis": "lf-normalized-utf8",
+      "path": "reports/week3/lam/ioc_report_all.csv",
+      "sha256": "8be11a117a82aa2efd949d35fc5d75e5656ab2633866897abc0561b826867f96",
+      "size_bytes": 55547
+    },
+    {
+      "hash_basis": "lf-normalized-utf8",
+      "path": "reports/week3/lam/ioc_review_log.csv",
+      "sha256": "68aace59f1fb7517906c0db2aabacf5358ea703914299312f2510e3e0c57f281",
+      "size_bytes": 14935
+    },
+    {
+      "hash_basis": "lf-normalized-utf8",
+      "path": "reports/week3/lam/source_lock.json",
+      "sha256": "5270e170eb068d6dffda17cfdcb39c9df7c8f3d0a5d6ccdfb9ff32740233f6fb",
+      "size_bytes": 2356
+    },
+    {
+      "hash_basis": "source-lock",
+      "path": "reports/week3/quy/detection_gap_cases.csv",
+      "sha256": "31f894599ce877c6d2a00b9f3ec93df5eab21004bb4496f51eab01f91cf61044",
+      "size_bytes": 1199
+    },
+    {
+      "hash_basis": "source-lock",
+      "path": "reports/week3/quy/independent_audit/integration_blockers.csv",
+      "sha256": "a6310680c861c6cdbb808803fd8d16aa1998fc060a69d3bd324592d1eaccfbcd",
+      "size_bytes": 5057
+    },
+    {
+      "hash_basis": "source-lock",
+      "path": "reports/week3/quy/independent_audit/metric_audit.csv",
+      "sha256": "3a85d134e5279f19545f069aa7dbc48c4d6b2419d1f7770cacc20d4cb90b51f7",
+      "size_bytes": 2798
+    },
+    {
+      "hash_basis": "source-lock",
+      "path": "reports/week3/quy/r2_v2_notes.md",
+      "sha256": "45325f2ac9fecb0eb3b6f8ece144cc74ac41e8ddbf771743ab689134bde9659c",
+      "size_bytes": 5449
+    },
+    {
+      "hash_basis": "source-lock",
+      "path": "reports/week3/quy/r2_v2_review.md",
+      "sha256": "b88273b3b336ff6e67bc7a447396de7781d1a968f9ddd484569024b514e8be3e",
+      "size_bytes": 9533
+    },
+    {
+      "hash_basis": "source-lock",
+      "path": "reports/week3/thi/attack_timeline.csv",
+      "sha256": "f69d557177746c81c9f6feb7964111c1db1922b635377df0cc31a15cc944483f",
+      "size_bytes": 8212
+    },
+    {
+      "hash_basis": "lf-normalized-utf8",
+      "path": "scripts/lam_review_provenance.py",
+      "sha256": "916d916cbe71119323fd8c2cd55349bd78d2029d137f2a65a986e4bee5962312",
+      "size_bytes": 4097
+    },
+    {
+      "hash_basis": "lf-normalized-utf8",
+      "path": "scripts/lam_week3_review.py",
+      "sha256": "d5379aba289e3f835e3645aeebd0177f621d141ea46180ee58234b505ebd955e",
+      "size_bytes": 26008
+    },
+    {
+      "hash_basis": "lf-normalized-utf8",
+      "path": "scripts/prepare_lam_week3_iocs.py",
+      "sha256": "c4d5c618833492f8030a3fb0527f1502f9e94ad3a0aaa59fb712c87d9b13a593",
+      "size_bytes": 24899
+    }
+  ],
+  "integration_commit": "19bef66b31fba72bf0c4dac941a3d9aebba88428"
+}
