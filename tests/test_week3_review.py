@@ -31,6 +31,8 @@ def write_log(path, rows):
 @pytest.mark.parametrize("case,expected", [
     ("irregular", True), ("browser", False), ("small", False),
     ("invalid_size", False), ("coincident", False), ("invalid_status", False),
+    ("absent_ua", False), ("absent_status", False), ("absent_size", False),
+    ("few_posts", False), ("post_fraction", False),
 ])
 def test_irregular_post_evidence(tmp_path, logs, case, expected):
     stamps = [100] * 12 if case == "coincident" else [*range(100, 111), 400]
@@ -38,12 +40,22 @@ def test_irregular_post_evidence(tmp_path, logs, case, expected):
     events = [{"uid": "uid", "ts": stamp, "method": "POST", "uri": "/submit",
                "response_body_len": size, "status_code": 2000 if case == "invalid_status" else 200,
                "user_agent": "Browser" if case == "browser" else ""} for stamp in stamps]
+    absent = {"absent_ua": "user_agent", "absent_status": "status_code", "absent_size": "response_body_len"}
+    if case in absent:
+        for event in events:
+            del event[absent[case]]
+    if case == "few_posts":
+        events = events[:8] + events[-1:]
+    if case == "post_fraction":
+        for event in events[:3]:
+            event["method"] = "GET"
     write_log(logs / "http.log", events)
     config = json.loads((REPO / "configs/week3_http_experimental.json").read_text())
     rows = detect(tmp_path, HOST, **WEEK2_PARAMETERS, logs=logs, outdir=tmp_path, experiment=config)
     assert bool(rows) is expected
     if expected:
-        assert rows[0]["triggered_signals"] == "irregular_post_with_large_successful_responses_and_missing_ua"
+        assert not detect(tmp_path, HOST, **WEEK2_PARAMETERS, logs=logs, outdir=tmp_path / "baseline")
+        assert rows[0]["triggered_signals"] == "irregular_post_with_large_successful_responses_and_blank_ua"
 
 
 def test_experiment_config_and_bare_token_names(tmp_path, logs):
@@ -160,3 +172,54 @@ def test_label_coverage_accepts_explicit_alignment_for_unconfigured_scenario(tmp
     [coverage] = read_csv(out / "label_coverage_summary.csv")
     assert coverage["transactions"] == "1"
     assert coverage["t1571"] == "1"
+
+
+@pytest.mark.parametrize("query", ["a" * 63, "a" * 63 + "G", "a" * 64 + "%zz",
+                                   "a" * 32 + "\t" + "a" * 32])
+def test_invalid_bare_hex(query):
+    assert query_features("/?" + query, 64, include_bare=True)[1] == []
+
+
+@pytest.mark.parametrize("count,unique,named,expected", [
+    (3, 3, False, False), (4, 2, False, False),
+    (4, 3, False, True), (4, 3, True, True),
+])
+def test_hex_group_thresholds(tmp_path, logs, count, unique, named, expected):
+    config = json.loads((REPO / "configs/week3_http_experimental.json").read_text())
+    key = "id=" if named else ""
+    write_log(logs / "http.log",
+              [{"uid": "uid", "ts": 100 + i, "method": "POST",
+                "uri": f"/?{key}{i % unique:064x}"} for i in range(count)])
+    experimental = detect(tmp_path, HOST, **WEEK2_PARAMETERS, logs=logs, outdir=tmp_path,
+                          experiment=config)
+    baseline = detect(tmp_path, HOST, **WEEK2_PARAMETERS, logs=logs, outdir=tmp_path / "baseline")
+    assert bool(experimental) is expected
+    assert bool(baseline) is (expected and named)
+
+def test_argus_alignment_accepts_complete_explicit_inputs_for_unknown_scenario(tmp_path, logs):
+    matrix = tmp_path / "matrix.csv"
+    argus = tmp_path / "argus.csv"
+    out = tmp_path / "review"
+    write_csv(matrix, COLUMNS, [
+        {"transaction_id": "S99-HTTP-L000001", "zeek_uid": "uid", "src_ip": HOST,
+         "src_port": 1234, "dst_ip": "192.0.2.2", "dst_port": 888, "proto": "tcp",
+         "t1571": "1", "t1071_001": "0", "t1105": "0"},
+    ])
+    argus.write_text("StartTime,Dur,Proto,SrcAddr,Sport,DstAddr,Dport,Label\n"
+                     "1970/01/01 00:01:40.000000,1,tcp,192.0.2.1,1234,192.0.2.2,888,example\n")
+    command = [sys.executable, str(REPO / "src/evaluation/align_http_argus.py"),
+               "--repo", str(tmp_path), "--scenario", "S99", "--outdir", str(out)]
+    inputs = {"--matrix": matrix.name, "--conn": "zeek/conn.log",
+              "--argus": argus.name, "--argus-timezone": "UTC"}
+    for missing in inputs:
+        flags = [item for flag, value in inputs.items() if flag != missing for item in (flag, value)]
+        rejected = subprocess.run([*command, *flags], capture_output=True, text=True)
+        assert rejected.returncode == 2
+        assert "Unknown scenario S99" in rejected.stderr
+        assert not out.exists()
+    flags = [item for pair in inputs.items() for item in pair]
+    accepted = subprocess.run([*command, *flags], capture_output=True, text=True)
+    assert accepted.returncode == 0, accepted.stderr
+    [association] = read_csv(out / "http_argus_alignment_review.csv")
+    assert association["transaction_id"] == "S99-HTTP-L000001"
+    assert association["match_status"] == "direct_unique_start"

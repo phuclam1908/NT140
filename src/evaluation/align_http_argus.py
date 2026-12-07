@@ -307,7 +307,8 @@ def main():
     args = p.parse_args()
     if args.window_seconds <= 0:
         p.error('--window-seconds must be positive')
-    repo, logs, outdir, hosts = paths(p, args)
+    explicit_input = all((args.matrix, args.conn, args.argus, args.argus_timezone))
+    repo, logs, outdir, hosts = paths(p, args, explicit_input=explicit_input)
     matrix_path = repo / args.matrix if args.matrix else outdir / 'http_transaction_alert_matrix.csv'
     if args.conn is None and logs is None:
         p.error('Specify --conn or --zeek-dir')

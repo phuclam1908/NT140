@@ -81,22 +81,27 @@ class Week3DetectionTest(unittest.TestCase):
             self.assertEqual(row["alert_coverage_pct"], "")
             self.assertTrue(all(row[metric] == "N/A" for metric in ("precision", "recall", "f1", "fpr")))
 
-    def test_distributed_hex_and_ordinary_repetition(self):
+    def test_bare_hex_respects_exact_group_boundaries(self):
         hex_value = "a" * 64
         self.assertEqual(query_features("/?" + hex_value, 64)[1], [])
         self.assertEqual(query_features("/?" + hex_value, 64, include_bare=True), ("/", [("(bare)", hex_value)], ["(bare)"]))
         self.write_log("conn.log", [self.conn, self.conn | {"uid": "second", "id.resp_h": "192.0.2.3"}])
-        events = [{"uid": uid, "method": "POST", "ts": float(index),
-                   "uri": "/?" + f"{index:064x}"} for uid in ("connection", "second") for index in (1, 2, 3)]
-        events += [{"uid": "connection", "method": "GET", "ts": float(index),
+        groups = [("connection", "target.example", 4), ("connection", "other.example", 3),
+                  ("second", "target.example", 3)]
+        events = [{"uid": uid, "host": host, "method": "POST", "ts": float(index),
+                   "uri": "/?" + f"{index:064x}"}
+                  for uid, host, count in groups for index in range(1, count + 1)]
+        events += [{"uid": "connection", "host": "target.example", "method": "GET", "ts": float(index),
                     "uri": f"/health?build={index}"} for index in range(20)]
         self.write_log("http.log", events)
         baseline, _, _ = self.scenario_run("S13", "baseline")
         config = load_experiment(Path(__file__).resolve().parents[1])
         experimental, _, out = self.scenario_run("S13", "experimental", config)
-        self.assertEqual((baseline["t1071_001"], experimental["t1071_001"]), (0, 6))
-        alert_groups = read_csv(out / "web_behavior_alerts.csv")
-        self.assertEqual({r["uri_path"] for r in alert_groups}, {"/"})
+        self.assertEqual((baseline["t1071_001"], experimental["t1071_001"]), (0, 4))
+        [group] = read_csv(out / "web_behavior_alerts.csv")
+        self.assertEqual((group["http_host"], group["uri_path"]), ("target.example", "/"))
+        alerted = [row for row in read_csv(out / "http_transaction_alert_matrix.csv") if row["t1071_001"] == "1"]
+        self.assertEqual([row["http_log_line"] for row in alerted], ["1", "2", "3", "4"])
         self.assertNotIn(f"{1:064x}", (out / "web_behavior_alerts.csv").read_text())
 
     def test_ambiguous_zeek_claim_blocks_other_direct_claim(self):

@@ -1,10 +1,12 @@
 # NT140 Tuần 3 — Phát hiện và Phân tích Lưu lượng HTTP Đa kịch bản (S01, S04, S13)
 
+> **Phạm vi phiên bản.** Các số liệu experimental trong tài liệu này thuộc checkpoint Week 3 `96fbf8a` (S01 100, S13 139 R2 hits). Chạy `--version experimental` trên nhánh `feature/dquy-r2-v2` dùng bản R2-v2 (83/57). Baseline giữ 69/45. [So sánh ba phiên bản và tái lập](r2_v2_notes.md)
+
 - **Phụ trách kỹ thuật:** Nguyễn Đình Quý (Traffic Analytics & Detection Engineer)
 - **Kiểm định độc lập & rà soát:** Independent Technical Audit (2026-12-06 UTC)
 - **Nhánh làm việc:** `feature/dquy-week3` (merge cục bộ `4f80c3c` từ `origin/dev@6dd698c`, đã bao gồm PR #12 của Lâm)
 - **Phạm vi kịch bản chính thức:** CTU-13 **S01 (Neris)**, **S04 (Rbot)** và **S13 (Botnet-54 — malware family chưa xác nhận)**
-- **Tài liệu đối chiếu đi kèm:** [`dataset_inventory.md`](dataset_inventory.md), [`README.md`](README.md), [`detection_gap_cases.csv`](detection_gap_cases.csv), [`independent_validation_report.md`](independent_validation_report.md), [`REVIEW_FINDINGS.md`](REVIEW_FINDINGS.md), [`final_acceptance_checklist.md`](final_acceptance_checklist.md), và các bảng kiểm toán độc lập trong [`independent_audit/`](independent_audit/)
+- **Tài liệu đối chiếu đi kèm:** [`dataset_inventory.md`](dataset_inventory.md), [`README.md`](README.md), [`detection_gap_cases.csv`](detection_gap_cases.csv), [`independent_validation_report.md`](independent_validation_report.md), [`REVIEW_FINDINGS.md`](REVIEW_FINDINGS.md), [`final_acceptance_checklist.md`](final_acceptance_checklist.md), và các [bảng audit độc lập trước sửa](independent_audit/README.md)
 
 > **Nguyên tắc phân biệt cấp độ nhận định (theo [`docs/evidence_standards.md`](../../../docs/evidence_standards.md)):** Báo cáo phân tách rạch ròi giữa **OBSERVED** (quan sát trực tiếp trên PCAP/Zeek/Argus), **INFERRED** (suy luận có căn cứ kỹ thuật) và **UNCONFIRMED** (chưa đủ chứng cứ). Mọi giá trị thiếu dữ liệu hoặc chưa đủ mẫu số được ghi **`N/A`** kèm lý do; không điền số giả định.
 
@@ -150,7 +152,7 @@ git diff --check
 
 ## 6. Kết quả baseline đa kịch bản
 
-Nguồn xác minh: [`independent_audit/baseline_comparison.csv`](independent_audit/baseline_comparison.csv) và bản chạy độc lập `reports/week3/quy/generated/independent_replay/baseline/cross_scenario_baseline.csv`.
+Đối chiếu kết quả baseline trong [Final Review](FINAL_REVIEW.md). Bảng [baseline comparison](independent_audit/baseline_comparison.csv) và lượt `generated/independent_replay/` lưu dữ liệu audit trước sửa.
 
 | Scenario | Trạng thái thực thi | HTTP tx (origin nhiễm) | Unique Zeek UIDs | `files.log` | R1 (`T1571`) | R2 (`T1071.001`) | R3 (`T1105`) | Tổng rule hits | Unique alerted tx | MZ ledger matches | Đối chiếu tham chiếu |
 |---|---|---:|---:|---|---:|---:|---:|---:|---:|---:|---|
@@ -296,7 +298,8 @@ Baseline Tuần 2 (`--version baseline`) được giữ đóng băng hoàn toàn
 ## 13. Bàn giao tích hợp cho Lâm (Handoff to Lâm)
 
 ### 13.1. Các sản phẩm sẵn sàng cho bước tổng hợp của Lâm
-- **Số liệu phát hiện & ma trận readiness:** [`independent_audit/baseline_comparison.csv`](independent_audit/baseline_comparison.csv), [`independent_audit/metric_audit.csv`](independent_audit/metric_audit.csv), [`detection_gap_cases.csv`](detection_gap_cases.csv).
+- **Kết quả xác minh và trạng thái bàn giao sau sửa.** [Final Review](FINAL_REVIEW.md) · [Review Resolution](review_resolution.md) · [Final Acceptance Checklist](final_acceptance_checklist.md)
+- **Số liệu đối chiếu ở lượt audit trước sửa và danh sách detection gaps.** [Audit lịch sử](independent_audit/README.md) · [Detection gaps](detection_gap_cases.csv)
 - **Bảng đối chiếu packet độc lập & danh sách điểm nghẽn tích hợp toàn nhóm:** [`independent_audit/evidence_crosscheck.csv`](independent_audit/evidence_crosscheck.csv), [`independent_audit/integration_blockers.csv`](independent_audit/integration_blockers.csv), [`independent_audit/independent_run_manifest.json`](independent_audit/independent_run_manifest.json).
 
 ### 13.2. Các lưu ý tương thích bắt buộc khi Lâm tích hợp
