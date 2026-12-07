@@ -1,0 +1,17 @@
+case_id,description,expected,actual,status,source
+SCEN-01,Official S01/S04/S13 config and dataset manifest agree; S13 family unconfirmed,true,true,PASS_ARTIFACT,configs/scenarios.json + datasets/dataset_manifest.csv
+ID-FND,"Unique canonical finding/candidate/note IDs include FND-001..014, CAND-001..004, NOTE-001..004",true,true,PASS_ARTIFACT,finding_registry.csv
+ID-EVD,Unique canonical evidence IDs cover EVD-001..059 excluding retired EVD-005,true,true,PASS_ARTIFACT,evidence_registry.csv
+ALIAS-FND,"Unique (source_namespace, legacy_id) aliases resolve to known canonical IDs",true,true,PASS_ARTIFACT,finding_aliases.csv
+ID-LINKS,Finding/evidence bidirectional references are symmetric and complete,true,true,PASS_ARTIFACT,finding_registry.csv + evidence_registry.csv
+ID-CATALOG,Week 3 EVD allocations (EVD-048..059) do not collide and EVD-006..047 match S01/S04/S13 catalogs,"[[], [], true]","[[], [], true]",PASS_ARTIFACT,S01/S04/S13 packet_evidence.md
+PE-OVERLAP,"S01 (16/12) vs S13 (18/12) PE hashes yield 19 unique, 5 shared, 7 S13-only","[16, 18, 19, 5, 7]","[16, 18, 19, 5, 7]",PASS_ARTIFACT,S01/http_pe_responses.csv + S13/http_pe_responses.csv
+S13-CB2,"S13 matrix has 2586 tx, 44 port-6667 rows across 25 IPs, 87/45/20 rule hits, 112 alerted tx","[2586, 44, 25, 87, 45, 20, 112]","[2586, 44, 25, 87, 45, 20, 112]",PASS_ARTIFACT,S13/detector_outputs_S13/http_transaction_alert_matrix.csv
+PKT-VAL,Packet validation summaries agree (S01: 68/69/0; S13: 126/26/0),"[[137, 68, 69, 0], [152, 126, 26, 0]]","[[137, 68, 69, 0], [152, 126, 26, 0]]",PASS_ARTIFACT,detector_validation_summary.json
+IOC-IDS,Week 3 IOC IDs unique and Week 2 IOC-001..058 preserved,true,true,PASS_ARTIFACT,ioc_report_all.csv
+IOC-LINKS,All IOC finding and evidence references resolve in canonical registries,true,true,PASS_ARTIFACT,ioc_report_all.csv
+IOC-EXCLUSIONS,nomcom.com and S04 victim 147.32.96.69 excluded; freenode Contextual; 360safe pending adjudication,true,true,PASS_ARTIFACT,ioc_report_all.csv + ioc_review_log.csv
+IOC-DNS,All 8 S01 domains carry DNS pre-resolution status,true,true,PASS_ARTIFACT,ioc_report_all.csv + dns_preresolution.csv
+IOC-PROPOSED-75,All 75 Thuong S01 IOC proposals accounted for in ioc_review_log.csv,"[75, true]","[75, true]",PASS_ARTIFACT,ioc_proposed_s01.csv + ioc_review_log.csv
+METRICS-3X3,3x3 matrix has 9 rows matching baseline/R2-v2/packet-val and all metrics N/A,"[9, true]","[9, true]",PASS_ARTIFACT,detection_matrix_3x3.csv
+DOC-NAMING,"Week 3 markdown links, S13 Botnet-54 naming, and ID references are valid",true,true,PASS_ARTIFACT,"{""markdown_files"": 3, ""broken_links"": [], ""virut_claims"": [], ""unknown_ids"": []}"

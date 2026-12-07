@@ -1,0 +1,26 @@
+{
+  "repository": "phuclam1908/NT140",
+  "integration_commit": "19bef66b31fba72bf0c4dac941a3d9aebba88428",
+  "upstream_blobs": {
+    "configs/scenarios.json": "057917b0ad04ce58c68659f9089104e7447e4464",
+    "datasets/dataset_manifest.csv": "e412421c7f4f2be5a706401758ab7e2691848291",
+    "reports/week2/lam/ioc_report.csv": "adc62e0ce805ea6fe511d2425e0e2e867db7b118",
+    "reports/week2/lam/finding_registry.csv": "3fbcf5b7300e4dfdd653bc633301629b75b117ae",
+    "reports/week2/lam/evidence_registry.csv": "d7ccd3ef9ea5a2fcd79352242a7157522c678832",
+    "reports/week2/thuong/ioc_proposed_s01.csv": "4a4a30f3b031e5d02eec83d0c203474d917688d9",
+    "reports/week2/thuong/dns_preresolution.csv": "707fb8e32725fce2ff24acba01fab2a51380eaad",
+    "analysis/network-forensics/S01/http_pe_responses.csv": "c9f67eff3bac89f900ed8d657de8ece3bf87d34c",
+    "analysis/network-forensics/S13/http_pe_responses.csv": "4d0a7cb54953bba8783d56815850433624b2992a",
+    "analysis/network-forensics/S01/packet_evidence.md": "5655c70335281a1445489f6f070968f95d68887a",
+    "analysis/network-forensics/S04/packet_evidence.md": "c5799bdb746abdfd02e62f8b79151e6db54d8914",
+    "analysis/network-forensics/S13/packet_evidence.md": "5e65247520167a6592f695d27d0c28720eb99416",
+    "analysis/network-forensics/S13/ground_truth_from_readme.md": "89a0063c77e82b6f5c0af1663c95bbf131925640",
+    "analysis/network-forensics/detector_validation/S01/detector_validation_summary.json": "fb64358744718c271778ab6e03689e863974518f",
+    "analysis/network-forensics/detector_validation/S13/detector_validation_summary.json": "171cd65c26025027268d5f71969dc654d63a638e",
+    "analysis/network-forensics/detector_validation/S13/detector_outputs_S13/http_transaction_alert_matrix.csv": "1f089e7b6d1783b4fa037c0a311bdfd239b46b9c",
+    "reports/week3/thi/attack_timeline.csv": "751b23febde6a788c1e22f5bda10c60aecc3290a",
+    "reports/week3/quy/detection_gap_cases.csv": "748d12df2d5df84337e244200b15100537226e83",
+    "reports/week3/quy/independent_audit/metric_audit.csv": "b3ae8bf3ce917e989f699ab7348a9815e4f95eda",
+    "reports/week3/quy/independent_audit/integration_blockers.csv": "04f37567469d3468f09a3978d2df957ed431f4f1"
+  }
+}
