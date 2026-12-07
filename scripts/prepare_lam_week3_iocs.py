@@ -51,11 +51,10 @@ def merge_semicolon(*groups: str) -> str:
     return ";".join(items)
 
 
-def build(repo_root: Path, report_root: Path) -> tuple[list[dict[str, str]], list[dict[str, str]]]:
+def build(repo_root: Path, report_root: Path, *, write_output: bool = True) -> tuple[list[dict[str, str]], list[dict[str, str]]]:
     w2_iocs = read_csv(repo_root / "reports/week2/lam/ioc_report.csv")
     thuong_proposed = read_csv(repo_root / "reports/week2/thuong/ioc_proposed_s01.csv")
     dns_pre = read_csv(repo_root / "reports/week2/thuong/dns_preresolution.csv")
-    s01_pe = read_csv(repo_root / "analysis/network-forensics/S01/http_pe_responses.csv")
     s13_pe = read_csv(repo_root / "analysis/network-forensics/S13/http_pe_responses.csv")
     s13_matrix = read_csv(
         repo_root / "analysis/network-forensics/detector_validation/S13/detector_outputs_S13/http_transaction_alert_matrix.csv"
@@ -70,21 +69,12 @@ def build(repo_root: Path, report_root: Path) -> tuple[list[dict[str, str]], lis
         for r in dns_pre
         if r["status"] == "pre-resolved"
     }
-    s01_hashes = {r["body_sha256"] for r in s01_pe}
-    s13_hashes = {r["body_sha256"] for r in s13_pe}
-    shared_hashes = s01_hashes & s13_hashes
     s13_6667_rows = [r for r in s13_matrix if r["dst_port"] == "6667"]
     s13_6667_ips = {r["dst_ip"] for r in s13_6667_rows}
-    s13_pe_ips = {r["src_ip"] for r in s13_pe}
-    s13_pe_hosts = {(urlsplit("//" + r["host"]).hostname or r["host"]).lower() for r in s13_pe}
-    s13_sn_present = any(r["uri_path"] == "/sn.php" for r in s13_matrix)
-    s13_nucleardiscover_present = any(
-        (urlsplit("//" + r["http_host"]).hostname or "").lower() == "w.nucleardiscover.com" for r in s13_matrix
-    )
     timeline_by_id = {r["event_id"]: r for r in thi_timeline}
 
-    shared_s01_s13_ips = {"212.117.171.138", "60.190.223.75"} | s13_6667_ips | s13_pe_ips
-    shared_s01_s13_domains = s13_pe_hosts | ({"w.nucleardiscover.com"} if s13_nucleardiscover_present else set())
+    def hostname(value: str) -> str:
+        return (urlsplit("//" + value).hostname or value).lower()
 
     rows: list[dict[str, str]] = []
     for raw in w2_iocs:
@@ -105,20 +95,47 @@ def build(repo_root: Path, report_root: Path) -> tuple[list[dict[str, str]], lis
             # Ensure only canonical EVD IDs (EVD-011/008/010/025/041..045/059) are merged.
             row["related_evidence_id"] = merge_semicolon(row["related_evidence_id"], dns_evds)
 
-        overlap = False
-        if kind == "IPv4" and val in shared_s01_s13_ips:
-            overlap = True
-        elif kind == "Domain" and val.lower() in shared_s01_s13_domains:
-            overlap = True
-        elif kind == "URL_Path" and val == "/sn.php" and s13_sn_present:
-            overlap = True
-        elif kind == "Protocol_Header" and val == "CB2: 1":
-            overlap = True
-        elif kind == "SHA256" and val in shared_hashes:
-            overlap = True
-
-        if overlap:
+        http_matches = [
+            r for r in s13_matrix
+            if (kind == "IPv4" and r["dst_ip"] == val)
+            or (kind == "Domain" and hostname(r["http_host"]) == val.lower())
+            or (kind == "URL_Path" and r["uri_path"] == val)
+        ]
+        pe_matches = [
+            r for r in s13_pe
+            if (kind == "IPv4" and r["src_ip"] == val)
+            or (kind == "Domain" and hostname(r["host"]) == val.lower())
+            or (kind == "SHA256" and r["body_sha256"] == val)
+        ]
+        proxy_match = kind == "IPv4" and val == "212.117.171.138"
+        # HTTP metadata cannot establish the literal custom header "CB2: 1".
+        # Promote only observations supported by these S13 sources.
+        if http_matches or pe_matches or proxy_match:
             scenarios = "S01;S13"
+            sources = []
+            ports = set(row["ports"].split(";")) - {""}
+            if http_matches:
+                first = min(http_matches, key=lambda r: r["http_ts_utc"])
+                sources.append(f"S13/detector_outputs_S13/http_transaction_alert_matrix.csv: {first['transaction_id']} ({len(http_matches)} transactions)")
+                ports.update(r["dst_port"] for r in http_matches)
+                row["related_evidence_id"] = merge_semicolon(row["related_evidence_id"], "EVD-057")
+                if any(r["dst_port"] == "6667" for r in http_matches):
+                    row["related_finding_id"] = merge_semicolon(row["related_finding_id"], "FND-013")
+                    row["related_evidence_id"] = merge_semicolon(row["related_evidence_id"], "EVD-034")
+            if pe_matches:
+                sources.append("PE inventory response frames " + ";".join(r["response_frame"] for r in pe_matches))
+                if kind != "SHA256":
+                    ports.update(str(urlsplit("//" + r["host"]).port or 80) for r in pe_matches)
+                row["related_finding_id"] = merge_semicolon(row["related_finding_id"], "FND-014")
+                row["related_evidence_id"] = merge_semicolon(row["related_evidence_id"], "EVD-036")
+            if proxy_match:
+                sources.append("timeline S13-03/S13-04, frames 1673/1904/2600/2607")
+                ports.add("65500")
+                row["related_finding_id"] = merge_semicolon(row["related_finding_id"], "FND-012;FND-013")
+                row["related_evidence_id"] = merge_semicolon(row["related_evidence_id"], "EVD-032;EVD-034")
+            row["ports"] = ";".join(sorted(ports, key=int))
+            row["source_pcap_sha256"] = merge_semicolon(row["source_pcap_sha256"], S13_PCAP_SHA)
+            row["verification_source"] += " | S13: " + "; ".join(sources)
             note = (
                 "Shared observed infrastructure/protocol/payload between S01 and S13; "
                 "malware family and shared operator remain UNCONFIRMED."
@@ -314,7 +331,7 @@ def build(repo_root: Path, report_root: Path) -> tuple[list[dict[str, str]], lis
             first_seen_utc=min(g["ts_utc"] for g in group),
             verification_source="S13/http_pe_responses.csv; response frames " + ";".join(g["response_frame"] for g in group),
             description=(
-                "Serves signed-vendor-style /inst.exe in S13; requires adjudication before treating as malicious."
+                "Serves /inst.exe under a software-vendor hostname in S13; signature and maliciousness require adjudication."
                 if is_vendor
                 else "Serves executable-like MZ response content in S13; execution and maliciousness not established."
             ),
@@ -384,6 +401,18 @@ def build(repo_root: Path, report_root: Path) -> tuple[list[dict[str, str]], lis
 
     # S13 disguised /hn.gif URL (MIME image/gif, MZ body)
     hn_gif = next(r for r in s13_pe if r["uri"].startswith("/hn.gif"))
+    hn_stamp = timeline_by_id["S13-12"]["timestamp_utc"]
+    hn_requests = [
+        r for r in s13_matrix
+        if r["http_host"] == hn_gif["host"] and r["uri_path"] == "/hn.gif"
+        and r["dst_ip"] == hn_gif["src_ip"] and r["src_ip"] == hn_gif["dst_ip"]
+        and to_utc_z(r["http_ts_utc"]) == hn_stamp
+        and r["http_status"] == hn_gif["status"]
+        and r["response_body_len"] == hn_gif["body_bytes_observed"]
+    ]
+    if len(hn_requests) != 1:
+        raise ValueError("S13 /hn.gif request must uniquely match timeline, endpoints and response metadata")
+    hn_request = hn_requests[0]
     add_ioc(
         kind="URL",
         value="http://" + hn_gif["host"] + hn_gif["uri"],
@@ -391,8 +420,8 @@ def build(repo_root: Path, report_root: Path) -> tuple[list[dict[str, str]], lis
         confidence="Confirmed",
         finding_id="FND-014",
         evidence_id="EVD-036",
-        first_seen_utc=hn_gif["ts_utc"],
-        verification_source=f"S13 request frame {hn_gif['request_frame']} / response frame {hn_gif['response_frame']}",
+        first_seen_utc=hn_request["http_ts_utc"],
+        verification_source=f"S13 HTTP matrix {hn_request['transaction_id']}; request frame {hn_gif['request_frame']} / response frame {hn_gif['response_frame']}",
         description="Declared image/gif in S13; reported MZ-prefixed body (128512 bytes); execution unconfirmed.",
         scenario_id="S13",
         confidence_scope="network_observation",
@@ -486,12 +515,13 @@ def build(repo_root: Path, report_root: Path) -> tuple[list[dict[str, str]], lis
         ]
     )
 
-    write_csv(report_root / "ioc_report_all.csv", rows, all_fields)
-    write_csv(
-        report_root / "ioc_review_log.csv",
-        review_log,
-        ["source_batch", "proposed_type", "proposed_value", "scenario_id", "decision", "mapped_ioc_id", "rationale"],
-    )
+    if write_output:
+        write_csv(report_root / "ioc_report_all.csv", rows, all_fields)
+        write_csv(
+            report_root / "ioc_review_log.csv",
+            review_log,
+            ["source_batch", "proposed_type", "proposed_value", "scenario_id", "decision", "mapped_ioc_id", "rationale"],
+        )
     return rows, review_log
 
 

@@ -13,8 +13,10 @@ from pathlib import Path
 
 if __package__:
     from .lam_review_provenance import catalog_collisions, input_name, locked_bytes
+    from .prepare_lam_week3_iocs import build as build_iocs
 else:
     from lam_review_provenance import catalog_collisions, input_name, locked_bytes
+    from prepare_lam_week3_iocs import build as build_iocs
 
 INTEGRATION_COMMIT = "19bef66b31fba72bf0c4dac941a3d9aebba88428"
 ROOT = Path(__file__).resolve().parents[1]
@@ -52,6 +54,37 @@ def dump_json(path: Path, data: dict) -> None:
 def lf_sha256(path: Path) -> tuple[int, str]:
     data = path.read_bytes().replace(b"\r\n", b"\n")
     return len(data), hashlib.sha256(data).hexdigest()
+
+
+def parse_r2_results(text: str) -> dict[str, dict[str, int]]:
+    """Read the reported R2-v2 table; do not substitute hard-coded outcomes."""
+    def count(cell: str) -> int:
+        cell = cell.strip().strip("*")
+        if not re.fullmatch(r"\d+(?:[.,]\d{3})*", cell):
+            raise ValueError(f"Invalid R2 reported count: {cell}")
+        return int(cell.replace(".", "").replace(",", ""))
+
+    results = {}
+    for line in text.splitlines():
+        if not line.strip().startswith("|"):
+            continue
+        cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
+        sid = cells[0].strip("*")
+        if sid not in {"S01", "S13"}:
+            continue
+        if len(cells) != 8 or sid in results:
+            raise ValueError(f"Invalid or duplicate R2 results row: {sid}")
+        unique = cells[7].split("→")
+        if len(unique) != 2:
+            raise ValueError(f"Missing R2 unique-alert comparison: {sid}")
+        results[sid] = dict(zip(
+            ("http_transactions", "baseline_hits", "experimental_96fbf8a_hits", "r2_v2_hits",
+             "unique_baseline", "unique_v2"),
+            [*(count(cell) for cell in cells[1:5]), *(count(cell) for cell in unique)],
+        ))
+    if set(results) != {"S01", "S13"}:
+        raise ValueError("R2 results must contain exactly S01 and S13")
+    return results
 
 
 def build_pe_overlap(s01_pe: list[dict[str, str]], s13_pe: list[dict[str, str]]) -> list[dict[str, str]]:
@@ -102,19 +135,15 @@ def build_matrix_3x3(
     s01_val: dict,
     s13_val: dict,
     s13_matrix: list[dict[str, str]],
+    r2_results: dict[str, dict[str, int]],
 ) -> list[dict[str, str]]:
     audit_index = {(r["scenario"], r["rule"]): r for r in metric_audit}
-    r2_v2_hits = {
-        ("S01", "T1571"): "52",
-        ("S01", "T1071.001"): "83",
-        ("S01", "T1105"): "16",
-        ("S04", "T1571"): "0",
-        ("S04", "T1071.001"): "0",
-        ("S04", "T1105"): "0",
-        ("S13", "T1571"): "87",
-        ("S13", "T1071.001"): "57",
-        ("S13", "T1105"): "20",
-    }
+    for sid, result in r2_results.items():
+        audit = audit_index[(sid, "T1071.001")]
+        for key, field in (("http_transactions", "http_transactions"), ("baseline_hits", "baseline_hits"),
+                           ("experimental_96fbf8a_hits", "experimental_hits")):
+            if result[key] != int(audit[field]):
+                raise ValueError(f"R2 source disagrees with metric audit for {sid}: {key}")
     val_by_scen = {"S01": s01_val["by_rule"], "S13": s13_val["by_rule"]}
     s13_counts = {
         "T1571": str(sum(r["t1571"] == "1" for r in s13_matrix)),
@@ -139,7 +168,8 @@ def build_matrix_3x3(
                     "http_transactions": a["http_transactions"],
                     "baseline_hits": a["baseline_hits"],
                     "experimental_96fbf8a_hits": a["experimental_hits"],
-                    "r2_v2_experimental_hits": r2_v2_hits[(scenario, rule)],
+                    "r2_v2_experimental_hits": str(r2_results[scenario]["r2_v2_hits"])
+                    if scenario != "S04" and rule == "T1071.001" else a["baseline_hits"],
                     "packet_supported": pkt_supported,
                     "packet_cannot_verify": pkt_cannot_verify,
                     "packet_heuristic_fp": pkt_fp,
@@ -241,6 +271,7 @@ def review(repo_root: Path, report_root: Path, out: Path) -> int:
     s01_val = json.loads(pinned_bytes["analysis/network-forensics/detector_validation/S01/detector_validation_summary.json"].decode("utf-8"))
     s13_val = json.loads(pinned_bytes["analysis/network-forensics/detector_validation/S13/detector_validation_summary.json"].decode("utf-8"))
     metric_audit = read_csv(repo_root / "reports/week3/quy/independent_audit/metric_audit.csv")
+    r2_results = parse_r2_results(pinned_bytes["reports/week3/quy/r2_v2_notes.md"].decode("utf-8-sig"))
 
     checks: list[dict[str, str]] = []
 
@@ -436,7 +467,16 @@ def review(repo_root: Path, report_root: Path, out: Path) -> int:
         "ioc_proposed_s01.csv + ioc_review_log.csv",
     )
 
-    matrix_3x3 = build_matrix_3x3(metric_audit, s01_val, s13_val, s13_matrix)
+    expected_iocs, expected_log = build_iocs(repo_root, report_root, write_output=False)
+    check(
+        "IOC-CONTENT",
+        "IOC values, ports, scenario provenance and review decisions reproduce from locked inputs",
+        True,
+        ioc_all == expected_iocs and ioc_log == expected_log,
+        "ioc_report_all.csv + ioc_review_log.csv + source_lock.json",
+    )
+
+    matrix_3x3 = build_matrix_3x3(metric_audit, s01_val, s13_val, s13_matrix, r2_results)
     check(
         "METRICS-3X3",
         "3x3 matrix has 9 rows matching baseline/R2-v2/packet-val and all metrics N/A",
@@ -446,6 +486,14 @@ def review(repo_root: Path, report_root: Path, out: Path) -> int:
             all(r[m] == "N/A" for r in matrix_3x3 for m in ("precision", "recall", "f1", "fpr")),
         ],
         "detection_matrix_3x3.csv",
+    )
+    check(
+        "ARTIFACT-SNAPSHOT",
+        "Committed detection matrix and PE overlap match regenerated source-derived tables",
+        True,
+        read_csv(report_root / "artifacts/detection_matrix_3x3.csv") == matrix_3x3
+        and read_csv(report_root / "artifacts/cross_scenario_pe_overlap.csv") == pe_overlap,
+        "artifacts/detection_matrix_3x3.csv + artifacts/cross_scenario_pe_overlap.csv",
     )
 
     doc_ok, doc_details = check_markdown_docs(report_root, repo_root, known_findings, known_evidence)
@@ -479,13 +527,21 @@ def review(repo_root: Path, report_root: Path, out: Path) -> int:
         )
     manifest.sort(key=lambda item: item["path"])
 
+    scenario_summary = {}
+    for sid in ("S01", "S04", "S13"):
+        selected = [r for r in matrix_3x3 if r["scenario"] == sid]
+        scenario_summary[sid] = {"http_transactions": int(selected[0]["http_transactions"])}
+        if sid == "S04":
+            scenario_summary[sid]["applicability"] = selected[0]["applicability"]
+        else:
+            scenario_summary[sid].update(
+                baseline_hits={r["rule"]: int(r["baseline_hits"]) for r in selected},
+                r2_v2_hits=r2_results[sid]["r2_v2_hits"],
+                unique_alerted_tx=r2_results[sid]["unique_baseline"],
+            )
     summary = {
         "integration_commit": INTEGRATION_COMMIT,
-        "scenarios": {
-            "S01": {"http_transactions": 1377, "baseline_hits": {"T1571": 52, "T1071.001": 69, "T1105": 16}, "r2_v2_hits": 83, "unique_alerted_tx": 122},
-            "S04": {"http_transactions": 0, "applicability": "NOT_APPLICABLE"},
-            "S13": {"http_transactions": 2586, "baseline_hits": {"T1571": 87, "T1071.001": 45, "T1105": 20}, "r2_v2_hits": 57, "unique_alerted_tx": 112},
-        },
+        "scenarios": scenario_summary,
         "packet_validation": {
             "S01": {"alerts": 137, "packet_supported": 68, "cannot_verify": 69, "heuristic_fp": 0},
             "S13": {"alerts": 152, "packet_supported": 126, "cannot_verify": 26, "heuristic_fp": 0},

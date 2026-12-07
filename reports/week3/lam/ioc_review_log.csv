@@ -2,7 +2,7 @@ source_batch,proposed_type,proposed_value,scenario_id,decision,mapped_ioc_id,rat
 thuong_w2_proposed_s01,IPv4:Port/TCP,212.117.171.138:65500,S01,NORMALIZED_INTO_IP_AND_PORTS,IOC-002,Consolidated into IOC-002 (IPv4 212.117.171.138 with ports=65500) to avoid duplicate IP/port inflation.
 thuong_w2_proposed_s01,IPv4:Port/TCP,31.192.109.167:80,S01,NORMALIZED_INTO_IP_AND_PORTS,IOC-016,Consolidated into IOC-016 (IPv4 31.192.109.167 with ports=80) to avoid duplicate IP/port inflation.
 thuong_w2_proposed_s01,IPv4:Port/TCP,94.63.150.20:80,S01,NORMALIZED_INTO_IP_AND_PORTS,IOC-020,Consolidated into IOC-020 (IPv4 94.63.150.20 with ports=80) to avoid duplicate IP/port inflation.
-thuong_w2_proposed_s01,IPv4:Port/TCP,60.190.223.75:888,S01,NORMALIZED_INTO_IP_AND_PORTS,IOC-004,Consolidated into IOC-004 (IPv4 60.190.223.75 with ports=88;888;2012) to avoid duplicate IP/port inflation.
+thuong_w2_proposed_s01,IPv4:Port/TCP,60.190.223.75:888,S01,NORMALIZED_INTO_IP_AND_PORTS,IOC-004,Consolidated into IOC-004 (IPv4 60.190.223.75 with ports=88;888;2011;2012) to avoid duplicate IP/port inflation.
 thuong_w2_proposed_s01,IPv4:Port/TCP,61.167.116.133:6667,S01,NORMALIZED_INTO_IP_AND_PORTS,IOC-028,Consolidated into IOC-028 (IPv4 61.167.116.133 with ports=6667) to avoid duplicate IP/port inflation.
 thuong_w2_proposed_s01,IPv4:Port/TCP,61.17.216.4:6667,S01,NORMALIZED_INTO_IP_AND_PORTS,IOC-023,Consolidated into IOC-023 (IPv4 61.17.216.4 with ports=6667) to avoid duplicate IP/port inflation.
 thuong_w2_proposed_s01,IPv4:Port/TCP,61.150.114.216:6667,S01,NORMALIZED_INTO_IP_AND_PORTS,IOC-027,Consolidated into IOC-027 (IPv4 61.150.114.216 with ports=6667) to avoid duplicate IP/port inflation.
@@ -22,10 +22,10 @@ thuong_w2_proposed_s01,IPv4:Port/TCP,218.189.208.34:6667,S01,NORMALIZED_INTO_IP_
 thuong_w2_proposed_s01,IPv4:Port/TCP,61.17.216.92:6667,S01,NORMALIZED_INTO_IP_AND_PORTS,IOC-025,Consolidated into IOC-025 (IPv4 61.17.216.92 with ports=6667) to avoid duplicate IP/port inflation.
 thuong_w2_proposed_s01,IPv4:Port/TCP,195.88.191.59:80,S01,NORMALIZED_INTO_IP_AND_PORTS,IOC-008,Consolidated into IOC-008 (IPv4 195.88.191.59 with ports=80) to avoid duplicate IP/port inflation.
 thuong_w2_proposed_s01,IPv4:Port/TCP,122.224.6.164:82,S01,NORMALIZED_INTO_IP_AND_PORTS,IOC-043,Consolidated into IOC-043 (IPv4 122.224.6.164 with ports=82) to avoid duplicate IP/port inflation.
-thuong_w2_proposed_s01,IPv4:Port/TCP,60.190.223.75:2012,S01,NORMALIZED_INTO_IP_AND_PORTS,IOC-004,Consolidated into IOC-004 (IPv4 60.190.223.75 with ports=88;888;2012) to avoid duplicate IP/port inflation.
+thuong_w2_proposed_s01,IPv4:Port/TCP,60.190.223.75:2012,S01,NORMALIZED_INTO_IP_AND_PORTS,IOC-004,Consolidated into IOC-004 (IPv4 60.190.223.75 with ports=88;888;2011;2012) to avoid duplicate IP/port inflation.
 thuong_w2_proposed_s01,IPv4:Port/TCP,94.63.149.152:80,S01,NORMALIZED_INTO_IP_AND_PORTS,IOC-042,Consolidated into IOC-042 (IPv4 94.63.149.152 with ports=80) to avoid duplicate IP/port inflation.
 thuong_w2_proposed_s01,IPv4:Port/TCP,61.147.99.179:81,S01,NORMALIZED_INTO_IP_AND_PORTS,IOC-041,Consolidated into IOC-041 (IPv4 61.147.99.179 with ports=81) to avoid duplicate IP/port inflation.
-thuong_w2_proposed_s01,IPv4:Port/TCP,60.190.223.75:88,S01,NORMALIZED_INTO_IP_AND_PORTS,IOC-004,Consolidated into IOC-004 (IPv4 60.190.223.75 with ports=88;888;2012) to avoid duplicate IP/port inflation.
+thuong_w2_proposed_s01,IPv4:Port/TCP,60.190.223.75:88,S01,NORMALIZED_INTO_IP_AND_PORTS,IOC-004,Consolidated into IOC-004 (IPv4 60.190.223.75 with ports=88;888;2011;2012) to avoid duplicate IP/port inflation.
 thuong_w2_proposed_s01,IPv4,212.117.171.138,S01,ALREADY_IN_W2,IOC-002,Exact IPv4 already tracked as IOC-002; DNS pre-resolution and cross-scenario metadata reconciled.
 thuong_w2_proposed_s01,IPv4,60.190.223.75,S01,ALREADY_IN_W2,IOC-004,Exact IPv4 already tracked as IOC-004; DNS pre-resolution and cross-scenario metadata reconciled.
 thuong_w2_proposed_s01,IPv4,31.192.109.167,S01,ALREADY_IN_W2,IOC-016,Exact IPv4 already tracked as IOC-016; DNS pre-resolution and cross-scenario metadata reconciled.

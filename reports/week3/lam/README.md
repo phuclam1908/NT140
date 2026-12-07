@@ -13,7 +13,7 @@ Bộ tài liệu này tổng hợp kết quả Tuần 3 của Lâm theo [kế ho
 | Chuẩn hóa Finding / Candidate / Evidence | [finding_registry.csv](finding_registry.csv), [finding_aliases.csv](finding_aliases.csv), [evidence_registry.csv](evidence_registry.csv) | Cấp `FND-010..014` (OBSERVED), tách riêng `CAND-001..004`, `NOTE-001..004`; `EVD-001..059` không trùng catalog S01/S04/S13 |
 | Hợp nhất IOC đa kịch bản & log duyệt | [ioc_report_all.csv](ioc_report_all.csv), [ioc_review_log.csv](ioc_review_log.csv) | 89 IOC (`S01` 25, `S01;S13` 33, `S04` 2, `S13` 29); 79 quyết định duyệt; loại victim `147.32.96.69` |
 | Đối chiếu hash PE S01 ↔ S13 | [cross_scenario_pe_overlap.csv](artifacts/cross_scenario_pe_overlap.csv) | 19 SHA-256 duy nhất: 5 trùng giữa S01 và S13, 7 chỉ S01, 7 chỉ S13 (`down.360safe.com/inst.exe` chờ adjudication) |
-| Kiểm tra tự động & provenance | [review_checks.csv](artifacts/review_checks.csv), [review_summary.json](artifacts/review_summary.json), [source_lock.json](source_lock.json) | **16/16 `PASS_ARTIFACT`**, 0 fail; khóa 20 file nguồn trên `dev@19bef66` |
+| Kiểm tra tự động & provenance | [review_checks.csv](artifacts/review_checks.csv), [review_summary.json](artifacts/review_summary.json), [source_lock.json](source_lock.json) | **18/18 `PASS_ARTIFACT`**, 0 fail; khóa 22 file nguồn trên `dev@19bef66` |
 
 ## Quy ước và giới hạn giữ xuyên suốt
 
@@ -21,6 +21,10 @@ Bộ tài liệu này tổng hợp kết quả Tuần 3 của Lâm theo [kế ho
 - **Kỷ luật quy kết:** S01 và S13 chia sẻ hạ tầng, giao thức CB2/SOCKS5 và 5 hash body PE quan sát được, nhưng quan hệ họ malware hoặc cùng người vận hành giữ ở mức **UNCONFIRMED** (cả 3 scenario dùng chung VM `147.32.84.165`, MAC `08:00:27:b5:b7:19`, không có binary mẫu để đối chiếu).
 - **Kỷ luật đánh giá:** `packet-supported` (S01 `68/137`, S13 `126/152`) chỉ xác minh trường rule trên packet + tín hiệu phụ, **không** phải TP ground truth. Mọi chỉ số Precision/Recall/F1/FPR giữ **`N/A`** cho tới khi đủ Argus S13, tập `From-Normal` HTTP tương thích và adjudication ledger.
 - **Lịch sử Tuần 1–2:** [bộ bàn giao Tuần 2](../../week2/lam/README.md) giữ nguyên trạng thái đã nghiệm thu (`source_lock.json` khóa `dev@4c084785`). Các sai sót cũ ở Tuần 1 (`README.md`, `reports/week1/lam/dataset_manifest.csv`, `nomcom.com`) đã được đính chính và cập nhật đồng bộ tại [README gốc](../../../README.md).
+
+Trong IOC hợp nhất, `scenario_id` giữ kịch bản đăng ký ban đầu; `scenarios_observed` ghi các kịch bản đã có bằng chứng. `ports`, `related_finding_id`, `related_evidence_id`, `verification_source` và `source_pcap_sha256` hợp nhất nguồn tương ứng; `first_seen_utc` giữ mốc quan sát sớm nhất. Header `CB2: 1` chỉ giữ S01 vì nguồn S13 đã khóa xác nhận body CB2, chưa xác minh header này. Domain `mewgost.com` được đối chiếu trực tiếp trong matrix S13.
+
+Ma trận đọc số R2-v2 từ bảng trong ghi chú của Quý đã khóa hash; không chạy lại detector hay tự đặt số hits. Audit còn đối chiếu nội dung IOC và snapshot matrix/PE với dữ liệu tái tạo để phát hiện sửa nhầm artifact.
 
 ## Tái lập phần tổng hợp Tuần 3
 

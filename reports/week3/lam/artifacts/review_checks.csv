@@ -13,5 +13,7 @@ IOC-LINKS,All IOC finding and evidence references resolve in canonical registrie
 IOC-EXCLUSIONS,nomcom.com and S04 victim 147.32.96.69 excluded; freenode Contextual; 360safe pending adjudication,true,true,PASS_ARTIFACT,ioc_report_all.csv + ioc_review_log.csv
 IOC-DNS,All 8 S01 domains carry DNS pre-resolution status,true,true,PASS_ARTIFACT,ioc_report_all.csv + dns_preresolution.csv
 IOC-PROPOSED-75,All 75 Thuong S01 IOC proposals accounted for in ioc_review_log.csv,"[75, true]","[75, true]",PASS_ARTIFACT,ioc_proposed_s01.csv + ioc_review_log.csv
+IOC-CONTENT,"IOC values, ports, scenario provenance and review decisions reproduce from locked inputs",true,true,PASS_ARTIFACT,ioc_report_all.csv + ioc_review_log.csv + source_lock.json
 METRICS-3X3,3x3 matrix has 9 rows matching baseline/R2-v2/packet-val and all metrics N/A,"[9, true]","[9, true]",PASS_ARTIFACT,detection_matrix_3x3.csv
+ARTIFACT-SNAPSHOT,Committed detection matrix and PE overlap match regenerated source-derived tables,true,true,PASS_ARTIFACT,artifacts/detection_matrix_3x3.csv + artifacts/cross_scenario_pe_overlap.csv
 DOC-NAMING,"Week 3 markdown links, S13 Botnet-54 naming, and ID references are valid",true,true,PASS_ARTIFACT,"{""markdown_files"": 3, ""broken_links"": [], ""virut_claims"": [], ""unknown_ids"": []}"

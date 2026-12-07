@@ -1,6 +1,6 @@
 {
   "artifact_checks": {
-    "PASS_ARTIFACT": 16
+    "PASS_ARTIFACT": 18
   },
   "integration_commit": "19bef66b31fba72bf0c4dac941a3d9aebba88428",
   "ioc_totals": {

@@ -21,6 +21,8 @@
     "reports/week3/thi/attack_timeline.csv": "751b23febde6a788c1e22f5bda10c60aecc3290a",
     "reports/week3/quy/detection_gap_cases.csv": "748d12df2d5df84337e244200b15100537226e83",
     "reports/week3/quy/independent_audit/metric_audit.csv": "b3ae8bf3ce917e989f699ab7348a9815e4f95eda",
-    "reports/week3/quy/independent_audit/integration_blockers.csv": "04f37567469d3468f09a3978d2df957ed431f4f1"
+    "reports/week3/quy/independent_audit/integration_blockers.csv": "04f37567469d3468f09a3978d2df957ed431f4f1",
+    "reports/week3/quy/r2_v2_notes.md": "263fbad9bca5b734746947f78c897b1c5e29a68b",
+    "reports/week3/quy/r2_v2_review.md": "377918100813d9c03d3254aa8f16ebb0ec3a96ba"
   }
 }

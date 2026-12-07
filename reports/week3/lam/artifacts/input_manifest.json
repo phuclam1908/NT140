@@ -118,20 +118,20 @@
     {
       "hash_basis": "lf-normalized-utf8",
       "path": "reports/week3/lam/ioc_report_all.csv",
-      "sha256": "845e1467385398eb51619bda87c693ba3543f3c9bf6bacd6cf1c61f4e1b6d0c3",
-      "size_bytes": 49179
+      "sha256": "8be11a117a82aa2efd949d35fc5d75e5656ab2633866897abc0561b826867f96",
+      "size_bytes": 55547
     },
     {
       "hash_basis": "lf-normalized-utf8",
       "path": "reports/week3/lam/ioc_review_log.csv",
-      "sha256": "4c138c033969534ba0b1038cb45dcf24e20ca4f15b94834a2d166fff39800077",
-      "size_bytes": 14920
+      "sha256": "68aace59f1fb7517906c0db2aabacf5358ea703914299312f2510e3e0c57f281",
+      "size_bytes": 14935
     },
     {
       "hash_basis": "lf-normalized-utf8",
       "path": "reports/week3/lam/source_lock.json",
-      "sha256": "88e03f58ecdf422ab38cf30b1a05df65fffdc9d7a8dc34d59dcb87bdfc23e1a2",
-      "size_bytes": 2187
+      "sha256": "5270e170eb068d6dffda17cfdcb39c9df7c8f3d0a5d6ccdfb9ff32740233f6fb",
+      "size_bytes": 2356
     },
     {
       "hash_basis": "source-lock",
@@ -153,6 +153,18 @@
     },
     {
       "hash_basis": "source-lock",
+      "path": "reports/week3/quy/r2_v2_notes.md",
+      "sha256": "45325f2ac9fecb0eb3b6f8ece144cc74ac41e8ddbf771743ab689134bde9659c",
+      "size_bytes": 5449
+    },
+    {
+      "hash_basis": "source-lock",
+      "path": "reports/week3/quy/r2_v2_review.md",
+      "sha256": "b88273b3b336ff6e67bc7a447396de7781d1a968f9ddd484569024b514e8be3e",
+      "size_bytes": 9533
+    },
+    {
+      "hash_basis": "source-lock",
       "path": "reports/week3/thi/attack_timeline.csv",
       "sha256": "f69d557177746c81c9f6feb7964111c1db1922b635377df0cc31a15cc944483f",
       "size_bytes": 8212
@@ -166,14 +178,14 @@
     {
       "hash_basis": "lf-normalized-utf8",
       "path": "scripts/lam_week3_review.py",
-      "sha256": "5dce67610d77cf1b4c31513b2819b24e78ddfaef9cf0d25e6e469f423d597f2b",
-      "size_bytes": 23152
+      "sha256": "d5379aba289e3f835e3645aeebd0177f621d141ea46180ee58234b505ebd955e",
+      "size_bytes": 26008
     },
     {
       "hash_basis": "lf-normalized-utf8",
       "path": "scripts/prepare_lam_week3_iocs.py",
-      "sha256": "a84341bc6ffd0d492bc038acd0dc48799bfae64745ff2ab883fc907f7d3f78e3",
-      "size_bytes": 22731
+      "sha256": "c4d5c618833492f8030a3fb0527f1502f9e94ad3a0aaa59fb712c87d9b13a593",
+      "size_bytes": 24899
     }
   ],
   "integration_commit": "19bef66b31fba72bf0c4dac941a3d9aebba88428"

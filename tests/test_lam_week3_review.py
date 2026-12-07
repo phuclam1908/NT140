@@ -13,6 +13,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 REPO_ROOT = Path(os.environ.get("NT140_REPO_ROOT", ROOT)).resolve()
@@ -20,7 +21,8 @@ REPORT = ROOT / "reports/week3/lam"
 
 sys.path.insert(0, str(ROOT))
 from scripts.lam_review_provenance import catalog_collisions
-from scripts.lam_week3_review import check_markdown_docs, read_csv, review
+from scripts.lam_week3_review import build_matrix_3x3, check_markdown_docs, parse_r2_results, read_csv, review
+from scripts.prepare_lam_week3_iocs import S01_PCAP_SHA, S13_PCAP_SHA
 
 
 def has_upstream_repo() -> bool:
@@ -36,7 +38,7 @@ class LamWeek3ReviewTests(unittest.TestCase):
                 rc = review(REPO_ROOT, REPORT, out)
             self.assertEqual(rc, 0)
             checks = read_csv(out / "review_checks.csv")
-            self.assertEqual(len(checks), 16)
+            self.assertEqual(len(checks), 18)
             self.assertTrue(all(row["status"] == "PASS_ARTIFACT" for row in checks))
             for name in ("detection_matrix_3x3.csv", "cross_scenario_pe_overlap.csv", "review_checks.csv", "review_summary.json", "input_manifest.json"):
                 self.assertEqual(
@@ -88,6 +90,73 @@ class LamWeek3ReviewTests(unittest.TestCase):
         self.assertEqual(sum(r["shared"] == "yes" for r in rows), 5)
         self.assertEqual(sum(r["in_s01"] == "yes" and r["in_s13"] == "no" for r in rows), 7)
         self.assertEqual(sum(r["in_s01"] == "no" and r["in_s13"] == "yes" for r in rows), 7)
+
+    def test_shared_iocs_carry_s13_ports_sources_and_evidence(self):
+        rows = read_csv(REPORT / "ioc_report_all.csv")
+        shared = [r for r in rows if r["scenarios_observed"] == "S01;S13"]
+        for row in shared:
+            self.assertEqual(set(row["source_pcap_sha256"].split(";")), {S01_PCAP_SHA, S13_PCAP_SHA})
+            self.assertIn("S13: ", row["verification_source"])
+            self.assertTrue(set(row["related_evidence_id"].split(";")) & {"EVD-032", "EVD-034", "EVD-036", "EVD-057"})
+        peer = next(r for r in rows if r["ioc_value"] == "60.190.223.75")
+        self.assertEqual(set(peer["ports"].split(";")), {"88", "888", "2011", "2012"})
+        self.assertIn("FND-014", peer["related_finding_id"].split(";"))
+        mewgost = next(r for r in rows if r["ioc_value"] == "mewgost.com")
+        self.assertEqual(mewgost["scenarios_observed"], "S01;S13")
+        header = next(r for r in rows if r["ioc_value"] == "CB2: 1")
+        self.assertEqual(header["scenarios_observed"], "S01")
+
+    def test_s13_url_first_seen_is_request_time(self):
+        row = next(r for r in read_csv(REPORT / "ioc_report_all.csv")
+                   if r["ioc_type"] == "URL" and r["scenarios_observed"] == "S13")
+        self.assertEqual(row["first_seen_utc"], "2011-08-15T19:14:15.857125Z")
+        self.assertIn("request frame 205936", row["verification_source"])
+
+    @unittest.skipUnless(has_upstream_repo(), "Requires full dev checkout or NT140_REPO_ROOT")
+    def test_r2_counts_are_source_derived_and_source_changes_are_rejected(self):
+        notes_path = "reports/week3/quy/r2_v2_notes.md"
+        text = (REPO_ROOT / notes_path).read_text(encoding="utf-8")
+        results = parse_r2_results(text)
+        self.assertEqual((results["S01"]["r2_v2_hits"], results["S13"]["r2_v2_hits"]), (83, 57))
+        changed = text.replace("| 83 |", "| 84 |")
+        data = parse_r2_results(changed)
+        val_root = REPO_ROOT / "analysis/network-forensics/detector_validation"
+        matrix = build_matrix_3x3(
+            read_csv(REPO_ROOT / "reports/week3/quy/independent_audit/metric_audit.csv"),
+            json.loads((val_root / "S01/detector_validation_summary.json").read_text()),
+            json.loads((val_root / "S13/detector_validation_summary.json").read_text()),
+            read_csv(val_root / "S13/detector_outputs_S13/http_transaction_alert_matrix.csv"), data,
+        )
+        self.assertEqual(next(r["r2_v2_experimental_hits"] for r in matrix
+                              if (r["scenario"], r["rule"]) == ("S01", "T1071.001")), "84")
+        with self.assertRaisesRegex(ValueError, "exactly S01 and S13"):
+            parse_r2_results("No results table")
+        lock = json.loads((REPORT / "source_lock.json").read_text())
+        with tempfile.TemporaryDirectory() as temp:
+            source = Path(temp) / "notes.md"
+            source.write_text(changed, encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "Source content differs"):
+                from scripts.lam_review_provenance import locked_bytes
+                locked_bytes(source, lock["upstream_blobs"][notes_path], "git_blob_sha")
+
+    @unittest.skipUnless(has_upstream_repo(), "Requires full dev checkout or NT140_REPO_ROOT")
+    def test_review_rejects_tampered_ioc_and_matrix_snapshots(self):
+        for target, case_id in (("ioc_report_all.csv", "IOC-CONTENT"),
+                                ("artifacts/detection_matrix_3x3.csv", "ARTIFACT-SNAPSHOT")):
+            def tampered(path):
+                rows = read_csv(path)
+                if path == REPORT / target:
+                    if target == "ioc_report_all.csv":
+                        next(r for r in rows if r["ioc_value"] == "60.190.223.75")["ports"] = "88;888;2012"
+                    else:
+                        rows[0]["baseline_hits"] = "999"
+                return rows
+            with self.subTest(target=target), tempfile.TemporaryDirectory() as temp:
+                with patch("scripts.lam_week3_review.read_csv", side_effect=tampered), contextlib.redirect_stdout(io.StringIO()):
+                    rc = review(REPO_ROOT, REPORT, Path(temp))
+                self.assertEqual(rc, 1)
+                checks = read_csv(Path(temp) / "review_checks.csv")
+                self.assertEqual({r["case_id"] for r in checks if r["status"] == "FAIL"}, {case_id})
 
     def test_detection_matrix_3x3_keeps_na_and_separates_baseline_from_experimental(self):
         rows = read_csv(REPORT / "artifacts/detection_matrix_3x3.csv")

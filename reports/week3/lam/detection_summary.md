@@ -7,7 +7,7 @@
 
 ## 1. Ma trận đánh giá 3 × 3 (Frozen Baseline vs Experimental vs Packet Validation)
 
-Kết quả chi tiết được khóa trong [detection_matrix_3x3.csv](artifacts/detection_matrix_3x3.csv). **Frozen Baseline** (`--version baseline`) giữ nguyên hoàn toàn 3 rule Tuần 2 trên S01, S04 và S13; phiên bản **Experimental R2-v2** (`PR #15`) và bản cũ `96fbf8a` được trình bày tách riêng, không trộn vào baseline.
+Kết quả chi tiết được khóa trong [detection_matrix_3x3.csv](artifacts/detection_matrix_3x3.csv). **Frozen Baseline** (`--version baseline`) giữ nguyên hoàn toàn 3 rule Tuần 2 trên S01, S04 và S13; phiên bản **Experimental R2-v2** (`PR #15`, số liệu đọc từ bảng trong ghi chú Quý đã khóa hash) và bản cũ `96fbf8a` được trình bày tách riêng, không trộn vào baseline.
 
 | Scenario | HTTP tx (`orig=.165`) | Rule | Baseline (`v1`) | Exp. `96fbf8a` | Exp. `R2-v2` (`PR #15`) | Packet-supported (Thương) | Cannot-verify (Thương) | Precision / Recall / F1 / FPR | Trạng thái dữ liệu & lý do `N/A` |
 |---|---:|---|---:|---:|---:|---:|---:|---|---|
@@ -46,7 +46,7 @@ Từ [detection_gap_cases.csv](../quy/detection_gap_cases.csv) và đối chiế
 | **Bare-hex query CB2 ít mẫu (`n < 4`)** | S01 `17` tx + S13 `32` tx còn lại (trong `31`/`44` CB2) | Mỗi peer `tcp/6667` chỉ nhận 1–3 request trong capture; T1571 vẫn bắt đủ 31/44 | Chấp nhận coverage tại T1571 thay vì nới pooling đa đích dễ gây FP |
 | **`/ajax.php` S13 (`CAND-002`)** | `50` POST tới `91.220.0.52:80` (`EVD-035`) | CV `2,600688 > 0,8` và `0/50` Zeek JSON có key `user_agent` | Giữ ứng viên review thủ công; nếu mở rộng rule cần kiểm soát trên benign API/telemetry |
 | **HTTP trong reverse SOCKS5 & inbound proxy** | S01 `10` tx, S13 `61` + `1` inbound tx (`EVD-039`) | Zeek `http.log` không bóc lưu lượng trong tunnel `65500`; matrix lọc theo `orig=.165` | Cần detector SOCKS5 riêng (`05 01 00` / `dce_rpc` tới IP ngoài) |
-| **Capture duplication & đồng bộ ID** | S01 `97.742`, S04 `181`, S13 `138.676` bản sao `<1 ms` | TShark vs Zeek xử lý trùng lặp và `argus_row_number` khác nhau giữa bản subset W2 (`neris_labeled_flows.csv`) và full Argus W3 | Khử trùng trước khi tính rate; join liên phiên bằng `transaction_id` hoặc `(5-tuple, timestamp)` |
+| **Capture duplication & đồng bộ ID** | S01 `97.742`, S04 `181`, S13 `138.676` bản sao `<1 ms` | TShark vs Zeek xử lý trùng lặp và `argus_row_number` khác nhau giữa bản subset W2 (`neris_labeled_flows.csv`) và full Argus W3 | Khử trùng trước khi tính rate; chỉ dùng `transaction_id` trong cùng một lần trích xuất; giữa các lần trích xuất dùng directed 5-tuple + timestamp + trường HTTP |
 
 ---
 
