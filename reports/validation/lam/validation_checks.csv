@@ -1,0 +1,10 @@
+check_id,description,expected,actual,status
+SOURCE-LOCK,Upstream sources match pinned dev git blobs,30,30,VALIDATED
+RULE-LOCK,Four available HTTP profiles are frozen; three slots remain pending,4 AVAILABLE;3 PENDING,4 AVAILABLE;3 PENDING,VALIDATED
+QUEUE,Real imported event/rule pairs stay UNKNOWN,426 UNKNOWN,426 UNKNOWN,VALIDATED
+ALERT-COUNTS,Original baseline alert counts are preserved,S01=137;S13=152,S01=137;S13=152,VALIDATED
+READINESS,S04 HTTP excluded and unsupported metrics stay blocked,3 NOT_APPLICABLE;17 BLOCKED_BY_DATA,3 NOT_APPLICABLE;17 BLOCKED_BY_DATA,VALIDATED
+CONFUSIONS,No fabricated ground-truth confusion matrix,0,0,VALIDATED
+REPRODUCTION,Independent replay output equality,12 byte-identical files,12 byte-identical files,VALIDATED
+NEW-TESTS,Evaluation invariant tests in complete snapshot,21 passed,21 passed,VALIDATED
+FULL-SUITE,Combined snapshot test suite,no failures,271 passed;2 skipped (Scapy);13 subtests passed,PARTIALLY_VALIDATED
