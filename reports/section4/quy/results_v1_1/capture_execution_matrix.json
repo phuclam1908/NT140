@@ -1,0 +1,110 @@
+[
+  {
+    "alerted_units": 2,
+    "alerts": 2,
+    "input_rows": 31735,
+    "module": "beaconing",
+    "no_alert": 6236,
+    "reason": "Evaluated available metadata. UNKNOWN decisions remain outside alert totals",
+    "scenario": "S01",
+    "status": "SUCCESS_WITH_ALERTS",
+    "units": 6238,
+    "unknown": 0
+  },
+  {
+    "alerted_units": 0,
+    "alerts": 0,
+    "input_rows": 59413,
+    "module": "dns_anomaly",
+    "no_alert": 2932,
+    "reason": "Evaluated available metadata. UNKNOWN decisions remain outside alert totals",
+    "scenario": "S01",
+    "status": "SUCCESS_NO_ALERTS",
+    "units": 2935,
+    "unknown": 3
+  },
+  {
+    "alerted_units": 0,
+    "alerts": 0,
+    "input_rows": 31735,
+    "module": "outbound_flow",
+    "no_alert": 49972,
+    "reason": "Evaluated available metadata. UNKNOWN decisions remain outside alert totals",
+    "scenario": "S01",
+    "status": "SUCCESS_NO_ALERTS",
+    "units": 16676,
+    "unknown": 56
+  },
+  {
+    "alerted_units": 0,
+    "alerts": 0,
+    "input_rows": 191,
+    "module": "beaconing",
+    "no_alert": 18,
+    "reason": "Evaluated available metadata. UNKNOWN decisions remain outside alert totals",
+    "scenario": "S04",
+    "status": "SUCCESS_NO_ALERTS",
+    "units": 18,
+    "unknown": 0
+  },
+  {
+    "alerted_units": 0,
+    "alerts": 0,
+    "input_rows": 297,
+    "module": "dns_anomaly",
+    "no_alert": 1,
+    "reason": "Evaluated available metadata. UNKNOWN decisions remain outside alert totals",
+    "scenario": "S04",
+    "status": "SUCCESS_NO_ALERTS",
+    "units": 1,
+    "unknown": 0
+  },
+  {
+    "alerted_units": 1,
+    "alerts": 2,
+    "input_rows": 191,
+    "module": "outbound_flow",
+    "no_alert": 70,
+    "reason": "Evaluated available metadata. UNKNOWN decisions remain outside alert totals",
+    "scenario": "S04",
+    "status": "SUCCESS_WITH_ALERTS",
+    "units": 28,
+    "unknown": 12
+  },
+  {
+    "alerted_units": 11,
+    "alerts": 11,
+    "input_rows": 88048,
+    "module": "beaconing",
+    "no_alert": 3206,
+    "reason": "Evaluated available metadata. UNKNOWN decisions remain outside alert totals",
+    "scenario": "S13",
+    "status": "SUCCESS_WITH_ALERTS",
+    "units": 3217,
+    "unknown": 0
+  },
+  {
+    "alerted_units": 0,
+    "alerts": 0,
+    "input_rows": 15447,
+    "module": "dns_anomaly",
+    "no_alert": 24,
+    "reason": "Evaluated available metadata. UNKNOWN decisions remain outside alert totals",
+    "scenario": "S13",
+    "status": "SUCCESS_NO_ALERTS",
+    "units": 24,
+    "unknown": 0
+  },
+  {
+    "alerted_units": 1,
+    "alerts": 1,
+    "input_rows": 88048,
+    "module": "outbound_flow",
+    "no_alert": 34312,
+    "reason": "Evaluated available metadata. UNKNOWN decisions remain outside alert totals",
+    "scenario": "S13",
+    "status": "SUCCESS_WITH_ALERTS",
+    "units": 11475,
+    "unknown": 112
+  }
+]

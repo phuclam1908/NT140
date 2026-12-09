@@ -1,0 +1,167 @@
+[
+  {
+    "applicability": "APPLICABLE",
+    "cohort_id": "S01:RULE-004",
+    "dataset_id": "CTU-Malware-Capture-Botnet-42",
+    "dataset_sha256": "b89cd5931f62d87ceff266568c97c6e36e56dd0330813cacadbc14a6c5576a36",
+    "output_status": "VERIFIED_ARTIFACT",
+    "reported_observed_units": 6238,
+    "rule_id": "RULE-004",
+    "scenario": "S01",
+    "split": "development"
+  },
+  {
+    "applicability": "APPLICABLE",
+    "cohort_id": "S01:RULE-005",
+    "dataset_id": "CTU-Malware-Capture-Botnet-42",
+    "dataset_sha256": "b89cd5931f62d87ceff266568c97c6e36e56dd0330813cacadbc14a6c5576a36",
+    "output_status": "VERIFIED_ARTIFACT",
+    "reported_observed_units": 2935,
+    "rule_id": "RULE-005",
+    "scenario": "S01",
+    "split": "development"
+  },
+  {
+    "applicability": "APPLICABLE",
+    "cohort_id": "S01:RULE-006",
+    "dataset_id": "CTU-Malware-Capture-Botnet-42",
+    "dataset_sha256": "b89cd5931f62d87ceff266568c97c6e36e56dd0330813cacadbc14a6c5576a36",
+    "output_status": "VERIFIED_ARTIFACT",
+    "reported_observed_units": 16676,
+    "rule_id": "RULE-006",
+    "scenario": "S01",
+    "split": "development"
+  },
+  {
+    "applicability": "APPLICABLE",
+    "cohort_id": "S01:RULE-007",
+    "dataset_id": "CTU-Malware-Capture-Botnet-42",
+    "dataset_sha256": "b89cd5931f62d87ceff266568c97c6e36e56dd0330813cacadbc14a6c5576a36",
+    "output_status": "VERIFIED_ARTIFACT",
+    "reported_observed_units": 16676,
+    "rule_id": "RULE-007",
+    "scenario": "S01",
+    "split": "development"
+  },
+  {
+    "applicability": "APPLICABLE",
+    "cohort_id": "S01:RULE-008",
+    "dataset_id": "CTU-Malware-Capture-Botnet-42",
+    "dataset_sha256": "b89cd5931f62d87ceff266568c97c6e36e56dd0330813cacadbc14a6c5576a36",
+    "output_status": "VERIFIED_ARTIFACT",
+    "reported_observed_units": 16676,
+    "rule_id": "RULE-008",
+    "scenario": "S01",
+    "split": "development"
+  },
+  {
+    "applicability": "APPLICABLE",
+    "cohort_id": "S04:RULE-004",
+    "dataset_id": "CTU-Malware-Capture-Botnet-45",
+    "dataset_sha256": "6cdc582e723ef70eff0717d890e3ff62d96e21418cf934b14ad0a9b182781ee8",
+    "output_status": "VERIFIED_ARTIFACT",
+    "reported_observed_units": 18,
+    "rule_id": "RULE-004",
+    "scenario": "S04",
+    "split": "development"
+  },
+  {
+    "applicability": "APPLICABLE",
+    "cohort_id": "S04:RULE-005",
+    "dataset_id": "CTU-Malware-Capture-Botnet-45",
+    "dataset_sha256": "6cdc582e723ef70eff0717d890e3ff62d96e21418cf934b14ad0a9b182781ee8",
+    "output_status": "VERIFIED_ARTIFACT",
+    "reported_observed_units": 1,
+    "rule_id": "RULE-005",
+    "scenario": "S04",
+    "split": "development"
+  },
+  {
+    "applicability": "APPLICABLE",
+    "cohort_id": "S04:RULE-006",
+    "dataset_id": "CTU-Malware-Capture-Botnet-45",
+    "dataset_sha256": "6cdc582e723ef70eff0717d890e3ff62d96e21418cf934b14ad0a9b182781ee8",
+    "output_status": "VERIFIED_ARTIFACT",
+    "reported_observed_units": 28,
+    "rule_id": "RULE-006",
+    "scenario": "S04",
+    "split": "development"
+  },
+  {
+    "applicability": "APPLICABLE",
+    "cohort_id": "S04:RULE-007",
+    "dataset_id": "CTU-Malware-Capture-Botnet-45",
+    "dataset_sha256": "6cdc582e723ef70eff0717d890e3ff62d96e21418cf934b14ad0a9b182781ee8",
+    "output_status": "VERIFIED_ARTIFACT",
+    "reported_observed_units": 28,
+    "rule_id": "RULE-007",
+    "scenario": "S04",
+    "split": "development"
+  },
+  {
+    "applicability": "APPLICABLE",
+    "cohort_id": "S04:RULE-008",
+    "dataset_id": "CTU-Malware-Capture-Botnet-45",
+    "dataset_sha256": "6cdc582e723ef70eff0717d890e3ff62d96e21418cf934b14ad0a9b182781ee8",
+    "output_status": "VERIFIED_ARTIFACT",
+    "reported_observed_units": 28,
+    "rule_id": "RULE-008",
+    "scenario": "S04",
+    "split": "development"
+  },
+  {
+    "applicability": "APPLICABLE",
+    "cohort_id": "S13:RULE-004",
+    "dataset_id": "CTU-Malware-Capture-Botnet-54",
+    "dataset_sha256": "b04dfbdcb5735e64f64ea28ba801912c55395efca1c69ab0ac5c2672ebfd372a",
+    "output_status": "VERIFIED_ARTIFACT",
+    "reported_observed_units": 3217,
+    "rule_id": "RULE-004",
+    "scenario": "S13",
+    "split": "development"
+  },
+  {
+    "applicability": "APPLICABLE",
+    "cohort_id": "S13:RULE-005",
+    "dataset_id": "CTU-Malware-Capture-Botnet-54",
+    "dataset_sha256": "b04dfbdcb5735e64f64ea28ba801912c55395efca1c69ab0ac5c2672ebfd372a",
+    "output_status": "VERIFIED_ARTIFACT",
+    "reported_observed_units": 24,
+    "rule_id": "RULE-005",
+    "scenario": "S13",
+    "split": "development"
+  },
+  {
+    "applicability": "APPLICABLE",
+    "cohort_id": "S13:RULE-006",
+    "dataset_id": "CTU-Malware-Capture-Botnet-54",
+    "dataset_sha256": "b04dfbdcb5735e64f64ea28ba801912c55395efca1c69ab0ac5c2672ebfd372a",
+    "output_status": "VERIFIED_ARTIFACT",
+    "reported_observed_units": 11475,
+    "rule_id": "RULE-006",
+    "scenario": "S13",
+    "split": "development"
+  },
+  {
+    "applicability": "APPLICABLE",
+    "cohort_id": "S13:RULE-007",
+    "dataset_id": "CTU-Malware-Capture-Botnet-54",
+    "dataset_sha256": "b04dfbdcb5735e64f64ea28ba801912c55395efca1c69ab0ac5c2672ebfd372a",
+    "output_status": "VERIFIED_ARTIFACT",
+    "reported_observed_units": 11475,
+    "rule_id": "RULE-007",
+    "scenario": "S13",
+    "split": "development"
+  },
+  {
+    "applicability": "APPLICABLE",
+    "cohort_id": "S13:RULE-008",
+    "dataset_id": "CTU-Malware-Capture-Botnet-54",
+    "dataset_sha256": "b04dfbdcb5735e64f64ea28ba801912c55395efca1c69ab0ac5c2672ebfd372a",
+    "output_status": "VERIFIED_ARTIFACT",
+    "reported_observed_units": 11475,
+    "rule_id": "RULE-008",
+    "scenario": "S13",
+    "split": "development"
+  }
+]
