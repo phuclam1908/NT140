@@ -2,9 +2,43 @@
 
 ## Behavioral-v1.1 handoff
 
-**Current accepted version** `behavioral-v1.1` · **Final decision** `ACCEPTED_WITH_LIMITATIONS`. The local handoff archive contains all 96,970 capture and 58 synthetic decisions, the original v1 outputs and source snapshot, and ready-to-run PR #17 ledger inputs. Extract it at a separate root and follow its `HANDOFF.md` for integrity checks, evaluator commands and exact dependencies for capture replay. [Final independent review](final_review_v1_1.md)
+**Current accepted version** `behavioral-v1.1` · **Final decision** `ACCEPTED_WITH_LIMITATIONS`. The full handoff archive contains all 96,970 capture and 58 synthetic decisions, the original v1 outputs and source snapshot, and ready-to-run PR #17 ledger inputs. [Final independent review](final_review_v1_1.md)
 
-Use the revised [capture](results_v1_1/capture_pr17_config.json) and [synthetic](results_v1_1/synthetic_pr17_config.json) PR #17 configurations separately. Both passed row binding with their original scope-specific locks. Full revised outputs are in `generated/cross-scenario-v1.1/` and `generated/synthetic-v1.1/`. The DNS feature version is `section4-dns-v1.1`. Its `query_count` uses a conservative normalized observation population while source counts and ambiguous associations remain present. Join v1 and v1.1 by `event_id` because alert IDs are lock-specific. See the [review resolution](review_resolution.md) for the exact scope agreement needed for a mixed-scope invocation, source hashes and remaining truth limitations.
+### Download and verify the full handoff
+
+Download `NT140-Section4-Behavioral-v1.1-handoff.tar.zst` (42,494,245 bytes). Its SHA-256 is `d59f4852ca821f7177dde1b87591bfbe244d53fa4bbfe39595e8b49bc0b7602d`. [Download the archive from Google Drive](https://drive.google.com/file/d/1gZPYfn7YpWtpofj6rI-Vq_3zv2VzMPQR/edit)
+
+From the download directory, verify the compressed archive against the expected digest.
+
+```sh
+archive=NT140-Section4-Behavioral-v1.1-handoff.tar.zst
+printf '%s  %s\n' 'd59f4852ca821f7177dde1b87591bfbe244d53fa4bbfe39595e8b49bc0b7602d' "$archive" |
+  sha256sum --check --strict
+```
+
+If you have the original `NT140-Section4-Behavioral-v1.1-handoff.tar.zst.sha256` sidecar alongside the archive, you can also run `sha256sum --check --strict "$archive.sha256"`.
+
+After the archive checksum passes, extract it into a fresh directory with `tar` and `zstd` installed. From the extracted root, verify all 234 entries in `SHA256SUMS`. The final command exits successfully without output when all checks pass.
+
+```sh
+handoff_dir=$(mktemp -d)
+tar --zstd -xf "$archive" -C "$handoff_dir" &&
+  cd "$handoff_dir/section4-behavioral-v1.1" &&
+  sha256sum --check --strict --quiet SHA256SUMS
+```
+
+### Access the evaluation inputs
+
+Open `section4-behavioral-v1.1/HANDOFF.md` from the extraction destination, or `HANDOFF.md` from the extracted root. Run the evaluator commands in that guide from the extracted root so all registered paths resolve. Use the capture and synthetic PR #17 configurations in separate invocations. Both passed row binding with their scope-specific locks.
+
+| Scope | PR #17 configuration | Packaged inputs relative to the extracted root |
+|---|---|---|
+| Capture | [Capture config](results_v1_1/capture_pr17_config.json) | `evaluation/capture_cohorts.json`, `evaluation/capture_ledger.csv`, and normalized adapter CSVs under `reports/section4/quy/generated/cross-scenario-v1.1/` |
+| Synthetic | [Synthetic config](results_v1_1/synthetic_pr17_config.json) | `evaluation/synthetic_cohorts.json`, `evaluation/synthetic_ledger.csv`, and normalized adapter CSVs under `reports/section4/quy/generated/synthetic-v1.1/` |
+
+Use `evaluation/capture_evidence_crosswalk.csv` to trace capture alerts to evidence and exact evaluator CSV records. For synthetic detector replay, the packaged `conn.log` and `dns.log` are under `reports/section4/quy/generated/synthetic-input-v1.1/`. For capture detector replay, follow `HANDOFF.md` and restore the required raw inputs from the authorized project sources listed in `external_dependencies.json`. Verify restored files against their recorded hashes in `EXTERNAL_SHA256SUMS`. The packaged normalized inputs are sufficient to run the evaluator.
+
+The DNS feature version is `section4-dns-v1.1`. Its `query_count` uses a conservative normalized observation population while source counts and ambiguous associations remain present. Join v1 and v1.1 by `event_id` because alert IDs are lock-specific. See the [review resolution](review_resolution.md) for the exact scope agreement needed for a mixed-scope invocation, source hashes and remaining truth limitations.
 
 The five rules use populated, fixed UTC windows keyed by scoped Zeek originator, responder, responder port and transport.
 
