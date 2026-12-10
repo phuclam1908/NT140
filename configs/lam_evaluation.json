@@ -142,7 +142,6 @@
     },
     {
       "aggregation_scope": "one HTTP transaction in a single extraction, request-origin is infected host",
-      "alert_field": "t1071_001",
       "detection_unit": "http_transaction",
       "development_dataset_sha256": [
         "b89cd5931f62d87ceff266568c97c6e36e56dd0330813cacadbc14a6c5576a36",
@@ -160,7 +159,8 @@
         "src_port": "integer",
         "uri_path": "string"
       },
-      "lock_id": "92292f21e04b712713406a674d21c99eaa6e7b9eb53aa80a31c275163ddbe639",
+      "lock_id": "794babae4766b17df56674269ee31253ba7c95f904371685fbcd09ce3dc24c5d",
+      "output_version": "r2-v2",
       "parameters": {
         "baseline": {
           "burst_gap_s": 60.0,
@@ -181,7 +181,7 @@
       },
       "rule_author": "Quý",
       "rule_id": "T1071.001_R2_V2",
-      "source_adapter": "http_matrix",
+      "source_adapter": "normalized_csv",
       "sources": {
         "configs/week3_http_experimental.json": "425591276a9995199f9fcec7b254a7332f2df7c05516f9f387a73caef2c8e0e6",
         "src/detection/http_web_behavior_detector.py": "7aec6a5825f0e1c0056b18e6b3882762bd74ed7379059bde8e28dfd2580d8e8e",

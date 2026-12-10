@@ -1,22 +1,24 @@
 {
   "cohorts_sha256": "2d6342687702e8bf81b678a947819a1b9606a2218f0d8737308092a859794ef3",
-  "config_sha256": "54906a2908881e15c187781675ce1c0b4c64caa03550385cf6f0a021d689e2a4",
+  "config_sha256": "45a3929e1066503e9a0a378dfbc7a1ba8956331bfdeafefe420d382745cf07da",
   "coverage_sources": {
     "analysis/network-forensics/detector_validation/S13/detector_outputs_S13/http_transaction_alert_matrix.csv": "20c16581b60d175d96842f6630f96ef854b8ef30ab562a52e4d7a324b4a7098d",
     "reports/week2/lam/sources/handoff/http_transaction_alert_matrix.csv": "9999d7c6a2bc7646d7c703cabd6f671b6c3f08944842e817453b0b41f830c3a0"
   },
-  "engine_sha256": "b3a3370f4f6512d822b3c1c7b3c55602ce40982e0c5c52a89da4f1935f8c86ae",
+  "engine_sha256": "aa5caeb6fafaa562b99e2bd8af8511edb399c064faa897528c112d87ea4b7f00",
   "evidence_sources": {
     "analysis/network-forensics/detector_validation/S13/detector_outputs_S13/http_transaction_alert_matrix.csv": "20c16581b60d175d96842f6630f96ef854b8ef30ab562a52e4d7a324b4a7098d",
     "reports/week2/lam/sources/handoff/http_transaction_alert_matrix.csv": "9999d7c6a2bc7646d7c703cabd6f671b6c3f08944842e817453b0b41f830c3a0"
   },
   "ledger_sha256": "cb08b79e73e4fddcb6cd1fa794c4aa0db7ce461ebc196f35602ce00cbe432d08",
+  "population_manifests": {},
+  "population_sources": {},
   "rule_locks": {
     "BEHAVIORAL_PENDING_1": "9f0e1368dfa6fcb4a7994d7e350e25b181b4481f34d8211252503379de9161a3",
     "BEHAVIORAL_PENDING_2": "c0ca771e086754562db41ba2296bd6d10f88fc574a9fce0b30755eacbd72edb2",
     "BEHAVIORAL_PENDING_3": "cd8670cf76f3a54b851b1904df2f45eb7006084423d9257bfc571a3c731422f5",
     "T1071.001": "dfdf125e6532ceb28db0f7cf4b12cae5eceb02d45466e8ac4456a08fa5be8059",
-    "T1071.001_R2_V2": "92292f21e04b712713406a674d21c99eaa6e7b9eb53aa80a31c275163ddbe639",
+    "T1071.001_R2_V2": "794babae4766b17df56674269ee31253ba7c95f904371685fbcd09ce3dc24c5d",
     "T1105": "efe2649d055e8a7af05d1f9f81e4c3114b8488caceb76b8048880adcd1b4b7af",
     "T1571": "9d95438a0a06cc80f93db035739de94b5c1f50e3c5ccfc197e1d5aa5632571d7"
   },

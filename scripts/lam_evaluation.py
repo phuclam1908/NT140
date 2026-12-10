@@ -84,6 +84,9 @@ def validate_rules(rules: list[dict], repo: Path) -> dict[str, dict]:
         rid = rule["rule_id"]
         if rid in by_id or rule.get("detection_unit") not in UNITS or rule.get("lock_id") != rule_lock(rule):
             raise ValueError(f"Invalid or duplicate rule contract: {rid}")
+        if rid == "T1071.001_R2_V2" and (rule.get("source_adapter") != "normalized_csv"
+                or rule.get("output_version") != "r2-v2" or "alert_field" in rule):
+            raise ValueError("R2-v2 requires a versioned normalized output; baseline HTTP flags are forbidden")
         if rule.get("status") == "AVAILABLE":
             if rule["detection_unit"] == "UNSPECIFIED" or not rule.get("sources") or not rule.get("target"):
                 raise ValueError(f"Incomplete module contract: {rid}")
@@ -213,7 +216,72 @@ def validate_row(row: dict, cohort: dict, rule: dict, repo: Path, source_cache: 
         raise ValueError("Verdict disagrees with independent label and alert status")
 
 
-def coverage(cohort: dict, name: str, rows: dict[str, dict], repo: Path) -> tuple[bool, set[str], str]:
+def population(cohort: dict, rule: dict, repo: Path, cache: dict, dataset: dict) -> tuple[dict, str]:
+    """Bind an independently certified population to every in-scope source record.
+
+    The population CSV uses LEDGER_FIELDS, but is a separate exhaustive input,
+    not a list inferred from the possibly selective adjudication queue.
+    """
+    reference = cohort.get("population_manifest", {})
+    if not reference:
+        return {}, "INDEPENDENT_POPULATION_MANIFEST_MISSING"
+    manifest = json.loads(verified_path(repo, reference.get("source_path", ""),
+                                      reference.get("source_sha256", "")).read_text())
+    for key in ("scenario", "dataset_id", "dataset_sha256", "split", "rule_id"):
+        if manifest.get(key) != cohort[key]:
+            raise ValueError(f"Independent population scope mismatch: {key}")
+    for key, value in (("rule_lock_id", rule["lock_id"]), ("detection_unit", rule["detection_unit"]),
+                       ("direction", rule["direction"])):
+        if manifest.get(key) != value:
+            raise ValueError(f"Independent population scope mismatch: {key}")
+    if (manifest.get("schema_version") != "lam-evaluation-population-v1"
+            or manifest.get("complete") is not True or manifest.get("independent") is not True
+            or manifest.get("independent_verification") != "CONFIRMED"
+            or not str(manifest.get("reviewer", "")).strip() or not manifest.get("rationale")
+            or manifest["reviewer"].strip().casefold() == rule.get("rule_author", "").strip().casefold()):
+        raise ValueError("Independent population certification is incomplete")
+    start, end = timestamp(manifest["start_timestamp_utc"]), timestamp(manifest["end_timestamp_utc"])
+    if start >= end:
+        raise ValueError("Invalid independent population time scope")
+    sources = manifest.get("sources", {})
+    if not sources or (dataset and sources != dataset.get("sources")):
+        raise ValueError("Independent population must enumerate the registered extraction sources")
+    expected_records = set()
+    for path, sha in sources.items():
+        if (path, sha) not in cache:
+            cache[path, sha] = read_csv(verified_path(repo, path, sha))
+        for number, original in enumerate(cache[path, sha], 2):
+            if rule["source_adapter"] == "http_matrix":
+                selected = original.get("src_ip") in cohort.get("origin_hosts", [])
+                stamp = original.get("http_ts_utc")
+            else:
+                selected = (original.get("rule_lock_id") == rule["lock_id"]
+                            and original.get("scenario", cohort["scenario"]) == cohort["scenario"])
+                stamp = original.get("timestamp_utc")
+            if selected and start <= timestamp(stamp) < end:
+                expected_records.add((path, sha, f"csv_record:{number}"))
+    records = read_csv(verified_path(repo, manifest.get("events_source_path", ""),
+                                    manifest.get("events_source_sha256", "")))
+    size = manifest.get("population_size")
+    if type(size) is not int or size < 0 or size != len(records) or size != cohort.get("reported_observed_units"):
+        raise ValueError("Independent population size differs from registered observation population")
+    events, references = {}, set()
+    for row in records:
+        validate_row(row, cohort, rule, repo, cache)
+        if row["cohort_id"] != cohort["cohort_id"] or not start <= timestamp(row["timestamp_utc"]) < end:
+            raise ValueError("Independent population event outside certified scope")
+        identity = (row["source_path"], row["source_sha256"], row["source_record"])
+        if row["event_id"] in events or identity in references:
+            raise ValueError("Duplicate independent population event or source record")
+        events[row["event_id"]] = row
+        references.add(identity)
+    if references != expected_records:
+        raise ValueError("Independent population omits or adds in-scope extraction source records")
+    return events, ""
+
+
+def coverage(cohort: dict, name: str, rows: dict[str, dict], repo: Path,
+             population_rows: dict, population_reason: str) -> tuple[bool, set[str], str]:
     item = cohort.get(name + "_universe", {})
     if item.get("complete") is not True:
         return False, set(), f"{name.upper()}_UNIVERSE_NOT_VERIFIED"
@@ -238,6 +306,21 @@ def coverage(cohort: dict, name: str, rows: dict[str, dict], repo: Path) -> tupl
                     r["event_id"] for r in rows.values() if r["ground_truth_label"] == required_label}
     if observed - set(ids):
         raise ValueError(f"Certified {name} universe excludes known units")
+    if population_reason:
+        return False, set(ids), population_reason
+    if name != "alert" and any(r["ground_truth_label"] not in {"POSITIVE", "NEGATIVE"}
+                               for r in population_rows.values()):
+        return False, set(ids), "INDEPENDENT_POPULATION_HAS_UNKNOWN_LABELS"
+    expected = {event for event, row in population_rows.items()
+                if (row["alert_status"] == "ALERT" if name == "alert"
+                    else row["ground_truth_label"] == required_label)}
+    if set(ids) != expected:
+        raise ValueError(f"Certified {name} universe differs from independent population")
+    for event, row in rows.items():
+        original = population_rows.get(event)
+        if original is None or any(original[k] != row[k] for k in LEDGER_FIELDS
+                                   if k not in {"rationale", "evidence_id", "frame_ref", "flow_ref"}):
+            raise ValueError("Ledger disagrees with independent population record")
     return True, set(ids), ""
 
 
@@ -299,7 +382,13 @@ def score(config: dict, cohorts: list[dict], ledger: list[dict], repo: Path) -> 
             guard = "LEAKAGE: same unit appears in multiple splits"
         elif cohort.get("output_status") != "VERIFIED_ARTIFACT":
             guard = "DETECTOR_OUTPUT_NOT_RECEIVED"
-        coverage_results = {name: coverage(cohort, name, rows, repo) if not guard else (False, set(), guard)
+        elif rule["rule_id"] == "T1071.001_R2_V2" and (
+                cohort.get("output_version") != "r2-v2" or cohort.get("output_rule_lock_id") != rule["lock_id"]):
+            guard = "R2_V2_VERSIONED_OUTPUT_NOT_VERIFIED"
+        population_rows, population_reason = ({}, "") if guard else population(
+            cohort, rule, repo, source_cache, config.get("datasets", {}).get(cohort["dataset_id"], {}))
+        coverage_results = {name: coverage(cohort, name, rows, repo, population_rows, population_reason)
+                            if not guard else (False, set(), guard)
                             for name in ("alert", "positive", "negative")}
         if coverage_results["positive"][0] and coverage_results["negative"][0]:
             positive_ids, negative_ids = coverage_results["positive"][1], coverage_results["negative"][1]
@@ -382,6 +471,13 @@ def run(config_path: Path, cohorts_path: Path, ledger_path: Path, repo: Path, ou
     manifest["coverage_sources"] = dict(sorted({u["source_path"]: u["source_sha256"]
         for c in cohorts for name in ("alert", "positive", "negative")
         if (u := c.get(name + "_universe", {})).get("complete") and u.get("source_path")}.items()))
+    manifest["population_manifests"] = dict(sorted({p["source_path"]: p["source_sha256"]
+        for c in cohorts if (p := c.get("population_manifest"))}.items()))
+    manifest["population_sources"] = {}
+    for name, sha in manifest["population_manifests"].items():
+        certified = json.loads(verified_path(repo, name, sha).read_text())
+        manifest["population_sources"].update(certified["sources"])
+        manifest["population_sources"][certified["events_source_path"]] = certified["events_source_sha256"]
     write_json(out / "evaluation_input_manifest.json", manifest)
     summary = {"cohort_statuses": dict(Counter(r["status"] for r in result["metrics"])),
                "eligible_confusion_matrices": len(result["matrices"]), "source_kind": config.get("source_kind", "UNDECLARED")}

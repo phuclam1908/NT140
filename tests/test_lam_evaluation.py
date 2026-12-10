@@ -54,6 +54,26 @@ class EvaluationTests(unittest.TestCase):
             self.cohort[name + "_universe"] = {"complete": True, "event_ids": ids, "independent": True,
                 "reviewer": "independent fixture reviewer", "rationale": "Exhaustive fixture cohort",
                 "source_path": "truth.csv", "source_sha256": digest(self.repo / "truth.csv")}
+        self.certify_population()
+
+    def certify_population(self):
+        write_csv(self.repo / "population.csv", LEDGER_FIELDS, self.rows)
+        self.population = {k: self.cohort[k] for k in ("scenario", "dataset_id", "dataset_sha256", "split", "rule_id")}
+        self.population.update(schema_version="lam-evaluation-population-v1", complete=True, independent=True,
+            independent_verification="CONFIRMED", reviewer="independent fixture reviewer", rationale="Exhaustive fixture source",
+            rule_lock_id=self.rule["lock_id"], detection_unit=self.rule["detection_unit"], direction=self.rule["direction"],
+            start_timestamp_utc=min(r["timestamp_utc"] for r in self.rows),
+            end_timestamp_utc=(max(timestamp(r["end_timestamp_utc"] or r["timestamp_utc"]) for r in self.rows)
+                               + timedelta(seconds=1)).isoformat(),
+            population_size=len(self.rows), events_source_path="population.csv",
+            events_source_sha256=digest(self.repo / "population.csv"),
+            sources={"output.csv": digest(self.repo / "output.csv")})
+        self.save_population_manifest()
+
+    def save_population_manifest(self):
+        write_json(self.repo / "population.json", self.population)
+        self.cohort["population_manifest"] = {"source_path": "population.json",
+            "source_sha256": digest(self.repo / "population.json")}
 
     def result(self):
         return score(self.config, [self.cohort], self.rows, self.repo)
@@ -93,6 +113,7 @@ class EvaluationTests(unittest.TestCase):
         for name in ("positive", "alert"):
             self.cohort[name + "_universe"]["event_ids"] = []
         self.cohort["negative_universe"]["event_ids"] = ["n2"]
+        self.certify_population()
         row = self.result()["metrics"][0]
         self.assertEqual((row["tp"], row["fp"], row["tn"], row["fn"]), (0, 0, 1, 0))
         self.assertEqual((row["precision"], row["recall"], row["f1"], row["fpr"]), ("N/A", "N/A", "N/A", 0))
@@ -144,6 +165,15 @@ class EvaluationTests(unittest.TestCase):
         row = self.result()["metrics"][0]
         self.assertEqual(row["recall"], .5)
         self.assertEqual(row["fpr"], "N/A")
+
+    def test_positive_only_population_measures_recall_without_negative_controls(self):
+        self.rows = self.rows[:2]
+        self.cohort["reported_observed_units"] = 2
+        self.cohort["alert_universe"]["event_ids"] = ["p1"]
+        self.cohort["negative_universe"]["complete"] = False
+        self.certify_population()
+        row = self.result()["metrics"][0]
+        self.assertEqual((row["tp"], row["fn"], row["recall"], row["fpr"]), (1, 1, .5, "N/A"))
 
     def test_incomplete_positive_universe_blocks_recall_and_f1(self):
         self.cohort["positive_universe"]["complete"] = False
@@ -221,6 +251,7 @@ class EvaluationTests(unittest.TestCase):
             row["truth_source_sha256"] = digest(self.repo / "truth.csv")
         for name in ("alert", "positive", "negative"):
             self.cohort[name + "_universe"]["source_sha256"] = digest(self.repo / "truth.csv")
+        self.certify_population()
         self.assertEqual(self.result()["metrics"][0]["precision"], .5)
         self.rows[0]["end_timestamp_utc"] = self.rows[0]["timestamp_utc"]
         with self.assertRaisesRegex(ValueError, "interval|window"):
@@ -233,6 +264,88 @@ class EvaluationTests(unittest.TestCase):
         result = score(self.config, [self.cohort, other], self.rows + duplicates, self.repo)
         self.assertTrue(all("LEAKAGE" in r["precision_reason"] for r in result["metrics"]))
         self.assertEqual(result["matrices"], [])
+
+    def test_complete_claim_without_independent_population_cannot_score(self):
+        del self.cohort["population_manifest"]
+        row = self.result()["metrics"][0]
+        self.assertTrue(all(row[k] == "N/A" for k in ("precision", "recall", "f1", "fpr")))
+        self.assertIn("POPULATION_MANIFEST_MISSING", row["recall_reason"])
+
+    def test_independent_positive_cannot_be_omitted_from_ledger_and_universe(self):
+        self.rows = [r for r in self.rows if r["event_id"] != "p2"]
+        self.cohort["positive_universe"]["event_ids"] = ["p1"]
+        with self.assertRaisesRegex(ValueError, "positive universe differs from independent population"):
+            self.result()
+
+    def test_independent_negative_cannot_be_omitted_from_ledger_and_universe(self):
+        self.rows = [r for r in self.rows if r["event_id"] != "n2"]
+        self.cohort["negative_universe"]["event_ids"] = ["n1"]
+        with self.assertRaisesRegex(ValueError, "negative universe differs from independent population"):
+            self.result()
+
+    def test_population_cannot_shrink_to_match_a_selective_queue(self):
+        self.rows = [r for r in self.rows if r["event_id"] != "p2"]
+        self.cohort["reported_observed_units"] = 3
+        self.cohort["positive_universe"]["event_ids"] = ["p1"]
+        self.certify_population()
+        with self.assertRaisesRegex(ValueError, "omits or adds in-scope extraction"):
+            self.result()
+
+    def test_population_scope_and_size_are_verified(self):
+        original = copy.deepcopy(self.population)
+        for key, value in (("direction", "reverse"), ("detection_unit", "flow"),
+                           ("population_size", 3), ("start_timestamp_utc", "2020-01-01T00:00:03Z")):
+            with self.subTest(key=key):
+                self.population = original | {key: value}
+                self.save_population_manifest()
+                with self.assertRaisesRegex(ValueError, "scope|size"):
+                    self.result()
+
+    def test_population_hash_and_duplicate_events_are_verified(self):
+        original = (self.repo / "population.csv").read_bytes()
+        write_csv(self.repo / "population.csv", LEDGER_FIELDS, self.rows + [self.rows[0]])
+        with self.assertRaisesRegex(ValueError, "hash mismatch"):
+            self.result()
+        self.population.update(events_source_sha256=digest(self.repo / "population.csv"), population_size=5)
+        self.cohort["reported_observed_units"] = 5
+        self.save_population_manifest()
+        with self.assertRaisesRegex(ValueError, "Duplicate independent population"):
+            self.result()
+        (self.repo / "population.csv").write_bytes(original)
+
+    def test_r2_v2_rejects_baseline_http_adapter_even_if_relocked(self):
+        self.rule.update(rule_id="T1071.001_R2_V2", source_adapter="http_matrix",
+                         alert_field="t1071_001", output_version="r2-v2")
+        self.rule["lock_id"] = rule_lock(self.rule)
+        self.rows = []
+        self.cohort["rule_id"] = self.rule["rule_id"]
+        with self.assertRaisesRegex(ValueError, "baseline HTTP flags are forbidden"):
+            self.result()
+
+    def test_r2_v2_requires_version_and_lock_on_received_output(self):
+        self.rule.update(rule_id="T1071.001_R2_V2", output_version="r2-v2")
+        self.rule["lock_id"] = rule_lock(self.rule)
+        self.cohort["rule_id"] = self.rule["rule_id"]
+        self.rows = []
+        row = self.result()["metrics"][0]
+        self.assertIn("R2_V2_VERSIONED_OUTPUT_NOT_VERIFIED", row["precision_reason"])
+
+    def test_r2_v2_accepts_only_its_bound_normalized_output(self):
+        self.rule.update(rule_id="T1071.001_R2_V2", output_version="r2-v2")
+        self.rule["lock_id"] = rule_lock(self.rule)
+        self.cohort.update(rule_id=self.rule["rule_id"], output_version="r2-v2", output_rule_lock_id=self.rule["lock_id"])
+        for row in self.rows:
+            row.update(rule_id=self.rule["rule_id"], rule_lock_id=self.rule["lock_id"])
+        write_csv(self.repo / "output.csv", LEDGER_FIELDS, self.rows)
+        write_csv(self.repo / "truth.csv", LEDGER_FIELDS, self.rows)
+        for row in self.rows:
+            row.update(source_sha256=digest(self.repo / "output.csv"), truth_source_sha256=digest(self.repo / "truth.csv"))
+        for name in ("alert", "positive", "negative"):
+            self.cohort[name + "_universe"]["source_sha256"] = digest(self.repo / "truth.csv")
+        self.certify_population()
+        self.assertEqual(self.result()["metrics"][0]["precision"], .5)
+        self.cohort["output_rule_lock_id"] = "0" * 64
+        self.assertEqual(self.result()["metrics"][0]["precision"], "N/A")
 
     @unittest.skipUnless((ROOT / "reports/week2/lam/sources/handoff/http_transaction_alert_matrix.csv").is_file()
                          and (ROOT / "configs/scenarios.json").is_file(), "Requires full checkout")

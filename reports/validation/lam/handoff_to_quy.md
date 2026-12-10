@@ -29,6 +29,8 @@ Trong config, thêm rule contract với `source_adapter=normalized_csv`, source 
 - Kiểm schema/hash/time/features và alert-to-evidence refs; giữ unverified/missing/ambiguous riêng.
 - Lập bản ledger mới với independent truth CSV record, reviewer, rationale, evidence và split. CTU flow labels không tự truyền sang transaction C2 truth.
 - Chốt completeness của ba universe, không chỉ đọc alert list. Mẫu không alert nhưng positive phải tồn tại để tính FN/Recall.
+- Trước khi scoring, nhận independent population manifest và CSV toàn bộ population (schema/UTC scope/source records trong [protocol](evaluation_protocol.md)). Engine đối chiếu mọi in-scope extraction record, population size và positive/negative sets; một queue chỉ chứa alert không thể tự chứng nhận universe đầy đủ.
+- R2-v2 cần normalized output đúng `r2-v2`, cohort `output_rule_lock_id` và source rows trùng frozen lock. Cờ baseline `t1071_001` trong HTTP matrix bị cấm cho profile v2.
 - Chạy evaluator với input/outputs riêng:
 
 ```bash

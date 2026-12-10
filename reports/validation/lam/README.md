@@ -17,7 +17,7 @@ Lâm · Snapshot `dev@c541a4038ed1f570f6944b23447c7b33ae7c0ac7` · 2026-12-09.
 | [cohorts.json](cohorts.json), [rule config](../../../configs/lam_evaluation.json) | Khóa unit/target/direction/version và khai báo completeness có reviewer |
 | [source_lock.json](source_lock.json), [source_manifest.json](source_manifest.json), [evaluation_input_manifest.json](evaluation_input_manifest.json) | 30 upstream Git blobs; hash nguồn, code/config, ledger và evidence |
 
-Kết quả hiện tại: **17 BLOCKED_BY_DATA**, **3 NOT_APPLICABLE** (HTTP S04), **0 measured confusion matrices**. Phần kiểm tra cấu trúc/provenance của artifact được xác minh; maliciousness và khả năng khái quát chưa đủ ground truth. Ba tên module thực của Quý chưa xuất hiện trên dev/danh sách nhánh được kiểm; `BEHAVIORAL_PENDING_1..3` chỉ là vị trí chờ, không phải detector đã tồn tại.
+Kết quả hiện tại: **17 BLOCKED_BY_DATA**, **3 NOT_APPLICABLE** (HTTP S04), **0 measured confusion matrices**. Phần kiểm tra cấu trúc/provenance của artifact được xác minh; maliciousness và khả năng khái quát chưa đủ ground truth. Tại thời điểm lập snapshot này, ba tên module thực của Quý chưa xuất hiện trên dev/danh sách nhánh được kiểm; `BEHAVIORAL_PENDING_1..3` chỉ là vị trí chờ, không phải detector đã tồn tại.
 
 ## Tái lập trên checkout đầy đủ
 
@@ -33,6 +33,8 @@ Preparer chỉ tái tạo ledger import chưa chỉnh sửa. Nếu reviewer đã
 
 Ví dụ workflow nhận thêm dữ liệu và điều kiện chứng nhận coverage nằm trong [handoff_to_quy.md](handoff_to_quy.md). Chỉ thay N/A khi đúng tập sự kiện, đúng đơn vị và đủ bằng chứng cho chính metric đó.
 
-## Kiểm chứng framework
+## Follow-up review PR #17 — 2026-12-10
 
-[validation_checks.csv](validation_checks.csv) ghi 30 source locks, 21 tests evaluation và kết quả toàn snapshot: **271 passed, 2 skipped (Scapy), 13 subtests passed**. Hai lần import/evaluation độc lập tạo 12 output giống byte. Đây là kiểm chứng implementation/provenance; không phải kết quả Precision/Recall trên malware.
+Đã chặn sử dụng cờ HTTP baseline để scoring R2-v2 và bổ sung independent population manifest đối chiếu toàn bộ in-scope extraction records. Regression tests bao gồm omitted non-alert positives/negatives, manifest scope/hash/size và positive-only Recall. Quy trình đầy đủ nằm trong [protocol](evaluation_protocol.md). Các metric thực vẫn N/A; không tạo independent truth hoặc population certificate cho dữ liệu chưa đủ nhãn.
+
+Quý đã mở [PR #19](https://github.com/phuclam1908/NT140/pull/19) với Beaconing (RULE-004), DNS Anomaly (RULE-005) và Outbound Flow (RULE-006–008). PR đó được review riêng; baseline import ở đây vẫn giữ 20 cohort cũ để tái lập snapshot. Việc nhận full output archive và integration ledger mới được theo dõi tiếp, không suy các candidate alerts thành TP hoặc thay lịch sử.

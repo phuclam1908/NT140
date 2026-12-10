@@ -6,5 +6,7 @@ ALERT-COUNTS,Original baseline alert counts are preserved,S01=137;S13=152,S01=13
 READINESS,S04 HTTP excluded and unsupported metrics stay blocked,3 NOT_APPLICABLE;17 BLOCKED_BY_DATA,3 NOT_APPLICABLE;17 BLOCKED_BY_DATA,VALIDATED
 CONFUSIONS,No fabricated ground-truth confusion matrix,0,0,VALIDATED
 REPRODUCTION,Independent replay output equality,12 byte-identical files,12 byte-identical files,VALIDATED
-NEW-TESTS,Evaluation invariant tests in complete snapshot,21 passed,21 passed,VALIDATED
-FULL-SUITE,Combined snapshot test suite,no failures,271 passed;2 skipped (Scapy);13 subtests passed,PARTIALLY_VALIDATED
+NEW-TESTS,Evaluation invariant tests in complete snapshot,31 passed,31 passed;4 subtests passed,VALIDATED
+FULL-SUITE,Combined snapshot test suite,no failures,281 passed;2 skipped (Scapy);17 subtests passed,PARTIALLY_VALIDATED
+R2-V2-VERSION,Baseline matrix adapter rejected; received v2 output requires its version and frozen lock,reject baseline flags;accept only bound v2 normalized records,PASS regression tests,VALIDATED
+POPULATION-COMPLETENESS,Independent population binds all source records and prevents omitted positive/negative units,scope/hash/size/source set verified; omitted units rejected,PASS regression tests;no real certified population supplied,VALIDATED

@@ -34,6 +34,12 @@ Giữ `truth_source_record=csv_record:N` (header là record 1). Ground truth `PO
 
 `cohorts.json` có ba chứng nhận riêng: `alert_universe`, `positive_universe`, `negative_universe`. Mỗi chứng nhận cần danh sách event IDs đầy đủ, reviewer/rationale độc lập, source file và SHA-256. `complete=false` cùng danh sách rỗng có nghĩa **chưa biết universe**, không phải không có positive/negative.
 
+Mỗi cohort muốn đo metric còn phải có `population_manifest={"source_path":"...json","source_sha256":"..."}` do reviewer độc lập chứng nhận. JSON này khai báo `schema_version=lam-evaluation-population-v1`, `complete=true`, `independent=true`, `independent_verification=CONFIRMED`, reviewer/rationale; scenario, dataset ID/hash, split, rule ID/lock, unit và direction phải trùng contract. Phạm vi thời gian UTC là `[start_timestamp_utc,end_timestamp_utc)`, kèm `population_size`, `sources` (map đường dẫn extraction CSV → SHA-256), `events_source_path` và `events_source_sha256`.
+
+CSV population độc lập dùng các cột [adjudication ledger](adjudication_ledger.csv), liệt kê **toàn bộ** event/rule trong phạm vi, bao gồm NO_ALERT và UNKNOWN; không lấy danh sách này từ queue chọn mẫu. Mỗi event giữ timestamp, source event ID, đường dẫn/hash/record nguồn và truth CSV/hash/record nếu nhãn đã xác nhận. Engine kiểm từng dòng với output và truth thật; đối chiếu toàn bộ source records trong thời gian/unit/direction đã đăng ký; kiểm size, duplicate, source identities và khóa version. Manifest phải khai báo đủ extraction sources trong dataset registry. Positive/negative universe phải bằng đúng tập nhãn tương ứng trong population, kể cả event chưa nhập ledger. Bỏ một event khỏi cả ledger lẫn universe cũng không làm nó biến mất khỏi mẫu số. Nhãn UNKNOWN trong population chặn chứng nhận positive/negative completeness.
+
+Alert universe phải khớp toàn bộ ALERT trong population. Thiếu manifest giữ N/A; manifest sai hash/scope/count/source records hoặc universe trái population bị từ chối. Hash và đối chiếu records xác minh cấu trúc; reviewer vẫn phải chứng minh extraction đầy đủ và nhãn độc lập. Không tự sinh chứng nhận độc lập từ detector hoặc coi source-reported PCAP lineage là đã xác minh. Snapshot hiện tại chưa có manifest đủ nhãn, nên các metric thực vẫn N/A. `evaluation_input_manifest.json` ghi cả hash manifest, population CSV và extraction sources khi được cung cấp.
+
 | Số đo | Điều kiện |
 |---|---|
 | Precision = TP/(TP+FP) | Toàn bộ alert của cohort được liệt kê và adjudicate độc lập đúng unit |
@@ -47,6 +53,8 @@ Mẫu số bằng 0 trả N/A với `ZERO_DENOMINATOR`. Chỉ ghi count 0 khi un
 ## 4. Split và generalization
 
 S01/S13 đã dùng để phát triển HTTP rules; các cohort hiện tại là **development**. R2-v2 69→83, 45→57 chỉ là reported rule hits in-sample, không phải tăng Precision. Đầu ra v2 cấp transaction chưa được bàn giao trong repo; hai cohort riêng giữ BLOCKED_BY_DATA.
+
+Profile `T1071.001_R2_V2` chỉ chấp nhận `source_adapter=normalized_csv`, `output_version=r2-v2`, không có `alert_field` baseline. Khi nhận output, cohort phải khai báo `output_version=r2-v2`, `output_rule_lock_id` bằng frozen contract lock và `output_status=VERIFIED_ARTIFACT`; từng source row cũng phải mang đúng lock. Đổi mỗi trạng thái cohort hoặc re-lock contract dùng `http_matrix/t1071_001` không thể mở scoring v2. Nguồn R2-v1 không được dùng thay transaction decisions R2-v2.
 
 Engine chặn validation/hold-out nếu dataset hash trùng development registration và chặn cùng rule/event xuất hiện trong nhiều split. Thay đổi code/config phải tạo rule lock mới và đăng ký rõ version; không tinh chỉnh theo hold-out rồi gọi là out-of-sample. Duplicate alert giống hệt được đếm một lần; duplicate có metadata/verdict mâu thuẫn bị từ chối.
 
