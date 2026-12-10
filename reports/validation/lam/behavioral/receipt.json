@@ -1,0 +1,104 @@
+{
+  "artifact_status": "VALIDATED",
+  "compressed_archive_hash_verification": "NOT_PERFORMED: only extracted folder provided",
+  "evaluation_engine_commit": "27c354b23f7275a79de9f50491c7e1e6996e2643",
+  "evaluation_engine_sha256": "aa5caeb6fafaa562b99e2bd8af8511edb399c064faa897528c112d87ea4b7f00",
+  "expected_compressed_archive_sha256": "d59f4852ca821f7177dde1b87591bfbe244d53fa4bbfe39595e8b49bc0b7602d",
+  "handoff_download": "https://drive.google.com/file/d/1gZPYfn7YpWtpofj6rI-Vq_3zv2VzMPQR/edit",
+  "integrity": {
+    "checksum_failures": [],
+    "compressed_archive_sha256": "NOT_VERIFIED: extracted folder supplied; compressed file absent",
+    "overlapping_git_files_checked": 81,
+    "overlapping_git_mismatches": [],
+    "packaged_checksums": 234,
+    "raw_capture_replay": "BLOCKED_BY_DATA: six real Zeek conn/dns logs and captures not included"
+  },
+  "outputs": {
+    "crosswalk_bindings": 16,
+    "crosswalk_rows": 16,
+    "dns_existing_feature_changes": {
+      "S01": 1315,
+      "S04": 1,
+      "S13": 23,
+      "SYNTH": 0
+    },
+    "output_manifest_hashes": 36,
+    "scopes": {
+      "capture": {
+        "by_scenario": {
+          "S01": 59201,
+          "S04": 103,
+          "S13": 37666
+        },
+        "decisions": 96970,
+        "statuses": {
+          "ALERT": 16,
+          "NO_ALERT": 96771,
+          "UNKNOWN": 183
+        },
+        "unique_events": 96970
+      },
+      "synthetic": {
+        "by_scenario": {
+          "SYNTH": 58
+        },
+        "decisions": 58,
+        "statuses": {
+          "ALERT": 4,
+          "NO_ALERT": 54
+        },
+        "unique_events": 58
+      }
+    },
+    "status": "PASS_ARTIFACT_BINDINGS"
+  },
+  "packet_interpretation_status": "PARTIALLY_VALIDATED",
+  "performance_status": "BLOCKED_BY_DATA",
+  "registered_snapshot_hashes": {
+    "capture/evaluation_input_manifest.json": "e912b60fc4183546a921e2536519c16824d0defd1aee7b1841a7c2fba993c599",
+    "capture/evaluation_metrics.csv": "332b8ddc6277c2709274655fed8ebadd225997405cb60c40796d280d6eef23ea",
+    "capture/evaluation_readiness.csv": "9ae6daf2df09b87bc2006d5615cc568bd2b283ce4374e44f25a28ef77babec52",
+    "synthetic/evaluation_input_manifest.json": "5e3f06dd4b95785329215a6879ec29695d2d132deb82c658e3a1770a3505fada",
+    "synthetic/evaluation_metrics.csv": "46bd745a5819e1e6126471be5021eed643d3e804b2c7fb39f79bb89ac35d6200",
+    "synthetic/evaluation_readiness.csv": "32c39af3bf045f1da4e93e2c7ae735830fbd6c24df2b2cedd225ae83ab127bff"
+  },
+  "reviewed_rule_commit": "8ee22a341b6ddf738afeff63f2e1214fec887187",
+  "validation": {
+    "comparison_file_present": true,
+    "comparison_top_level_type": "dict",
+    "evaluation": {
+      "capture": {
+        "all_metrics_na": true,
+        "cohort_statuses": {
+          "BLOCKED_BY_DATA": 15
+        },
+        "cohorts": 15,
+        "eligible_confusion_matrices": 0,
+        "engine_sha256": "aa5caeb6fafaa562b99e2bd8af8511edb399c064faa897528c112d87ea4b7f00",
+        "ledger_sha256": "2a5527a63486c61336250d5a1f6bb420da45f37ed360fa7774b3847f49427b40",
+        "queued_units": 96970,
+        "source_kind": "UNDECLARED",
+        "unknown_labels": 96970
+      },
+      "synthetic": {
+        "all_metrics_na": true,
+        "cohort_statuses": {
+          "BLOCKED_BY_DATA": 5
+        },
+        "cohorts": 5,
+        "eligible_confusion_matrices": 0,
+        "engine_sha256": "aa5caeb6fafaa562b99e2bd8af8511edb399c064faa897528c112d87ea4b7f00",
+        "ledger_sha256": "b05010032a3166868e0fa439726d8f1d27e6563ef179ac8326e915b513f8ac0c",
+        "queued_units": 58,
+        "source_kind": "UNDECLARED",
+        "unknown_labels": 58
+      }
+    },
+    "focused_tests": 26,
+    "pr19_broken_relative_links": [],
+    "pr19_relative_links_checked": 98,
+    "synthetic_execution_matrices_identical": 2,
+    "synthetic_fixtures_identical": 2,
+    "synthetic_module_outputs_identical": 9
+  }
+}

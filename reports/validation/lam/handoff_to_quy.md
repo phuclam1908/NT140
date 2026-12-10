@@ -1,5 +1,7 @@
 # Bàn giao / nhận output cho Mục 5
 
+**Tiếp nhận 2026-12-10:** code/config, all-unit exports, scope-specific registrations và alert crosswalk của behavioral-v1.1 đã nhận và kiểm tra. Xem [biên bản tiếp nhận và evaluation](behavioral/README.md). Các yêu cầu 1–4 dưới đây đã có trong gói ở mức artifact; yêu cầu 5 về truth/universes độc lập còn BLOCKED_BY_DATA. Snapshot lịch sử và hợp đồng đầu vào tiếp tục được giữ để tái lập.
+
 Snapshot đang kiểm: `dev@c541a40`. Không có tên, code hoặc output của ba behavioral modules mới trong snapshot và các nhánh GitHub đã liệt kê ngày 2026-12-09. Các ID `BEHAVIORAL_PENDING_1..3` chỉ phục vụ readiness; khi nhận module phải thay bằng rule_id thực, không đoán đó là IRC/DNS/UDP/SOCKS5.
 
 ## Quý cần bàn giao

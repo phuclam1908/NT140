@@ -1,5 +1,7 @@
 # Tiến độ nhóm và công việc còn lại
 
+**Cập nhật 2026-12-10:** Đã nhận handoff behavioral-v1.1 từ Quý và kiểm bằng evaluator PR #17 tại `27c354b`: 96.970 capture decisions /15 cohort, 58 synthetic decisions /5 cohort, 234/234 packaged checksums và 16/16 alert crosswalk pass. [Biên bản và kết quả](behavioral/README.md). Việc bàn giao code/config/all-unit outputs đã hoàn tất ở mức artifact; các bước còn lại là independent adjudication, population certification, benign controls, hold-out và external inputs cho raw replay. Bảng ngày 2026-12-09 bên dưới giữ làm snapshot kiểm kê ban đầu.
+
 Đối chiếu ngày 2026-12-09 trên `dev@c541a4038ed1f570f6944b23447c7b33ae7c0ac7`. GitHub cho thấy PR #10–16 đã merge; không có PR mở tại thời điểm bắt đầu lượt kiểm kê này. Phân loại bên dưới nói về artifact/bằng chứng có thể truy cập, không thay lời xác nhận dữ liệu riêng của từng người.
 
 | Thành viên | Đã có trên dev | Cần làm / cần nhận thêm |
@@ -19,11 +21,13 @@ Nguồn chính: [handoff Thương](../../week3/thuong/handoff.md), [hành vi Thi
 - INT-009: báo cáo tuần 3 của Thi/Lâm đã merge. Không dùng bảng `independent_audit/integration_blockers.csv` lịch sử để kết luận các báo cáo này còn thiếu.
 - INT-007 vẫn bị chặn bởi ground truth/controls; INT-008 mới được xác minh một phần qua packet/tuple/time, không có nghĩa đã đủ maliciousness truth.
 
-## Ưu tiên tiếp theo
+## Ưu tiên từ snapshot ban đầu
 
 1. Quý xác nhận ba module thực và output all-unit/version locks. Lâm có thể kiểm schema/provenance ngay khi nhận.
 2. Nhóm cung cấp full Argus S13, nguồn checksum và evidence timezone; thêm benign HTTP/behavioral controls cùng features. Source hash tính được từ file chưa tự là xác minh độc lập với nguồn tin cậy.
 3. Thương/Thi/Lâm adjudicate các alert và missed candidates: AJAX, CB2, MZ, `/inst.exe`, DNS/UDP; chốt positive/negative universes đúng unit.
 4. Đăng ký hold-out độc lập, khóa config trước test, chạy framework; giữ phần thiếu dữ liệu là N/A và công bố failure cases.
+
+Ưu tiên 1 đã được kiểm chứng bằng handoff ngày 2026-12-10; ưu tiên 2–4 còn phụ thuộc dữ liệu/ground truth. Ba module thực gồm Beaconing, DNS Anomaly và Outbound Flow; phạm vi năm rule RULE-004..008 được lưu trong bộ behavioral riêng.
 
 Trạng thái tổng thể: **VALIDATED** cho tính nhất quán/hash của các artifact được kiểm; **PARTIALLY_VALIDATED** cho các chuỗi hành vi source/packet-supported; **BLOCKED_BY_DATA** cho malicious/benign performance và independent generalization. Không tuyên bố full scientific validation.

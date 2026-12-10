@@ -1,0 +1,22 @@
+{
+  "cohorts_sha256": "bc95cfd6eed56e0a96d4541e1c82befce4a7d365f9574ff9d100fef4bdcf5ae0",
+  "config_sha256": "d7f0eae0df495901f9ef139f7140a9cfbe2911bce719cb3d00eeb226bb42667a",
+  "coverage_sources": {},
+  "engine_sha256": "aa5caeb6fafaa562b99e2bd8af8511edb399c064faa897528c112d87ea4b7f00",
+  "evidence_sources": {
+    "reports/section4/quy/generated/synthetic-v1.1/SYNTH/beaconing/units.csv": "97ba57d40da7d85ef756e26b1ff41bdaba3a80aa889541a5b49e60b703255d24",
+    "reports/section4/quy/generated/synthetic-v1.1/SYNTH/dns_anomaly/units.csv": "0a1f8dacbf3478c8f5ad24c7a43b259d4dc27e0df3d9dd2d8cec5d4da4738efe",
+    "reports/section4/quy/generated/synthetic-v1.1/SYNTH/outbound_flow/units.csv": "54fefe7f0ae393a46be557cadca69ef0e834f20ab60e6f61b42724bcea332e23"
+  },
+  "ledger_sha256": "b05010032a3166868e0fa439726d8f1d27e6563ef179ac8326e915b513f8ac0c",
+  "population_manifests": {},
+  "population_sources": {},
+  "rule_locks": {
+    "RULE-004": "a023737a75761319ffb9be1de72fe04edc36565bd4042f716cc4a35c0634061c",
+    "RULE-005": "014c7d29847ed4200c944d2753dbf956734b327386b2f33e03b88298f4f320e2",
+    "RULE-006": "3565337c808be9f47cf2c8eeb9baf2705abd80d9999173ab053e5914ae0ad70b",
+    "RULE-007": "ae85988eab18fe673cd633381482505494e1adddd567e9bbfe48c8705d40edb0",
+    "RULE-008": "8e2dbaf452c2a5220ce8d7baee6796d1954a3c5bad87b98b3b5d5acc412b278b"
+  },
+  "truth_sources": {}
+}

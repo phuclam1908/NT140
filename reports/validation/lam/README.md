@@ -2,7 +2,7 @@
 
 Lâm · Snapshot `dev@c541a4038ed1f570f6944b23447c7b33ae7c0ac7` · 2026-12-09.
 
-Điểm vào: [tiến độ cả nhóm](team_progress.md), [final validation](final_validation.md), [protocol](evaluation_protocol.md), [hợp đồng bàn giao Quý](handoff_to_quy.md).
+Điểm vào: [tiến độ cả nhóm](team_progress.md), [final validation của snapshot import](final_validation.md), [validation behavioral đã nhận](behavioral/README.md), [protocol](evaluation_protocol.md), [hợp đồng bàn giao Quý](handoff_to_quy.md).
 
 Đây là bộ đánh giá bổ sung cho Mục 5. Các báo cáo IOC/ATT&CK, historical baseline và ma trận Week 3 giữ nguyên. Số hits hoặc `packet-supported` không được đổi thành Precision.
 
@@ -17,7 +17,7 @@ Lâm · Snapshot `dev@c541a4038ed1f570f6944b23447c7b33ae7c0ac7` · 2026-12-09.
 | [cohorts.json](cohorts.json), [rule config](../../../configs/lam_evaluation.json) | Khóa unit/target/direction/version và khai báo completeness có reviewer |
 | [source_lock.json](source_lock.json), [source_manifest.json](source_manifest.json), [evaluation_input_manifest.json](evaluation_input_manifest.json) | 30 upstream Git blobs; hash nguồn, code/config, ledger và evidence |
 
-Kết quả hiện tại: **17 BLOCKED_BY_DATA**, **3 NOT_APPLICABLE** (HTTP S04), **0 measured confusion matrices**. Phần kiểm tra cấu trúc/provenance của artifact được xác minh; maliciousness và khả năng khái quát chưa đủ ground truth. Tại thời điểm lập snapshot này, ba tên module thực của Quý chưa xuất hiện trên dev/danh sách nhánh được kiểm; `BEHAVIORAL_PENDING_1..3` chỉ là vị trí chờ, không phải detector đã tồn tại.
+Kết quả của snapshot import ban đầu: **17 BLOCKED_BY_DATA**, **3 NOT_APPLICABLE** (HTTP S04), **0 measured confusion matrices**. Phần kiểm tra cấu trúc/provenance của artifact được xác minh; maliciousness và khả năng khái quát chưa đủ ground truth. Tại thời điểm lập snapshot này, ba tên module thực của Quý chưa xuất hiện trên dev/danh sách nhánh được kiểm; `BEHAVIORAL_PENDING_1..3` là vị trí chờ lịch sử. Kết quả tiếp nhận các rule thực ngày 2026-12-10 được lưu riêng trong [behavioral validation](behavioral/README.md).
 
 ## Tái lập trên checkout đầy đủ
 
@@ -37,4 +37,4 @@ Ví dụ workflow nhận thêm dữ liệu và điều kiện chứng nhận cov
 
 Đã chặn sử dụng cờ HTTP baseline để scoring R2-v2 và bổ sung independent population manifest đối chiếu toàn bộ in-scope extraction records. Regression tests bao gồm omitted non-alert positives/negatives, manifest scope/hash/size và positive-only Recall. Quy trình đầy đủ nằm trong [protocol](evaluation_protocol.md). Các metric thực vẫn N/A; không tạo independent truth hoặc population certificate cho dữ liệu chưa đủ nhãn.
 
-Quý đã mở [PR #19](https://github.com/phuclam1908/NT140/pull/19) với Beaconing (RULE-004), DNS Anomaly (RULE-005) và Outbound Flow (RULE-006–008). PR đó được review riêng; baseline import ở đây vẫn giữ 20 cohort cũ để tái lập snapshot. Việc nhận full output archive và integration ledger mới được theo dõi tiếp, không suy các candidate alerts thành TP hoặc thay lịch sử.
+Đã nhận full extracted handoff của [PR #19](https://github.com/phuclam1908/NT140/pull/19) với Beaconing (RULE-004), DNS Anomaly (RULE-005) và Outbound Flow (RULE-006–008): 234/234 packaged checksums pass; evaluator hiện tại bind thành công 96.970 capture và 58 synthetic decisions, 16/16 alert crosswalk hợp lệ. [Biên bản, metrics và input manifests riêng](behavioral/README.md) giữ provenance và lệnh tái lập. Baseline import 20 cohort cũ giữ nguyên. Ground truth của các decision mới vẫn UNKNOWN, metric N/A; thiếu independent truth/population certification, benign controls và hold-out.
