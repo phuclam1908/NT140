@@ -8,6 +8,7 @@ from pathlib import Path
 from scripts.lam_adjudication import (
     BOT_IP, FLOOD_IP, S04_HASH, flood_facts, frame_blocks, http_case,
     merge_configs, put_source, sha, supported_flood_unit, verify_inputs,
+    review_s04_population_unit,
 )
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -178,6 +179,40 @@ class AdjudicationTests(unittest.TestCase):
         self.assertTrue(all(r[k] == 'N/A' for r in metrics for k in ('recall', 'f1', 'fpr')))
         self.assertEqual(read_csv(report / 'evaluation/confusion_matrices.csv'), [])
         self.assertEqual(json.loads((report / 'summary.json').read_text())['independent_attack_observations'], 1)
+
+    def test_population_context_links_exact_starts_but_keeps_truth_unknown(self):
+        flow = dict(evidence_fixture()[2][0], conn_id='SMB1', dst_ip='147.32.84.171', dst_port='139', protocol='TCP')
+        unit = {'source': BOT_IP, 'destination': '147.32.84.171', 'destination_port': '139', 'protocol': 'tcp',
+                'timestamp_utc': '2011-08-15T10:32:00Z', 'end_timestamp_utc': '2011-08-15T10:33:00Z',
+                'feature_values': json.dumps({'connection_count': 1, 'first_observation_utc': flow['ts_start_utc'],
+                                             'last_observation_utc': flow['ts_start_utc']})}
+        result = review_s04_population_unit(unit, [flow])
+        self.assertEqual((result['case_id'], result['alignment'], result['ground_truth_label']),
+                         ('S04-SMB', 'ALIGNED_START_SET', 'UNKNOWN'))
+        reverse = dict(flow, src_ip=flow['dst_ip'], dst_ip=flow['src_ip'])
+        self.assertEqual(review_s04_population_unit(unit, [reverse])['alignment'], 'NO_FLOW_ASSOCIATION')
+        later = unit | {'timestamp_utc': '2011-08-15T10:33:00Z', 'end_timestamp_utc': '2011-08-15T10:34:00Z'}
+        self.assertEqual(review_s04_population_unit(later, [flow])['alignment'], 'OVERLAP_ONLY')
+
+    def test_population_count_disagreement_is_not_a_direct_association(self):
+        flow = evidence_fixture()[2][0]
+        unit = {'source': BOT_IP, 'destination': FLOOD_IP, 'destination_port': '161', 'protocol': 'udp',
+                'timestamp_utc': '2011-08-15T10:32:00Z', 'end_timestamp_utc': '2011-08-15T10:33:00Z',
+                'feature_values': json.dumps({'connection_count': 6, 'first_observation_utc': flow['ts_start_utc'],
+                                             'last_observation_utc': flow['ts_start_utc']})}
+        result = review_s04_population_unit(unit, [flow])
+        self.assertEqual(result['alignment'], 'START_SET_MISMATCH')
+        self.assertEqual(result['ground_truth_label'], 'UNKNOWN')
+
+    def test_all_remaining_population_units_have_explicit_evidence_review(self):
+        from scripts.lam_adjudication import read_csv
+        report = ROOT / 'reports/validation/lam/adjudication'
+        units = read_csv(report / 'unit_decisions.csv')
+        context = read_csv(report / 's04_population_review.csv')
+        self.assertEqual(len(context), 54)
+        self.assertTrue(all(r['ground_truth_label'] == 'UNKNOWN' and r['source_sha256'] for r in context))
+        self.assertTrue(all(r['annotation_status'] != 'NOT_ADJUDICATED' for r in units))
+        self.assertEqual(json.loads((report / 'summary.json').read_text())['annotation_statuses']['REVIEWED_UNRESOLVED'], 497)
 
 
 if __name__ == '__main__':

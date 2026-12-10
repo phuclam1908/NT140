@@ -175,6 +175,60 @@ def http_case(row):
     return 'HTTP-OTHER'
 
 
+def review_s04_population_unit(original, connections):
+    """Check every remaining provided S04 unit; context is never a truth label."""
+    start, end = utc(original['timestamp_utc']), utc(original['end_timestamp_utc'])
+    features = json.loads(original['feature_values'])
+    first, last = utc(features['first_observation_utc']), utc(features['last_observation_utc'])
+    matches, overlaps = [], []
+    for number, flow in enumerate(connections, 2):
+        if (flow['src_ip'], flow['dst_ip'], flow['dst_port'], flow['protocol'].lower()) != (
+                original['source'], original['destination'], original['destination_port'], original['protocol']):
+            continue
+        beginning, ending = utc(flow['ts_start_utc']), utc(flow['ts_end_utc'])
+        reference = dict(flow, source_record=f'csv_record:{number}')
+        if start <= beginning < end:
+            matches.append(reference)
+        elif beginning < end and ending >= start:
+            overlaps.append(reference)
+    count_matches = len(matches) == features['connection_count']
+    stamps_match = bool(matches) and (
+        abs((min(utc(f['ts_start_utc']) for f in matches) - first).total_seconds()) <= .001
+        and abs((max(utc(f['ts_start_utc']) for f in matches) - last).total_seconds()) <= .001)
+    alignment = ('ALIGNED_START_SET' if count_matches and stamps_match else
+                 'START_SET_MISMATCH' if matches else 'OVERLAP_ONLY' if overlaps else 'NO_FLOW_ASSOCIATION')
+    src, dst, port, proto = (original[k] for k in ('source', 'destination', 'destination_port', 'protocol'))
+    if proto == 'tcp' and port == '6667':
+        cid = 'S04-IRC'
+    elif proto == 'udp' and port == '53':
+        cid = 'S04-DNS'
+    elif proto == 'tcp' and port == '139':
+        cid = 'S04-SMB'
+    elif proto == 'udp' and port in {'137', '138'}:
+        cid = 'S04-NETBIOS'
+    elif proto == 'tcp' and port == '80':
+        cid = 'S04-HTTP-RESIDUAL'
+    elif proto == 'tcp' and port == '2869':
+        cid = 'S04-PORT2869'
+    elif proto == 'tcp' and port == '21' and dst == BOT_IP and src != BOT_IP:
+        cid = 'S04-FTP-INBOUND'
+    elif proto == 'udp' and dst == BOT_IP and src != BOT_IP and port in {'0', '161'}:
+        cid = 'S04-SNMP-INBOUND'
+    else:
+        cid = 'S04-OTHER-CONTEXT'
+    refs = matches or overlaps
+    return {'case_id': cid, 'source': src, 'destination': dst, 'destination_port': port, 'protocol': proto,
+            'timestamp_utc': original['timestamp_utc'], 'end_timestamp_utc': original['end_timestamp_utc'],
+            'zeek_connections': features['connection_count'], 'independent_starts': len(matches),
+            'independent_overlaps': len(overlaps), 'alignment': alignment,
+            'independent_flow_refs': ';'.join(f['conn_id'] for f in refs),
+            'independent_csv_records': ';'.join(f['source_record'] for f in refs),
+            'independent_first_frames': ';'.join(f['first_frame'] for f in refs),
+            'missing_feature_fields': ';'.join(k for k in ('orig_bytes_sum', 'duration_sum_seconds', 'orig_pkts_sum')
+                                             if features.get(k) is None),
+            'ground_truth_label': 'UNKNOWN'}
+
+
 def merge_configs(http, behavioral):
     config = copy.deepcopy(http)
     config['source_kind'] = 'REAL_CAPTURE_PUBLISHED_ARTIFACT_ADJUDICATION'
@@ -249,6 +303,8 @@ def run(repo, framework, handoff, decisions_path, lock_path, out, workspace):
     if len(rows) != 426 or any(r['ground_truth_label'] != 'UNKNOWN' for r in rows):
         raise ValueError('Historical review queue changed; rebase the annotation explicitly')
     case_for = {(r['cohort_id'], r['event_id']): http_case(r) for r in rows}
+    s04_context = {}
+    independent_connections = read_csv(repo / 'analysis/network-forensics/S04/network_connections.csv')
     adapters = {}
     seen, alert_count, input_rows = set(), 0, 0
     with (handoff / 'evaluation/capture_ledger.csv').open(newline='') as stream:
@@ -285,7 +341,15 @@ def run(repo, framework, handoff, decisions_path, lock_path, out, workspace):
                     flow_ref='S04-UDP8;udp.stream=8;Zeek conn.log record176',
                     verdict=e.verdict('POSITIVE', row['alert_status']))
             elif row['alert_status'] != 'ALERT' and exhaustive:
-                cid = 'POPULATION-NOT-ADJUDICATED'
+                context = review_s04_population_unit(original, independent_connections)
+                cid = context['case_id']
+                s04_context[key] = dict(context, cohort_id=row['cohort_id'], rule_id=row['rule_id'],
+                                        event_id=row['event_id'], source_path='analysis/network-forensics/S04/network_connections.csv',
+                                        source_sha256=sha(repo / 'analysis/network-forensics/S04/network_connections.csv'))
+                if context['independent_flow_refs']:
+                    row['flow_ref'] = context['independent_flow_refs'] + ';' + context['independent_csv_records']
+                    row['association_status'] = 'direct' if context['alignment'] == 'ALIGNED_START_SET' else 'overlap'
+                    row['frame_ref'] = 'published first frames: ' + context['independent_first_frames']
             elif row['rule_id'] == 'RULE-005':
                 cid = 'BEHAVIOR-DNS'
             elif s04:
@@ -307,9 +371,13 @@ def run(repo, framework, handoff, decisions_path, lock_path, out, workspace):
         case_id = case_for[row['cohort_id'], row['event_id']]
         case = cases[case_id]
         row['rationale'] = case['rationale']
+        context = s04_context.get((row['cohort_id'], row['event_id']))
+        if context:
+            row['rationale'] += (' Independent flow alignment: ' + context['alignment'] +
+                f"; starts={context['independent_starts']}, Zeek records={context['zeek_connections']}; " +
+                case['missing'])
         known = row['ground_truth_label'] == 'POSITIVE'
-        if case_id != 'POPULATION-NOT-ADJUDICATED':
-            row['reviewer'] = decisions['reviewer']
+        row['reviewer'] = decisions['reviewer']
         if known:
             truths.append({**row, 'review_mode': 'AI-assisted independent published-artifact adjudication',
                            'human_approval': 'NOT_CLAIMED', 'verification_scope': facts['verification_scope']})
@@ -317,9 +385,8 @@ def run(repo, framework, handoff, decisions_path, lock_path, out, workspace):
             'alert_status', 'ground_truth_label', 'verdict', 'source_path', 'source_sha256', 'source_record',
             'evidence_id', 'frame_ref', 'flow_ref', 'association_status')} | {
             'case_id': case_id, 'proposed_label': case['proposed_label'], 'assessment': case['assessment'],
-            'annotation_status': 'CONFIRMED_ARTIFACT_TRUTH' if known else (
-                'NOT_ADJUDICATED' if case_id == 'POPULATION-NOT-ADJUDICATED' else 'REVIEWED_UNRESOLVED'),
-            'reviewer': decisions['reviewer'] if case_id != 'POPULATION-NOT-ADJUDICATED' else ''})
+            'annotation_status': 'CONFIRMED_ARTIFACT_TRUTH' if known else 'REVIEWED_UNRESOLVED',
+            'reviewer': decisions['reviewer']})
     out.mkdir(parents=True)
     truth_fields = e.LEDGER_FIELDS + ['review_mode', 'human_approval', 'verification_scope']
     write_csv(out / 'independent_truth.csv', truths, truth_fields)
@@ -331,6 +398,10 @@ def run(repo, framework, handoff, decisions_path, lock_path, out, workspace):
                        truth_source_record=f'csv_record:{index}')
     write_csv(out / 'adjudication_ledger.csv', rows, e.LEDGER_FIELDS)
     write_csv(out / 'unit_decisions.csv', decisions_rows, list(decisions_rows[0]))
+    context_rows = list(s04_context.values())
+    if len(context_rows) != 54:
+        raise ValueError('Expected independent review of all54 remaining S04 population units')
+    write_csv(out / 's04_population_review.csv', context_rows, list(context_rows[0]))
     write_json(out / 'independent_flood_facts.json', facts)
     for cohort in cohorts:
         if cohort['scenario'] != 'S04' or cohort['rule_id'] not in {'RULE-006', 'RULE-007'}:
@@ -389,6 +460,9 @@ def run(repo, framework, handoff, decisions_path, lock_path, out, workspace):
         'confirmed_truth_units': len(truths), 'independent_attack_observations': 1,
         'confirmed_positive_verdicts': dict(Counter(r['verdict'] for r in truths)),
         'annotation_statuses': dict(Counter(r['annotation_status'] for r in decisions_rows)),
+        's04_population_review': {'reviewed_units': len(context_rows),
+            'alignments': dict(Counter(r['alignment'] for r in context_rows)),
+            'context_cases': dict(Counter(r['case_id'] for r in context_rows))},
         'case_counts': dict(Counter(r['case_id'] for r in decisions_rows)),
         'cohort_statuses': dict(Counter(r['status'] for r in result['metrics'])),
         'confusion_matrices': len(result['matrices']),

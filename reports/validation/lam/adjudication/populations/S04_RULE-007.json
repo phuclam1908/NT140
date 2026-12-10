@@ -6,7 +6,7 @@
   "direction": "scoped_originator_to_responder",
   "end_timestamp_utc": "2011-08-15T11:19:00.000000Z",
   "events_source_path": "reports/validation/lam/adjudication/populations/S04_RULE-007.csv",
-  "events_source_sha256": "65dcca75316a4ddba36c453b15c4c4cda0767d590b915db126426317c97cc235",
+  "events_source_sha256": "15dd906d5a3de08890a50dea99ad9e99346b4b0d0eaa72463ead6c7d52fa753a",
   "independent": true,
   "independent_verification": "CONFIRMED",
   "population_size": 28,

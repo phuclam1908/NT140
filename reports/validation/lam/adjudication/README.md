@@ -2,7 +2,7 @@
 
 Lâm · 2026-12-10 · Phân tích và annotation được Codex thực hiện cho role Lâm từ các artifact có nguồn. Human approval **không được tự nhận**. Đây là kết quả để review, với giới hạn xác minh được ghi theo từng case.
 
-Đợt này đã xử lý 499 cặp event/rule: **2 POSITIVE có căn cứ độc lập trong artifact**, **443 đã review nhưng target truth còn UNKNOWN**, và **54 chưa adjudicate**, giữ lại để kiểm đầy đủ population S04. Hai POSITIVE thuộc cùng **một** flow tấn công, gắn với hai rule/window decisions. Nhãn đề xuất cho CB2 và benign alternatives được tách khỏi nhãn dùng scoring.
+Đợt này đã xử lý 499 cặp event/rule: **2 POSITIVE có căn cứ độc lập trong artifact**, **497 đã review nhưng target truth còn UNKNOWN**. Trong đó 54 population units S04 đã được đối chiếu theo directed flow/time-window và purpose context. Hai POSITIVE thuộc cùng **một** flow tấn công, gắn với hai rule/window decisions. Nhãn đề xuất cho CB2 và benign alternatives được tách khỏi nhãn dùng scoring.
 
 ## Sản phẩm
 
@@ -10,8 +10,9 @@ Lâm · 2026-12-10 · Phân tích và annotation được Codex thực hiện ch
 |---|---|
 | [adjudication_ledger.csv](adjudication_ledger.csv) | 499 unit bindings, source hashes/records, truth/verdict, evidence/frame/flow, rationale, reviewer và split |
 | [unit_decisions.csv](unit_decisions.csv) | Case ID, proposed label và trạng thái annotation cho từng unit |
-| [decisions.json](decisions.json) | 17 nhóm case, nhận định, benign alternatives còn mở, evidence locators và đầu vào cần bổ sung |
+| [decisions.json](decisions.json) | các nhóm case, nhận định, benign alternatives còn mở, evidence locators và đầu vào cần bổ sung |
 | [independent_truth.csv](independent_truth.csv) | Hai nhãn POSITIVE cùng unit/dataset/rule lock và phạm vi published-artifact adjudication |
+| [s04_population_review.csv](s04_population_review.csv) | Đối chiếu 54 non-alert units S04 với source CSV records, flow IDs, start/overlap/count mismatch và trường còn thiếu |
 | [independent_flood_facts.json](independent_flood_facts.json) | Facts đọc từ command/acknowledgement, connection catalog và số đo độc lập |
 | [evaluation metrics](evaluation/evaluation_metrics.csv), [readiness](evaluation/evaluation_readiness.csv) | 26 cohort thực; supported và unsupported metrics có lý do riêng |
 | [final validation](evaluation/final_validation.md), [case analysis](evaluation/case_analysis.md) | Kết quả evaluation tái lập; xem quyết định semantic chi tiết trong tài liệu này và decisions.json |
@@ -72,7 +73,11 @@ Tổng trạng thái 26 cohort: **2 PARTIALLY_VALIDATED**, **21 BLOCKED_BY_DATA*
 | HTTP khác | 24 | Giữ UNKNOWN; source binding không phải target truth |
 | Behavioral khác | 17 | 12 cadence candidates, 2 S04 non-alerts khác target, 1 DNS, 1 AJAX window, 1 proxy/exfil window: purpose hoặc target-specific evidence còn thiếu |
 
-54 dòng S04 RULE-006/007 còn lại được giữ để chứng minh artifact population; trạng thái **NOT_ADJUDICATED**. Chúng không được tính như 54 negative controls hoặc 54 case đã review semantic. Các quyết định theo unit nằm trong unit_decisions.csv, lý do và nguồn theo nhóm nằm trong decisions.json.
+54 dòng S04 RULE-006/007 còn lại đã được review theo từng unit trong [s04_population_review.csv](s04_population_review.csv): 6 DNS, 26 NetBIOS, 4 SMB, 2 TCP2869, 2 residual TCP80, 4 IRC, 4 inbound SNMP/UDP và 6 inbound FTP attempts. Tất cả vẫn UNKNOWN; context nền hoặc non-alert không tự thành negative controls. Có 24 aligned-start-set, 22 chỉ overlap, 4 không có directed association và 4 start/count mismatch.
+
+Cụ thể: UDP7 trong catalog đi **147.32.84.171 → 147.32.84.165**, trái chiều hai NetBIOS units của Zeek, tạo 4 unmatched rule/unit pairs; không tự đảo chiều để ghép. Window TCP2869 có 6 Zeek records nhưng 3 forensic streams. FTP window10:40 có 3 Zeek records nhưng 2 forensic starts. Các UDP streams tồn tại lâu có thể overlap nhiều start buckets, nên first-frame của stream không tự thành frame của từng window. Những bất đồng này cần raw-record/time-window reconciliation trước khi tạo truth đúng unit.
+
+Các quyết định theo unit nằm trong unit_decisions.csv, lý do/đầu vào còn thiếu theo nhóm nằm trong decisions.json. Đợt rà bổ sung không thay hai accepted truth records hoặc các metrics; không thêm nhãn cho đủ số lượng.
 
 S04 SYN/ACK commands không có packet attack theo EVD-029 không tự tạo FN: module chỉ định nghĩa units khi có observed connection starts. DNS retry/packet loss không tự là DGA; S13 fast-flux/family và exfiltration vẫn UNCONFIRMED/UNVERIFIED. Benign alternatives được giữ mở ở mọi nhóm chưa đủ chứng cứ.
 

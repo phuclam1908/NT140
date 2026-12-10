@@ -1,5 +1,5 @@
 {
-  "cohorts_sha256": "aebfe13409bb4cf4bf84dc7bb9857d178236e5dc6ae9abc106659bdbe2be184d",
+  "cohorts_sha256": "3d6ffc820bfa42a9603defcd135b43a6659246fcb81d765eea4c0700602db5a6",
   "config_sha256": "105ccd0ef66bcc2b8edccfe07d4d86d221743183cd7aee77af2eb01a853b78bc",
   "coverage_sources": {
     "analysis/network-forensics/detector_validation/S13/detector_outputs_S13/http_transaction_alert_matrix.csv": "20c16581b60d175d96842f6630f96ef854b8ef30ab562a52e4d7a324b4a7098d",
@@ -17,17 +17,17 @@
     "reports/section4/quy/generated/cross-scenario-v1.1/S13/outbound_flow/units.csv": "2da70b55af3c29e409b188e720e2d2dadb82478298ecc177d039caab6bb5fefa",
     "reports/week2/lam/sources/handoff/http_transaction_alert_matrix.csv": "9999d7c6a2bc7646d7c703cabd6f671b6c3f08944842e817453b0b41f830c3a0"
   },
-  "ledger_sha256": "51b3b8980831b8ef2c1830371a9ebc807eb8fd481eef2d892e4891b470b84b19",
+  "ledger_sha256": "67b6d84e4a23a6eb4c07ada6fb195579507ab332df99ae3d00008634c93bd8e8",
   "population_manifests": {
-    "reports/validation/lam/adjudication/populations/S04_RULE-006.json": "04ea7c951134d9356dd1af20d06bc693b297dd02852612637ae38ea323068992",
-    "reports/validation/lam/adjudication/populations/S04_RULE-007.json": "12eb0e3f3ba142f7cb0286d57858ddc91158c8c04faf9402e4a0c4e904e07e47"
+    "reports/validation/lam/adjudication/populations/S04_RULE-006.json": "c83cdaf1a76a18fcca919a18eae248e7797eb88fb0ce84c843b237dbc3c75e10",
+    "reports/validation/lam/adjudication/populations/S04_RULE-007.json": "90431fe78bdc597bd03bfb7ad837e0926db5870f619533f8f43ba84029aa8ff6"
   },
   "population_sources": {
     "reports/section4/quy/generated/cross-scenario-v1.1/S04/beaconing/units.csv": "0c014f1a5857df1a681612b22177df41f3f2d51d2bc1c9259ff63d6b3c2158dd",
     "reports/section4/quy/generated/cross-scenario-v1.1/S04/dns_anomaly/units.csv": "c0b8de0d10e51501f1786407f186fc1f425827af623142a3f2e8886cb35400c2",
     "reports/section4/quy/generated/cross-scenario-v1.1/S04/outbound_flow/units.csv": "adbbb8f870ad84938cf8ed8b358b9abf93db82fcd21e951f9198893fd57f1ec7",
-    "reports/validation/lam/adjudication/populations/S04_RULE-006.csv": "ed74cc61a18e92a1bcaae51b8c79f3440844e3a5776e7c71a496d237f820b9c1",
-    "reports/validation/lam/adjudication/populations/S04_RULE-007.csv": "65dcca75316a4ddba36c453b15c4c4cda0767d590b915db126426317c97cc235"
+    "reports/validation/lam/adjudication/populations/S04_RULE-006.csv": "a76037f5eca976df97814199d37c3b73014151d91dfa319a0ac3cd4cf286c3dd",
+    "reports/validation/lam/adjudication/populations/S04_RULE-007.csv": "15dd906d5a3de08890a50dea99ad9e99346b4b0d0eaa72463ead6c7d52fa753a"
   },
   "rule_locks": {
     "RULE-004": "ceefabe09f3ac3579e5ad06250ad0dda393c0381d68f0b69f1dc5f8b8b76531f",

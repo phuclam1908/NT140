@@ -894,7 +894,7 @@
       "output_status": "VERIFIED_ARTIFACT",
       "population_manifest": {
         "source_path": "reports/validation/lam/adjudication/populations/S04_RULE-006.json",
-        "source_sha256": "04ea7c951134d9356dd1af20d06bc693b297dd02852612637ae38ea323068992"
+        "source_sha256": "c83cdaf1a76a18fcca919a18eae248e7797eb88fb0ce84c843b237dbc3c75e10"
       },
       "reported_observed_units": 28,
       "rule_id": "RULE-006",
@@ -920,7 +920,7 @@
       "output_status": "VERIFIED_ARTIFACT",
       "population_manifest": {
         "source_path": "reports/validation/lam/adjudication/populations/S04_RULE-007.json",
-        "source_sha256": "12eb0e3f3ba142f7cb0286d57858ddc91158c8c04faf9402e4a0c4e904e07e47"
+        "source_sha256": "90431fe78bdc597bd03bfb7ad837e0926db5870f619533f8f43ba84029aa8ff6"
       },
       "reported_observed_units": 28,
       "rule_id": "RULE-007",

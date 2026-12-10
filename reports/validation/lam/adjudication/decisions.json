@@ -191,13 +191,113 @@
       "rationale": "Cadence and response coverage support a periodicity observation; benign automation and unresolved application roles remain alternatives. Population-vs-sample SD-sensitive windows remain separately qualified.",
       "missing": "Independent application/target truth; sample-size and IAT convention caveats must remain visible."
     },
-    "POPULATION-NOT-ADJUDICATED": {
+    "S04-IRC": {
       "proposed_label": "UNKNOWN",
-      "assessment": "SOURCE_BOUND_POPULATION_UNIT_NOT_LABELED",
-      "evidence": [],
-      "locator": "Other S04 RULE-006/007 populated units retained for completeness",
-      "rationale": "Retained to enumerate the full provided artifact population. No event-specific independent semantic evidence was reviewed for this unit, so it remains UNKNOWN.",
-      "missing": "Independent exact-unit adjudication; population enumeration is not truth labeling."
+      "assessment": "C2_CONTEXT_NOT_OUTBOUND_ATTACK_TRUTH",
+      "evidence": [
+        "analysis/network-forensics/S04/network_connections.csv",
+        "analysis/network-forensics/S04/network_overview.md",
+        "analysis/network-forensics/S04/packet_evidence.md"
+      ],
+      "locator": "Per-unit independent flow references and alignment in s04_population_review.csv",
+      "rationale": "Published IRC control context does not classify this connection-start window as high-volume transfer or packet flood. C2 traffic is not every rule target.",
+      "missing": "Target-specific ground truth and source-record/measurement reconciliation; do not transfer the flood label to IRC windows."
+    },
+    "S04-DNS": {
+      "proposed_label": "UNKNOWN",
+      "assessment": "RESOLVER_CONTEXT_MIXED_PURPOSE",
+      "evidence": [
+        "analysis/network-forensics/S04/network_connections.csv",
+        "analysis/network-forensics/S04/network_overview.md",
+        "analysis/network-forensics/S04/packet_evidence.md"
+      ],
+      "locator": "Per-unit independent flow references and alignment in s04_population_review.csv",
+      "rationale": "The independent catalog contains IRC resolver and Java updater DNS activity. Long-lived TShark streams and split Zeek connections have different window granularity.",
+      "missing": "Per-query/window purpose, certified benign controls and direct unit alignment where only overlap is available."
+    },
+    "S04-SMB": {
+      "proposed_label": "UNKNOWN",
+      "assessment": "INTERNAL_SMB_CONTEXT_UNVERIFIED_BENIGN",
+      "evidence": [
+        "analysis/network-forensics/S04/network_connections.csv",
+        "analysis/network-forensics/S04/network_overview.md",
+        "analysis/network-forensics/S04/packet_evidence.md"
+      ],
+      "locator": "Per-unit independent flow references and alignment in s04_population_review.csv",
+      "rationale": "The catalog describes internal SMB/background communication; an analyst context description is not an independently certified benign control.",
+      "missing": "Application/host provenance and a target-specific negative annotation, not just SMB port or low detector features."
+    },
+    "S04-NETBIOS": {
+      "proposed_label": "UNKNOWN",
+      "assessment": "NETBIOS_BROADCAST_CONTEXT_UNVERIFIED_BENIGN",
+      "evidence": [
+        "analysis/network-forensics/S04/network_connections.csv",
+        "analysis/network-forensics/S04/network_overview.md",
+        "analysis/network-forensics/S04/packet_evidence.md"
+      ],
+      "locator": "Per-unit independent flow references and alignment in s04_population_review.csv",
+      "rationale": "NBNS/browser context is consistent with Windows background traffic. A reused long-lived forensic UDP stream cannot directly label every later Zeek start bucket.",
+      "missing": "Per-window packet alignment and independent benign/application purpose; Background is not automatically NEGATIVE."
+    },
+    "S04-HTTP-RESIDUAL": {
+      "proposed_label": "UNKNOWN",
+      "assessment": "PARTIAL_CAPTURE_CONNECTION",
+      "evidence": [
+        "analysis/network-forensics/S04/network_connections.csv",
+        "analysis/network-forensics/S04/network_overview.md",
+        "analysis/network-forensics/S04/packet_evidence.md"
+      ],
+      "locator": "Per-unit independent flow references and alignment in s04_population_review.csv",
+      "rationale": "The catalog calls this a residual partial connection at capture start; no complete application transaction is established.",
+      "missing": "Complete application/connection context; partial visibility cannot establish a benign or malicious target label."
+    },
+    "S04-PORT2869": {
+      "proposed_label": "UNKNOWN",
+      "assessment": "CONNECTION_ATTEMPTS_WITH_SPLIT_MISMATCH",
+      "evidence": [
+        "analysis/network-forensics/S04/network_connections.csv",
+        "analysis/network-forensics/S04/network_overview.md",
+        "analysis/network-forensics/S04/packet_evidence.md"
+      ],
+      "locator": "Per-unit independent flow references and alignment in s04_population_review.csv",
+      "rationale": "Independent context describes attempts on TCP2869. The number of Zeek connection-start records and forensic streams differs; it is not an established count of independent activities.",
+      "missing": "Raw record-level reconciliation and application purpose; source count mismatch blocks direct unit adjudication."
+    },
+    "S04-FTP-INBOUND": {
+      "proposed_label": "UNKNOWN",
+      "assessment": "INBOUND_REJECTED_ATTEMPTS",
+      "evidence": [
+        "analysis/network-forensics/S04/network_connections.csv",
+        "analysis/network-forensics/S04/network_overview.md",
+        "analysis/network-forensics/S04/packet_evidence.md"
+      ],
+      "locator": "Per-unit independent flow references and alignment in s04_population_review.csv",
+      "rationale": "These windows originate from another internal host toward the infected VM and contain rejected attempts in the forensic catalog. Direction and rejection do not certify benignness or a flood.",
+      "missing": "Initiator purpose, validated window alignment and target-specific truth; a different source host is not automatically a clean control."
+    },
+    "S04-SNMP-INBOUND": {
+      "proposed_label": "UNKNOWN",
+      "assessment": "MANAGEMENT_OR_PROBE_CONTEXT_UNRESOLVED",
+      "evidence": [
+        "analysis/network-forensics/S04/network_connections.csv",
+        "analysis/network-forensics/S04/network_overview.md",
+        "analysis/network-forensics/S04/packet_evidence.md"
+      ],
+      "locator": "Per-unit independent flow references and alignment in s04_population_review.csv",
+      "rationale": "SNMP/UDP observations originate from an internal host toward the infected VM. Management and probing are possible purposes; incomplete fields are not zero values.",
+      "missing": "Host/application intent and complete record visibility; port161 or missing bytes alone cannot label traffic."
+    },
+    "S04-OTHER-CONTEXT": {
+      "proposed_label": "UNKNOWN",
+      "assessment": "TARGET_CONTEXT_UNRESOLVED",
+      "evidence": [
+        "analysis/network-forensics/S04/network_connections.csv",
+        "analysis/network-forensics/S04/network_overview.md",
+        "analysis/network-forensics/S04/packet_evidence.md"
+      ],
+      "locator": "Per-unit independent flow references and alignment in s04_population_review.csv",
+      "rationale": "The independent flow catalog was checked for this directed time-window unit, but no accepted target-specific label follows from the available context.",
+      "missing": "Additional unit-aligned semantic evidence and independent adjudication."
     }
   }
 }

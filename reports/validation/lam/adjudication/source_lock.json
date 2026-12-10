@@ -1,5 +1,6 @@
 {
-  "decisions_sha256": "abf8dfbdcd2d242bad49bc3cb333838ee14e94e55f147a53ac94912dc5ee7a17",
+  "adjudication_revision": "2026-12-10-complete-s04-population-context-review",
+  "decisions_sha256": "cc8bd6b259de9b7745e8c5c9f249f9b96bdfd55310ff955338ebfce3f7c6096e",
   "framework_commit": "7b483953757263264e8dde500d29d4245c4bcc10",
   "repository_commit": "2ab5766ac157fcd6b316b02c7ff4c3d0b6d98869",
   "reviewed_rule_commit": "8ee22a341b6ddf738afeff63f2e1214fec887187",

@@ -1,6 +1,6 @@
 # Behavioral-v1.1 — tiếp nhận và detection validation
 
-Bản này giữ kết quả tiếp nhận ban đầu. [Đợt adjudication tiếp theo](../adjudication/README.md) bổ sung hai nhãn POSITIVE có căn cứ độc lập trong artifact cho cùng một flow S04, metrics/readiness mới và 443 reviewed-unresolved units. Các CSV ở bản tiếp nhận này giữ nguyên để tái lập lịch sử.
+Bản này giữ kết quả tiếp nhận ban đầu. [Đợt adjudication tiếp theo](../adjudication/README.md) bổ sung hai nhãn POSITIVE có căn cứ độc lập trong artifact cho cùng một flow S04, metrics/readiness mới và 497 reviewed-unresolved units. Các CSV ở bản tiếp nhận này giữ nguyên để tái lập lịch sử.
 
 Lâm · 2026-12-10 · [PR #19](https://github.com/phuclam1908/NT140/pull/19) tại `8ee22a341b6ddf738afeff63f2e1214fec887187` · evaluator [PR #17](https://github.com/phuclam1908/NT140/pull/17) tại `27c354b23f7275a79de9f50491c7e1e6996e2643`.
 

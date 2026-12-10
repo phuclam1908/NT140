@@ -2,7 +2,7 @@
 
 Lâm · Snapshot `dev@c541a4038ed1f570f6944b23447c7b33ae7c0ac7` · 2026-12-09.
 
-Cập nhật adjudication ngày 2026-12-10: [ground-truth ledger và kết quả có điều kiện](adjudication/README.md) có 499 unit, hai POSITIVE cho cùng một flow S04 ở RULE-006/007; 443 reviewed-unresolved và 54 population units chưa adjudicate. Precision 1/1 mỗi rule chỉ áp dụng trên một emitted alert trong frozen output S04; Recall/F1/FPR vẫn N/A. Annotation là AI-assisted published-artifact review, không tự nhận human approval hoặc raw-PCAP verification.
+Cập nhật adjudication ngày 2026-12-10: [ground-truth ledger và kết quả có điều kiện](adjudication/README.md) có 499 unit, hai POSITIVE cho cùng một flow S04 ở RULE-006/007; 497 reviewed-unresolved; 54 population units S04 đã có đối chiếu flow/time-window cụ thể. Precision 1/1 mỗi rule chỉ áp dụng trên một emitted alert trong frozen output S04; Recall/F1/FPR vẫn N/A. Annotation là AI-assisted published-artifact review, không tự nhận human approval hoặc raw-PCAP verification.
 
 Điểm vào: [tiến độ cả nhóm](team_progress.md), [final validation của snapshot import](final_validation.md), [validation behavioral đã nhận](behavioral/README.md), [protocol](evaluation_protocol.md), [hợp đồng bàn giao Quý](handoff_to_quy.md).
 
