@@ -1,0 +1,26 @@
+{
+  "capture": {
+    "cohorts": 15,
+    "row_bindings": 96970,
+    "rows_by_scenario": {
+      "S01": 59201,
+      "S04": 103,
+      "S13": 37666
+    },
+    "score_succeeded": true,
+    "truth_status": "BLOCKED_BY_DATA"
+  },
+  "mixed_scope_config_rejection": "Invalid or duplicate rule contract: RULE-004",
+  "pr17_commit": "b7b4a326771f6e03f99955f5f9b0a1ca9f60c033",
+  "pr17_evaluator_sha256": "b3a3370f4f6512d822b3c1c7b3c55602ce40982e0c5c52a89da4f1935f8c86ae",
+  "synthetic": {
+    "cohorts": 5,
+    "row_bindings": 58,
+    "rows_by_scenario": {
+      "SYNTH": 58
+    },
+    "score_succeeded": true,
+    "truth_status": "BLOCKED_BY_DATA"
+  },
+  "wrong_scope_row_rejection": "Rule/config version mismatch"
+}

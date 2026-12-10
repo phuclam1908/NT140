@@ -1,0 +1,17 @@
+{
+  "S01": {
+    "pairs": 12341,
+    "source": "analysis/network-forensics/S01/dns_queries_full.csv.gz",
+    "unique_catalog_primary_with_duplicate_frames": 12341
+  },
+  "S04": {
+    "pairs": 1,
+    "source": "analysis/network-forensics/S04/dns_queries_full.csv.gz",
+    "unique_catalog_primary_with_duplicate_frames": 1
+  },
+  "S13": {
+    "pairs": 7446,
+    "source": "analysis/network-forensics/S13/dns_queries_full.csv.gz",
+    "unique_catalog_primary_with_duplicate_frames": 7446
+  }
+}
