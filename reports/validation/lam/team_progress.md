@@ -1,5 +1,7 @@
 # Tiến độ nhóm và công việc còn lại
 
+**Adjudication mới của Lâm — 2026-12-10:** đã lập [499-unit ledger](adjudication/README.md), trong đó hai POSITIVE có nguồn độc lập trong published artifacts thuộc một UDP attack flow S04 và hai rule/window decisions; 443 reviewed-unresolved, 54 retained population units chưa được semantic adjudication. Có hai precision point estimates 1/1 trên một alert/rule trong output S04; các metric khác N/A. Annotation hỗ trợ bởi Codex, human approval không được tự nhận. Cần tiếp tục semantic verification/controls/population truth cho phần còn UNKNOWN.
+
 **Cập nhật 2026-12-10:** Đã nhận handoff behavioral-v1.1 từ Quý và kiểm bằng evaluator PR #17 tại `27c354b`: 96.970 capture decisions /15 cohort, 58 synthetic decisions /5 cohort, 234/234 packaged checksums và 16/16 alert crosswalk pass. [Biên bản và kết quả](behavioral/README.md). Việc bàn giao code/config/all-unit outputs đã hoàn tất ở mức artifact; các bước còn lại là independent adjudication, population certification, benign controls, hold-out và external inputs cho raw replay. Bảng ngày 2026-12-09 bên dưới giữ làm snapshot kiểm kê ban đầu.
 
 Đối chiếu ngày 2026-12-09 trên `dev@c541a4038ed1f570f6944b23447c7b33ae7c0ac7`. GitHub cho thấy PR #10–16 đã merge; không có PR mở tại thời điểm bắt đầu lượt kiểm kê này. Phân loại bên dưới nói về artifact/bằng chứng có thể truy cập, không thay lời xác nhận dữ liệu riêng của từng người.
