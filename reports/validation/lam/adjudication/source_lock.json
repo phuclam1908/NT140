@@ -1,0 +1,132 @@
+{
+  "adjudication_revision": "2026-12-10-complete-s04-population-context-review",
+  "decisions_sha256": "cc8bd6b259de9b7745e8c5c9f249f9b96bdfd55310ff955338ebfce3f7c6096e",
+  "framework_commit": "7b483953757263264e8dde500d29d4245c4bcc10",
+  "repository_commit": "2ab5766ac157fcd6b316b02c7ff4c3d0b6d98869",
+  "reviewed_rule_commit": "8ee22a341b6ddf738afeff63f2e1214fec887187",
+  "schema_version": 1,
+  "sources": {
+    "framework": {
+      "configs/lam_evaluation.json": {
+        "git_blob_sha": "bc496b44df2cec88d461a3738ff5842899e7e607",
+        "sha256": "45a3929e1066503e9a0a378dfbc7a1ba8956331bfdeafefe420d382745cf07da"
+      },
+      "reports/validation/lam/adjudication_ledger.csv": {
+        "git_blob_sha": "507753926fd306318261da427914b1db332712d8",
+        "sha256": "cb08b79e73e4fddcb6cd1fa794c4aa0db7ce461ebc196f35602ce00cbe432d08"
+      },
+      "reports/validation/lam/cohorts.json": {
+        "git_blob_sha": "804e8040421f7d862b7eed416bd4686b6177ed7d",
+        "sha256": "2d6342687702e8bf81b678a947819a1b9606a2218f0d8737308092a859794ef3"
+      },
+      "reports/validation/lam/evaluation_protocol.md": {
+        "git_blob_sha": "3de200785140b137c1ed70e11c0fa7b3de9e92ab",
+        "sha256": "57e790f3f8148324c647fe16cd28157d48f5a837bfe407e406af699cab4b7a5a"
+      },
+      "scripts/lam_evaluation.py": {
+        "git_blob_sha": "8c88608249539d3e4de612132b82b439e8d00fe2",
+        "sha256": "aa5caeb6fafaa562b99e2bd8af8511edb399c064faa897528c112d87ea4b7f00"
+      }
+    },
+    "handoff": {
+      "SHA256SUMS": {
+        "sha256": "de9d6c8878be394e851c105392abe835584c3785cf2d721df2a7e4cf915da862"
+      },
+      "evaluation/capture_cohorts.json": {
+        "sha256": "667326bbdeb4f271acad1f5adca92c47bea1470edf127360f4e743c57852085f"
+      },
+      "evaluation/capture_evidence_crosswalk.csv": {
+        "sha256": "1e7f239337bb0d9591bb06763b747e3769008bc574c0c0d83f883c1ae4fe1d60"
+      },
+      "evaluation/capture_ledger.csv": {
+        "sha256": "2a5527a63486c61336250d5a1f6bb420da45f37ed360fa7774b3847f49427b40"
+      },
+      "reports/section4/quy/generated/cross-scenario-v1.1/run_manifest.json": {
+        "sha256": "72a933923c25701efc1d5dfba794e5327035fbd6b14e65b2c5019bd1decc0027"
+      },
+      "reports/section4/quy/results_v1_1/capture_pr17_cohorts.json": {
+        "sha256": "8ae88df524597408441ee677983ca4bb8889a825cee5c480c30632a8bea84135"
+      },
+      "reports/section4/quy/results_v1_1/capture_pr17_config.json": {
+        "sha256": "1e49599bfcb19dfc51522767696be7a5db51d7d9ce6946cfe3273751b3203286"
+      },
+      "reports/section4/quy/review_resolution.md": {
+        "sha256": "e27fbc807219a8b9ebc1b433eaf3a5036b47b3c0145cd1ca2e8e53f026f87ee3"
+      }
+    },
+    "repository": {
+      "analysis/network-forensics/S01/packet_evidence.md": {
+        "git_blob_sha": "5655c70335281a1445489f6f070968f95d68887a",
+        "sha256": "e07fe4c0bdae59c519643f379b7e07ab451ea26138e7105d7f9fa4bb2ce42516"
+      },
+      "analysis/network-forensics/S04/dns_findings.csv": {
+        "git_blob_sha": "aa79aece67a44b42e29eb83f96091a92659e152b",
+        "sha256": "8e40b1fd9a5d653b5b09a4c0716e9728927329b1b0075a8a6b8593c71c0858ce"
+      },
+      "analysis/network-forensics/S04/ground_truth_from_readme.md": {
+        "git_blob_sha": "88c6fc4544dcc132a4f9a36f5f0df7a1b5d94476",
+        "sha256": "e4dedc079f180a7ce1fb1c27d6044ebe843c1cb25859ec79ed65eca4cac76e71"
+      },
+      "analysis/network-forensics/S04/network_connections.csv": {
+        "git_blob_sha": "f6e937f58cc97a7e5ba11b978ee2888ef2deb669",
+        "sha256": "0be499b0cfb83e6827a2f546bb90822e60f4c574ce055d500c505127ead20b97"
+      },
+      "analysis/network-forensics/S04/network_overview.md": {
+        "git_blob_sha": "e48e6f5ef1dd3de29bee8fa1fa8e45389f77f03f",
+        "sha256": "e757ffc39fe7800eb2e06a5cf32b6f0c52aa2027bfac0c8398e99a5ed29667ae"
+      },
+      "analysis/network-forensics/S04/packet_evidence.md": {
+        "git_blob_sha": "c5799bdb746abdfd02e62f8b79151e6db54d8914",
+        "sha256": "2def17c55ed47927ad491b457d11037aa68d9cc7536acbf8973121e52fa22ec9"
+      },
+      "analysis/network-forensics/S13/http_pe_responses.csv": {
+        "git_blob_sha": "4d0a7cb54953bba8783d56815850433624b2992a",
+        "sha256": "15876915520738b8f0f41ab2abd7954d7d0a7da6648cf68862f2f282e4e35eb5"
+      },
+      "analysis/network-forensics/S13/packet_evidence.md": {
+        "git_blob_sha": "5e65247520167a6592f695d27d0c28720eb99416",
+        "sha256": "582da5118324b7ddef1cc008fbc49de489036d9d05c74a62efba5fc4b773bf23"
+      },
+      "evidence/findings/FND-001.md": {
+        "git_blob_sha": "f4fda02efab51f898140bcc80eb3871824fc2060",
+        "sha256": "7cc69844954481ebebebebc8d7db7849eac55ad19bd845983e7463506132bb13"
+      },
+      "evidence/thuong/EVD-027_tshark.txt": {
+        "git_blob_sha": "7ee237757f3df0e86cbddc3f88383d9f0b289bd7",
+        "sha256": "1140bd92713b217c438c092669cb421c0aa48189c575596c546405c771ae4086"
+      },
+      "evidence/thuong/EVD-028_tshark.txt": {
+        "git_blob_sha": "0aa16539a1d9522678a0874a2400fa09a2b2f00c",
+        "sha256": "14106779c7dadac863831d024b2411e06db805b03c8197aabdab8ef4876314f4"
+      },
+      "evidence/thuong/EVD-035_tshark.txt": {
+        "git_blob_sha": "0939a17252614565135d55c2d95f5d1d6ba0bfb7",
+        "sha256": "b4640afeac2649d9e71a7e9dfd9d44c247fb9dd265dbf529df7702c51b15f835"
+      },
+      "reports/week2/lam/validation_report.md": {
+        "git_blob_sha": "31b674ddf672a7efeaef9392d66f4742ba90ca97",
+        "sha256": "06e05a485b37955d1e78c599ab2e02661cfa129e88e153e8e7417371f2a208eb"
+      },
+      "reports/week3/lam/detection_summary.md": {
+        "git_blob_sha": "de686d3fbe270f914aee3057880f1ad57e783a7b",
+        "sha256": "79e4b54a170fec6b95b3aa16a9d1549c59c689e0cb0b43ac5c7295ef5b8f5d2e"
+      },
+      "reports/week3/lam/final_threat_intel.md": {
+        "git_blob_sha": "69e6e15cd648eec8178bf7eca5c8707e4dbf0281",
+        "sha256": "cd729f24cf4320daebe95885fa1900a407d17e6800a59ceba255e6267ee65107"
+      },
+      "reports/week3/thi/cross_scenario_behavior_evidence.md": {
+        "git_blob_sha": "63966f4f9d52694a663de9397aa2aa906510b331",
+        "sha256": "6c022ea572825d5b761b1af43d3fd9a579d13938749962d17ae9a84e401f21ba"
+      },
+      "reports/week3/thi/malware_communication_analysis.md": {
+        "git_blob_sha": "4a262b17128655231cd7d930e7c0b3398035e8ec",
+        "sha256": "72dd6961ac83f3e05ad49340e51931e1d2a57045ab6c4c7c5dfc12fbb4eaf9ef"
+      },
+      "reports/week3/thi/s13_communication_analysis.md": {
+        "git_blob_sha": "045e9c6b2294d0391de7aa45d5ac19d068bb1fa1",
+        "sha256": "6b8c6d383867e4592841bf6c202328042fb6131b562f109b68d9bf5b64dc10b4"
+      }
+    }
+  }
+}

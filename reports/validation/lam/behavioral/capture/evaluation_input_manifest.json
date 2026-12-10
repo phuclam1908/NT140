@@ -1,0 +1,28 @@
+{
+  "cohorts_sha256": "667326bbdeb4f271acad1f5adca92c47bea1470edf127360f4e743c57852085f",
+  "config_sha256": "1e49599bfcb19dfc51522767696be7a5db51d7d9ce6946cfe3273751b3203286",
+  "coverage_sources": {},
+  "engine_sha256": "aa5caeb6fafaa562b99e2bd8af8511edb399c064faa897528c112d87ea4b7f00",
+  "evidence_sources": {
+    "reports/section4/quy/generated/cross-scenario-v1.1/S01/beaconing/units.csv": "c65a295899d0d270c76602df7282a02f67ef4ae6e241514aff36004cafcfbbc7",
+    "reports/section4/quy/generated/cross-scenario-v1.1/S01/dns_anomaly/units.csv": "e88ab9f62179e9f664dce228b97ab5ebea93da542bbcbb20421e08db5b0d88c2",
+    "reports/section4/quy/generated/cross-scenario-v1.1/S01/outbound_flow/units.csv": "978e55bd569b271de56c87c60a42e974574edeadeeacfe70ec9f4b09467c93ff",
+    "reports/section4/quy/generated/cross-scenario-v1.1/S04/beaconing/units.csv": "0c014f1a5857df1a681612b22177df41f3f2d51d2bc1c9259ff63d6b3c2158dd",
+    "reports/section4/quy/generated/cross-scenario-v1.1/S04/dns_anomaly/units.csv": "c0b8de0d10e51501f1786407f186fc1f425827af623142a3f2e8886cb35400c2",
+    "reports/section4/quy/generated/cross-scenario-v1.1/S04/outbound_flow/units.csv": "adbbb8f870ad84938cf8ed8b358b9abf93db82fcd21e951f9198893fd57f1ec7",
+    "reports/section4/quy/generated/cross-scenario-v1.1/S13/beaconing/units.csv": "fb3ae3f5b1751fb7ad1ccfa9612111126c670dc03fa3b5bce5ab67b197bcbe0f",
+    "reports/section4/quy/generated/cross-scenario-v1.1/S13/dns_anomaly/units.csv": "f383d08d813de189428567113c8006b1c3f733c7d161932e158449199bad0260",
+    "reports/section4/quy/generated/cross-scenario-v1.1/S13/outbound_flow/units.csv": "2da70b55af3c29e409b188e720e2d2dadb82478298ecc177d039caab6bb5fefa"
+  },
+  "ledger_sha256": "2a5527a63486c61336250d5a1f6bb420da45f37ed360fa7774b3847f49427b40",
+  "population_manifests": {},
+  "population_sources": {},
+  "rule_locks": {
+    "RULE-004": "ceefabe09f3ac3579e5ad06250ad0dda393c0381d68f0b69f1dc5f8b8b76531f",
+    "RULE-005": "7920f5d4a25eee0fc8a0c405f8307159e0d269195266a86b4e4c3f5f8c23cd37",
+    "RULE-006": "9b8c8bd04f200ec83714cc19dc9d31b9d186222d3e591547d6a15022f31be89b",
+    "RULE-007": "6342145fe8f58f550c81d4354507fb56bc24103a05304210da492ba96af4aaf6",
+    "RULE-008": "0f0ad2119628abc7d141f7b5c9b1e4993bdee28a2d2e4cd8ca573574628b311f"
+  },
+  "truth_sources": {}
+}
