@@ -42,7 +42,11 @@
   "confusion_matrices": 0,
   "decisions_sha256": "cc8bd6b259de9b7745e8c5c9f249f9b96bdfd55310ff955338ebfce3f7c6096e",
   "evaluator_sha256": "aa5caeb6fafaa562b99e2bd8af8511edb399c064faa897528c112d87ea4b7f00",
-  "evidence_lock_sha256": "023c625fe7bea744b26b24828743e21eb29a9e62d37d8b028a34d3ce48795a71",
+  "evidence_lock_sha256": "682c2faf57bb308d6f08c3581efd77963bcb150640d472aeddeb44d249339d77",
+  "http_packet_reviews": {
+    "cannot-verify": 95,
+    "packet-supported": 194
+  },
   "independent_attack_observations": 1,
   "measured_metrics": [
     {
@@ -87,5 +91,5 @@
     "reviewed_units": 54
   },
   "scope": "development; precision conditional on provided output artifacts; not full scientific validation",
-  "script_sha256": "12c7017e9282fcc82f021720dccf0793eab8e7270bee88c9a378571a390bee36"
+  "script_sha256": "1124907222e5b1bb5e9b14e3444a59229575a9a58c7e9d9bfa3d2d3f31de1ea0"
 }

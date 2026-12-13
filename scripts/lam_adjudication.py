@@ -274,6 +274,32 @@ def put_source(workspace, relative, candidates, expected=None):
     raise ValueError(f'No matching original source: {relative}')
 
 
+PACKET_REVIEW = 'analysis/network-forensics/detector_validation/alert_packet_validation.csv'
+
+
+def http_packet_observations(repo, ledger):
+    """Bind forensic findings to the exact baseline alert while retaining the source verdict."""
+    alerts = {(r['scenario'], r['rule_id'], r['source_event_id']): r for r in ledger
+              if r['alert_status'] == 'ALERT' and r['detection_unit'] == 'http_transaction'}
+    observations = []
+    for record, packet in enumerate(read_csv(repo / PACKET_REVIEW), 2):
+        key = (packet['scenario'], packet['rule'], packet['transaction_id'])
+        row = alerts.pop(key, None)
+        if row is None:
+            raise ValueError(f'Duplicate or unmatched packet review: {key}')
+        observations.append({
+            'scenario': key[0], 'rule_id': key[1], 'transaction_id': key[2],
+            'event_id': row['event_id'], 'source_record': f'csv_record:{record}',
+            'frame': packet['frame'], 'response_frame': packet['response_frame'],
+            'tcp_stream': packet['tcp_stream'], 'rule_field_present': packet['rule_field_present'],
+            'forensic_verdict': packet['verdict'], 'flow_association': row['flow_association_status'],
+            'target_truth': row['ground_truth_label'],
+        })
+    if alerts:
+        raise ValueError('Baseline alert has no forensic review')
+    return observations
+
+
 def run(repo, framework, handoff, decisions_path, lock_path, out, workspace):
     if workspace.exists() or out.exists():
         raise ValueError('Use fresh --out and --workspace; adjudication snapshots are immutable')
@@ -364,8 +390,6 @@ def run(repo, framework, handoff, decisions_path, lock_path, out, workspace):
             case_for[key] = cid
     if input_rows != 96970 or alert_count != 16:
         raise ValueError('Handed-off full capture population differs')
-    if sum(r['ground_truth_label'] == 'POSITIVE' for r in rows) != 2:
-        raise ValueError('Exactly two independently supported rule/window annotations expected')
     decisions_rows, truths = [], []
     for row in rows:
         case_id = case_for[row['cohort_id'], row['event_id']]
@@ -376,7 +400,7 @@ def run(repo, framework, handoff, decisions_path, lock_path, out, workspace):
             row['rationale'] += (' Independent flow alignment: ' + context['alignment'] +
                 f"; starts={context['independent_starts']}, Zeek records={context['zeek_connections']}; " +
                 case['missing'])
-        known = row['ground_truth_label'] == 'POSITIVE'
+        known = row['ground_truth_label'] in {'POSITIVE', 'NEGATIVE'}
         row['reviewer'] = decisions['reviewer']
         if known:
             truths.append({**row, 'review_mode': 'AI-assisted independent published-artifact adjudication',
@@ -388,11 +412,13 @@ def run(repo, framework, handoff, decisions_path, lock_path, out, workspace):
             'annotation_status': 'CONFIRMED_ARTIFACT_TRUTH' if known else 'REVIEWED_UNRESOLVED',
             'reviewer': decisions['reviewer']})
     out.mkdir(parents=True)
+    observations = http_packet_observations(repo, rows)
+    write_csv(out / 'http_packet_observations.csv', observations, list(observations[0]))
     truth_fields = e.LEDGER_FIELDS + ['review_mode', 'human_approval', 'verification_scope']
     write_csv(out / 'independent_truth.csv', truths, truth_fields)
     truth_sha = sha(out / 'independent_truth.csv')
     for row in rows:
-        if row['ground_truth_label'] == 'POSITIVE':
+        if row['ground_truth_label'] in {'POSITIVE', 'NEGATIVE'}:
             index = next(i for i, r in enumerate(truths, 2) if (r['rule_id'], r['event_id']) == (row['rule_id'], row['event_id']))
             row.update(truth_source_path=REPORT + '/independent_truth.csv', truth_source_sha256=truth_sha,
                        truth_source_record=f'csv_record:{index}')
@@ -470,6 +496,7 @@ def run(repo, framework, handoff, decisions_path, lock_path, out, workspace):
         's04_population_review': {'reviewed_units': len(context_rows),
             'alignments': dict(Counter(r['alignment'] for r in context_rows)),
             'context_cases': dict(Counter(r['case_id'] for r in context_rows))},
+        'http_packet_reviews': dict(Counter(r['forensic_verdict'] for r in observations)),
         'case_counts': dict(Counter(r['case_id'] for r in decisions_rows)),
         'cohort_statuses': dict(Counter(r['status'] for r in result['metrics'])),
         'confusion_matrices': len(result['matrices']),

@@ -1,5 +1,5 @@
 {
-  "adjudication_revision": "2026-12-10-complete-s04-population-context-review",
+  "adjudication_revision": "dev-http-packet-review",
   "decisions_sha256": "cc8bd6b259de9b7745e8c5c9f249f9b96bdfd55310ff955338ebfce3f7c6096e",
   "framework_commit": "7b483953757263264e8dde500d29d4245c4bcc10",
   "repository_commit": "2ab5766ac157fcd6b316b02c7ff4c3d0b6d98869",
@@ -86,6 +86,10 @@
       "analysis/network-forensics/S13/packet_evidence.md": {
         "git_blob_sha": "5e65247520167a6592f695d27d0c28720eb99416",
         "sha256": "582da5118324b7ddef1cc008fbc49de489036d9d05c74a62efba5fc4b773bf23"
+      },
+      "analysis/network-forensics/detector_validation/alert_packet_validation.csv": {
+        "git_blob_sha": "18947a7cb3914d20f59a569151c8e526d18fa642",
+        "sha256": "c889d5971a4cd611910d648dd61d5b5957e5f57fe693358288cd9540d9fb8796"
       },
       "evidence/findings/FND-001.md": {
         "git_blob_sha": "f4fda02efab51f898140bcc80eb3871824fc2060",
