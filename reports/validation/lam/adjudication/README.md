@@ -4,9 +4,11 @@ Lâm · 2026-12-10 · Phân tích và annotation được Codex thực hiện ch
 
 Đợt này đã xử lý 499 cặp event/rule: **2 POSITIVE có căn cứ độc lập trong artifact**, **497 đã review nhưng target truth còn UNKNOWN**. Trong đó 54 population units S04 đã được đối chiếu theo directed flow/time-window và purpose context. Hai POSITIVE thuộc cùng **một** flow tấn công, gắn với hai rule/window decisions. Nhãn đề xuất cho CB2 và benign alternatives được tách khỏi nhãn dùng scoring.
 
-## Dựng lại ground truth từ evidence trên dev
+## Đối chiếu HTTP alerts với packet evidence trên dev
 
 [Đối chiếu HTTP theo transaction và rule](http_packet_observations.csv) nối đủ 289 alert baseline với CSV forensic của Thương trên dev@2ab5766. Mỗi dòng ghi event ID, số record trong `analysis/network-forensics/detector_validation/alert_packet_validation.csv`, frame/stream, kết quả packet review và nhãn mục tiêu. Source lock chứa SHA-256 của toàn bộ CSV nguồn.
+
+Trong 289 alert, liên kết flow có 136 `direct_unique_start`, 1 `overlap_association_only` và 152 `unknown`. Hàm join kiểm tra khóa duy nhất, timestamp UTC, hai endpoint và port, HTTP method, forensic verdict và rule_field_present từ bảng từng scenario.
 
 Cả 289 dòng nguồn ghi `rule_field_present=yes`. Reviewer forensic xếp 194 alert là `packet-supported` (141 transaction riêng biệt) và 95 là `cannot-verify`. Vì vậy file lưu cả hai trường. 194 gồm 130 T1571, 38 T1071.001 và 26 T1105. Ground truth cho mục đích C2 hoặc malicious ingress cần evidence theo đúng transaction. Tập này chỉ bao phủ alert. Các non-alert và sáu đề xuất âm S04 tiếp tục được xét trong ledger và phiếu review riêng.
 

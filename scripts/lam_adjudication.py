@@ -279,14 +279,40 @@ PACKET_REVIEW = 'analysis/network-forensics/detector_validation/alert_packet_val
 
 def http_packet_observations(repo, ledger):
     """Bind forensic findings to the exact baseline alert while retaining the source verdict."""
-    alerts = {(r['scenario'], r['rule_id'], r['source_event_id']): r for r in ledger
-              if r['alert_status'] == 'ALERT' and r['detection_unit'] == 'http_transaction'}
+    alerts = {}
+    for row in ledger:
+        if row['alert_status'] != 'ALERT' or row['detection_unit'] != 'http_transaction':
+            continue
+        key = (row['scenario'], row['rule_id'], row['source_event_id'])
+        if key in alerts:
+            raise ValueError(f'Duplicate ledger alert key: {key}')
+        alerts[key] = row
+
+    # The scenario review records the observed field separately from its verdict.
+    fields = {}
+    for scenario in sorted({key[0] for key in alerts}):
+        path = (repo / PACKET_REVIEW).parent / scenario / 'alert_packet_validation.csv'
+        for item in read_csv(path):
+            key = (scenario, item['rule'], item['transaction_id'])
+            if item['scenario'] != scenario or key in fields or item['rule_field_present'] not in {'yes', 'no'}:
+                raise ValueError(f'Invalid scenario forensic field record: {key}')
+            fields[key] = item['rule_field_present']
     observations = []
     for record, packet in enumerate(read_csv(repo / PACKET_REVIEW), 2):
         key = (packet['scenario'], packet['rule'], packet['transaction_id'])
         row = alerts.pop(key, None)
         if row is None:
             raise ValueError(f'Duplicate or unmatched packet review: {key}')
+        features = json.loads(row['feature_values'])
+        for field in ('src_ip', 'src_port', 'dst_ip', 'dst_port', 'method'):
+            if not packet[field] or str(features[field]) != packet[field]:
+                raise ValueError(f'Packet metadata mismatch ({field}): {key}')
+        if utc(row['timestamp_utc']) != utc(packet['ts_utc']):
+            raise ValueError(f'Packet metadata mismatch (timestamp): {key}')
+        if fields.get(key) != packet['rule_field_present']:
+            raise ValueError(f'Packet metadata mismatch (rule_field_present): {key}')
+        if row['packet_validation'] != packet['verdict']:
+            raise ValueError(f'Packet metadata mismatch (verdict): {key}')
         observations.append({
             'scenario': key[0], 'rule_id': key[1], 'transaction_id': key[2],
             'event_id': row['event_id'], 'source_record': f'csv_record:{record}',
