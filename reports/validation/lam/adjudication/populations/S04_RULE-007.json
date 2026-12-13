@@ -1,0 +1,26 @@
+{
+  "complete": true,
+  "dataset_id": "CTU-Malware-Capture-Botnet-45",
+  "dataset_sha256": "6cdc582e723ef70eff0717d890e3ff62d96e21418cf934b14ad0a9b182781ee8",
+  "detection_unit": "time_window",
+  "direction": "scoped_originator_to_responder",
+  "end_timestamp_utc": "2011-08-15T11:19:00.000000Z",
+  "events_source_path": "reports/validation/lam/adjudication/populations/S04_RULE-007.csv",
+  "events_source_sha256": "15dd906d5a3de08890a50dea99ad9e99346b4b0d0eaa72463ead6c7d52fa753a",
+  "independent": true,
+  "independent_verification": "CONFIRMED",
+  "population_size": 28,
+  "rationale": "Exhaustive provided frozen-output population; independent truth only for commanded flood. Not a raw-capture completeness certificate.",
+  "reviewer": "Codex acting for role Lam (published-artifact adjudication)",
+  "rule_id": "RULE-007",
+  "rule_lock_id": "6342145fe8f58f550c81d4354507fb56bc24103a05304210da492ba96af4aaf6",
+  "scenario": "S04",
+  "schema_version": "lam-evaluation-population-v1",
+  "sources": {
+    "reports/section4/quy/generated/cross-scenario-v1.1/S04/beaconing/units.csv": "0c014f1a5857df1a681612b22177df41f3f2d51d2bc1c9259ff63d6b3c2158dd",
+    "reports/section4/quy/generated/cross-scenario-v1.1/S04/dns_anomaly/units.csv": "c0b8de0d10e51501f1786407f186fc1f425827af623142a3f2e8886cb35400c2",
+    "reports/section4/quy/generated/cross-scenario-v1.1/S04/outbound_flow/units.csv": "adbbb8f870ad84938cf8ed8b358b9abf93db82fcd21e951f9198893fd57f1ec7"
+  },
+  "split": "development",
+  "start_timestamp_utc": "2011-08-15T10:13:00.000000Z"
+}

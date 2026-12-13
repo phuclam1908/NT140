@@ -1,0 +1,303 @@
+{
+  "annotation_date": "2026-12-10",
+  "reviewer": "Codex acting for role Lam (published-artifact adjudication)",
+  "human_approval": "NOT_CLAIMED",
+  "cases": {
+    "HTTP-CB2-FIRST": {
+      "proposed_label": "POSITIVE",
+      "assessment": "SUPPORTED_C2_ROUTING_HYPOTHESIS",
+      "evidence": [
+        "analysis/network-forensics/S01/packet_evidence.md",
+        "analysis/network-forensics/S13/packet_evidence.md",
+        "reports/week3/thi/cross_scenario_behavior_evidence.md"
+      ],
+      "locator": "S01 EVD-006/007, request2294 response2297 follow-up2303; S13 EVD-034/032, request1670 response1673 follow-up1904; separate streams",
+      "rationale": "Response announces a subsequent endpoint and independent packet chronology records connection/proxy activity; this is stronger than a nonstandard port or a hex-string feature. A request-specific malicious C2 label is proposed, not treated as independently confirmed.",
+      "missing": "Independent exact-transaction semantic confirmation; source interpretations remain INFERRED and raw PCAP not rechecked."
+    },
+    "HTTP-CB2-OTHER": {
+      "proposed_label": "UNKNOWN",
+      "assessment": "RELATED_ROUTING_CANDIDATE",
+      "evidence": [
+        "analysis/network-forensics/S01/packet_evidence.md",
+        "analysis/network-forensics/S13/packet_evidence.md"
+      ],
+      "locator": "EVD-006 and EVD-034; aggregate CB2 observations",
+      "rationale": "Port6667 HTTP belongs to a related endpoint-routing candidate population. Aggregate CB2 counts and a first exemplified transaction do not prove every remaining request independently.",
+      "missing": "Per-transaction response/causal evidence and independent adjudication; do not transfer flow labels to all HTTP transactions."
+    },
+    "HTTP-AJAX": {
+      "proposed_label": "UNKNOWN",
+      "assessment": "UNRESOLVED_C2_CANDIDATE_NO_ALERT",
+      "evidence": [
+        "reports/week3/thi/s13_communication_analysis.md",
+        "analysis/network-forensics/S13/packet_evidence.md",
+        "evidence/thuong/EVD-035_tshark.txt"
+      ],
+      "locator": "EVD-035; S13 frame709 and50 POSTs",
+      "rationale": "Repeated encoded POSTs support an automation hypothesis; sources explicitly leave C2 function unconfirmed. Missing UA keys differ from explicit blank UA. NO_ALERT is not an established FN.",
+      "missing": "Decoded application semantics or independent exact-transaction C2 attribution; preserve the missing-UA observation."
+    },
+    "HTTP-INSTALLER": {
+      "proposed_label": "NEGATIVE",
+      "assessment": "BENIGN_ALTERNATIVE_UNVERIFIED",
+      "evidence": [
+        "analysis/network-forensics/S13/packet_evidence.md",
+        "analysis/network-forensics/S13/http_pe_responses.csv",
+        "reports/week3/lam/final_threat_intel.md"
+      ],
+      "locator": "down.360safe.com/inst.exe; requests210172 and211089",
+      "rationale": "The URL is consistent with a software-installer alternative. MZ, MIME and an infected VM do not decide whether these transfers are malicious; benign is a proposal for review, not an accepted negative control.",
+      "missing": "Independent signer/hash/software provenance and installation context; URL reputation alone cannot certify benignness."
+    },
+    "HTTP-PE": {
+      "proposed_label": "UNKNOWN",
+      "assessment": "TRANSFER_SUPPORTED_MALICIOUSNESS_UNRESOLVED",
+      "evidence": [
+        "analysis/network-forensics/S01/packet_evidence.md",
+        "analysis/network-forensics/S13/packet_evidence.md",
+        "reports/week3/thi/s13_communication_analysis.md"
+      ],
+      "locator": "S01 EVD-009/010 and S13 EVD-036; packet table in original ledger supplies exact frame refs",
+      "rationale": "Published body hashes, response frames and MZ establish a transfer observation where associated; they do not establish malicious content or execution. Disguised MIME/extensions are suspicious but not a complete truth source.",
+      "missing": "Independent malicious-content provenance for each body and exact-unit confirmation; execution is a separate unverified claim."
+    },
+    "HTTP-GOOGLE": {
+      "proposed_label": "NEGATIVE",
+      "assessment": "BENIGN_ALTERNATIVE_UNVERIFIED",
+      "evidence": [
+        "reports/week3/lam/detection_summary.md",
+        "analysis/network-forensics/S01/packet_evidence.md",
+        "analysis/network-forensics/S13/packet_evidence.md"
+      ],
+      "locator": "Google/update candidates selected in initial ledger; labels From-Botnet do not resolve benignness",
+      "rationale": "Updater/analytics context is a plausible benign alternative on an infected host; genuine origin and purpose are not independently established. Absence of an alert is not TN.",
+      "missing": "Independent application/origin provenance and control cohort with equivalent feature visibility."
+    },
+    "HTTP-SN": {
+      "proposed_label": "UNKNOWN",
+      "assessment": "AUTOMATION_SUPPORTED_C2_UNRESOLVED",
+      "evidence": [
+        "analysis/network-forensics/S01/packet_evidence.md",
+        "analysis/network-forensics/S13/packet_evidence.md",
+        "reports/week2/lam/validation_report.md"
+      ],
+      "locator": "EVD-008/048..055; exact tuple/time/frame per original ledger",
+      "rationale": "Hex check-ins and paired timing are observed. Undecoded application semantics and irregular full-capture timing prevent a confirmed C2 or periodic-beaconing truth label.",
+      "missing": "Independent semantic attribution for each transaction; no packet-feature-to-TP promotion."
+    },
+    "HTTP-LIST": {
+      "proposed_label": "UNKNOWN",
+      "assessment": "CHECKIN_CONTEXT_UNRESOLVED",
+      "evidence": [
+        "analysis/network-forensics/S01/packet_evidence.md",
+        "analysis/network-forensics/S13/packet_evidence.md"
+      ],
+      "locator": "HTTP /list.php at related hosts; per-record provenance retained",
+      "rationale": "Related infrastructure/check-in context is useful evidence, but host/port membership and CTU bot flow labels are not transaction-level maliciousness truth.",
+      "missing": "Response semantics and exact-event independent purpose attribution."
+    },
+    "HTTP-FINALCORTEX": {
+      "proposed_label": "UNKNOWN",
+      "assessment": "REPEATED_POST_PURPOSE_UNRESOLVED",
+      "evidence": [
+        "analysis/network-forensics/S01/packet_evidence.md",
+        "evidence/findings/FND-001.md"
+      ],
+      "locator": "EVD-011; /snapbn/gate.php and response120",
+      "rationale": "Repeated POSTs and stable short responses confirm the observable pattern. Purpose remains inferred, so neither C2 nor benign automation is confirmed.",
+      "missing": "Independent semantic C2 attribution or benign application provenance."
+    },
+    "HTTP-OTHER": {
+      "proposed_label": "UNKNOWN",
+      "assessment": "TARGET_TRUTH_UNRESOLVED",
+      "evidence": [
+        "reports/validation/lam/evaluation_protocol.md"
+      ],
+      "locator": "Initial review queue; direct/overlap/ambiguous/unknown associations are retained",
+      "rationale": "The alert/source association and behavior are review evidence. No independently supported malicious/benign target label is available for this unit.",
+      "missing": "Independent exact-unit label plus evidence, complete population and split certification as appropriate."
+    },
+    "BEHAVIOR-S04-FLOOD": {
+      "proposed_label": "POSITIVE",
+      "assessment": "INDEPENDENT_COMMAND_CHAIN_SUPPORTED",
+      "evidence": [
+        "analysis/network-forensics/S04/ground_truth_from_readme.md",
+        "analysis/network-forensics/S04/packet_evidence.md",
+        "analysis/network-forensics/S04/network_connections.csv",
+        "analysis/network-forensics/S04/network_overview.md",
+        "evidence/thuong/EVD-027_tshark.txt",
+        "evidence/thuong/EVD-028_tshark.txt",
+        "reports/week3/thi/malware_communication_analysis.md"
+      ],
+      "locator": "IRC448 -> first IP fragment449 -> reassembled UDP451 -> bot acknowledgement464; S04-UDP8; Zeek connection-start record176",
+      "rationale": "Operator-directed UDP attack is independently supported by matching command destination/port, bot acknowledgement, ordered traffic and unique directed connection. Independent datagram/length/duration measurements support high-volume and sustained-rate targets; label is scoped to the frozen connection-start window, not victim impact.",
+      "missing": "Raw PCAP rerun and destination impact remain outside this artifact adjudication; other units remain unlabeled."
+    },
+    "BEHAVIOR-S04-NONALERT": {
+      "proposed_label": "UNKNOWN",
+      "assessment": "MALICIOUS_ACTIVITY_IS_NOT_EVERY_RULE_TARGET",
+      "evidence": [
+        "analysis/network-forensics/S04/packet_evidence.md",
+        "reports/week3/thi/malware_communication_analysis.md"
+      ],
+      "locator": "Same flood endpoint in RULE-004/RULE-008 NO_ALERT units",
+      "rationale": "A commanded flood does not establish periodic C2 starts or repeated exfiltration. Preserve different rule targets and time units.",
+      "missing": "Independent target-specific label; no cross-rule copying of the positive flood annotation."
+    },
+    "BEHAVIOR-DNS": {
+      "proposed_label": "UNKNOWN",
+      "assessment": "DNS_TRANSPORT_CONTEXT_UNRESOLVED",
+      "evidence": [
+        "analysis/network-forensics/S04/dns_findings.csv",
+        "analysis/network-forensics/S04/packet_evidence.md",
+        "analysis/network-forensics/S13/packet_evidence.md"
+      ],
+      "locator": "S04 irc.freenode.net and Java updater queries; S13 EVD-040",
+      "rationale": "No-response, NXDOMAIN and domain diversity describe observation quality and resolver behavior; they do not prove DGA, malicious DNS or benignness. S13 fast-flux remains UNCONFIRMED.",
+      "missing": "Independent malicious-domain/purpose truth at the same resolver window, including non-alert positives and benign controls."
+    },
+    "BEHAVIOR-PROXY": {
+      "proposed_label": "UNKNOWN",
+      "assessment": "PROXY_CONTEXT_NOT_EXFILTRATION_TRUTH",
+      "evidence": [
+        "analysis/network-forensics/S13/packet_evidence.md",
+        "reports/week3/thi/s13_communication_analysis.md"
+      ],
+      "locator": "RULE-008 window19:09..19:10; EVD-032/034/039 context; window-overlap association",
+      "rationale": "Proxy/SMTP evidence concerns related endpoint activity; it does not establish secret-data exfiltration in this particular window. Directional asymmetry alone is insufficient.",
+      "missing": "Window-specific content/purpose evidence and direct association; exfiltration remains UNVERIFIED."
+    },
+    "BEHAVIOR-AJAX": {
+      "proposed_label": "UNKNOWN",
+      "assessment": "WINDOW_CADENCE_NOT_C2_TRUTH",
+      "evidence": [
+        "reports/week3/thi/s13_communication_analysis.md",
+        "analysis/network-forensics/S13/packet_evidence.md"
+      ],
+      "locator": "RULE-004 S13 19:00..20:00 AJAX window;24 packet-derived requests",
+      "rationale": "One-hour connection-start cadence and irregular full-capture POST timing are different scopes. Both can coexist; neither proves C2 function.",
+      "missing": "Independent C2 semantics at window unit; do not label an alert TP solely because timing passes."
+    },
+    "BEHAVIOR-OTHER": {
+      "proposed_label": "UNKNOWN",
+      "assessment": "PERIODIC_CANDIDATE_PURPOSE_UNRESOLVED",
+      "evidence": [
+        "analysis/network-forensics/S01/packet_evidence.md",
+        "analysis/network-forensics/S13/packet_evidence.md",
+        "reports/section4/quy/review_resolution.md"
+      ],
+      "locator": "Remaining RULE-004 candidate windows, including /gen.php and finalcortex",
+      "rationale": "Cadence and response coverage support a periodicity observation; benign automation and unresolved application roles remain alternatives. Population-vs-sample SD-sensitive windows remain separately qualified.",
+      "missing": "Independent application/target truth; sample-size and IAT convention caveats must remain visible."
+    },
+    "S04-IRC": {
+      "proposed_label": "UNKNOWN",
+      "assessment": "C2_CONTEXT_NOT_OUTBOUND_ATTACK_TRUTH",
+      "evidence": [
+        "analysis/network-forensics/S04/network_connections.csv",
+        "analysis/network-forensics/S04/network_overview.md",
+        "analysis/network-forensics/S04/packet_evidence.md"
+      ],
+      "locator": "Per-unit independent flow references and alignment in s04_population_review.csv",
+      "rationale": "Published IRC control context does not classify this connection-start window as high-volume transfer or packet flood. C2 traffic is not every rule target.",
+      "missing": "Target-specific ground truth and source-record/measurement reconciliation; do not transfer the flood label to IRC windows."
+    },
+    "S04-DNS": {
+      "proposed_label": "UNKNOWN",
+      "assessment": "RESOLVER_CONTEXT_MIXED_PURPOSE",
+      "evidence": [
+        "analysis/network-forensics/S04/network_connections.csv",
+        "analysis/network-forensics/S04/network_overview.md",
+        "analysis/network-forensics/S04/packet_evidence.md"
+      ],
+      "locator": "Per-unit independent flow references and alignment in s04_population_review.csv",
+      "rationale": "The independent catalog contains IRC resolver and Java updater DNS activity. Long-lived TShark streams and split Zeek connections have different window granularity.",
+      "missing": "Per-query/window purpose, certified benign controls and direct unit alignment where only overlap is available."
+    },
+    "S04-SMB": {
+      "proposed_label": "UNKNOWN",
+      "assessment": "INTERNAL_SMB_CONTEXT_UNVERIFIED_BENIGN",
+      "evidence": [
+        "analysis/network-forensics/S04/network_connections.csv",
+        "analysis/network-forensics/S04/network_overview.md",
+        "analysis/network-forensics/S04/packet_evidence.md"
+      ],
+      "locator": "Per-unit independent flow references and alignment in s04_population_review.csv",
+      "rationale": "The catalog describes internal SMB/background communication; an analyst context description is not an independently certified benign control.",
+      "missing": "Application/host provenance and a target-specific negative annotation, not just SMB port or low detector features."
+    },
+    "S04-NETBIOS": {
+      "proposed_label": "UNKNOWN",
+      "assessment": "NETBIOS_BROADCAST_CONTEXT_UNVERIFIED_BENIGN",
+      "evidence": [
+        "analysis/network-forensics/S04/network_connections.csv",
+        "analysis/network-forensics/S04/network_overview.md",
+        "analysis/network-forensics/S04/packet_evidence.md"
+      ],
+      "locator": "Per-unit independent flow references and alignment in s04_population_review.csv",
+      "rationale": "NBNS/browser context is consistent with Windows background traffic. A reused long-lived forensic UDP stream cannot directly label every later Zeek start bucket.",
+      "missing": "Per-window packet alignment and independent benign/application purpose; Background is not automatically NEGATIVE."
+    },
+    "S04-HTTP-RESIDUAL": {
+      "proposed_label": "UNKNOWN",
+      "assessment": "PARTIAL_CAPTURE_CONNECTION",
+      "evidence": [
+        "analysis/network-forensics/S04/network_connections.csv",
+        "analysis/network-forensics/S04/network_overview.md",
+        "analysis/network-forensics/S04/packet_evidence.md"
+      ],
+      "locator": "Per-unit independent flow references and alignment in s04_population_review.csv",
+      "rationale": "The catalog calls this a residual partial connection at capture start; no complete application transaction is established.",
+      "missing": "Complete application/connection context; partial visibility cannot establish a benign or malicious target label."
+    },
+    "S04-PORT2869": {
+      "proposed_label": "UNKNOWN",
+      "assessment": "CONNECTION_ATTEMPTS_WITH_SPLIT_MISMATCH",
+      "evidence": [
+        "analysis/network-forensics/S04/network_connections.csv",
+        "analysis/network-forensics/S04/network_overview.md",
+        "analysis/network-forensics/S04/packet_evidence.md"
+      ],
+      "locator": "Per-unit independent flow references and alignment in s04_population_review.csv",
+      "rationale": "Independent context describes attempts on TCP2869. The number of Zeek connection-start records and forensic streams differs; it is not an established count of independent activities.",
+      "missing": "Raw record-level reconciliation and application purpose; source count mismatch blocks direct unit adjudication."
+    },
+    "S04-FTP-INBOUND": {
+      "proposed_label": "UNKNOWN",
+      "assessment": "INBOUND_REJECTED_ATTEMPTS",
+      "evidence": [
+        "analysis/network-forensics/S04/network_connections.csv",
+        "analysis/network-forensics/S04/network_overview.md",
+        "analysis/network-forensics/S04/packet_evidence.md"
+      ],
+      "locator": "Per-unit independent flow references and alignment in s04_population_review.csv",
+      "rationale": "These windows originate from another internal host toward the infected VM and contain rejected attempts in the forensic catalog. Direction and rejection do not certify benignness or a flood.",
+      "missing": "Initiator purpose, validated window alignment and target-specific truth; a different source host is not automatically a clean control."
+    },
+    "S04-SNMP-INBOUND": {
+      "proposed_label": "UNKNOWN",
+      "assessment": "MANAGEMENT_OR_PROBE_CONTEXT_UNRESOLVED",
+      "evidence": [
+        "analysis/network-forensics/S04/network_connections.csv",
+        "analysis/network-forensics/S04/network_overview.md",
+        "analysis/network-forensics/S04/packet_evidence.md"
+      ],
+      "locator": "Per-unit independent flow references and alignment in s04_population_review.csv",
+      "rationale": "SNMP/UDP observations originate from an internal host toward the infected VM. Management and probing are possible purposes; incomplete fields are not zero values.",
+      "missing": "Host/application intent and complete record visibility; port161 or missing bytes alone cannot label traffic."
+    },
+    "S04-OTHER-CONTEXT": {
+      "proposed_label": "UNKNOWN",
+      "assessment": "TARGET_CONTEXT_UNRESOLVED",
+      "evidence": [
+        "analysis/network-forensics/S04/network_connections.csv",
+        "analysis/network-forensics/S04/network_overview.md",
+        "analysis/network-forensics/S04/packet_evidence.md"
+      ],
+      "locator": "Per-unit independent flow references and alignment in s04_population_review.csv",
+      "rationale": "The independent flow catalog was checked for this directed time-window unit, but no accepted target-specific label follows from the available context.",
+      "missing": "Additional unit-aligned semantic evidence and independent adjudication."
+    }
+  }
+}

@@ -1,0 +1,452 @@
+{
+  "base_commit": "c541a4038ed1f570f6944b23447c7b33ae7c0ac7",
+  "datasets": {
+    "CTU-Malware-Capture-Botnet-42": {
+      "derived_input_sha256": {
+        "data/processed/scenario-01-neris/zeek/conn.log": "04fea75c2835723a9ce5e9df9ea0a80ed12572f092e695585bb82502f281b8a4",
+        "data/processed/scenario-01-neris/zeek/dns.log": "476e04c1b8eda4510dde83ab7c7a8e01c8c3f1729dbb5fbcf008b86dcd4ec0e1"
+      },
+      "hash_basis": "source-reported PCAP hash; raw PCAP absent in review workspace",
+      "input_kind": "capture-derived",
+      "originator_networks": [
+        "147.32.0.0/16"
+      ],
+      "scenario": "S01",
+      "sha256": "b89cd5931f62d87ceff266568c97c6e36e56dd0330813cacadbc14a6c5576a36",
+      "sources": {
+        "reports/section4/quy/generated/cross-scenario-v1.1/S01/beaconing/units.csv": "c65a295899d0d270c76602df7282a02f67ef4ae6e241514aff36004cafcfbbc7",
+        "reports/section4/quy/generated/cross-scenario-v1.1/S01/dns_anomaly/units.csv": "e88ab9f62179e9f664dce228b97ab5ebea93da542bbcbb20421e08db5b0d88c2",
+        "reports/section4/quy/generated/cross-scenario-v1.1/S01/outbound_flow/units.csv": "978e55bd569b271de56c87c60a42e974574edeadeeacfe70ec9f4b09467c93ff",
+        "reports/week2/lam/sources/handoff/http_transaction_alert_matrix.csv": "9999d7c6a2bc7646d7c703cabd6f671b6c3f08944842e817453b0b41f830c3a0"
+      }
+    },
+    "CTU-Malware-Capture-Botnet-45": {
+      "derived_input_sha256": {
+        "data/processed/scenario-04-rbot/zeek/conn.log": "e6c76e51ab02d1890a81924aafe8df77dd6c3355a64a62dc015a7d94a34c5f8c",
+        "data/processed/scenario-04-rbot/zeek/dns.log": "be50129c4b10724f6a05de07e891beb759c87bce2012602425dfd1e94797760e"
+      },
+      "hash_basis": "source-reported PCAP hash; raw PCAP absent in review workspace",
+      "input_kind": "capture-derived",
+      "originator_networks": [
+        "147.32.0.0/16"
+      ],
+      "scenario": "S04",
+      "sha256": "6cdc582e723ef70eff0717d890e3ff62d96e21418cf934b14ad0a9b182781ee8",
+      "sources": {
+        "reports/section4/quy/generated/cross-scenario-v1.1/S04/beaconing/units.csv": "0c014f1a5857df1a681612b22177df41f3f2d51d2bc1c9259ff63d6b3c2158dd",
+        "reports/section4/quy/generated/cross-scenario-v1.1/S04/dns_anomaly/units.csv": "c0b8de0d10e51501f1786407f186fc1f425827af623142a3f2e8886cb35400c2",
+        "reports/section4/quy/generated/cross-scenario-v1.1/S04/outbound_flow/units.csv": "adbbb8f870ad84938cf8ed8b358b9abf93db82fcd21e951f9198893fd57f1ec7"
+      }
+    },
+    "CTU-Malware-Capture-Botnet-54": {
+      "derived_input_sha256": {
+        "data/processed/scenario-13-virut/zeek/conn.log": "9e1896e30807f7ada238a628ae226e33e879d6742a9b2ae67a1e0eb4f9b09dfd",
+        "data/processed/scenario-13-virut/zeek/dns.log": "1f3826ba5c046907c1134014da933a7adee8f9fbac2137cb96af8d0f227864ee"
+      },
+      "hash_basis": "source-reported PCAP hash; raw PCAP absent in review workspace",
+      "input_kind": "capture-derived",
+      "originator_networks": [
+        "147.32.0.0/16"
+      ],
+      "scenario": "S13",
+      "sha256": "b04dfbdcb5735e64f64ea28ba801912c55395efca1c69ab0ac5c2672ebfd372a",
+      "sources": {
+        "analysis/network-forensics/detector_validation/S13/detector_outputs_S13/http_transaction_alert_matrix.csv": "20c16581b60d175d96842f6630f96ef854b8ef30ab562a52e4d7a324b4a7098d",
+        "reports/section4/quy/generated/cross-scenario-v1.1/S13/beaconing/units.csv": "fb3ae3f5b1751fb7ad1ccfa9612111126c670dc03fa3b5bce5ab67b197bcbe0f",
+        "reports/section4/quy/generated/cross-scenario-v1.1/S13/dns_anomaly/units.csv": "f383d08d813de189428567113c8006b1c3f733c7d161932e158449199bad0260",
+        "reports/section4/quy/generated/cross-scenario-v1.1/S13/outbound_flow/units.csv": "2da70b55af3c29e409b188e720e2d2dadb82478298ecc177d039caab6bb5fefa"
+      }
+    }
+  },
+  "rules": [
+    {
+      "aggregation_scope": "one HTTP transaction in a single extraction, request-origin is infected host",
+      "alert_field": "t1571",
+      "detection_unit": "http_transaction",
+      "development_dataset_sha256": [
+        "b89cd5931f62d87ceff266568c97c6e36e56dd0330813cacadbc14a6c5576a36",
+        "b04dfbdcb5735e64f64ea28ba801912c55395efca1c69ab0ac5c2672ebfd372a"
+      ],
+      "direction": "request_origin_http",
+      "feature_schema": {
+        "dst_ip": "string",
+        "dst_port": "integer",
+        "http_host": "string",
+        "http_status": "string",
+        "method": "string",
+        "response_body_len": "string",
+        "src_ip": "string",
+        "src_port": "integer",
+        "uri_path": "string"
+      },
+      "lock_id": "9d95438a0a06cc80f93db035739de94b5c1f50e3c5ccfc197e1d5aa5632571d7",
+      "parameters": {
+        "standard_ports": [
+          80,
+          443,
+          8080
+        ]
+      },
+      "rule_author": "Quý",
+      "rule_id": "T1571",
+      "source_adapter": "http_matrix",
+      "sources": {
+        "src/detection/http_nonstandard_port.py": "f3714a7090d6485bed94ce46e2cbc454cd0f0d104730d075459b98885f7c7d47",
+        "src/evaluation/normalize_http_alerts.py": "441d736596f2effa0d0eba63371b24c2cabb11a428f669ee9dc2903eb06bf85e"
+      },
+      "status": "AVAILABLE",
+      "target": "malicious/adversary HTTP on a non-standard port; port mismatch alone is not malicious truth",
+      "version": "historical_baseline_v1"
+    },
+    {
+      "aggregation_scope": "one HTTP transaction in a single extraction, request-origin is infected host",
+      "alert_field": "t1071_001",
+      "detection_unit": "http_transaction",
+      "development_dataset_sha256": [
+        "b89cd5931f62d87ceff266568c97c6e36e56dd0330813cacadbc14a6c5576a36",
+        "b04dfbdcb5735e64f64ea28ba801912c55395efca1c69ab0ac5c2672ebfd372a"
+      ],
+      "direction": "request_origin_http",
+      "feature_schema": {
+        "dst_ip": "string",
+        "dst_port": "integer",
+        "http_host": "string",
+        "http_status": "string",
+        "method": "string",
+        "response_body_len": "string",
+        "src_ip": "string",
+        "src_port": "integer",
+        "uri_path": "string"
+      },
+      "lock_id": "dfdf125e6532ceb28db0f7cf4b12cae5eceb02d45466e8ac4456a08fa5be8059",
+      "parameters": {
+        "burst_gap_s": 60.0,
+        "max_post_cv": 0.8,
+        "min_hex_fraction": 0.75,
+        "min_hex_len": 64,
+        "min_post_fraction": 0.8,
+        "min_post_requests": 10,
+        "min_requests": 4
+      },
+      "rule_author": "Quý",
+      "rule_id": "T1071.001",
+      "source_adapter": "http_matrix",
+      "sources": {
+        "src/detection/http_web_behavior_detector.py": "7aec6a5825f0e1c0056b18e6b3882762bd74ed7379059bde8e28dfd2580d8e8e",
+        "src/evaluation/normalize_http_alerts.py": "441d736596f2effa0d0eba63371b24c2cabb11a428f669ee9dc2903eb06bf85e"
+      },
+      "status": "AVAILABLE",
+      "target": "independently established adversary C2 over HTTP; repeated POST/hex/CV alone is not truth",
+      "version": "historical_baseline_v1"
+    },
+    {
+      "aggregation_scope": "one HTTP transaction in a single extraction, request-origin is infected host",
+      "alert_field": "t1105",
+      "detection_unit": "http_transaction",
+      "development_dataset_sha256": [
+        "b89cd5931f62d87ceff266568c97c6e36e56dd0330813cacadbc14a6c5576a36",
+        "b04dfbdcb5735e64f64ea28ba801912c55395efca1c69ab0ac5c2672ebfd372a"
+      ],
+      "direction": "request_origin_http",
+      "feature_schema": {
+        "dst_ip": "string",
+        "dst_port": "integer",
+        "http_host": "string",
+        "http_status": "string",
+        "method": "string",
+        "response_body_len": "string",
+        "src_ip": "string",
+        "src_port": "integer",
+        "uri_path": "string"
+      },
+      "lock_id": "efe2649d055e8a7af05d1f9f81e4c3114b8488caceb76b8048880adcd1b4b7af",
+      "parameters": {
+        "min_body_bytes": 1
+      },
+      "rule_author": "Quý",
+      "rule_id": "T1105",
+      "source_adapter": "http_matrix",
+      "sources": {
+        "src/detection/executable_ingress_detector.py": "c78f9b892a14d3657f8b3aa39cdf1a15493322b4bf17b6367af579cb0d87642a",
+        "src/evaluation/normalize_http_alerts.py": "441d736596f2effa0d0eba63371b24c2cabb11a428f669ee9dc2903eb06bf85e"
+      },
+      "status": "AVAILABLE",
+      "target": "independently established malicious tool/payload ingress over HTTP; MZ/MIME alone is not truth",
+      "version": "historical_baseline_v1"
+    },
+    {
+      "aggregation_scope": "one HTTP transaction in a single extraction, request-origin is infected host",
+      "detection_unit": "http_transaction",
+      "development_dataset_sha256": [
+        "b89cd5931f62d87ceff266568c97c6e36e56dd0330813cacadbc14a6c5576a36",
+        "b04dfbdcb5735e64f64ea28ba801912c55395efca1c69ab0ac5c2672ebfd372a"
+      ],
+      "direction": "request_origin_http",
+      "feature_schema": {
+        "dst_ip": "string",
+        "dst_port": "integer",
+        "http_host": "string",
+        "http_status": "string",
+        "method": "string",
+        "response_body_len": "string",
+        "src_ip": "string",
+        "src_port": "integer",
+        "uri_path": "string"
+      },
+      "lock_id": "794babae4766b17df56674269ee31253ba7c95f904371685fbcd09ce3dc24c5d",
+      "output_version": "r2-v2",
+      "parameters": {
+        "baseline": {
+          "burst_gap_s": 60.0,
+          "max_post_cv": 0.8,
+          "min_hex_fraction": 0.75,
+          "min_hex_len": 64,
+          "min_post_fraction": 0.8,
+          "min_post_requests": 10,
+          "min_requests": 4
+        },
+        "experimental": {
+          "irregular_post_min_blank_ua_fraction": 0.8,
+          "irregular_post_min_fraction": 0.8,
+          "irregular_post_min_large_responses": 3,
+          "irregular_post_min_requests": 10,
+          "irregular_post_min_response_bytes": 131072
+        }
+      },
+      "rule_author": "Quý",
+      "rule_id": "T1071.001_R2_V2",
+      "source_adapter": "normalized_csv",
+      "sources": {
+        "configs/week3_http_experimental.json": "425591276a9995199f9fcec7b254a7332f2df7c05516f9f387a73caef2c8e0e6",
+        "src/detection/http_web_behavior_detector.py": "7aec6a5825f0e1c0056b18e6b3882762bd74ed7379059bde8e28dfd2580d8e8e",
+        "src/evaluation/normalize_http_alerts.py": "441d736596f2effa0d0eba63371b24c2cabb11a428f669ee9dc2903eb06bf85e"
+      },
+      "status": "AVAILABLE",
+      "target": "independently established adversary C2 over HTTP; repeated POST/hex/CV alone is not truth",
+      "version": "R2_v2_EXPERIMENTAL_IN_SAMPLE"
+    },
+    {
+      "aggregation_scope": "UTC fixed window by originator IP, responder IP/port and transport protocol",
+      "config_sha256": "0a488ba90d6b82d57ce33f7bb776b95b60a7e6d9491e3609979eb202f15e5e84",
+      "detection_unit": "time_window",
+      "direction": "scoped_originator_to_responder",
+      "feature_schema": {
+        "connection_count": "integer",
+        "timing_observation": "string"
+      },
+      "feature_schema_version": "section4-v1",
+      "lock_id": "ceefabe09f3ac3579e5ad06250ad0dda393c0381d68f0b69f1dc5f8b8b76531f",
+      "module_id": "beaconing",
+      "originator_networks": [
+        "147.32.0.0/16"
+      ],
+      "parameters": {
+        "burst_gap_seconds": 1,
+        "max_duplicate_timestamp_fraction": 0.1,
+        "max_iat_cv": 0.3,
+        "max_median_iat_seconds": 900,
+        "min_burst_gap_fraction": 0.6,
+        "min_connections": 10,
+        "min_known_response_fraction": 0.8,
+        "min_median_iat_seconds": 5,
+        "min_observation_seconds": 120,
+        "min_positive_intervals": 5,
+        "min_response_fraction": 0.5,
+        "window_seconds": 3600
+      },
+      "rule_author": "Nguyễn Đình Quý",
+      "rule_id": "RULE-004",
+      "source_adapter": "normalized_csv",
+      "sources": {
+        "configs/behavioral_v1_1.json": "0a488ba90d6b82d57ce33f7bb776b95b60a7e6d9491e3609979eb202f15e5e84",
+        "src/analysis/week3_detection.py": "dca05b21cceb9ec74562c9e14a23170fe5c38eb081e77e867fb41373712d3a81",
+        "src/analysis/week3_traffic.py": "8ef1c698f89151f4d875bdfe36cc616b9920debdc834e6c514db02e2f9ce0190",
+        "src/behavioral_cli.py": "50b2128522299023c246b2891d76f9ce8aeb9d0ff49f2e88ef8b08166c917b83",
+        "src/detection/behavioral/beaconing.py": "65c24fe3e41be5b1566b75e0c07d4059ea4c3063dcd5bbe9c13bd7b4630b8b0b",
+        "src/detection/behavioral/common.py": "6e0477d03ff131455dd3486ff7dd163c1cdfcd57ec093b4be36195341968e583",
+        "src/evaluation/normalize_http_alerts.py": "441d736596f2effa0d0eba63371b24c2cabb11a428f669ee9dc2903eb06bf85e"
+      },
+      "status": "AVAILABLE",
+      "target": "Periodic connection-start review candidate",
+      "version": "behavioral-v1.1",
+      "window_seconds": 3600
+    },
+    {
+      "aggregation_scope": "UTC fixed window by originator IP, responder IP/port and transport protocol",
+      "config_sha256": "0a488ba90d6b82d57ce33f7bb776b95b60a7e6d9491e3609979eb202f15e5e84",
+      "detection_unit": "time_window",
+      "direction": "scoped_originator_to_responder",
+      "feature_schema": {
+        "distinct_query_names": "integer",
+        "query_count": "integer"
+      },
+      "feature_schema_version": "section4-dns-v1.1",
+      "lock_id": "7920f5d4a25eee0fc8a0c405f8307159e0d269195266a86b4e4c3f5f8c23cd37",
+      "module_id": "dns_anomaly",
+      "originator_networks": [
+        "147.32.0.0/16"
+      ],
+      "parameters": {
+        "duplicate_pair_max_gap_microseconds": 20,
+        "min_distinct_names": 10,
+        "min_label_entropy_bits": 3.5,
+        "min_label_length": 20,
+        "min_nxdomain_rate": 0.5,
+        "min_queries": 20,
+        "min_rcode_coverage": 0.7,
+        "min_suspicious_label_fraction": 0.5,
+        "resolver_ports": [
+          53
+        ],
+        "window_seconds": 3600
+      },
+      "rule_author": "Nguyễn Đình Quý",
+      "rule_id": "RULE-005",
+      "source_adapter": "normalized_csv",
+      "sources": {
+        "configs/behavioral_v1_1.json": "0a488ba90d6b82d57ce33f7bb776b95b60a7e6d9491e3609979eb202f15e5e84",
+        "scripts/forensics_extract.py": "f340961e28b7c4f4063848cb1f26ae6ca6bc8710d072749d58814211592b3a5d",
+        "src/analysis/week3_detection.py": "dca05b21cceb9ec74562c9e14a23170fe5c38eb081e77e867fb41373712d3a81",
+        "src/behavioral_cli.py": "50b2128522299023c246b2891d76f9ce8aeb9d0ff49f2e88ef8b08166c917b83",
+        "src/detection/behavioral/common.py": "6e0477d03ff131455dd3486ff7dd163c1cdfcd57ec093b4be36195341968e583",
+        "src/detection/behavioral/dns_anomaly.py": "95d34808b44c5ba348ff8a16d62e5f83caf463ec99af2ad05edd205b4cef1b46",
+        "src/evaluation/normalize_http_alerts.py": "441d736596f2effa0d0eba63371b24c2cabb11a428f669ee9dc2903eb06bf85e"
+      },
+      "status": "AVAILABLE",
+      "target": "Diverse long/high-entropy DNS labels with frequent NXDOMAIN",
+      "version": "behavioral-v1.1",
+      "window_seconds": 3600
+    },
+    {
+      "aggregation_scope": "UTC fixed window by originator IP, responder IP/port and transport protocol",
+      "config_sha256": "0a488ba90d6b82d57ce33f7bb776b95b60a7e6d9491e3609979eb202f15e5e84",
+      "detection_unit": "time_window",
+      "direction": "scoped_originator_to_responder",
+      "feature_schema": {
+        "connection_count": "integer",
+        "threshold_transfer_count": "integer"
+      },
+      "feature_schema_version": "section4-v1",
+      "lock_id": "9b8c8bd04f200ec83714cc19dc9d31b9d186222d3e591547d6a15022f31be89b",
+      "module_id": "outbound_flow",
+      "originator_networks": [
+        "147.32.0.0/16"
+      ],
+      "parameters": {
+        "max_flood_response_packet_ratio": 0.05,
+        "min_exfil_outbound_fraction": 0.9,
+        "min_exfil_payload_bytes": 1048576,
+        "min_exfil_transfer_payload_bytes": 65536,
+        "min_exfil_transfers": 3,
+        "min_flood_duration_seconds": 1,
+        "min_flood_originator_packets": 500,
+        "min_flood_packets_per_second": 100,
+        "min_high_volume_payload_bytes": 10485760,
+        "window_seconds": 60
+      },
+      "rule_author": "Nguyễn Đình Quý",
+      "rule_id": "RULE-006",
+      "source_adapter": "normalized_csv",
+      "sources": {
+        "configs/behavioral_v1_1.json": "0a488ba90d6b82d57ce33f7bb776b95b60a7e6d9491e3609979eb202f15e5e84",
+        "src/analysis/week3_detection.py": "dca05b21cceb9ec74562c9e14a23170fe5c38eb081e77e867fb41373712d3a81",
+        "src/behavioral_cli.py": "50b2128522299023c246b2891d76f9ce8aeb9d0ff49f2e88ef8b08166c917b83",
+        "src/detection/behavioral/common.py": "6e0477d03ff131455dd3486ff7dd163c1cdfcd57ec093b4be36195341968e583",
+        "src/detection/behavioral/outbound_flow.py": "488443dec8d935a1aeb32f172e6db71dc0baaded6acb6eb2ee01288e125a6820",
+        "src/evaluation/normalize_http_alerts.py": "441d736596f2effa0d0eba63371b24c2cabb11a428f669ee9dc2903eb06bf85e"
+      },
+      "status": "AVAILABLE",
+      "target": "High originator payload volume",
+      "version": "behavioral-v1.1",
+      "window_seconds": 60
+    },
+    {
+      "aggregation_scope": "UTC fixed window by originator IP, responder IP/port and transport protocol",
+      "config_sha256": "0a488ba90d6b82d57ce33f7bb776b95b60a7e6d9491e3609979eb202f15e5e84",
+      "detection_unit": "time_window",
+      "direction": "scoped_originator_to_responder",
+      "feature_schema": {
+        "connection_count": "integer",
+        "threshold_transfer_count": "integer"
+      },
+      "feature_schema_version": "section4-v1",
+      "lock_id": "6342145fe8f58f550c81d4354507fb56bc24103a05304210da492ba96af4aaf6",
+      "module_id": "outbound_flow",
+      "originator_networks": [
+        "147.32.0.0/16"
+      ],
+      "parameters": {
+        "max_flood_response_packet_ratio": 0.05,
+        "min_exfil_outbound_fraction": 0.9,
+        "min_exfil_payload_bytes": 1048576,
+        "min_exfil_transfer_payload_bytes": 65536,
+        "min_exfil_transfers": 3,
+        "min_flood_duration_seconds": 1,
+        "min_flood_originator_packets": 500,
+        "min_flood_packets_per_second": 100,
+        "min_high_volume_payload_bytes": 10485760,
+        "window_seconds": 60
+      },
+      "rule_author": "Nguyễn Đình Quý",
+      "rule_id": "RULE-007",
+      "source_adapter": "normalized_csv",
+      "sources": {
+        "configs/behavioral_v1_1.json": "0a488ba90d6b82d57ce33f7bb776b95b60a7e6d9491e3609979eb202f15e5e84",
+        "src/analysis/week3_detection.py": "dca05b21cceb9ec74562c9e14a23170fe5c38eb081e77e867fb41373712d3a81",
+        "src/behavioral_cli.py": "50b2128522299023c246b2891d76f9ce8aeb9d0ff49f2e88ef8b08166c917b83",
+        "src/detection/behavioral/common.py": "6e0477d03ff131455dd3486ff7dd163c1cdfcd57ec093b4be36195341968e583",
+        "src/detection/behavioral/outbound_flow.py": "488443dec8d935a1aeb32f172e6db71dc0baaded6acb6eb2ee01288e125a6820",
+        "src/evaluation/normalize_http_alerts.py": "441d736596f2effa0d0eba63371b24c2cabb11a428f669ee9dc2903eb06bf85e"
+      },
+      "status": "AVAILABLE",
+      "target": "Sustained high originator packet count with few responder packets",
+      "version": "behavioral-v1.1",
+      "window_seconds": 60
+    },
+    {
+      "aggregation_scope": "UTC fixed window by originator IP, responder IP/port and transport protocol",
+      "config_sha256": "0a488ba90d6b82d57ce33f7bb776b95b60a7e6d9491e3609979eb202f15e5e84",
+      "detection_unit": "time_window",
+      "direction": "scoped_originator_to_responder",
+      "feature_schema": {
+        "connection_count": "integer",
+        "threshold_transfer_count": "integer"
+      },
+      "feature_schema_version": "section4-v1",
+      "lock_id": "0f0ad2119628abc7d141f7b5c9b1e4993bdee28a2d2e4cd8ca573574628b311f",
+      "module_id": "outbound_flow",
+      "originator_networks": [
+        "147.32.0.0/16"
+      ],
+      "parameters": {
+        "max_flood_response_packet_ratio": 0.05,
+        "min_exfil_outbound_fraction": 0.9,
+        "min_exfil_payload_bytes": 1048576,
+        "min_exfil_transfer_payload_bytes": 65536,
+        "min_exfil_transfers": 3,
+        "min_flood_duration_seconds": 1,
+        "min_flood_originator_packets": 500,
+        "min_flood_packets_per_second": 100,
+        "min_high_volume_payload_bytes": 10485760,
+        "window_seconds": 60
+      },
+      "rule_author": "Nguyễn Đình Quý",
+      "rule_id": "RULE-008",
+      "source_adapter": "normalized_csv",
+      "sources": {
+        "configs/behavioral_v1_1.json": "0a488ba90d6b82d57ce33f7bb776b95b60a7e6d9491e3609979eb202f15e5e84",
+        "src/analysis/week3_detection.py": "dca05b21cceb9ec74562c9e14a23170fe5c38eb081e77e867fb41373712d3a81",
+        "src/behavioral_cli.py": "50b2128522299023c246b2891d76f9ce8aeb9d0ff49f2e88ef8b08166c917b83",
+        "src/detection/behavioral/common.py": "6e0477d03ff131455dd3486ff7dd163c1cdfcd57ec093b4be36195341968e583",
+        "src/detection/behavioral/outbound_flow.py": "488443dec8d935a1aeb32f172e6db71dc0baaded6acb6eb2ee01288e125a6820",
+        "src/evaluation/normalize_http_alerts.py": "441d736596f2effa0d0eba63371b24c2cabb11a428f669ee9dc2903eb06bf85e"
+      },
+      "status": "AVAILABLE",
+      "target": "Repeated asymmetric originator payload transfer",
+      "version": "behavioral-v1.1",
+      "window_seconds": 60
+    }
+  ],
+  "schema_version": 1,
+  "source_kind": "REAL_CAPTURE_PUBLISHED_ARTIFACT_ADJUDICATION"
+}

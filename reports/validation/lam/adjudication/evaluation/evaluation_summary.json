@@ -1,0 +1,9 @@
+{
+  "cohort_statuses": {
+    "BLOCKED_BY_DATA": 21,
+    "NOT_APPLICABLE": 3,
+    "PARTIALLY_VALIDATED": 2
+  },
+  "eligible_confusion_matrices": 0,
+  "source_kind": "REAL_CAPTURE_PUBLISHED_ARTIFACT_ADJUDICATION"
+}

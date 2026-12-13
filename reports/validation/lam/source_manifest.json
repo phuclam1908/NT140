@@ -1,0 +1,192 @@
+{
+  "base_commit": "c541a4038ed1f570f6944b23447c7b33ae7c0ac7",
+  "hash_scope": "pinned artifact bytes, not a raw-PCAP rerun",
+  "inputs": [
+    {
+      "git_blob_sha": "b455ff363e9b126e330e7da9404c715274514c2a",
+      "path": "analysis/network-forensics/detector_validation/S01/alert_packet_validation.csv",
+      "sha256": "d3f1731e60f1fe68b673533253cc2ecabbccd4c4ee95dc5ce9de9c2c7995ecfe",
+      "size_bytes": 121550
+    },
+    {
+      "git_blob_sha": "f6b621a03134f86bc9d050c85ad65ccd5a556f28",
+      "path": "analysis/network-forensics/detector_validation/S01/detector_fn_candidates.csv",
+      "sha256": "acf422d2874f494cc872961df905b27baeac7986f9cde72938a52f8a6e1f77d4",
+      "size_bytes": 20239
+    },
+    {
+      "git_blob_sha": "fb64358744718c271778ab6e03689e863974518f",
+      "path": "analysis/network-forensics/detector_validation/S01/detector_validation_summary.json",
+      "sha256": "80ae0e7fdd951221a1adf387a101b3f7354387de1abd8af5d9598d3d0e6de0fe",
+      "size_bytes": 850
+    },
+    {
+      "git_blob_sha": "2ae3a3d7ba8f3377fa009d96ecb2cc0a505ee8cb",
+      "path": "analysis/network-forensics/detector_validation/S13/alert_packet_validation.csv",
+      "sha256": "29456021b72e3cc5241ce42680636aae646bff754ca4a216b568d51ec90d9ac1",
+      "size_bytes": 137542
+    },
+    {
+      "git_blob_sha": "6b996f8c7733c72b262df99e9e177897fbaacc39",
+      "path": "analysis/network-forensics/detector_validation/S13/detector_fn_candidates.csv",
+      "sha256": "9f35547346d3f99a8e8df301e25e557d98871b03b0e7621f073f9466450c28bc",
+      "size_bytes": 55400
+    },
+    {
+      "git_blob_sha": "1f089e7b6d1783b4fa037c0a311bdfd239b46b9c",
+      "path": "analysis/network-forensics/detector_validation/S13/detector_outputs_S13/http_transaction_alert_matrix.csv",
+      "sha256": "20c16581b60d175d96842f6630f96ef854b8ef30ab562a52e4d7a324b4a7098d",
+      "size_bytes": 684295
+    },
+    {
+      "git_blob_sha": "171cd65c26025027268d5f71969dc654d63a638e",
+      "path": "analysis/network-forensics/detector_validation/S13/detector_validation_summary.json",
+      "sha256": "be7e14afa77d71b263664ffb002808584788a1e8df4f56d7562d13dc43cab1f1",
+      "size_bytes": 922
+    },
+    {
+      "git_blob_sha": "e975f75b7b32192ca8751e569d6ff58f55c92a6d",
+      "path": "analysis/network-forensics/detector_validation/detector_validation.md",
+      "sha256": "0cef8b54adc93d695bba0d43c308e9484c995c32961d62e8445094e948ee2699",
+      "size_bytes": 12810
+    },
+    {
+      "git_blob_sha": "057917b0ad04ce58c68659f9089104e7447e4464",
+      "path": "configs/scenarios.json",
+      "sha256": "ab8b80645c71d2eeb04859748922026422da6ab0e9fa6fb34da70812433a50b6",
+      "size_bytes": 3869
+    },
+    {
+      "git_blob_sha": "032c65863d0464d3b0e44e5042b6f12f05949e8e",
+      "path": "configs/week3_http_experimental.json",
+      "sha256": "425591276a9995199f9fcec7b254a7332f2df7c05516f9f387a73caef2c8e0e6",
+      "size_bytes": 215
+    },
+    {
+      "git_blob_sha": "e412421c7f4f2be5a706401758ab7e2691848291",
+      "path": "datasets/dataset_manifest.csv",
+      "sha256": "b7183f3528ce578968f69334303990f7ff452f8cc8daeb3f2015cef5f63f4f1a",
+      "size_bytes": 795
+    },
+    {
+      "git_blob_sha": "abcd1a19a6722f976b73fa79c737fce5997647ce",
+      "path": "reports/week2/lam/artifacts/alert_review.csv",
+      "sha256": "df8cc1e6460b59e5936a1b3059b4847024a55f63ff10b6202e65267bbab64984",
+      "size_bytes": 47179
+    },
+    {
+      "git_blob_sha": "b8802920d463fe706ae638155cfd900df6df3570",
+      "path": "reports/week2/lam/data_requirements.md",
+      "sha256": "644b7dcea787e51fb7ac3f4f1026bbf421cb425ea86488e6f422b9191d57320d",
+      "size_bytes": 3116
+    },
+    {
+      "git_blob_sha": "3e9254461be36cfb77fbb1f1c9b5d3bc9e58d531",
+      "path": "reports/week2/lam/detection_metrics.md",
+      "sha256": "e40c8f8d5bad3ef41f242e5c9db04e8bfc278a860223eef57a19718e60cf1a75",
+      "size_bytes": 9960
+    },
+    {
+      "git_blob_sha": "903e3fec91d81e55a14b95933159121b45d4b233",
+      "path": "reports/week2/lam/sources/handoff/http_argus_alignment_review.csv",
+      "sha256": "0599cf89c032125cd38d2f55ba82f104d13b477526ff6552418a654862ecded1",
+      "size_bytes": 773466
+    },
+    {
+      "git_blob_sha": "437b9a20d92cd05315babbd434f8ed20978eea5a",
+      "path": "reports/week2/lam/sources/handoff/http_transaction_alert_matrix.csv",
+      "sha256": "9999d7c6a2bc7646d7c703cabd6f671b6c3f08944842e817453b0b41f830c3a0",
+      "size_bytes": 334187
+    },
+    {
+      "git_blob_sha": "1d89d4530a0051a8b928ea67c96965ceb88edfba",
+      "path": "reports/week3/lam/artifacts/detection_matrix_3x3.csv",
+      "sha256": "2d2c2889a76c32a2b625ae6d8f14e8c7a90dc582dc619221e20947d3cb43f065",
+      "size_bytes": 2515
+    },
+    {
+      "git_blob_sha": "de686d3fbe270f914aee3057880f1ad57e783a7b",
+      "path": "reports/week3/lam/detection_summary.md",
+      "sha256": "79e4b54a170fec6b95b3aa16a9d1549c59c689e0cb0b43ac5c7295ef5b8f5d2e",
+      "size_bytes": 8488
+    },
+    {
+      "git_blob_sha": "2fddd0413e6680f21e2d34024018257bd20746cc",
+      "path": "reports/week3/quy/dataset_inventory.md",
+      "sha256": "449d79ea0881869004244b55d555445684aadf83b6e58125a408398ff627a563",
+      "size_bytes": 4437
+    },
+    {
+      "git_blob_sha": "703fe4675cac4ac57e3e030db3eedcca6e8945ce",
+      "path": "reports/week3/quy/handoff_to_lam.md",
+      "sha256": "25b33a56dfa77fe23fcd09eab59a2e2acea6c54005f70bf7714fd5674ff3bbe2",
+      "size_bytes": 2995
+    },
+    {
+      "git_blob_sha": "04f37567469d3468f09a3978d2df957ed431f4f1",
+      "path": "reports/week3/quy/independent_audit/integration_blockers.csv",
+      "sha256": "a6310680c861c6cdbb808803fd8d16aa1998fc060a69d3bd324592d1eaccfbcd",
+      "size_bytes": 5057
+    },
+    {
+      "git_blob_sha": "b3ae8bf3ce917e989f699ab7348a9815e4f95eda",
+      "path": "reports/week3/quy/independent_audit/metric_audit.csv",
+      "sha256": "3a85d134e5279f19545f069aa7dbc48c4d6b2419d1f7770cacc20d4cb90b51f7",
+      "size_bytes": 2798
+    },
+    {
+      "git_blob_sha": "263fbad9bca5b734746947f78c897b1c5e29a68b",
+      "path": "reports/week3/quy/r2_v2_notes.md",
+      "sha256": "45325f2ac9fecb0eb3b6f8ece144cc74ac41e8ddbf771743ab689134bde9659c",
+      "size_bytes": 5449
+    },
+    {
+      "git_blob_sha": "63966f4f9d52694a663de9397aa2aa906510b331",
+      "path": "reports/week3/thi/cross_scenario_behavior_evidence.md",
+      "sha256": "6c022ea572825d5b761b1af43d3fd9a579d13938749962d17ae9a84e401f21ba",
+      "size_bytes": 5903
+    },
+    {
+      "git_blob_sha": "4d91ed52591e83d1d82845bb8fb86c6608bc30d4",
+      "path": "reports/week3/thuong/handoff.md",
+      "sha256": "223b2fce081b86abee2626ad12718c9b40f8f6e7ef99fa2f1b0be1414183ab25",
+      "size_bytes": 14727
+    },
+    {
+      "git_blob_sha": "85f6d9ddc1c081fbeb1a9c28b92b32b4b2a32ac2",
+      "path": "src/detection/executable_ingress_detector.py",
+      "sha256": "c78f9b892a14d3657f8b3aa39cdf1a15493322b4bf17b6367af579cb0d87642a",
+      "size_bytes": 12855
+    },
+    {
+      "git_blob_sha": "e296b095b92d04532139064e4ccc94170b235479",
+      "path": "src/detection/http_nonstandard_port.py",
+      "sha256": "f3714a7090d6485bed94ce46e2cbc454cd0f0d104730d075459b98885f7c7d47",
+      "size_bytes": 6304
+    },
+    {
+      "git_blob_sha": "fc438e7352ffe5e9b415355309f060224efd014a",
+      "path": "src/detection/http_web_behavior_detector.py",
+      "sha256": "7aec6a5825f0e1c0056b18e6b3882762bd74ed7379059bde8e28dfd2580d8e8e",
+      "size_bytes": 16177
+    },
+    {
+      "git_blob_sha": "69b0dac4915d0b299116b32e8360df4dd43e9a2f",
+      "path": "src/evaluation/align_http_argus.py",
+      "sha256": "1fad1ef357cde2efdee9ba74008a3e35b2a273ba0e80c503d89678a77ff0abe5",
+      "size_bytes": 17080
+    },
+    {
+      "git_blob_sha": "0fdd762485846329968e5b385d4319b3eea6d6c8",
+      "path": "src/evaluation/normalize_http_alerts.py",
+      "sha256": "441d736596f2effa0d0eba63371b24c2cabb11a428f669ee9dc2903eb06bf85e",
+      "size_bytes": 11456
+    }
+  ],
+  "ledger_rows": 426,
+  "preparer_sha256": "7d26c807ed363d3915e2e64f73fd34874cbdc10682f79182a942173f880e7699",
+  "source_id_policy": "scenario + source hash + source record; legacy S13 S01-HTTP IDs are never global IDs",
+  "truth_labels": {
+    "UNKNOWN": 426
+  }
+}
