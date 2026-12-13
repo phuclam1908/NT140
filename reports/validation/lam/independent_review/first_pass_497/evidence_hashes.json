@@ -1,0 +1,22 @@
+{
+  "analysis/network-forensics/S01/http_pe_responses.csv": "7702f4df97e52af0d331034c992a47e4cfc97c9bd140512a354473f628fcaa44",
+  "analysis/network-forensics/S01/packet_evidence.md": "e07fe4c0bdae59c519643f379b7e07ab451ea26138e7105d7f9fa4bb2ce42516",
+  "analysis/network-forensics/S04/dns_findings.csv": "8e40b1fd9a5d653b5b09a4c0716e9728927329b1b0075a8a6b8593c71c0858ce",
+  "analysis/network-forensics/S04/network_connections.csv": "0be499b0cfb83e6827a2f546bb90822e60f4c574ce055d500c505127ead20b97",
+  "analysis/network-forensics/S04/network_overview.md": "e757ffc39fe7800eb2e06a5cf32b6f0c52aa2027bfac0c8398e99a5ed29667ae",
+  "analysis/network-forensics/S04/packet_evidence.md": "2def17c55ed47927ad491b457d11037aa68d9cc7536acbf8973121e52fa22ec9",
+  "analysis/network-forensics/S13/http_pe_responses.csv": "15876915520738b8f0f41ab2abd7954d7d0a7da6648cf68862f2f282e4e35eb5",
+  "analysis/network-forensics/S13/packet_evidence.md": "582da5118324b7ddef1cc008fbc49de489036d9d05c74a62efba5fc4b773bf23",
+  "analysis/network-forensics/detector_validation/alert_packet_validation.csv": "c889d5971a4cd611910d648dd61d5b5957e5f57fe693358288cd9540d9fb8796",
+  "analysis/network-forensics/detector_validation/detector_fn_candidates.csv": "9844d2ca0c8b1dbe2004b2a7c6467bb51807110add0c114e5d21ea955184ee39",
+  "evidence/findings/FND-001.md": "7cc69844954481ebebebebc8d7db7849eac55ad19bd845983e7463506132bb13",
+  "evidence/thuong/EVD-035_tshark.txt": "b4640afeac2649d9e71a7e9dfd9d44c247fb9dd265dbf529df7702c51b15f835",
+  "reports/section4/quy/review_resolution.md": "13c179ac4d234d2d8f17798f53f6aec1ce7fd2f063be97d60c4e81aa416993b3",
+  "reports/validation/lam/evaluation_protocol.md": "57e790f3f8148324c647fe16cd28157d48f5a837bfe407e406af699cab4b7a5a",
+  "reports/week2/lam/validation_report.md": "06e05a485b37955d1e78c599ab2e02661cfa129e88e153e8e7417371f2a208eb",
+  "reports/week3/lam/detection_summary.md": "79e4b54a170fec6b95b3aa16a9d1549c59c689e0cb0b43ac5c7295ef5b8f5d2e",
+  "reports/week3/lam/final_threat_intel.md": "cd729f24cf4320daebe95885fa1900a407d17e6800a59ceba255e6267ee65107",
+  "reports/week3/thi/cross_scenario_behavior_evidence.md": "6c022ea572825d5b761b1af43d3fd9a579d13938749962d17ae9a84e401f21ba",
+  "reports/week3/thi/malware_communication_analysis.md": "72dd6961ac83f3e05ad49340e51931e1d2a57045ab6c4c7c5dfc12fbb4eaf9ef",
+  "reports/week3/thi/s13_communication_analysis.md": "6b8c6d383867e4592841bf6c202328042fb6131b562f109b68d9bf5b64dc10b4"
+}
