@@ -454,6 +454,13 @@ def run(repo, framework, handoff, decisions_path, lock_path, out, workspace):
                 'dataset_inventory.csv': '../../dataset_inventory.csv',
                 'team_progress.md': '../../team_progress.md'}.items():
             text = text.replace('](' + target + ')', '](' + replacement + ')')
+        if name == 'final_validation.md':
+            note = ('**S04 RULE-006 và RULE-007.** Mỗi rule có 1/1 alert khớp cùng một đợt UDP flood. '
+                    'Precision có điều kiện trên artifact development, chờ reviewer xác nhận. '
+                    'Section 4 xét originator trong 147.32.0.0/16. Cửa sổ 60 giây chọn kết nối theo '
+                    'thời điểm bắt đầu. Volume và tốc độ dùng toàn thời gian sống của kết nối. '
+                    '[Frame, flow và hai nhãn](../README.md).')
+            text = text.replace('| Cohort | Status |', note + '\n\n| Cohort | Status |', 1)
         path.write_text(text)
     summary = {'annotation_mode': 'AI-assisted independent published-artifact adjudication; human approval not claimed',
         'reviewer': decisions['reviewer'], 'real_cohorts': len(cohorts), 'queued_units': len(rows),

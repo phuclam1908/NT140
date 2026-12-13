@@ -1,0 +1,57 @@
+[
+  {
+    "applicability": "APPLICABLE",
+    "cohort_id": "SYNTH:RULE-004",
+    "dataset_id": "SYNTH:conn.log",
+    "dataset_sha256": "6447a158257cf81c733bc22ca894cc4f7a83c1d1f781c35e1548b793b4d2f32b",
+    "output_status": "VERIFIED_ARTIFACT",
+    "reported_observed_units": 7,
+    "rule_id": "RULE-004",
+    "scenario": "SYNTH",
+    "split": "development"
+  },
+  {
+    "applicability": "APPLICABLE",
+    "cohort_id": "SYNTH:RULE-005",
+    "dataset_id": "SYNTH:dns.log",
+    "dataset_sha256": "5269058d2f58202ad8ea538f4082c5ec5083473f047326cc41417d0dab0f0e0d",
+    "output_status": "VERIFIED_ARTIFACT",
+    "reported_observed_units": 3,
+    "rule_id": "RULE-005",
+    "scenario": "SYNTH",
+    "split": "development"
+  },
+  {
+    "applicability": "APPLICABLE",
+    "cohort_id": "SYNTH:RULE-006",
+    "dataset_id": "SYNTH:conn.log",
+    "dataset_sha256": "6447a158257cf81c733bc22ca894cc4f7a83c1d1f781c35e1548b793b4d2f32b",
+    "output_status": "VERIFIED_ARTIFACT",
+    "reported_observed_units": 16,
+    "rule_id": "RULE-006",
+    "scenario": "SYNTH",
+    "split": "development"
+  },
+  {
+    "applicability": "APPLICABLE",
+    "cohort_id": "SYNTH:RULE-007",
+    "dataset_id": "SYNTH:conn.log",
+    "dataset_sha256": "6447a158257cf81c733bc22ca894cc4f7a83c1d1f781c35e1548b793b4d2f32b",
+    "output_status": "VERIFIED_ARTIFACT",
+    "reported_observed_units": 16,
+    "rule_id": "RULE-007",
+    "scenario": "SYNTH",
+    "split": "development"
+  },
+  {
+    "applicability": "APPLICABLE",
+    "cohort_id": "SYNTH:RULE-008",
+    "dataset_id": "SYNTH:conn.log",
+    "dataset_sha256": "6447a158257cf81c733bc22ca894cc4f7a83c1d1f781c35e1548b793b4d2f32b",
+    "output_status": "VERIFIED_ARTIFACT",
+    "reported_observed_units": 16,
+    "rule_id": "RULE-008",
+    "scenario": "SYNTH",
+    "split": "development"
+  }
+]

@@ -1,0 +1,242 @@
+{
+  "datasets": {
+    "SYNTH:conn.log": {
+      "derived_input_sha256": {
+        "reports/section4/quy/generated/synthetic-input-v1.1/conn.log": "6447a158257cf81c733bc22ca894cc4f7a83c1d1f781c35e1548b793b4d2f32b"
+      },
+      "input_kind": "synthetic",
+      "originator_networks": [],
+      "scenario": "SYNTH",
+      "sha256": "6447a158257cf81c733bc22ca894cc4f7a83c1d1f781c35e1548b793b4d2f32b",
+      "sources": {
+        "reports/section4/quy/generated/synthetic-v1.1/SYNTH/beaconing/units.csv": "97ba57d40da7d85ef756e26b1ff41bdaba3a80aa889541a5b49e60b703255d24",
+        "reports/section4/quy/generated/synthetic-v1.1/SYNTH/outbound_flow/units.csv": "54fefe7f0ae393a46be557cadca69ef0e834f20ab60e6f61b42724bcea332e23"
+      }
+    },
+    "SYNTH:dns.log": {
+      "derived_input_sha256": {
+        "reports/section4/quy/generated/synthetic-input-v1.1/dns.log": "5269058d2f58202ad8ea538f4082c5ec5083473f047326cc41417d0dab0f0e0d"
+      },
+      "input_kind": "synthetic",
+      "originator_networks": [],
+      "scenario": "SYNTH",
+      "sha256": "5269058d2f58202ad8ea538f4082c5ec5083473f047326cc41417d0dab0f0e0d",
+      "sources": {
+        "reports/section4/quy/generated/synthetic-v1.1/SYNTH/dns_anomaly/units.csv": "0a1f8dacbf3478c8f5ad24c7a43b259d4dc27e0df3d9dd2d8cec5d4da4738efe"
+      }
+    }
+  },
+  "rules": [
+    {
+      "aggregation_scope": "UTC fixed window by originator IP, responder IP/port and transport protocol",
+      "config_sha256": "0a488ba90d6b82d57ce33f7bb776b95b60a7e6d9491e3609979eb202f15e5e84",
+      "detection_unit": "time_window",
+      "direction": "scoped_originator_to_responder",
+      "feature_schema": {
+        "connection_count": "integer",
+        "timing_observation": "string"
+      },
+      "feature_schema_version": "section4-v1",
+      "lock_id": "a023737a75761319ffb9be1de72fe04edc36565bd4042f716cc4a35c0634061c",
+      "module_id": "beaconing",
+      "originator_networks": [],
+      "parameters": {
+        "burst_gap_seconds": 1,
+        "max_duplicate_timestamp_fraction": 0.1,
+        "max_iat_cv": 0.3,
+        "max_median_iat_seconds": 900,
+        "min_burst_gap_fraction": 0.6,
+        "min_connections": 10,
+        "min_known_response_fraction": 0.8,
+        "min_median_iat_seconds": 5,
+        "min_observation_seconds": 120,
+        "min_positive_intervals": 5,
+        "min_response_fraction": 0.5,
+        "window_seconds": 3600
+      },
+      "rule_author": "Nguy\u1ec5n \u0110\u00ecnh Qu\u00fd",
+      "rule_id": "RULE-004",
+      "source_adapter": "normalized_csv",
+      "sources": {
+        "configs/behavioral_v1_1.json": "0a488ba90d6b82d57ce33f7bb776b95b60a7e6d9491e3609979eb202f15e5e84",
+        "src/analysis/week3_detection.py": "dca05b21cceb9ec74562c9e14a23170fe5c38eb081e77e867fb41373712d3a81",
+        "src/analysis/week3_traffic.py": "8ef1c698f89151f4d875bdfe36cc616b9920debdc834e6c514db02e2f9ce0190",
+        "src/behavioral_cli.py": "50b2128522299023c246b2891d76f9ce8aeb9d0ff49f2e88ef8b08166c917b83",
+        "src/detection/behavioral/beaconing.py": "65c24fe3e41be5b1566b75e0c07d4059ea4c3063dcd5bbe9c13bd7b4630b8b0b",
+        "src/detection/behavioral/common.py": "6e0477d03ff131455dd3486ff7dd163c1cdfcd57ec093b4be36195341968e583",
+        "src/evaluation/normalize_http_alerts.py": "441d736596f2effa0d0eba63371b24c2cabb11a428f669ee9dc2903eb06bf85e"
+      },
+      "status": "AVAILABLE",
+      "target": "Periodic connection-start review candidate",
+      "version": "behavioral-v1.1",
+      "window_seconds": 3600
+    },
+    {
+      "aggregation_scope": "UTC fixed window by originator IP, responder IP/port and transport protocol",
+      "config_sha256": "0a488ba90d6b82d57ce33f7bb776b95b60a7e6d9491e3609979eb202f15e5e84",
+      "detection_unit": "time_window",
+      "direction": "scoped_originator_to_responder",
+      "feature_schema": {
+        "distinct_query_names": "integer",
+        "query_count": "integer"
+      },
+      "feature_schema_version": "section4-dns-v1.1",
+      "lock_id": "014c7d29847ed4200c944d2753dbf956734b327386b2f33e03b88298f4f320e2",
+      "module_id": "dns_anomaly",
+      "originator_networks": [],
+      "parameters": {
+        "duplicate_pair_max_gap_microseconds": 20,
+        "min_distinct_names": 10,
+        "min_label_entropy_bits": 3.5,
+        "min_label_length": 20,
+        "min_nxdomain_rate": 0.5,
+        "min_queries": 20,
+        "min_rcode_coverage": 0.7,
+        "min_suspicious_label_fraction": 0.5,
+        "resolver_ports": [
+          53
+        ],
+        "window_seconds": 3600
+      },
+      "rule_author": "Nguy\u1ec5n \u0110\u00ecnh Qu\u00fd",
+      "rule_id": "RULE-005",
+      "source_adapter": "normalized_csv",
+      "sources": {
+        "configs/behavioral_v1_1.json": "0a488ba90d6b82d57ce33f7bb776b95b60a7e6d9491e3609979eb202f15e5e84",
+        "scripts/forensics_extract.py": "f340961e28b7c4f4063848cb1f26ae6ca6bc8710d072749d58814211592b3a5d",
+        "src/analysis/week3_detection.py": "dca05b21cceb9ec74562c9e14a23170fe5c38eb081e77e867fb41373712d3a81",
+        "src/behavioral_cli.py": "50b2128522299023c246b2891d76f9ce8aeb9d0ff49f2e88ef8b08166c917b83",
+        "src/detection/behavioral/common.py": "6e0477d03ff131455dd3486ff7dd163c1cdfcd57ec093b4be36195341968e583",
+        "src/detection/behavioral/dns_anomaly.py": "95d34808b44c5ba348ff8a16d62e5f83caf463ec99af2ad05edd205b4cef1b46",
+        "src/evaluation/normalize_http_alerts.py": "441d736596f2effa0d0eba63371b24c2cabb11a428f669ee9dc2903eb06bf85e"
+      },
+      "status": "AVAILABLE",
+      "target": "Diverse long/high-entropy DNS labels with frequent NXDOMAIN",
+      "version": "behavioral-v1.1",
+      "window_seconds": 3600
+    },
+    {
+      "aggregation_scope": "UTC fixed window by originator IP, responder IP/port and transport protocol",
+      "config_sha256": "0a488ba90d6b82d57ce33f7bb776b95b60a7e6d9491e3609979eb202f15e5e84",
+      "detection_unit": "time_window",
+      "direction": "scoped_originator_to_responder",
+      "feature_schema": {
+        "connection_count": "integer",
+        "threshold_transfer_count": "integer"
+      },
+      "feature_schema_version": "section4-v1",
+      "lock_id": "3565337c808be9f47cf2c8eeb9baf2705abd80d9999173ab053e5914ae0ad70b",
+      "module_id": "outbound_flow",
+      "originator_networks": [],
+      "parameters": {
+        "max_flood_response_packet_ratio": 0.05,
+        "min_exfil_outbound_fraction": 0.9,
+        "min_exfil_payload_bytes": 1048576,
+        "min_exfil_transfer_payload_bytes": 65536,
+        "min_exfil_transfers": 3,
+        "min_flood_duration_seconds": 1,
+        "min_flood_originator_packets": 500,
+        "min_flood_packets_per_second": 100,
+        "min_high_volume_payload_bytes": 10485760,
+        "window_seconds": 60
+      },
+      "rule_author": "Nguy\u1ec5n \u0110\u00ecnh Qu\u00fd",
+      "rule_id": "RULE-006",
+      "source_adapter": "normalized_csv",
+      "sources": {
+        "configs/behavioral_v1_1.json": "0a488ba90d6b82d57ce33f7bb776b95b60a7e6d9491e3609979eb202f15e5e84",
+        "src/analysis/week3_detection.py": "dca05b21cceb9ec74562c9e14a23170fe5c38eb081e77e867fb41373712d3a81",
+        "src/behavioral_cli.py": "50b2128522299023c246b2891d76f9ce8aeb9d0ff49f2e88ef8b08166c917b83",
+        "src/detection/behavioral/common.py": "6e0477d03ff131455dd3486ff7dd163c1cdfcd57ec093b4be36195341968e583",
+        "src/detection/behavioral/outbound_flow.py": "488443dec8d935a1aeb32f172e6db71dc0baaded6acb6eb2ee01288e125a6820",
+        "src/evaluation/normalize_http_alerts.py": "441d736596f2effa0d0eba63371b24c2cabb11a428f669ee9dc2903eb06bf85e"
+      },
+      "status": "AVAILABLE",
+      "target": "High originator payload volume",
+      "version": "behavioral-v1.1",
+      "window_seconds": 60
+    },
+    {
+      "aggregation_scope": "UTC fixed window by originator IP, responder IP/port and transport protocol",
+      "config_sha256": "0a488ba90d6b82d57ce33f7bb776b95b60a7e6d9491e3609979eb202f15e5e84",
+      "detection_unit": "time_window",
+      "direction": "scoped_originator_to_responder",
+      "feature_schema": {
+        "connection_count": "integer",
+        "threshold_transfer_count": "integer"
+      },
+      "feature_schema_version": "section4-v1",
+      "lock_id": "ae85988eab18fe673cd633381482505494e1adddd567e9bbfe48c8705d40edb0",
+      "module_id": "outbound_flow",
+      "originator_networks": [],
+      "parameters": {
+        "max_flood_response_packet_ratio": 0.05,
+        "min_exfil_outbound_fraction": 0.9,
+        "min_exfil_payload_bytes": 1048576,
+        "min_exfil_transfer_payload_bytes": 65536,
+        "min_exfil_transfers": 3,
+        "min_flood_duration_seconds": 1,
+        "min_flood_originator_packets": 500,
+        "min_flood_packets_per_second": 100,
+        "min_high_volume_payload_bytes": 10485760,
+        "window_seconds": 60
+      },
+      "rule_author": "Nguy\u1ec5n \u0110\u00ecnh Qu\u00fd",
+      "rule_id": "RULE-007",
+      "source_adapter": "normalized_csv",
+      "sources": {
+        "configs/behavioral_v1_1.json": "0a488ba90d6b82d57ce33f7bb776b95b60a7e6d9491e3609979eb202f15e5e84",
+        "src/analysis/week3_detection.py": "dca05b21cceb9ec74562c9e14a23170fe5c38eb081e77e867fb41373712d3a81",
+        "src/behavioral_cli.py": "50b2128522299023c246b2891d76f9ce8aeb9d0ff49f2e88ef8b08166c917b83",
+        "src/detection/behavioral/common.py": "6e0477d03ff131455dd3486ff7dd163c1cdfcd57ec093b4be36195341968e583",
+        "src/detection/behavioral/outbound_flow.py": "488443dec8d935a1aeb32f172e6db71dc0baaded6acb6eb2ee01288e125a6820",
+        "src/evaluation/normalize_http_alerts.py": "441d736596f2effa0d0eba63371b24c2cabb11a428f669ee9dc2903eb06bf85e"
+      },
+      "status": "AVAILABLE",
+      "target": "Sustained high originator packet count with few responder packets",
+      "version": "behavioral-v1.1",
+      "window_seconds": 60
+    },
+    {
+      "aggregation_scope": "UTC fixed window by originator IP, responder IP/port and transport protocol",
+      "config_sha256": "0a488ba90d6b82d57ce33f7bb776b95b60a7e6d9491e3609979eb202f15e5e84",
+      "detection_unit": "time_window",
+      "direction": "scoped_originator_to_responder",
+      "feature_schema": {
+        "connection_count": "integer",
+        "threshold_transfer_count": "integer"
+      },
+      "feature_schema_version": "section4-v1",
+      "lock_id": "8e2dbaf452c2a5220ce8d7baee6796d1954a3c5bad87b98b3b5d5acc412b278b",
+      "module_id": "outbound_flow",
+      "originator_networks": [],
+      "parameters": {
+        "max_flood_response_packet_ratio": 0.05,
+        "min_exfil_outbound_fraction": 0.9,
+        "min_exfil_payload_bytes": 1048576,
+        "min_exfil_transfer_payload_bytes": 65536,
+        "min_exfil_transfers": 3,
+        "min_flood_duration_seconds": 1,
+        "min_flood_originator_packets": 500,
+        "min_flood_packets_per_second": 100,
+        "min_high_volume_payload_bytes": 10485760,
+        "window_seconds": 60
+      },
+      "rule_author": "Nguy\u1ec5n \u0110\u00ecnh Qu\u00fd",
+      "rule_id": "RULE-008",
+      "source_adapter": "normalized_csv",
+      "sources": {
+        "configs/behavioral_v1_1.json": "0a488ba90d6b82d57ce33f7bb776b95b60a7e6d9491e3609979eb202f15e5e84",
+        "src/analysis/week3_detection.py": "dca05b21cceb9ec74562c9e14a23170fe5c38eb081e77e867fb41373712d3a81",
+        "src/behavioral_cli.py": "50b2128522299023c246b2891d76f9ce8aeb9d0ff49f2e88ef8b08166c917b83",
+        "src/detection/behavioral/common.py": "6e0477d03ff131455dd3486ff7dd163c1cdfcd57ec093b4be36195341968e583",
+        "src/detection/behavioral/outbound_flow.py": "488443dec8d935a1aeb32f172e6db71dc0baaded6acb6eb2ee01288e125a6820",
+        "src/evaluation/normalize_http_alerts.py": "441d736596f2effa0d0eba63371b24c2cabb11a428f669ee9dc2903eb06bf85e"
+      },
+      "status": "AVAILABLE",
+      "target": "Repeated asymmetric originator payload transfer",
+      "version": "behavioral-v1.1",
+      "window_seconds": 60
+    }
+  ]
+}

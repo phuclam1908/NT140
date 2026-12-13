@@ -1,0 +1,187 @@
+{
+  "config": {
+    "path": "configs/behavioral_v1_1.json",
+    "sha256": "0a488ba90d6b82d57ce33f7bb776b95b60a7e6d9491e3609979eb202f15e5e84",
+    "size": 1229
+  },
+  "config_version": "behavioral-v1.1",
+  "input_kind": "synthetic",
+  "scenario_config": {
+    "path": "configs/scenarios.json",
+    "sha256": "ab8b80645c71d2eeb04859748922026422da6ab0e9fa6fb34da70812433a50b6",
+    "size": 3869
+  },
+  "scenarios": {
+    "SYNTH": {
+      "capture_id": null,
+      "capture_provenance": null,
+      "identity": null,
+      "modules": {
+        "beaconing": {
+          "diagnostics": {
+            "input_rows": 152,
+            "retained_rows": 152
+          },
+          "input": {
+            "path": "reports/section4/quy/generated/synthetic-input-v1.1/conn.log",
+            "sha256": "6447a158257cf81c733bc22ca894cc4f7a83c1d1f781c35e1548b793b4d2f32b",
+            "size": 42200
+          },
+          "input_binding": "explicit_override",
+          "output": [
+            {
+              "path": "reports/section4/quy/generated/synthetic-v1.1/SYNTH/beaconing/units.jsonl",
+              "sha256": "a656e6532aa274be6646a910255db8b6413260f5027bf4207744ba920f86eead",
+              "size": 14159
+            },
+            {
+              "path": "reports/section4/quy/generated/synthetic-v1.1/SYNTH/beaconing/units.csv",
+              "sha256": "97ba57d40da7d85ef756e26b1ff41bdaba3a80aa889541a5b49e60b703255d24",
+              "size": 9304
+            },
+            {
+              "path": "reports/section4/quy/generated/synthetic-v1.1/SYNTH/beaconing/rule_contracts.json",
+              "sha256": "cc3af99057348a75deb93b8aa6f86eceac38e82a387b4c873226449c6f828783",
+              "size": 2200
+            }
+          ],
+          "per_rule_decisions": {
+            "RULE-004": {
+              "ALERT": 1,
+              "NO_ALERT": 6
+            }
+          },
+          "requested_input": "reports/section4/quy/generated/synthetic-input-v1.1/conn.log"
+        },
+        "dns_anomaly": {
+          "diagnostics": {
+            "input_rows": 72,
+            "retained_rows": 72
+          },
+          "input": {
+            "path": "reports/section4/quy/generated/synthetic-input-v1.1/dns.log",
+            "sha256": "5269058d2f58202ad8ea538f4082c5ec5083473f047326cc41417d0dab0f0e0d",
+            "size": 19640
+          },
+          "input_binding": "explicit_override",
+          "output": [
+            {
+              "path": "reports/section4/quy/generated/synthetic-v1.1/SYNTH/dns_anomaly/units.jsonl",
+              "sha256": "571adc39e635b4ec57df391889a98684b4d72d4d4b5dfabbed5e3bbed859f9e7",
+              "size": 8297
+            },
+            {
+              "path": "reports/section4/quy/generated/synthetic-v1.1/SYNTH/dns_anomaly/units.csv",
+              "sha256": "0a1f8dacbf3478c8f5ad24c7a43b259d4dc27e0df3d9dd2d8cec5d4da4738efe",
+              "size": 6607
+            },
+            {
+              "path": "reports/section4/quy/generated/synthetic-v1.1/SYNTH/dns_anomaly/rule_contracts.json",
+              "sha256": "eb65adc1a1273ef7053d218bcaaf5fd25fb82adf46bcb59a7a2c4b25912b6356",
+              "size": 2161
+            }
+          ],
+          "per_rule_decisions": {
+            "RULE-005": {
+              "ALERT": 1,
+              "NO_ALERT": 2
+            }
+          },
+          "requested_input": "reports/section4/quy/generated/synthetic-input-v1.1/dns.log"
+        },
+        "outbound_flow": {
+          "diagnostics": {
+            "input_rows": 152,
+            "retained_rows": 152
+          },
+          "input": {
+            "path": "reports/section4/quy/generated/synthetic-input-v1.1/conn.log",
+            "sha256": "6447a158257cf81c733bc22ca894cc4f7a83c1d1f781c35e1548b793b4d2f32b",
+            "size": 42200
+          },
+          "input_binding": "explicit_override",
+          "output": [
+            {
+              "path": "reports/section4/quy/generated/synthetic-v1.1/SYNTH/outbound_flow/units.jsonl",
+              "sha256": "13bff246881e4c0102298aecbb96d4b0f3b20754157dff2edde2f56d03a0bf23",
+              "size": 110654
+            },
+            {
+              "path": "reports/section4/quy/generated/synthetic-v1.1/SYNTH/outbound_flow/units.csv",
+              "sha256": "54fefe7f0ae393a46be557cadca69ef0e834f20ab60e6f61b42724bcea332e23",
+              "size": 75325
+            },
+            {
+              "path": "reports/section4/quy/generated/synthetic-v1.1/SYNTH/outbound_flow/rule_contracts.json",
+              "sha256": "be9d6b350eba7c9891c3ea06f27192d3e28fc4325a292a5c582763c11e2bd07d",
+              "size": 6255
+            }
+          ],
+          "per_rule_decisions": {
+            "RULE-006": {
+              "NO_ALERT": 16
+            },
+            "RULE-007": {
+              "ALERT": 1,
+              "NO_ALERT": 15
+            },
+            "RULE-008": {
+              "ALERT": 1,
+              "NO_ALERT": 15
+            }
+          },
+          "requested_input": "reports/section4/quy/generated/synthetic-input-v1.1/conn.log"
+        }
+      },
+      "originator_networks": []
+    }
+  },
+  "schema_version": "section4-v1",
+  "sources": {
+    "scripts/forensics_extract.py": {
+      "path": "scripts/forensics_extract.py",
+      "sha256": "f340961e28b7c4f4063848cb1f26ae6ca6bc8710d072749d58814211592b3a5d",
+      "size": 103214
+    },
+    "src/analysis/week3_detection.py": {
+      "path": "src/analysis/week3_detection.py",
+      "sha256": "dca05b21cceb9ec74562c9e14a23170fe5c38eb081e77e867fb41373712d3a81",
+      "size": 15598
+    },
+    "src/analysis/week3_traffic.py": {
+      "path": "src/analysis/week3_traffic.py",
+      "sha256": "8ef1c698f89151f4d875bdfe36cc616b9920debdc834e6c514db02e2f9ce0190",
+      "size": 12983
+    },
+    "src/behavioral_cli.py": {
+      "path": "src/behavioral_cli.py",
+      "sha256": "50b2128522299023c246b2891d76f9ce8aeb9d0ff49f2e88ef8b08166c917b83",
+      "size": 16052
+    },
+    "src/detection/behavioral/beaconing.py": {
+      "path": "src/detection/behavioral/beaconing.py",
+      "sha256": "65c24fe3e41be5b1566b75e0c07d4059ea4c3063dcd5bbe9c13bd7b4630b8b0b",
+      "size": 4708
+    },
+    "src/detection/behavioral/common.py": {
+      "path": "src/detection/behavioral/common.py",
+      "sha256": "6e0477d03ff131455dd3486ff7dd163c1cdfcd57ec093b4be36195341968e583",
+      "size": 5810
+    },
+    "src/detection/behavioral/dns_anomaly.py": {
+      "path": "src/detection/behavioral/dns_anomaly.py",
+      "sha256": "95d34808b44c5ba348ff8a16d62e5f83caf463ec99af2ad05edd205b4cef1b46",
+      "size": 11661
+    },
+    "src/detection/behavioral/outbound_flow.py": {
+      "path": "src/detection/behavioral/outbound_flow.py",
+      "sha256": "488443dec8d935a1aeb32f172e6db71dc0baaded6acb6eb2ee01288e125a6820",
+      "size": 5190
+    },
+    "src/evaluation/normalize_http_alerts.py": {
+      "path": "src/evaluation/normalize_http_alerts.py",
+      "sha256": "441d736596f2effa0d0eba63371b24c2cabb11a428f669ee9dc2903eb06bf85e",
+      "size": 11456
+    }
+  }
+}

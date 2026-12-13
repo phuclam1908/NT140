@@ -1,0 +1,531 @@
+{
+  "config": {
+    "path": "configs/behavioral_v1_1.json",
+    "sha256": "0a488ba90d6b82d57ce33f7bb776b95b60a7e6d9491e3609979eb202f15e5e84",
+    "size": 1229
+  },
+  "config_version": "behavioral-v1.1",
+  "input_kind": "capture-derived",
+  "scenario_config": {
+    "path": "configs/scenarios.json",
+    "sha256": "ab8b80645c71d2eeb04859748922026422da6ab0e9fa6fb34da70812433a50b6",
+    "size": 3869
+  },
+  "scenarios": {
+    "S01": {
+      "capture_id": "CTU-Malware-Capture-Botnet-42",
+      "capture_provenance": {
+        "expected_pcap_sha256": "b89cd5931f62d87ceff266568c97c6e36e56dd0330813cacadbc14a6c5576a36",
+        "extraction_reported_complete": null,
+        "extraction_reported_pcap_sha256": null,
+        "pcap": {
+          "path": "data/raw/scenario-01-neris/pcap/botnet-capture-20110810-neris.pcap",
+          "sha256": "b89cd5931f62d87ceff266568c97c6e36e56dd0330813cacadbc14a6c5576a36",
+          "size": 58266506
+        },
+        "pcap_matches_project_hash": true,
+        "sidecars": {}
+      },
+      "identity": "Neris",
+      "modules": {
+        "beaconing": {
+          "diagnostics": {
+            "input_rows": 31735,
+            "outside_originator_scope": 27,
+            "retained_rows": 31584,
+            "unsupported_protocol:icmp": 124
+          },
+          "input": {
+            "path": "data/processed/scenario-01-neris/zeek/conn.log",
+            "sha256": "04fea75c2835723a9ce5e9df9ea0a80ed12572f092e695585bb82502f281b8a4",
+            "size": 12346574
+          },
+          "input_binding": "scenario_default",
+          "output": [
+            {
+              "path": "reports/section4/quy/generated/cross-scenario-v1.1/S01/beaconing/units.jsonl",
+              "sha256": "4900fc63d21315b484b630a7c3b5eaa263f7991c740cd38425ee875b66408410",
+              "size": 12329590
+            },
+            {
+              "path": "reports/section4/quy/generated/cross-scenario-v1.1/S01/beaconing/units.csv",
+              "sha256": "c65a295899d0d270c76602df7282a02f67ef4ae6e241514aff36004cafcfbbc7",
+              "size": 7907925
+            },
+            {
+              "path": "reports/section4/quy/generated/cross-scenario-v1.1/S01/beaconing/rule_contracts.json",
+              "sha256": "21d3a51df81f8acd5533226c58ee77b1c36f8b94d7e0cf702b5effb47ba8e509",
+              "size": 2231
+            }
+          ],
+          "per_rule_decisions": {
+            "RULE-004": {
+              "ALERT": 2,
+              "NO_ALERT": 6236
+            }
+          },
+          "requested_input": "data/processed/scenario-01-neris/zeek/conn.log"
+        },
+        "dns_anomaly": {
+          "diagnostics": {
+            "duplicate_rows": 5,
+            "input_rows": 59413,
+            "outside_resolver_ports": 296,
+            "retained_rows": 59112
+          },
+          "input": {
+            "path": "data/processed/scenario-01-neris/zeek/dns.log",
+            "sha256": "476e04c1b8eda4510dde83ab7c7a8e01c8c3f1729dbb5fbcf008b86dcd4ec0e1",
+            "size": 23041439
+          },
+          "input_binding": "scenario_default",
+          "output": [
+            {
+              "path": "reports/section4/quy/generated/cross-scenario-v1.1/S01/dns_anomaly/units.jsonl",
+              "sha256": "d700221df77735440d8408c49d224bd0b0c6bf03feee2a7076c6b0947980f8be",
+              "size": 8360927
+            },
+            {
+              "path": "reports/section4/quy/generated/cross-scenario-v1.1/S01/dns_anomaly/units.csv",
+              "sha256": "e88ab9f62179e9f664dce228b97ab5ebea93da542bbcbb20421e08db5b0d88c2",
+              "size": 6511026
+            },
+            {
+              "path": "reports/section4/quy/generated/cross-scenario-v1.1/S01/dns_anomaly/rule_contracts.json",
+              "sha256": "0f0d53ef499915b369e8b1bed5178bebbbc673973879ebb730df4f792a23c12f",
+              "size": 2192
+            }
+          ],
+          "per_rule_decisions": {
+            "RULE-005": {
+              "NO_ALERT": 2932,
+              "UNKNOWN": 3
+            }
+          },
+          "requested_input": "data/processed/scenario-01-neris/zeek/dns.log"
+        },
+        "outbound_flow": {
+          "diagnostics": {
+            "input_rows": 31735,
+            "outside_originator_scope": 27,
+            "retained_rows": 31584,
+            "unsupported_protocol:icmp": 124
+          },
+          "input": {
+            "path": "data/processed/scenario-01-neris/zeek/conn.log",
+            "sha256": "04fea75c2835723a9ce5e9df9ea0a80ed12572f092e695585bb82502f281b8a4",
+            "size": 12346574
+          },
+          "input_binding": "scenario_default",
+          "output": [
+            {
+              "path": "reports/section4/quy/generated/cross-scenario-v1.1/S01/outbound_flow/units.jsonl",
+              "sha256": "b97c61dea6d1eaad8b74ee01ba306c981bb06efa836e336766f99085fa2b8b00",
+              "size": 116159257
+            },
+            {
+              "path": "reports/section4/quy/generated/cross-scenario-v1.1/S01/outbound_flow/units.csv",
+              "sha256": "978e55bd569b271de56c87c60a42e974574edeadeeacfe70ec9f4b09467c93ff",
+              "size": 79156298
+            },
+            {
+              "path": "reports/section4/quy/generated/cross-scenario-v1.1/S01/outbound_flow/rule_contracts.json",
+              "sha256": "6a8c8e07e73a1f7868ac07b214e657a46cba6addf3c6054eeb2a998ec005c977",
+              "size": 6348
+            }
+          ],
+          "per_rule_decisions": {
+            "RULE-006": {
+              "NO_ALERT": 16648,
+              "UNKNOWN": 28
+            },
+            "RULE-007": {
+              "NO_ALERT": 16676
+            },
+            "RULE-008": {
+              "NO_ALERT": 16648,
+              "UNKNOWN": 28
+            }
+          },
+          "requested_input": "data/processed/scenario-01-neris/zeek/conn.log"
+        }
+      },
+      "originator_networks": [
+        "147.32.0.0/16"
+      ]
+    },
+    "S04": {
+      "capture_id": "CTU-Malware-Capture-Botnet-45",
+      "capture_provenance": {
+        "expected_pcap_sha256": "6cdc582e723ef70eff0717d890e3ff62d96e21418cf934b14ad0a9b182781ee8",
+        "extraction_reported_complete": "zeek/zeek@sha256:524cb0ce29f26a6a954fb9c357a8f92b95812476d8240f0ece26617ace249dd0",
+        "extraction_reported_pcap_sha256": "6cdc582e723ef70eff0717d890e3ff62d96e21418cf934b14ad0a9b182781ee8",
+        "pcap": {
+          "path": "data/raw/scenario-04-rbot/pcap/botnet-capture-20110815-rbot-dos.pcap",
+          "sha256": "6cdc582e723ef70eff0717d890e3ff62d96e21418cf934b14ad0a9b182781ee8",
+          "size": 222379082
+        },
+        "pcap_matches_project_hash": true,
+        "sidecars": {
+          "capture_info.txt": {
+            "path": "data/processed/scenario-04-rbot/zeek/capture_info.txt",
+            "sha256": "22abd22b81e7d9f76839280d0c3c3c6aa1433b805ac1a8a8da0f6eb367dfa03d",
+            "size": 1181
+          },
+          "extraction_complete.txt": {
+            "path": "data/processed/scenario-04-rbot/zeek/extraction_complete.txt",
+            "sha256": "40061b83dfd71e1d013eeb42f717b86c4905afb08d951b4d562423f97c0780b2",
+            "size": 82
+          },
+          "pcap.sha256": {
+            "path": "data/processed/scenario-04-rbot/zeek/pcap.sha256",
+            "sha256": "aa2e81c8f9e6b4db30b892d019ace33153c0bdfe2b93ff8d31bd70046de14c83",
+            "size": 161
+          },
+          "zeek_version.txt": {
+            "path": "data/processed/scenario-04-rbot/zeek/zeek_version.txt",
+            "sha256": "7e9cd266a950a352c93338c0402c4efacd5b1633349af24415361bd0cdc0f81a",
+            "size": 19
+          }
+        }
+      },
+      "identity": "Rbot",
+      "modules": {
+        "beaconing": {
+          "diagnostics": {
+            "input_rows": 191,
+            "outside_originator_scope": 149,
+            "retained_rows": 41,
+            "unsupported_protocol:icmp": 1
+          },
+          "input": {
+            "path": "data/processed/scenario-04-rbot/zeek/conn.log",
+            "sha256": "e6c76e51ab02d1890a81924aafe8df77dd6c3355a64a62dc015a7d94a34c5f8c",
+            "size": 73236
+          },
+          "input_binding": "scenario_default",
+          "output": [
+            {
+              "path": "reports/section4/quy/generated/cross-scenario-v1.1/S04/beaconing/units.jsonl",
+              "sha256": "f6dea44f91a90a5c3ff42f375c86aaf387b60d8d2c3541f7a490e6149cc411db",
+              "size": 35106
+            },
+            {
+              "path": "reports/section4/quy/generated/cross-scenario-v1.1/S04/beaconing/units.csv",
+              "sha256": "0c014f1a5857df1a681612b22177df41f3f2d51d2bc1c9259ff63d6b3c2158dd",
+              "size": 22601
+            },
+            {
+              "path": "reports/section4/quy/generated/cross-scenario-v1.1/S04/beaconing/rule_contracts.json",
+              "sha256": "21d3a51df81f8acd5533226c58ee77b1c36f8b94d7e0cf702b5effb47ba8e509",
+              "size": 2231
+            }
+          ],
+          "per_rule_decisions": {
+            "RULE-004": {
+              "NO_ALERT": 18
+            }
+          },
+          "requested_input": "data/processed/scenario-04-rbot/zeek/conn.log"
+        },
+        "dns_anomaly": {
+          "diagnostics": {
+            "input_rows": 297,
+            "outside_resolver_ports": 24,
+            "retained_rows": 273
+          },
+          "input": {
+            "path": "data/processed/scenario-04-rbot/zeek/dns.log",
+            "sha256": "be50129c4b10724f6a05de07e891beb759c87bce2012602425dfd1e94797760e",
+            "size": 132240
+          },
+          "input_binding": "scenario_default",
+          "output": [
+            {
+              "path": "reports/section4/quy/generated/cross-scenario-v1.1/S04/dns_anomaly/units.jsonl",
+              "sha256": "6c0a85d9b90910336bcde3326d0a2587e53ca3d7045402a193b06341f71f7497",
+              "size": 3670
+            },
+            {
+              "path": "reports/section4/quy/generated/cross-scenario-v1.1/S04/dns_anomaly/units.csv",
+              "sha256": "c0b8de0d10e51501f1786407f186fc1f425827af623142a3f2e8886cb35400c2",
+              "size": 3249
+            },
+            {
+              "path": "reports/section4/quy/generated/cross-scenario-v1.1/S04/dns_anomaly/rule_contracts.json",
+              "sha256": "0f0d53ef499915b369e8b1bed5178bebbbc673973879ebb730df4f792a23c12f",
+              "size": 2192
+            }
+          ],
+          "per_rule_decisions": {
+            "RULE-005": {
+              "NO_ALERT": 1
+            }
+          },
+          "requested_input": "data/processed/scenario-04-rbot/zeek/dns.log"
+        },
+        "outbound_flow": {
+          "diagnostics": {
+            "input_rows": 191,
+            "outside_originator_scope": 149,
+            "retained_rows": 41,
+            "unsupported_protocol:icmp": 1
+          },
+          "input": {
+            "path": "data/processed/scenario-04-rbot/zeek/conn.log",
+            "sha256": "e6c76e51ab02d1890a81924aafe8df77dd6c3355a64a62dc015a7d94a34c5f8c",
+            "size": 73236
+          },
+          "input_binding": "scenario_default",
+          "output": [
+            {
+              "path": "reports/section4/quy/generated/cross-scenario-v1.1/S04/outbound_flow/units.jsonl",
+              "sha256": "92a6d4962b9b4532f1892762e8704ae12906dbedcc093c12af599b4c0e0e2bd5",
+              "size": 193980
+            },
+            {
+              "path": "reports/section4/quy/generated/cross-scenario-v1.1/S04/outbound_flow/units.csv",
+              "sha256": "adbbb8f870ad84938cf8ed8b358b9abf93db82fcd21e951f9198893fd57f1ec7",
+              "size": 132229
+            },
+            {
+              "path": "reports/section4/quy/generated/cross-scenario-v1.1/S04/outbound_flow/rule_contracts.json",
+              "sha256": "6a8c8e07e73a1f7868ac07b214e657a46cba6addf3c6054eeb2a998ec005c977",
+              "size": 6348
+            }
+          ],
+          "per_rule_decisions": {
+            "RULE-006": {
+              "ALERT": 1,
+              "NO_ALERT": 21,
+              "UNKNOWN": 6
+            },
+            "RULE-007": {
+              "ALERT": 1,
+              "NO_ALERT": 27
+            },
+            "RULE-008": {
+              "NO_ALERT": 22,
+              "UNKNOWN": 6
+            }
+          },
+          "requested_input": "data/processed/scenario-04-rbot/zeek/conn.log"
+        }
+      },
+      "originator_networks": [
+        "147.32.0.0/16"
+      ]
+    },
+    "S13": {
+      "capture_id": "CTU-Malware-Capture-Botnet-54",
+      "capture_provenance": {
+        "expected_pcap_sha256": "b04dfbdcb5735e64f64ea28ba801912c55395efca1c69ab0ac5c2672ebfd372a",
+        "extraction_reported_complete": "zeek/zeek@sha256:524cb0ce29f26a6a954fb9c357a8f92b95812476d8240f0ece26617ace249dd0",
+        "extraction_reported_pcap_sha256": "b04dfbdcb5735e64f64ea28ba801912c55395efca1c69ab0ac5c2672ebfd372a",
+        "pcap": {
+          "path": "data/raw/scenario-13-virut/pcap/botnet-capture-20110815-fast-flux-2.pcap",
+          "sha256": "b04dfbdcb5735e64f64ea28ba801912c55395efca1c69ab0ac5c2672ebfd372a",
+          "size": 114572014
+        },
+        "pcap_matches_project_hash": true,
+        "sidecars": {
+          "capture_info.txt": {
+            "path": "data/processed/scenario-13-virut/zeek/capture_info.txt",
+            "sha256": "6d6c6682b23ffab5bb9801c88a17802e1815b6850ce3fcc183f0fc89673c1dfd",
+            "size": 1184
+          },
+          "extraction_complete.txt": {
+            "path": "data/processed/scenario-13-virut/zeek/extraction_complete.txt",
+            "sha256": "40061b83dfd71e1d013eeb42f717b86c4905afb08d951b4d562423f97c0780b2",
+            "size": 82
+          },
+          "pcap.sha256": {
+            "path": "data/processed/scenario-13-virut/zeek/pcap.sha256",
+            "sha256": "789a89e3d250ae21309fddc09b28edf5105886b53c3cb630d56647600a953424",
+            "size": 165
+          },
+          "zeek_version.txt": {
+            "path": "data/processed/scenario-13-virut/zeek/zeek_version.txt",
+            "sha256": "7e9cd266a950a352c93338c0402c4efacd5b1633349af24415361bd0cdc0f81a",
+            "size": 19
+          }
+        }
+      },
+      "identity": "S13 \u2013 Botnet-54 (malware family ch\u01b0a x\u00e1c nh\u1eadn)",
+      "modules": {
+        "beaconing": {
+          "diagnostics": {
+            "input_rows": 88048,
+            "outside_originator_scope": 123,
+            "retained_rows": 87837,
+            "unsupported_protocol:icmp": 88
+          },
+          "input": {
+            "path": "data/processed/scenario-13-virut/zeek/conn.log",
+            "sha256": "9e1896e30807f7ada238a628ae226e33e879d6742a9b2ae67a1e0eb4f9b09dfd",
+            "size": 34016796
+          },
+          "input_binding": "scenario_default",
+          "output": [
+            {
+              "path": "reports/section4/quy/generated/cross-scenario-v1.1/S13/beaconing/units.jsonl",
+              "sha256": "5e23c77cbe73c60810b66f84d648746e05611dceafc764793edeb8c6785f2e7c",
+              "size": 6799664
+            },
+            {
+              "path": "reports/section4/quy/generated/cross-scenario-v1.1/S13/beaconing/units.csv",
+              "sha256": "fb3ae3f5b1751fb7ad1ccfa9612111126c670dc03fa3b5bce5ab67b197bcbe0f",
+              "size": 4515050
+            },
+            {
+              "path": "reports/section4/quy/generated/cross-scenario-v1.1/S13/beaconing/rule_contracts.json",
+              "sha256": "21d3a51df81f8acd5533226c58ee77b1c36f8b94d7e0cf702b5effb47ba8e509",
+              "size": 2231
+            }
+          ],
+          "per_rule_decisions": {
+            "RULE-004": {
+              "ALERT": 11,
+              "NO_ALERT": 3206
+            }
+          },
+          "requested_input": "data/processed/scenario-13-virut/zeek/conn.log"
+        },
+        "dns_anomaly": {
+          "diagnostics": {
+            "input_rows": 15447,
+            "outside_originator_scope": 1,
+            "outside_resolver_ports": 246,
+            "retained_rows": 15200
+          },
+          "input": {
+            "path": "data/processed/scenario-13-virut/zeek/dns.log",
+            "sha256": "1f3826ba5c046907c1134014da933a7adee8f9fbac2137cb96af8d0f227864ee",
+            "size": 6774186
+          },
+          "input_binding": "scenario_default",
+          "output": [
+            {
+              "path": "reports/section4/quy/generated/cross-scenario-v1.1/S13/dns_anomaly/units.jsonl",
+              "sha256": "ef87267720344ad2cb23d7564f26debf1ac6d7893180e9f9073876a399e3482a",
+              "size": 242100
+            },
+            {
+              "path": "reports/section4/quy/generated/cross-scenario-v1.1/S13/dns_anomaly/units.csv",
+              "sha256": "f383d08d813de189428567113c8006b1c3f733c7d161932e158449199bad0260",
+              "size": 227718
+            },
+            {
+              "path": "reports/section4/quy/generated/cross-scenario-v1.1/S13/dns_anomaly/rule_contracts.json",
+              "sha256": "0f0d53ef499915b369e8b1bed5178bebbbc673973879ebb730df4f792a23c12f",
+              "size": 2192
+            }
+          ],
+          "per_rule_decisions": {
+            "RULE-005": {
+              "NO_ALERT": 24
+            }
+          },
+          "requested_input": "data/processed/scenario-13-virut/zeek/dns.log"
+        },
+        "outbound_flow": {
+          "diagnostics": {
+            "input_rows": 88048,
+            "outside_originator_scope": 123,
+            "retained_rows": 87837,
+            "unsupported_protocol:icmp": 88
+          },
+          "input": {
+            "path": "data/processed/scenario-13-virut/zeek/conn.log",
+            "sha256": "9e1896e30807f7ada238a628ae226e33e879d6742a9b2ae67a1e0eb4f9b09dfd",
+            "size": 34016796
+          },
+          "input_binding": "scenario_default",
+          "output": [
+            {
+              "path": "reports/section4/quy/generated/cross-scenario-v1.1/S13/outbound_flow/units.jsonl",
+              "sha256": "7a93b99e04e57c51e44c0b2c3df80daf4605a51601f0aac78fb670859b0d3a0c",
+              "size": 80978667
+            },
+            {
+              "path": "reports/section4/quy/generated/cross-scenario-v1.1/S13/outbound_flow/units.csv",
+              "sha256": "2da70b55af3c29e409b188e720e2d2dadb82478298ecc177d039caab6bb5fefa",
+              "size": 55517577
+            },
+            {
+              "path": "reports/section4/quy/generated/cross-scenario-v1.1/S13/outbound_flow/rule_contracts.json",
+              "sha256": "6a8c8e07e73a1f7868ac07b214e657a46cba6addf3c6054eeb2a998ec005c977",
+              "size": 6348
+            }
+          ],
+          "per_rule_decisions": {
+            "RULE-006": {
+              "NO_ALERT": 11419,
+              "UNKNOWN": 56
+            },
+            "RULE-007": {
+              "NO_ALERT": 11475
+            },
+            "RULE-008": {
+              "ALERT": 1,
+              "NO_ALERT": 11418,
+              "UNKNOWN": 56
+            }
+          },
+          "requested_input": "data/processed/scenario-13-virut/zeek/conn.log"
+        }
+      },
+      "originator_networks": [
+        "147.32.0.0/16"
+      ]
+    }
+  },
+  "schema_version": "section4-v1",
+  "sources": {
+    "scripts/forensics_extract.py": {
+      "path": "scripts/forensics_extract.py",
+      "sha256": "f340961e28b7c4f4063848cb1f26ae6ca6bc8710d072749d58814211592b3a5d",
+      "size": 103214
+    },
+    "src/analysis/week3_detection.py": {
+      "path": "src/analysis/week3_detection.py",
+      "sha256": "dca05b21cceb9ec74562c9e14a23170fe5c38eb081e77e867fb41373712d3a81",
+      "size": 15598
+    },
+    "src/analysis/week3_traffic.py": {
+      "path": "src/analysis/week3_traffic.py",
+      "sha256": "8ef1c698f89151f4d875bdfe36cc616b9920debdc834e6c514db02e2f9ce0190",
+      "size": 12983
+    },
+    "src/behavioral_cli.py": {
+      "path": "src/behavioral_cli.py",
+      "sha256": "50b2128522299023c246b2891d76f9ce8aeb9d0ff49f2e88ef8b08166c917b83",
+      "size": 16052
+    },
+    "src/detection/behavioral/beaconing.py": {
+      "path": "src/detection/behavioral/beaconing.py",
+      "sha256": "65c24fe3e41be5b1566b75e0c07d4059ea4c3063dcd5bbe9c13bd7b4630b8b0b",
+      "size": 4708
+    },
+    "src/detection/behavioral/common.py": {
+      "path": "src/detection/behavioral/common.py",
+      "sha256": "6e0477d03ff131455dd3486ff7dd163c1cdfcd57ec093b4be36195341968e583",
+      "size": 5810
+    },
+    "src/detection/behavioral/dns_anomaly.py": {
+      "path": "src/detection/behavioral/dns_anomaly.py",
+      "sha256": "95d34808b44c5ba348ff8a16d62e5f83caf463ec99af2ad05edd205b4cef1b46",
+      "size": 11661
+    },
+    "src/detection/behavioral/outbound_flow.py": {
+      "path": "src/detection/behavioral/outbound_flow.py",
+      "sha256": "488443dec8d935a1aeb32f172e6db71dc0baaded6acb6eb2ee01288e125a6820",
+      "size": 5190
+    },
+    "src/evaluation/normalize_http_alerts.py": {
+      "path": "src/evaluation/normalize_http_alerts.py",
+      "sha256": "441d736596f2effa0d0eba63371b24c2cabb11a428f669ee9dc2903eb06bf85e",
+      "size": 11456
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "version": "behavioral-v1",
+  "beaconing": {
+    "window_seconds": 3600,
+    "min_connections": 10,
+    "min_positive_intervals": 5,
+    "min_observation_seconds": 120,
+    "min_median_iat_seconds": 5,
+    "max_median_iat_seconds": 900,
+    "max_iat_cv": 0.3,
+    "max_duplicate_timestamp_fraction": 0.1,
+    "burst_gap_seconds": 1,
+    "min_burst_gap_fraction": 0.6,
+    "min_known_response_fraction": 0.8,
+    "min_response_fraction": 0.5
+  },
+  "dns_anomaly": {
+    "window_seconds": 3600,
+    "resolver_ports": [53],
+    "min_queries": 20,
+    "min_distinct_names": 10,
+    "min_rcode_coverage": 0.7,
+    "min_nxdomain_rate": 0.5,
+    "min_suspicious_label_fraction": 0.5,
+    "min_label_length": 20,
+    "min_label_entropy_bits": 3.5
+  },
+  "outbound_flow": {
+    "window_seconds": 60,
+    "min_high_volume_payload_bytes": 10485760,
+    "min_flood_originator_packets": 500,
+    "min_flood_duration_seconds": 1,
+    "min_flood_packets_per_second": 100,
+    "max_flood_response_packet_ratio": 0.05,
+    "min_exfil_payload_bytes": 1048576,
+    "min_exfil_transfer_payload_bytes": 65536,
+    "min_exfil_transfers": 3,
+    "min_exfil_outbound_fraction": 0.9
+  }
+}

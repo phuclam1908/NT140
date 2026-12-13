@@ -1,0 +1,4 @@
+scenario,module,status,units,alerts,no_alert,unknown,alerted_units,input_rows,reason
+SYNTH,beaconing,SUCCESS_WITH_ALERTS,7,1,6,0,1,152,Evaluated available metadata. UNKNOWN decisions remain outside alert totals
+SYNTH,dns_anomaly,SUCCESS_WITH_ALERTS,3,1,2,0,1,72,Evaluated available metadata. UNKNOWN decisions remain outside alert totals
+SYNTH,outbound_flow,SUCCESS_WITH_ALERTS,16,2,46,0,2,152,Evaluated available metadata. UNKNOWN decisions remain outside alert totals

@@ -1,0 +1,38 @@
+[
+  {
+    "alerted_units": 1,
+    "alerts": 1,
+    "input_rows": 152,
+    "module": "beaconing",
+    "no_alert": 6,
+    "reason": "Evaluated available metadata. UNKNOWN decisions remain outside alert totals",
+    "scenario": "SYNTH",
+    "status": "SUCCESS_WITH_ALERTS",
+    "units": 7,
+    "unknown": 0
+  },
+  {
+    "alerted_units": 1,
+    "alerts": 1,
+    "input_rows": 72,
+    "module": "dns_anomaly",
+    "no_alert": 2,
+    "reason": "Evaluated available metadata. UNKNOWN decisions remain outside alert totals",
+    "scenario": "SYNTH",
+    "status": "SUCCESS_WITH_ALERTS",
+    "units": 3,
+    "unknown": 0
+  },
+  {
+    "alerted_units": 2,
+    "alerts": 2,
+    "input_rows": 152,
+    "module": "outbound_flow",
+    "no_alert": 46,
+    "reason": "Evaluated available metadata. UNKNOWN decisions remain outside alert totals",
+    "scenario": "SYNTH",
+    "status": "SUCCESS_WITH_ALERTS",
+    "units": 16,
+    "unknown": 0
+  }
+]

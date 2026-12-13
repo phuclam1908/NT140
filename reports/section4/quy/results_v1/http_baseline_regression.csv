@@ -1,0 +1,4 @@
+scenario,version,status,reason,http_transactions,http_uids,files_log_available,t1571,t1071_001,t1105,rule_hits,unique_alerted,mz_matches
+S01,baseline,SUCCESS_WITH_ALERTS,,1377,1236,True,52,69,16,137,122,2
+S04,baseline,NOT_APPLICABLE,No HTTP transactions in selected origin cohort,0,0,False,0,0,0,0,0,0
+S13,baseline,SUCCESS_WITH_ALERTS,,2586,2185,True,87,45,20,152,112,0

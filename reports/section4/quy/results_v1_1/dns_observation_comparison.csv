@@ -1,0 +1,5 @@
+scenario,identity_rows_retained,observations_v1,observations_v1_1,collapsed_pairs,ambiguous_clusters,ambiguous_rows,incomplete_identity_rows,known_rcode_v1,known_rcode_v1_1,unknown_rcode_v1,unknown_rcode_v1_1,eligible_v1,eligible_v1_1,eligible_with_coverage_v1,eligible_with_coverage_v1_1,max_eligible_coverage_v1,max_eligible_coverage_v1_1
+S01,59112,58483,46142,12341,3345,6690,60,25517,25517,32966,20625,190,176,0,16,0.5,0.9857142857142858
+S04,273,273,272,1,0,0,0,64,64,209,208,0,0,0,0,,
+S13,15200,15183,7737,7446,82,164,0,7511,7511,7672,226,17,17,0,17,0.5,1.0
+SYNTH,72,72,72,0,0,0,72,72,72,0,0,2,2,2,2,1.0,1.0

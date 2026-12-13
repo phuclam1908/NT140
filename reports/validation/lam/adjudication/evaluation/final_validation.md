@@ -7,6 +7,8 @@ Kết quả được tạo từ rule/config khóa hash, ledger và cohort attest
 - VALIDATED của một cohort hold-out không chứng minh generalization ngoài phạm vi dataset và target đã đăng ký.
 - Kiểm thử engine bằng fixture được lưu riêng trong tests; không trộn vào số đo thực.
 
+**S04 RULE-006 và RULE-007.** Mỗi rule có 1/1 alert khớp cùng một đợt UDP flood. Precision có điều kiện trên artifact development, chờ reviewer xác nhận. Section 4 xét originator trong 147.32.0.0/16. Cửa sổ 60 giây chọn kết nối theo thời điểm bắt đầu. Volume và tốc độ dùng toàn thời gian sống của kết nối. [Frame, flow và hai nhãn](../README.md).
+
 | Cohort | Status | Precision | Recall | F1 | FPR | Generalization |
 |---|---|---|---|---|---|---|
 | S01:RULE-004 | BLOCKED_BY_DATA | N/A | N/A | N/A | N/A | IN_SAMPLE |

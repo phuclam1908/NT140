@@ -1,0 +1,10 @@
+scenario,module,status,units,alerts,no_alert,unknown,alerted_units,input_rows,reason
+S01,beaconing,SUCCESS_WITH_ALERTS,6238,2,6236,0,2,31735,Evaluated available metadata. UNKNOWN decisions remain outside alert totals
+S01,dns_anomaly,SUCCESS_NO_ALERTS,2935,0,2932,3,0,59413,Evaluated available metadata. UNKNOWN decisions remain outside alert totals
+S01,outbound_flow,SUCCESS_NO_ALERTS,16676,0,49972,56,0,31735,Evaluated available metadata. UNKNOWN decisions remain outside alert totals
+S04,beaconing,SUCCESS_NO_ALERTS,18,0,18,0,0,191,Evaluated available metadata. UNKNOWN decisions remain outside alert totals
+S04,dns_anomaly,SUCCESS_NO_ALERTS,1,0,1,0,0,297,Evaluated available metadata. UNKNOWN decisions remain outside alert totals
+S04,outbound_flow,SUCCESS_WITH_ALERTS,28,2,70,12,1,191,Evaluated available metadata. UNKNOWN decisions remain outside alert totals
+S13,beaconing,SUCCESS_WITH_ALERTS,3217,11,3206,0,11,88048,Evaluated available metadata. UNKNOWN decisions remain outside alert totals
+S13,dns_anomaly,SUCCESS_NO_ALERTS,24,0,24,0,0,15447,Evaluated available metadata. UNKNOWN decisions remain outside alert totals
+S13,outbound_flow,SUCCESS_WITH_ALERTS,11475,1,34312,112,1,88048,Evaluated available metadata. UNKNOWN decisions remain outside alert totals
