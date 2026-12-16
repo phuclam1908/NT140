@@ -2,7 +2,7 @@
 
 Section 5 preparation by Nguyễn Đình Quý on `feature/dquy-evaluation-datasets`, merged dev base `c29d29acfc220bb2c331b750f1a1ab7f0c3552e5`.
 
-The package delivers a 273-window CTU-IDSEVAL-6 benign RULE-006 candidate, 3,963 historical R2-v2 transactions for S01/S13, and 425 detector decisions over nine rule populations for the registered Lumma hold-out. All 4,661 predictions passed the merged evaluator's source and feature checks with truth pending. The full S13 Argus export was acquired and verified for separate forensic review.
+The package delivers a 273-window CTU-IDSEVAL-6 benign RULE-006 candidate, 3,963 historical R2-v2 development transactions for S01/S13, and 425 detector decisions over nine rule populations for the registered Lumma hold-out candidate. All 4,661 predictions passed the merged evaluator's source and feature checks with truth pending. The full S13 Argus export was acquired and verified for separate forensic review.
 
 | File | Contents |
 |---|---|
@@ -28,4 +28,4 @@ The Zenodo CTU-IDSEVAL-6 v1 record was published June 29, 2026 under CC BY 4.0. 
 - `generated/{ctu-p0,lumma-holdout,r2-v2}` contains normalized adapters, complete artifact manifests, reviewer input, frozen evaluator configs and receipts. `generated/r2-v2-replay` contains the native current-dev experimental replay. `generated/argus` contains the verified gzip and flow/tuple evidence.
 - The local reproduction scripts `generated/extract_offline.py`, `generated/inventory_inputs.py`, `generated/prepare_populations.py`, `generated/finalize_indexes.py`, `generated/check_source_bindings.py` and `generated/argus/verify_argus.py` were used from the repo root. Run Python scripts importing repo modules with `PYTHONPATH=.`. Extraction receipts and normalized source bindings identify the exact existing extraction. A new Zeek extraction can issue new UIDs and log identities and should carry its own receipt.
 
-Run `sha256sum -c SHA256SUMS` from this directory for the report files. Run `sha256sum -c reports/evaluation_datasets/quy/generated/local-output.sha256` from the NT140 root for the local response artifacts. Reviewer artifacts are kept in the existing ignored `generated/` convention. Use the [handoff](handoff_to_lam.md) for evaluator intake.
+Run `sha256sum -c SHA256SUMS` from this directory for the report files. Run `sha256sum -c reports/evaluation_datasets/quy/generated/local-output.sha256` from the NT140 root for the local response artifacts. Reviewer artifacts are kept in the existing ignored `generated/` convention. Restricted Section 5 archive links and checksum sidecars are distributed privately to designated reviewers. Use the [handoff](handoff_to_lam.md) for exact filenames, byte sizes, SHA-256 values and evaluator intake.
