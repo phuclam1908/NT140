@@ -1,0 +1,1673 @@
+scenario,qname,queries_raw,qtypes,direct_external,answers,gt_label,gt_category
+S13,0.2730685.com,4,1:2 15:2,0,0,MALICIOUS,SPAM_DNS
+S13,0.6502159.com,4,1:2 15:2,0,0,MALICIOUS,SPAM_DNS
+S13,10.mx.lycos.de,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,101news.biz,4,1:2 15:2,0,0,MALICIOUS,SPAM_DNS
+S13,123flash.net,4,1:2 15:2,0,0,MALICIOUS,SPAM_DNS
+S13,1o0.com,4,1:2 15:2,0,3,MALICIOUS,SPAM_DNS
+S13,2006e.com,4,1:2 15:2,0,2,MALICIOUS,SPAM_DNS
+S13,2006gamesonline.com,4,1:2 15:2,0,0,MALICIOUS,SPAM_DNS
+S13,4you.org,6,1:4 15:2,0,2,MALICIOUS,SPAM_DNS
+S13,6url.com,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,88.perfectexe.com,4,1:4,0,1,MALICIOUS,MALWARE_DOWNLOAD
+S13,897234kjdsf4523234.com,42,1:42,0,1,UNKNOWN,UNRESOLVED
+S13,982722360.pamx1.hotmail.com,2,1:2,0,6,MALICIOUS,SPAM_DNS
+S13,<root>,8,1:8,0,0,UNKNOWN,UNRESOLVED
+S13,a-ecin.com,8,1:4 15:4,0,2,MALICIOUS,SPAM_DNS
+S13,a.95622.com,2,1:2,0,2,MALICIOUS,C2_CLICK_TASKING
+S13,a.mx.inbox.lv,2,1:2,0,2,MALICIOUS,SPAM_DNS
+S13,a.mx.mail.yahoo.com,24,1:24,0,8,MALICIOUS,SPAM_DNS
+S13,a.mx.nildram.net,2,1:2,0,4,MALICIOUS,SPAM_DNS
+S13,aaris.net,4,1:2 15:2,0,0,MALICIOUS,SPAM_DNS
+S13,abcbeef.com,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,abus-berlin.de,4,1:2 15:2,0,7,MALICIOUS,SPAM_DNS
+S13,accesseq.com,4,1:2 15:2,0,3,MALICIOUS,SPAM_DNS
+S13,acegroup.cc,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,acmescreenprinting.com,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,ad.adtegrity.net,8,1:8,0,10,MALICIOUS,CLICK_FRAUD
+S13,ad.yieldmanager.com,18,1:18,0,10,MALICIOUS,CLICK_FRAUD
+S13,addr-mx01.addr.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,addr-mx02.addr.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,adelphia.net,8,1:4 15:4,0,2,MALICIOUS,SPAM_DNS
+S13,ads.ad4game.com,10,1:10,0,1,MALICIOUS,CLICK_FRAUD
+S13,ads.adxpose.com,6,1:6,0,5,MALICIOUS,CLICK_FRAUD
+S13,adserving.cpxadroit.com,6,1:6,0,1,MALICIOUS,CLICK_FRAUD
+S13,adserving.cpxinteractive.com,18,1:18,0,17,MALICIOUS,CLICK_FRAUD
+S13,aeravine.com,2,1:2,0,1,MALICIOUS,C2_AFFILIATE
+S13,aeroinc.net,4,1:2 15:2,0,3,MALICIOUS,SPAM_DNS
+S13,aeromx1.sv.aeroinc.net,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,aeromx2.sv.aeroinc.net,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,afo.net,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,agilecollection.com,4,1:2 15:2,0,0,MALICIOUS,SPAM_DNS
+S13,aidssingles.com,4,1:2 15:2,0,2,MALICIOUS,SPAM_DNS
+S13,aim.com,4,1:2 15:2,0,19,MALICIOUS,SPAM_DNS
+S13,airspeedwireless.ca,4,1:2 15:2,0,3,MALICIOUS,SPAM_DNS
+S13,airspeedwireless.ca.s6a1.psmtp.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,airspeedwireless.ca.s6a2.psmtp.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,airspeedwireless.ca.s6b1.psmtp.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,airspeedwireless.ca.s6b2.psmtp.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,ak.net,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,ak.net.s6a1.psmtp.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,ak.net.s6a2.psmtp.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,ak.net.s6b1.psmtp.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,ak.net.s6b2.psmtp.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,ak1.abmr.net,82,1:82,0,15,MALICIOUS,CLICK_FRAUD
+S13,albuquerquewireless.com,6,1:4 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,alice.it,4,1:2 15:2,0,3,MALICIOUS,SPAM_DNS
+S13,aliceadsl.fr,8,1:4 15:4,0,7,MALICIOUS,SPAM_DNS
+S13,aliceposta.it,4,1:2 15:2,0,3,MALICIOUS,SPAM_DNS
+S13,allcoldfusion.com,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,allvantage.com,4,1:2 15:2,0,7,MALICIOUS,SPAM_DNS
+S13,aln-mailrelay.att.net,8,1:8,0,1,MALICIOUS,SPAM_DNS
+S13,alo.com,4,1:2 15:2,0,2,MALICIOUS,SPAM_DNS
+S13,alt1.aspmx.l.google.com,28,1:28,0,5,MALICIOUS,SPAM_DNS
+S13,alt1.gmail-smtp-in.l.google.com,56,1:56,0,5,MALICIOUS,SPAM_DNS
+S13,alt2.aspmx.l.google.com,28,1:28,0,5,MALICIOUS,SPAM_DNS
+S13,alt2.gmail-smtp-in.l.google.com,56,1:56,0,5,MALICIOUS,SPAM_DNS
+S13,alt3.gmail-smtp-in.l.google.com,54,1:54,0,5,MALICIOUS,SPAM_DNS
+S13,alt4.gmail-smtp-in.l.google.com,278,1:278,0,5,MALICIOUS,SPAM_DNS
+S13,amac-maintenance.co.uk,4,1:2 15:2,0,3,MALICIOUS,SPAM_DNS
+S13,amaetzing.de,4,1:2 15:2,0,2,MALICIOUS,SPAM_DNS
+S13,americanportfolios.com,4,1:2 15:2,0,5,MALICIOUS,SPAM_DNS
+S13,animalcharms.com,6,1:4 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,anthonyambrose.wanadoo.co.uk,4,1:2 15:2,0,3,MALICIOUS,SPAM_DNS
+S13,antispam.4icc.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,antispam02.4icc.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,antoinesrestaurant.com,4,1:2 15:2,0,2,MALICIOUS,SPAM_DNS
+S13,aol.com,568,1:284 15:284,0,19,MALICIOUS,SPAM_DNS
+S13,aon.at,4,1:2 15:2,0,4,MALICIOUS,SPAM_DNS
+S13,aph.uni-karlsruhe.de,4,1:2 15:2,0,5,MALICIOUS,SPAM_DNS
+S13,apollo.aristotle.net,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,arcor.de,4,1:2 15:2,0,5,MALICIOUS,SPAM_DNS
+S13,areatech.net,4,1:2 15:2,0,10,MALICIOUS,SPAM_DNS
+S13,aristotle.net,4,1:2 15:2,0,3,MALICIOUS,SPAM_DNS
+S13,as-av.iinet.net.au,4,1:4,0,1,MALICIOUS,SPAM_DNS
+S13,aspmx.l.google.com,28,1:28,0,5,MALICIOUS,SPAM_DNS
+S13,aspmx2.googlemail.com,6,1:6,0,5,MALICIOUS,SPAM_DNS
+S13,aspmx3.googlemail.com,6,1:6,0,5,MALICIOUS,SPAM_DNS
+S13,aspmx4.googlemail.com,6,1:6,0,5,MALICIOUS,SPAM_DNS
+S13,aspmx5.googlemail.com,6,1:6,0,5,MALICIOUS,SPAM_DNS
+S13,astound.net,4,1:2 15:2,0,3,MALICIOUS,SPAM_DNS
+S13,att.net,24,1:12 15:12,0,4,MALICIOUS,SPAM_DNS
+S13,audacious.bcentralhost.com,2,1:2,0,4,MALICIOUS,SPAM_DNS
+S13,audioliterature.com,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,augustaga.gov,4,1:2 15:2,0,6,MALICIOUS,SPAM_DNS
+S13,augustmail.com,6,1:2 15:4,0,1,MALICIOUS,SPAM_DNS
+S13,austin-electric.net,4,1:2 15:2,0,3,MALICIOUS,SPAM_DNS
+S13,austin.rr.com,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,av-live.tv,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,avebrc.com,2,1:2,0,0,UNKNOWN,UNRESOLVED
+S13,avgw.augustaga.gov,2,1:2,0,5,MALICIOUS,SPAM_DNS
+S13,ayersmd.com,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,azulserver.azulyachts.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,azulyachts.com,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,b.mx.inbox.lv,2,1:2,0,2,MALICIOUS,SPAM_DNS
+S13,b.mx.mail.yahoo.com,22,1:22,0,8,MALICIOUS,SPAM_DNS
+S13,b.mx.nildram.net,2,1:2,0,5,MALICIOUS,SPAM_DNS
+S13,bahamasrealestatesite.com,4,1:2 15:2,0,4,MALICIOUS,SPAM_DNS
+S13,bajpoa.com,2,1:2,0,0,UNKNOWN,UNRESOLVED
+S13,bandselectric.com,4,1:2 15:2,0,0,MALICIOUS,SPAM_DNS
+S13,bannerfarm.ace.advertising.com,314,1:314,0,15,MALICIOUS,CLICK_FRAUD
+S13,barkncallpetcare.com,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,barracuda.csu.edu,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,barracuda.ejourney.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,barracuda.hpnx.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,barracuda2.csu.edu,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,bayareamotorcycle.com,6,1:2 15:4,0,2,MALICIOUS,SPAM_DNS
+S13,bayoujetcharters.com,6,1:4 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,bcuda-east.cc.uic.edu,2,1:2,0,2,MALICIOUS,SPAM_DNS
+S13,bcuda-west.cc.uic.edu,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,bellsouth.net,84,1:42 15:42,0,14,MALICIOUS,SPAM_DNS
+S13,benco.org,4,1:2 15:2,0,2,MALICIOUS,SPAM_DNS
+S13,berrtlandcampers.com,4,1:2 15:2,0,0,MALICIOUS,SPAM_DNS
+S13,bethell5868.freeserve.co.uk,4,1:2 15:2,0,3,MALICIOUS,SPAM_DNS
+S13,beumer.com,4,1:2 15:2,0,4,MALICIOUS,SPAM_DNS
+S13,bex.net,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,bezqint.net,4,1:2 15:2,0,2,MALICIOUS,SPAM_DNS
+S13,bighip.com,4,1:2 15:2,0,2,MALICIOUS,SPAM_DNS
+S13,bigpond.com,20,1:10 15:10,0,3,MALICIOUS,SPAM_DNS
+S13,bigpond.com.au,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,bigpond.net.au,12,1:6 15:6,0,1,MALICIOUS,SPAM_DNS
+S13,billjarvis.co.uk,4,1:2 15:2,0,4,MALICIOUS,SPAM_DNS
+S13,bkp.inbox.com,2,1:2,0,3,MALICIOUS,SPAM_DNS
+S13,bl154w.blu154.mail.live.com,2,1:2,0,5,MALICIOUS,PROXY_RELAY+SOCKS_TUNNEL_HTTP
+S13,blackagar.nationwide.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,blackfoot.net,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,blackfoot.net.mx1.blackfoot.rcimx.net,2,1:2,0,2,MALICIOUS,SPAM_DNS
+S13,blackfoot.net.mx2.blackfoot.rcimx.net,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,blackfoot.net.mx3.blackfoot.rcimx.net,2,1:2,0,2,MALICIOUS,SPAM_DNS
+S13,blackfoot.net.mx4.blackfoot.rcimx.net,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,blackgeeks.net,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,blade-6.wavecable.com,2,1:2,0,3,MALICIOUS,SPAM_DNS
+S13,blade-8.wavecable.com,2,1:2,0,3,MALICIOUS,SPAM_DNS
+S13,bluebottle.com,4,1:2 15:2,0,6,MALICIOUS,SPAM_DNS
+S13,bluehome.net,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,bluelight.net,4,1:2 15:2,0,4,MALICIOUS,SPAM_DNS
+S13,bluewin.ch,8,1:4 15:4,0,2,MALICIOUS,SPAM_DNS
+S13,blueyonder.co.uk,12,1:6 15:6,0,10,MALICIOUS,SPAM_DNS
+S13,bmi.net,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,bms.com,4,1:2 15:2,0,3,MALICIOUS,SPAM_DNS
+S13,bmx1.internap.com,2,1:2,0,5,MALICIOUS,SPAM_DNS
+S13,bmx2.internap.com,2,1:2,0,5,MALICIOUS,SPAM_DNS
+S13,bmx3.internap.com,2,1:2,0,5,MALICIOUS,SPAM_DNS
+S13,bmx4.internap.com,2,1:2,0,5,UNKNOWN,UNRESOLVED
+S13,bok18.org,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,bounderds.com,4,1:2 15:2,0,6,MALICIOUS,SPAM_DNS
+S13,brcoconstructors.com,6,1:4 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,breakthru.com,4,1:2 15:2,0,3,MALICIOUS,SPAM_DNS
+S13,bresnan.net,4,1:2 15:2,0,2,MALICIOUS,SPAM_DNS
+S13,brilliant.bcentralhost.com,2,1:2,0,4,UNKNOWN,UNRESOLVED
+S13,broadwayneelvi.info,4,1:2 15:2,0,0,MALICIOUS,SPAM_DNS
+S13,brynnmawr.edu,4,1:2 15:2,0,0,MALICIOUS,SPAM_DNS
+S13,bslogin.com.s9a1.psmtp.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,bslogin.com.s9a2.psmtp.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,bslogin.com.s9b1.psmtp.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,bslogin.com.s9b2.psmtp.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,btconnect.com,4,1:2 15:2,0,4,MALICIOUS,SPAM_DNS
+S13,btinternet.com,44,1:22 15:22,0,7,MALICIOUS,SPAM_DNS
+S13,btopenworld.com,4,1:2 15:2,0,5,MALICIOUS,SPAM_DNS
+S13,busedonofsdown.ph,4,1:2 15:2,0,3,MALICIOUS,SPAM_DNS
+S13,by167w.bay167.mail.live.com,2,1:2,0,5,MALICIOUS,PROXY_RELAY+SOCKS_TUNNEL_HTTP
+S13,byke.com,4,1:2 15:2,0,3,MALICIOUS,SPAM_DNS
+S13,c.mx.mail.yahoo.com,22,1:22,0,8,MALICIOUS,SPAM_DNS
+S13,c.mx.portugalmail.pt,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,c2mailmx.mailcentro.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,c2mds.mailcentro.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,cablelynx.com,8,1:4 15:4,0,3,MALICIOUS,SPAM_DNS
+S13,cableone.net,28,1:14 15:14,0,5,MALICIOUS,SPAM_DNS
+S13,cableone.net.mail5.psmtp.com,6,1:6,0,1,MALICIOUS,SPAM_DNS
+S13,cableone.net.mail6.psmtp.com,6,1:6,0,1,MALICIOUS,SPAM_DNS
+S13,cableone.net.mail7.psmtp.com,6,1:6,0,1,MALICIOUS,SPAM_DNS
+S13,cableone.net.mail8.psmtp.com,6,1:6,0,1,MALICIOUS,SPAM_DNS
+S13,cactusfeeders.com,4,1:2 15:2,0,2,MALICIOUS,SPAM_DNS
+S13,cadillacplastic.com,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,cafedecoral.com,4,1:2 15:2,0,3,MALICIOUS,SPAM_DNS
+S13,camspot.com,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,cannel.net,6,1:4 15:2,0,3,MALICIOUS,SPAM_DNS
+S13,carlet.be,4,1:2 15:2,0,0,MALICIOUS,SPAM_DNS
+S13,carolina.rr.com,8,1:4 15:4,0,5,MALICIOUS,SPAM_DNS
+S13,carpenterconstruction.net,6,1:2 15:4,0,2,MALICIOUS,SPAM_DNS
+S13,catholicinternet.com,4,1:2 15:2,0,9,MALICIOUS,SPAM_DNS
+S13,ccihome.net,4,1:2 15:2,0,9,MALICIOUS,SPAM_DNS
+S13,ccitd.com,4,1:2 15:2,0,3,MALICIOUS,SPAM_DNS
+S13,cdn.ad4game.com,18,1:18,0,12,MALICIOUS,CLICK_FRAUD
+S13,cdn.cpmstar.com,4,1:4,0,2,MALICIOUS,CLICK_FRAUD
+S13,cdn2.cpmstar.com,4,1:4,0,1,MALICIOUS,CLICK_FRAUD
+S13,cdn3.cpmstar.com,4,1:4,0,2,MALICIOUS,CLICK_FRAUD
+S13,cdptpa-smtpin01.houston.rr.com,2,1:2,0,0,UNKNOWN,UNRESOLVED
+S13,cdptpa-smtpin01.mail.rr.com,8,1:8,0,5,MALICIOUS,SPAM_DNS
+S13,cdptpa-smtpin02.mail.rr.com,18,1:18,0,5,MALICIOUS,SPAM_DNS
+S13,celitocomm.com,4,1:2 15:2,0,2,MALICIOUS,SPAM_DNS
+S13,centruytel.net,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,centurytel.net,8,1:4 15:4,0,5,MALICIOUS,SPAM_DNS
+S13,cfl.rr.com,8,1:4 15:4,0,3,MALICIOUS,SPAM_DNS
+S13,cfl.rr.ocm,4,1:2 15:2,0,0,MALICIOUS,SPAM_DNS
+S13,charter.net,32,1:16 15:16,0,2,MALICIOUS,SPAM_DNS
+S13,charter.net1,4,1:2 15:2,0,0,MALICIOUS,SPAM_DNS
+S13,chimera.bms.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,chinaquick.co.jp,6,1:4 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,cica.ca,4,1:2 15:2,0,3,MALICIOUS,SPAM_DNS
+S13,circlecom.com,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,citi.com,4,1:2 15:2,0,2,MALICIOUS,SPAM_DNS
+S13,clearwire.net,12,1:6 15:6,0,7,MALICIOUS,SPAM_DNS
+S13,club-internet.fr,12,1:6 15:6,0,7,MALICIOUS,SPAM_DNS
+S13,cluster12.us.messagelabs.com,2,1:2,0,5,MALICIOUS,SPAM_DNS
+S13,cluster12a.us.messagelabs.com,2,1:2,0,7,MALICIOUS,SPAM_DNS
+S13,cluster4.us.messagelabs.com,2,1:2,0,7,MALICIOUS,SPAM_DNS
+S13,cluster4a.us.messagelabs.com,2,1:2,0,4,MALICIOUS,SPAM_DNS
+S13,cluster8.eu.messagelabs.com,2,1:2,0,16,MALICIOUS,SPAM_DNS
+S13,cluster8a.eu.messagelabs.com,2,1:2,0,4,MALICIOUS,SPAM_DNS
+S13,cluster9.us.messagelabs.com,4,1:4,0,10,MALICIOUS,SPAM_DNS
+S13,cluster9a.us.messagelabs.com,4,1:4,0,4,MALICIOUS,SPAM_DNS
+S13,cm.g.doubleclick.net,100,1:100,0,6,MALICIOUS,CLICK_FRAUD
+S13,cmap.am.ace.advertising.com,114,1:114,0,5,MALICIOUS,CLICK_FRAUD
+S13,cmap.an.ace.advertising.com,114,1:114,0,5,MALICIOUS,CLICK_FRAUD
+S13,cmap.dc.ace.advertising.com,114,1:114,0,5,MALICIOUS,CLICK_FRAUD
+S13,cmap.rm.ace.advertising.com,108,1:108,0,5,MALICIOUS,CLICK_FRAUD
+S13,cmap.rub.ace.advertising.com,114,1:114,0,5,MALICIOUS,CLICK_FRAUD
+S13,cms.ad.yieldmanager.net,104,1:104,0,3,MALICIOUS,CLICK_FRAUD
+S13,cnc-noc.net,4,1:2 15:2,0,0,MALICIOUS,SPAM_DNS
+S13,cncam.com,4,1:2 15:2,0,2,MALICIOUS,SPAM_DNS
+S13,co103w.col103.mail.live.com,2,1:2,0,5,MALICIOUS,PROXY_RELAY+SOCKS_TUNNEL_HTTP
+S13,co105w.col105.mail.live.com,2,1:2,0,5,MALICIOUS,PROXY_RELAY+SOCKS_TUNNEL_HTTP
+S13,cogeco.ca,4,1:2 15:2,0,2,MALICIOUS,SPAM_DNS
+S13,cognigen.net,8,1:4 15:4,0,6,MALICIOUS,SPAM_DNS
+S13,colo-mail.farmcreditbank.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,columbus.rr.com,4,1:2 15:2,0,5,MALICIOUS,SPAM_DNS
+S13,com,4,2:4,4,13,MALICIOUS,SPAM_DNS
+S13,comcast.com,4,1:2 15:2,0,9,MALICIOUS,SPAM_DNS
+S13,comcast.net,268,1:134 15:134,0,19,MALICIOUS,SPAM_DNS
+S13,comcaste.net,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,comporium.net,8,1:4 15:4,0,2,MALICIOUS,SPAM_DNS
+S13,computerpulse.ca,6,1:4 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,connectinternet.com,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,consolidated.net,8,1:4 15:4,0,6,MALICIOUS,SPAM_DNS
+S13,constantcontact.com,4,1:2 15:2,0,7,MALICIOUS,SPAM_DNS
+S13,content.yieldmanager.com,18,1:18,0,12,MALICIOUS,CLICK_FRAUD
+S13,content.yieldmanager.edgesuite.net,12,1:12,0,11,MALICIOUS,CLICK_FRAUD
+S13,cookex.amp.yahoo.com,112,1:112,0,3,MALICIOUS,CLICK_FRAUD
+S13,coqui.net,4,1:2 15:2,0,2,MALICIOUS,SPAM_DNS
+S13,covad.net,4,1:2 15:2,0,3,MALICIOUS,SPAM_DNS
+S13,coventrychemicals.com,4,1:2 15:2,0,4,MALICIOUS,SPAM_DNS
+S13,cox.net,96,1:48 15:48,0,3,MALICIOUS,SPAM_DNS
+S13,cps.ca.gov,4,1:2 15:2,0,3,MALICIOUS,SPAM_DNS
+S13,cqccu.com,6,1:4 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,cr-tools.clients.google.com,2,1:2,0,20,BENIGN,OS_BACKGROUND
+S13,cs.com,16,1:8 15:8,0,16,MALICIOUS,SPAM_DNS
+S13,cs1.uhcloud.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,csei-fl.com,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,csu.edu,4,1:2 15:2,0,3,MALICIOUS,SPAM_DNS
+S13,csufresno.edu,4,1:2 15:2,0,3,MALICIOUS,SPAM_DNS
+S13,ct.metrocast.net,4,1:2 15:2,0,2,MALICIOUS,SPAM_DNS
+S13,custommachinefab.com,4,1:2 15:2,0,0,MALICIOUS,SPAM_DNS
+S13,cwgsy.net,4,1:2 15:2,0,5,MALICIOUS,SPAM_DNS
+S13,cwic.net,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,cybercomm.com,4,1:2 15:2,0,4,MALICIOUS,SPAM_DNS
+S13,cyclonebicycle.com,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,cyclonebicycle.com.s9a1.psmtp.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,cyclonebicycle.com.s9a2.psmtp.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,cyclonebicycle.com.s9b1.psmtp.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,cyclonebicycle.com.s9b2.psmtp.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,czxbj.com,6,1:2 15:4,0,1,MALICIOUS,SPAM_DNS
+S13,d.mx.mail.yahoo.com,24,1:24,0,8,MALICIOUS,SPAM_DNS
+S13,d.mx.portugalmail.pt,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,dailyfashionbuzz.com,4,1:2 15:2,0,0,MALICIOUS,SPAM_DNS
+S13,daktel.com,4,1:2 15:2,0,3,MALICIOUS,SPAM_DNS
+S13,dancollins.biz,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,danneberg-architekt-baugutachter.de,4,1:2 15:2,0,6,MALICIOUS,SPAM_DNS
+S13,datadave.com,4,1:2 15:2,0,2,MALICIOUS,SPAM_DNS
+S13,dawerl.com,4,1:2 15:2,0,0,MALICIOUS,SPAM_DNS
+S13,db.com,8,1:4 15:4,0,7,MALICIOUS,SPAM_DNS
+S13,dbmail.com,4,1:2 15:2,0,3,MALICIOUS,SPAM_DNS
+S13,dccnet.com,4,1:2 15:2,0,2,MALICIOUS,SPAM_DNS
+S13,dcdi.net,4,1:2 15:2,0,5,MALICIOUS,SPAM_DNS
+S13,ddslaw.com,4,1:2 15:2,0,3,MALICIOUS,SPAM_DNS
+S13,de,4,2:4,4,5,MALICIOUS,SPAM_DNS
+S13,deltaderm.com,4,1:2 15:2,0,5,MALICIOUS,SPAM_DNS
+S13,deng.be,4,1:2 15:2,0,9,MALICIOUS,SPAM_DNS
+S13,denv.mx.visi.com,2,1:2,0,0,UNKNOWN,UNRESOLVED
+S13,dgnet.com.tw,6,1:4 15:2,0,3,MALICIOUS,SPAM_DNS
+S13,digitalcaffeine.net,6,1:4 15:2,0,2,MALICIOUS,SPAM_DNS
+S13,digitalriver.com,4,1:2 15:2,0,4,MALICIOUS,SPAM_DNS
+S13,dike-ac.uninett.no,2,1:2,0,2,MALICIOUS,SPAM_DNS
+S13,diligence.bcentralhost.com,2,1:2,0,4,MALICIOUS,SPAM_DNS
+S13,djssytems.com,4,1:2 15:2,0,2,MALICIOUS,SPAM_DNS
+S13,dl.javafx.com,2,1:2,0,1,BENIGN,OS_BACKGROUND
+S13,docep.wa.gov.au,4,1:2 15:2,0,5,MALICIOUS,SPAM_DNS
+S13,docomo.ne.jp,4,1:2 15:2,0,4,MALICIOUS,SPAM_DNS
+S13,dodgeit.com,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,doramail.com,4,1:2 15:2,0,8,MALICIOUS,SPAM_DNS
+S13,down.360safe.com,6,1:6,0,4,UNKNOWN,PPI_SIGNED_SOFTWARE
+S13,duo-tonspur.de,2,1:2,0,3,MALICIOUS,MALWARE_DOWNLOAD
+S13,durango.net,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,dynafab.com,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,dynafab.com.1.0001.arsmtp.com,2,1:2,0,7,MALICIOUS,SPAM_DNS
+S13,dynafab.com.2.0001.arsmtp.com,2,1:2,0,7,MALICIOUS,SPAM_DNS
+S13,dytn-smtp2.trimble.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,e-mailanywhere.com,4,1:2 15:2,0,0,MALICIOUS,SPAM_DNS
+S13,e.mx.mail.yahoo.com,22,1:22,0,8,MALICIOUS,SPAM_DNS
+S13,e.mx.portugalmail.pt,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,earthlink.com,4,1:2 15:2,0,15,MALICIOUS,SPAM_DNS
+S13,earthlink.net,76,1:38 15:38,0,15,MALICIOUS,SPAM_DNS
+S13,eauclairerealty.com,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,ebsbuild.com,4,1:2 15:2,0,5,MALICIOUS,SPAM_DNS
+S13,echo.deltatechnicalservices.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,echoes.net,4,1:2 15:2,0,2,MALICIOUS,SPAM_DNS
+S13,edge.freelotto.com,2,1:2,0,9,MALICIOUS,SPAM_DNS
+S13,edge.quantserve.com,4,1:4,0,7,MALICIOUS,CLICK_FRAUD
+S13,edgemail1.constantcontact.com,2,1:2,0,5,MALICIOUS,SPAM_DNS
+S13,edgemail2.constantcontact.com,2,1:2,0,5,MALICIOUS,SPAM_DNS
+S13,edmnewsletter.cn,4,1:2 15:2,0,0,MALICIOUS,SPAM_DNS
+S13,ehealties.info,12,1:6 15:6,0,0,MALICIOUS,SPAM_DNS
+S13,eircon.net,4,1:2 15:2,0,3,MALICIOUS,SPAM_DNS
+S13,ejourney.com,4,1:2 15:2,0,2,MALICIOUS,SPAM_DNS
+S13,email.1on1.com,2,1:2,0,6,MALICIOUS,SPAM_DNS
+S13,email.aon.at,2,1:2,0,3,MALICIOUS,SPAM_DNS
+S13,emaild2.ihc.com,2,1:2,0,5,MALICIOUS,SPAM_DNS
+S13,emaild3.ihc.com,2,1:2,0,5,MALICIOUS,SPAM_DNS
+S13,embarqmail.com,20,1:10 15:10,0,4,MALICIOUS,SPAM_DNS
+S13,epetstop.com,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,eplus-online.de,4,1:2 15:2,0,3,MALICIOUS,SPAM_DNS
+S13,epochstats.com,4,1:2 15:2,0,6,MALICIOUS,SPAM_DNS
+S13,eram.fr,4,1:2 15:2,0,4,MALICIOUS,SPAM_DNS
+S13,eresmas.com,4,1:2 15:2,0,3,MALICIOUS,SPAM_DNS
+S13,eriknelson.cc,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,erols.com,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,es.mail.inet.it,2,1:2,0,2,MALICIOUS,SPAM_DNS
+S13,eshoppingpanel.com,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,ethertech.com.au,4,1:2 15:2,0,2,MALICIOUS,SPAM_DNS
+S13,eurocolo.be,4,1:2 15:2,0,5,MALICIOUS,SPAM_DNS
+S13,eurocolo.be.s200a1.psmtp.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,eurocolo.be.s200a2.psmtp.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,eurocolo.be.s200b1.psmtp.com,2,1:2,0,1,UNKNOWN,UNRESOLVED
+S13,eurocolo.be.s200b2.psmtp.com,2,1:2,0,1,UNKNOWN,UNRESOLVED
+S13,event.adxpose.com,6,1:6,0,5,MALICIOUS,CLICK_FRAUD
+S13,everymail.net,4,1:2 15:2,0,5,MALICIOUS,SPAM_DNS
+S13,excelsior-travel.com,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,excite.com,8,1:4 15:4,0,2,MALICIOUS,SPAM_DNS
+S13,exiltonompled.info,4,1:2 15:2,0,0,MALICIOUS,SPAM_DNS
+S13,expressembassy.com,4,1:2 15:2,0,0,MALICIOUS,SPAM_DNS
+S13,extmail.bigpond.com,12,1:12,0,2,MALICIOUS,SPAM_DNS
+S13,extmail.bpbb.bigpond.com,6,1:6,0,2,MALICIOUS,SPAM_DNS
+S13,extmail.optusnet.com.au,6,1:6,0,1,MALICIOUS,SPAM_DNS
+S13,exxonmobil.com,8,1:4 15:4,0,10,MALICIOUS,SPAM_DNS
+S13,ezweb.ne.jp,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,f.mx.mail.yahoo.com,18,1:18,0,8,MALICIOUS,SPAM_DNS
+S13,fairwaymarket.com,4,1:2 15:2,0,3,MALICIOUS,SPAM_DNS
+S13,familyonline.com,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,fastaccess.net,4,1:2 15:2,0,0,MALICIOUS,SPAM_DNS
+S13,fastmail.com,4,1:2 15:2,0,4,MALICIOUS,SPAM_DNS
+S13,faversfaverites.com,4,1:2 15:2,0,3,MALICIOUS,SPAM_DNS
+S13,fc.spusd.net,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,fciol.com,4,1:2 15:2,0,5,MALICIOUS,SPAM_DNS
+S13,filter.gorge.net,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,fishhall.co.uk,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,fltr-in1.mail.dreamhost.com,2,1:2,0,4,MALICIOUS,SPAM_DNS
+S13,fltr-in2.mail.dreamhost.com,2,1:2,0,4,MALICIOUS,SPAM_DNS
+S13,fmed.isu.edu,4,1:2 15:2,0,3,MALICIOUS,SPAM_DNS
+S13,fnal.gov,4,1:2 15:2,0,4,MALICIOUS,SPAM_DNS
+S13,forgreer.com,4,1:2 15:2,0,9,MALICIOUS,SPAM_DNS
+S13,forsakringshuset.se,4,1:2 15:2,0,3,MALICIOUS,SPAM_DNS
+S13,fortsonlaw.com,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,forwarding.chi.mp,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,fpo.mail.dk,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,free.fr,20,1:10 15:10,0,5,MALICIOUS,SPAM_DNS
+S13,freedom2surf.net,4,1:2 15:2,0,5,MALICIOUS,SPAM_DNS
+S13,freedom55financial.com,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,freelotto.com,4,1:2 15:2,0,10,MALICIOUS,SPAM_DNS
+S13,freenet.de,4,1:2 15:2,0,6,MALICIOUS,SPAM_DNS
+S13,french.toast.net,4,1:2 15:2,0,3,MALICIOUS,SPAM_DNS
+S13,frf-mailrelay.att.net,8,1:8,0,1,MALICIOUS,SPAM_DNS
+S13,friendfinder.com,2,1:2,0,3,MALICIOUS,CLICK_FRAUD
+S13,frontiercorp.com,4,1:2 15:2,0,6,MALICIOUS,SPAM_DNS
+S13,frutbunn.com,4,1:2 15:2,0,0,MALICIOUS,SPAM_DNS
+S13,fsdfa.com,4,1:2 15:2,0,2,MALICIOUS,SPAM_DNS
+S13,fsmail.net,4,1:2 15:2,0,6,MALICIOUS,SPAM_DNS
+S13,fuse.net,8,1:4 15:4,0,5,MALICIOUS,SPAM_DNS
+S13,g.mx.mail.yahoo.com,18,1:18,0,8,MALICIOUS,SPAM_DNS
+S13,gainusa.com,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,gainusa.com.mx1.dakotacom.rcimx.net,2,1:2,0,2,MALICIOUS,SPAM_DNS
+S13,gainusa.com.mx2.dakotacom.rcimx.net,2,1:2,0,2,MALICIOUS,SPAM_DNS
+S13,gainusa.com.mx3.dakotacom.rcimx.net,2,1:2,0,2,MALICIOUS,SPAM_DNS
+S13,gainusa.com.mx4.dakotacom.rcimx.net,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,gate811.net,4,1:2 15:2,0,6,MALICIOUS,SPAM_DNS
+S13,gateway-f1.isp.att.net,8,1:8,0,1,MALICIOUS,SPAM_DNS
+S13,gateway-f2.isp.att.net,8,1:8,0,1,MALICIOUS,SPAM_DNS
+S13,gci.net,8,1:4 15:4,0,5,MALICIOUS,SPAM_DNS
+S13,gci.net.s6a1.psmtp.com,4,1:4,0,1,MALICIOUS,SPAM_DNS
+S13,gci.net.s6a2.psmtp.com,4,1:4,0,1,MALICIOUS,SPAM_DNS
+S13,gci.net.s6b1.psmtp.com,4,1:4,0,1,MALICIOUS,SPAM_DNS
+S13,gci.net.s6b2.psmtp.com,4,1:4,0,1,MALICIOUS,SPAM_DNS
+S13,genion.de,4,1:2 15:2,0,0,MALICIOUS,SPAM_DNS
+S13,getmail.no,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,getwiredusa.com,4,1:2 15:2,0,2,MALICIOUS,SPAM_DNS
+S13,gewis.eu,4,1:2 15:2,0,3,MALICIOUS,SPAM_DNS
+S13,gewis.eu.s201a1.psmtp.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,gewis.eu.s201a2.psmtp.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,gewis.eu.s201b1.psmtp.com,2,1:2,0,1,UNKNOWN,UNRESOLVED
+S13,gewis.eu.s201b2.psmtp.com,2,1:2,0,1,UNKNOWN,UNRESOLVED
+S13,giuj.com,4,1:2 15:2,0,9,MALICIOUS,SPAM_DNS
+S13,glean.pop6.com,2,1:2,0,1,MALICIOUS,CLICK_FRAUD
+S13,gljoxn.com,2,1:2,0,0,UNKNOWN,UNRESOLVED
+S13,globalnet.net,6,1:4 15:2,0,3,MALICIOUS,SPAM_DNS
+S13,globalserve.net,4,1:2 15:2,0,3,MALICIOUS,SPAM_DNS
+S13,globalserve.net.s8a1.psmtp.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,globalserve.net.s8a2.psmtp.com,2,1:2,0,1,UNKNOWN,UNRESOLVED
+S13,globalserve.net.s8b1.psmtp.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,globalserve.net.s8b2.psmtp.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,gmai.com,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,gmail-smtp-in.l.google.com,308,1:308,0,5,MALICIOUS,SPAM_DNS
+S13,gmail.com,380,1:190 15:190,0,13,MALICIOUS,SPAM_DNS
+S13,gmx.at,4,1:2 15:2,0,5,MALICIOUS,SPAM_DNS
+S13,gmx.ch,8,1:4 15:4,0,5,MALICIOUS,SPAM_DNS
+S13,gmx.de,28,1:14 15:14,0,7,MALICIOUS,SPAM_DNS
+S13,gmx.net,16,1:8 15:8,0,7,MALICIOUS,SPAM_DNS
+S13,gmx.tm,4,1:2 15:2,0,3,MALICIOUS,SPAM_DNS
+S13,going.com,4,1:2 15:2,0,2,MALICIOUS,SPAM_DNS
+S13,goldstaff.net,4,1:2 15:2,0,0,MALICIOUS,SPAM_DNS
+S13,goldsurf.net,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,gorge.net,4,1:2 15:2,0,3,MALICIOUS,SPAM_DNS
+S13,gotadsl.co.uk,4,1:2 15:2,0,0,MALICIOUS,SPAM_DNS
+S13,graphics.friendfinder.com,2,1:2,0,5,MALICIOUS,CLICK_FRAUD
+S13,graphics.pop6.com,2,1:2,0,5,MALICIOUS,CLICK_FRAUD
+S13,greed.com,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,grundyec.net,4,1:2 15:2,0,0,MALICIOUS,SPAM_DNS
+S13,grundyec.net.mail1.psmtp.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,grundyec.net.mail2.psmtp.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,grundyec.net.mail3.psmtp.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,grundyec.net.mail4.psmtp.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,gvtc.com,12,1:6 15:6,0,2,MALICIOUS,SPAM_DNS
+S13,gw0.machlink.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,gw1.machlink.com,2,1:2,0,1,UNKNOWN,UNRESOLVED
+S13,gwin01.sunrise.ch,2,1:2,0,5,MALICIOUS,SPAM_DNS
+S13,gwmailgate.gwl.ca,2,1:2,0,2,UNKNOWN,UNRESOLVED
+S13,h.mx.mail.yahoo.com,20,1:20,0,8,MALICIOUS,SPAM_DNS
+S13,hackerartbooks.com,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,hakeris.net,4,1:2 15:2,0,2,MALICIOUS,SPAM_DNS
+S13,hanmail.net,4,1:2 15:2,0,22,MALICIOUS,SPAM_DNS
+S13,hawaii.rr.com,16,1:8 15:8,0,3,MALICIOUS,SPAM_DNS
+S13,hbsdigest.com,4,1:2 15:2,0,2,MALICIOUS,SPAM_DNS
+S13,healthsuite.net,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,henderson.net,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,heritagelandbank.com,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,hermes.hosts.co.uk,2,1:2,0,4,MALICIOUS,SPAM_DNS
+S13,heypete.com,8,1:4 15:4,0,8,MALICIOUS,SPAM_DNS
+S13,hhbakery.com,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,hholbrook.wanadoo.co.uk,4,1:2 15:2,0,10,MALICIOUS,SPAM_DNS
+S13,hickorytech-mx-bk.messaging.lotuslive.com,2,1:2,0,6,MALICIOUS,SPAM_DNS
+S13,hickorytech-mx.messaging.lotuslive.com,2,1:2,0,6,MALICIOUS,SPAM_DNS
+S13,hickorytech.net,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,highdefmoviepass.com,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,hil.no,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,hiphoppromoters.com,6,1:4 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,hipservice.live.com,2,1:2,0,6,MALICIOUS,PROXY_RELAY+SOCKS_TUNNEL_HTTP
+S13,hispeed.ch,8,1:4 15:4,0,4,MALICIOUS,SPAM_DNS
+S13,hkamailgw01.oslobors.no,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,hmausa.com,4,1:2 15:2,0,4,MALICIOUS,SPAM_DNS
+S13,hmausa.com.inbound30.mxlogic.net,2,1:2,0,7,MALICIOUS,SPAM_DNS
+S13,hmausa.com.inbound30.mxlogicmx.net,2,1:2,0,7,MALICIOUS,SPAM_DNS
+S13,hn.yigeyuming.com,10,1:10,0,1,MALICIOUS,MALWARE_DOWNLOAD
+S13,hoffmantrans.net,4,1:2 15:2,0,7,MALICIOUS,SPAM_DNS
+S13,hol.gr,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,holthosiery.com,4,1:2 15:2,0,5,MALICIOUS,SPAM_DNS
+S13,home.se,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,hope.its.csufresno.edu,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,hotmai.it,4,1:2 15:2,0,3,MALICIOUS,SPAM_DNS
+S13,hotmail.co.uk,48,1:24 15:24,0,20,MALICIOUS,SPAM_DNS
+S13,hotmail.com,848,1:424 15:424,0,20,MALICIOUS,SPAM_DNS
+S13,hotmail.coml,4,1:2 15:2,0,0,MALICIOUS,SPAM_DNS
+S13,hotmail.fr,24,1:12 15:12,0,19,MALICIOUS,SPAM_DNS
+S13,hounslowpct.nhs.uk,4,1:2 15:2,0,0,MALICIOUS,SPAM_DNS
+S13,houston.rr.com,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,hrndva-smtpin01.mail.rr.com,6,1:6,0,1,MALICIOUS,SPAM_DNS
+S13,hrndva-smtpin02.mail.rr.com,14,1:14,0,1,MALICIOUS,SPAM_DNS
+S13,hro.com,4,1:2 15:2,0,5,MALICIOUS,SPAM_DNS
+S13,hro.com.inbound10.mxlogic.net,2,1:2,0,10,MALICIOUS,SPAM_DNS
+S13,hro.com.inbound10.mxlogicmx.net,2,1:2,0,9,MALICIOUS,SPAM_DNS
+S13,hrtwd.com,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,hs1.internebula.net,2,1:2,0,7,MALICIOUS,SPAM_DNS
+S13,htmail.com,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,hughes.net,8,1:4 15:4,0,2,MALICIOUS,SPAM_DNS
+S13,hustonpatterson.com,4,1:2 15:2,0,6,MALICIOUS,SPAM_DNS
+S13,hustonpatterson.com.s7a1.psmtp.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,hustonpatterson.com.s7a2.psmtp.com,2,1:2,0,1,UNKNOWN,UNRESOLVED
+S13,hustonpatterson.com.s7b1.psmtp.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,hustonpatterson.com.s7b2.psmtp.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,i.mx.mail.yahoo.com,20,1:20,0,8,MALICIOUS,SPAM_DNS
+S13,i.xx.openx.com,6,1:6,0,9,MALICIOUS,CLICK_FRAUD
+S13,ia247.com,4,1:2 15:2,0,2,MALICIOUS,SPAM_DNS
+S13,ib.adnxs.com,132,1:132,0,19,MALICIOUS,CLICK_FRAUD
+S13,ib1.charter.net,6,1:6,0,1,MALICIOUS,SPAM_DNS
+S13,ibmr.btconnect.com,2,1:2,0,3,MALICIOUS,SPAM_DNS
+S13,icourse.com.tw,6,1:4 15:2,0,4,MALICIOUS,SPAM_DNS
+S13,idcmail-mx1so.cg.shawcable.net,4,1:4,0,3,MALICIOUS,SPAM_DNS
+S13,idcmail-mx2no.cg.shawcable.net,4,1:4,0,3,MALICIOUS,SPAM_DNS
+S13,idcmail.shaw.ca,6,1:6,0,4,MALICIOUS,SPAM_DNS
+S13,igmailgate.investorsgroup.com,2,1:2,0,4,MALICIOUS,SPAM_DNS
+S13,ii.ebatmoyhuy.com,4,1:4,0,1,MALICIOUS,MALWARE_DOWNLOAD
+S13,iinet.net.au,8,1:4 15:4,0,2,MALICIOUS,SPAM_DNS
+S13,ilsco.com,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,imail.org,4,1:2 15:2,0,5,MALICIOUS,SPAM_DNS
+S13,imp-1.mail.tiscali.it,2,1:2,0,2,MALICIOUS,SPAM_DNS
+S13,imp-2.mail.tiscali.it,2,1:2,0,2,MALICIOUS,SPAM_DNS
+S13,imp-3.mail.tiscali.it,2,1:2,0,2,MALICIOUS,SPAM_DNS
+S13,imsmx1.netvigator.com,2,1:2,0,10,MALICIOUS,SPAM_DNS
+S13,imsmx2.netvigator.com,2,1:2,0,10,MALICIOUS,SPAM_DNS
+S13,in1.smtp.messagingengine.com,24,1:24,0,11,MALICIOUS,SPAM_DNS
+S13,inbound.markdmartinez.com.namesecuremail.net,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,inbound.obvert.com.netsolmail.net,4,1:4,0,1,MALICIOUS,SPAM_DNS
+S13,inbound.paulvanya.com.namesecuremail.net,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,inbound1.metrocast.net,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,inbound2.metrocast.net,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,inboundmail1.daktel.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,inboundmail2.daktel.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,inbox.com,4,1:2 15:2,0,5,MALICIOUS,SPAM_DNS
+S13,inbox.lv,4,1:2 15:2,0,5,MALICIOUS,SPAM_DNS
+S13,inc.inbox.com,2,1:2,0,3,MALICIOUS,SPAM_DNS
+S13,ine.wanadoo.es,2,1:2,0,3,MALICIOUS,SPAM_DNS
+S13,infinito.it,4,1:2 15:2,0,2,MALICIOUS,SPAM_DNS
+S13,insightbb.com,4,1:2 15:2,0,5,MALICIOUS,SPAM_DNS
+S13,intcutablemanne.mp,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,integrity.brightok.net,2,1:2,0,3,MALICIOUS,SPAM_DNS
+S13,integritydistribution.com,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,inter.nokair.co.th,2,1:2,0,3,MALICIOUS,SPAM_DNS
+S13,internap.com,4,1:2 15:2,0,9,MALICIOUS,SPAM_DNS
+S13,intsyouread.ph,4,1:2 15:2,0,3,MALICIOUS,SPAM_DNS
+S13,iowatelecom.net,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,ipccoatings.com,4,1:2 15:2,0,2,MALICIOUS,SPAM_DNS
+S13,ipccoatings.com.s9a1.psmtp.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,ipccoatings.com.s9a2.psmtp.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,ipccoatings.com.s9b1.psmtp.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,ipccoatings.com.s9b2.psmtp.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,irs.es,4,1:2 15:2,0,6,MALICIOUS,SPAM_DNS
+S13,isc.net,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,ismtp.buckeye.everyone.net,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,ismtp.olympicwifi.everyone.net,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,ismtp.sitestar.everyone.net,6,1:6,0,1,MALICIOUS,SPAM_DNS
+S13,isp.com,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,isp.com.s6a1.psmtp.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,isp.com.s6a2.psmtp.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,isp.com.s6b1.psmtp.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,isp.com.s6b2.psmtp.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,ispsaver.com,4,1:2 15:2,0,3,MALICIOUS,SPAM_DNS
+S13,issaquahwa.com,6,1:4 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,istsolutionsplus.com,4,1:2 15:2,0,4,MALICIOUS,SPAM_DNS
+S13,istsolutionsplus.com.mail5.psmtp.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,istsolutionsplus.com.mail6.psmtp.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,istsolutionsplus.com.mail7.psmtp.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,istsolutionsplus.com.mail8.psmtp.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,itec.co.za,8,1:2 15:6,0,0,MALICIOUS,SPAM_DNS
+S13,iwannariot.com,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,ixpn.com,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,j.maxmind.com,2,1:2,0,6,MALICIOUS,CLICK_FRAUD
+S13,j.mx.mail.yahoo.com,20,1:20,0,8,MALICIOUS,SPAM_DNS
+S13,jabchai.com,4,1:2 15:2,0,5,MALICIOUS,SPAM_DNS
+S13,javadl-esd.sun.com,2,1:2,0,3,BENIGN,OS_BACKGROUND
+S13,jay.sprintlink.net,2,1:2,0,4,MALICIOUS,SPAM_DNS
+S13,jewelryconcepts.com,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,jewelryconcepts.com.s7a1.psmtp.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,jewelryconcepts.com.s7a2.psmtp.com,2,1:2,0,1,UNKNOWN,UNRESOLVED
+S13,jewelryconcepts.com.s7b1.psmtp.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,jewelryconcepts.com.s7b2.psmtp.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,johnibbetson.wanadoo.co.uk,4,1:2 15:2,0,10,MALICIOUS,SPAM_DNS
+S13,johnsonbenefitplanning.com,4,1:2 15:2,0,0,MALICIOUS,SPAM_DNS
+S13,johnsonbenefitplanning.com.s9a1.psmtp.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,johnsonbenefitplanning.com.s9a2.psmtp.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,johnsonbenefitplanning.com.s9b1.psmtp.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,johnsonbenefitplanning.com.s9b2.psmtp.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,jolasite.com,4,1:2 15:2,0,2,MALICIOUS,SPAM_DNS
+S13,jot.tasb.ru,4,1:4,0,3,MALICIOUS,C2_IRC_ZIEF
+S13,jsfhjk.com,4,1:2 15:2,0,0,MALICIOUS,SPAM_DNS
+S13,juergen.ws,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,juno.com,52,1:26 15:26,0,4,MALICIOUS,SPAM_DNS
+S13,jupiter.maxitec.co.za,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,k.mx.mail.yahoo.com,22,1:22,0,8,MALICIOUS,SPAM_DNS
+S13,kanalco.com,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,kay.sprintlink.net,2,1:2,0,4,MALICIOUS,SPAM_DNS
+S13,kbr.com,4,1:2 15:2,0,16,MALICIOUS,SPAM_DNS
+S13,kc.rr.com,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,keysnews.com,4,1:2 15:2,0,5,MALICIOUS,SPAM_DNS
+S13,kgermun.net,4,1:2 15:2,0,0,MALICIOUS,SPAM_DNS
+S13,khaki.plala.or.jp,4,1:2 15:2,0,2,MALICIOUS,SPAM_DNS
+S13,kingflugmotoren.de,4,1:2 15:2,0,3,MALICIOUS,SPAM_DNS
+S13,kitesurfing-freak.com,4,1:2 15:2,0,0,MALICIOUS,SPAM_DNS
+S13,kleinisd.net,4,1:2 15:2,0,4,MALICIOUS,SPAM_DNS
+S13,knology.net,4,1:2 15:2,0,11,MALICIOUS,SPAM_DNS
+S13,kristendistributing.com,4,1:2 15:2,0,3,MALICIOUS,SPAM_DNS
+S13,ktis.net,4,1:2 15:2,0,2,MALICIOUS,SPAM_DNS
+S13,kto.gind.at,4,1:4,0,3,MALICIOUS,C2_IRC_ZIEF
+S13,ky.gov,4,1:2 15:2,0,3,MALICIOUS,SPAM_DNS
+S13,l.mx.mail.yahoo.com,22,1:22,0,8,MALICIOUS,SPAM_DNS
+S13,l3wc.net,4,1:2 15:2,0,0,MALICIOUS,SPAM_DNS
+S13,lagoon.nc,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,laposte.net,4,1:2 15:2,0,2,MALICIOUS,SPAM_DNS
+S13,lasd.org,4,1:2 15:2,0,5,MALICIOUS,SPAM_DNS
+S13,lavison.es,4,1:2 15:2,0,0,MALICIOUS,SPAM_DNS
+S13,leisurenet.co.uk,8,1:4 15:4,0,9,MALICIOUS,SPAM_DNS
+S13,leoni.com,4,1:2 15:2,0,3,MALICIOUS,SPAM_DNS
+S13,lhd6.navy.mil,5,1:2 15:3,0,0,MALICIOUS,SPAM_DNS
+S13,libero.it,8,1:4 15:4,0,17,MALICIOUS,SPAM_DNS
+S13,liberomx1.libero.it,6,1:6,0,16,MALICIOUS,SPAM_DNS
+S13,liberomx2.libero.it,4,1:4,0,16,MALICIOUS,SPAM_DNS
+S13,liberomx3.libero.it,4,1:4,0,16,MALICIOUS,SPAM_DNS
+S13,liberomx4.libero.it,4,1:4,0,16,MALICIOUS,SPAM_DNS
+S13,liebert-net.de,4,1:2 15:2,0,7,MALICIOUS,SPAM_DNS
+S13,limperis.gr,4,1:2 15:2,0,0,MALICIOUS,SPAM_DNS
+S13,live.ca,12,1:6 15:6,0,16,MALICIOUS,SPAM_DNS
+S13,live.co.uk,8,1:4 15:4,0,16,MALICIOUS,SPAM_DNS
+S13,live.com,36,1:18 15:18,0,17,MALICIOUS,SPAM_DNS
+S13,live.dk,8,1:4 15:4,0,16,MALICIOUS,SPAM_DNS
+S13,live.it,4,1:2 15:2,0,16,MALICIOUS,SPAM_DNS
+S13,lizzy.com.au,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,llandecubel.com,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,llmailgate1.londonlife.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,llmailgate2.londonlife.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,localhost.localhost.com,10,1:10,0,1,MALICIOUS,SPAM_DNS
+S13,login.live.com,10,1:10,0,18,MALICIOUS,PROXY_RELAY+SOCKS_TUNNEL_HTTP
+S13,lojogroup.com,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,lojogroup.com.1.0001.arsmtp.com,2,1:2,0,7,MALICIOUS,SPAM_DNS
+S13,loki.bms.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,longust.com,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,lovecash-blog.com,4,1:2 15:2,0,2,MALICIOUS,SPAM_DNS
+S13,lsean.ezweb.ne.jp,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,lycos.com,8,1:4 15:4,0,1,MALICIOUS,SPAM_DNS
+S13,lycos.de,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,lyeldu.com,2,1:2,0,0,UNKNOWN,UNRESOLVED
+S13,m.mx.mail.yahoo.com,22,1:22,0,8,MALICIOUS,SPAM_DNS
+S13,ma.rr.com,4,1:2 15:2,0,3,MALICIOUS,SPAM_DNS
+S13,mac.com,24,1:12 15:12,0,11,MALICIOUS,SPAM_DNS
+S13,macandco.net,4,1:2 15:2,0,4,MALICIOUS,SPAM_DNS
+S13,machlink.com,4,1:2 15:2,0,5,MALICIOUS,SPAM_DNS
+S13,madasafish.com,4,1:2 15:2,0,7,MALICIOUS,SPAM_DNS
+S13,mail-gateway.domcollect.com,2,1:2,0,0,UNKNOWN,UNRESOLVED
+S13,mail-in-excite.roc2.bluetie.com,2,1:2,0,5,MALICIOUS,SPAM_DNS
+S13,mail-in-myway.roc2.bluetie.com,4,1:4,0,5,MALICIOUS,SPAM_DNS
+S13,mail-in.freeserve.com,6,1:6,0,9,MALICIOUS,SPAM_DNS
+S13,mail.acmescreenprinting.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mail.antoinesrestaurant.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mail.bg,4,1:2 15:2,0,6,MALICIOUS,SPAM_DNS
+S13,mail.bighip.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mail.bs.wa.gov.au,2,1:2,0,2,MALICIOUS,SPAM_DNS
+S13,mail.cactusfeeders.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mail.cafedecoral.com,2,1:2,0,1,UNKNOWN,UNRESOLVED
+S13,mail.ccihome.net,2,1:2,0,8,MALICIOUS,SPAM_DNS
+S13,mail.cica.ca,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mail.com,8,1:4 15:4,0,4,MALICIOUS,SPAM_DNS
+S13,mail.coventrychemicals.com,2,1:2,0,3,MALICIOUS,SPAM_DNS
+S13,mail.cps.ca.gov,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mail.cptechinc.com,2,1:2,0,2,MALICIOUS,SPAM_DNS
+S13,mail.csei-fl.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mail.docep.wa.gov.au,2,1:2,0,3,MALICIOUS,SPAM_DNS
+S13,mail.dodgeit.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mail.ebsbuild.com,2,1:2,0,4,MALICIOUS,SPAM_DNS
+S13,mail.farmcreditbank.com,2,1:2,0,2,MALICIOUS,SPAM_DNS
+S13,mail.fleet.navy.mil,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mail.fmed.isu.edu,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mail.gate811.net,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mail.genion.de,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mail.gewis-drehteile.de,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mail.gewis.sk,2,1:2,0,3,UNKNOWN,UNRESOLVED
+S13,mail.global.frontbridge.com,2,1:2,0,4,MALICIOUS,SPAM_DNS
+S13,mail.global.sprint.com,4,1:4,0,4,MALICIOUS,SPAM_DNS
+S13,mail.going.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mail.highdefmoviepass.com,2,1:2,0,0,UNKNOWN,UNRESOLVED
+S13,mail.host365.com,2,1:2,0,3,MALICIOUS,SPAM_DNS
+S13,mail.hs.uab.edu,2,1:2,0,2,MALICIOUS,SPAM_DNS
+S13,mail.ior.navy.mil,2,1:2,0,1,UNKNOWN,UNRESOLVED
+S13,mail.ipccoatings.com,2,1:2,0,1,UNKNOWN,UNRESOLVED
+S13,mail.jaktubular.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mail.keysnews.com,2,1:2,0,4,MALICIOUS,SPAM_DNS
+S13,mail.kingflugmotoren.de,2,1:2,0,3,MALICIOUS,SPAM_DNS
+S13,mail.kristendistributing.com,2,1:2,0,3,MALICIOUS,SPAM_DNS
+S13,mail.lasd.org,2,1:2,0,3,MALICIOUS,SPAM_DNS
+S13,mail.live.com,8,1:8,0,9,MALICIOUS,PROXY_RELAY+SOCKS_TUNNEL_HTTP
+S13,mail.macandco.net,2,1:2,0,3,MALICIOUS,SPAM_DNS
+S13,mail.mathey.com.au,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mail.midwestangler.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mail.miss.be,2,1:2,0,3,MALICIOUS,SPAM_DNS
+S13,mail.motion-ind.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mail.mulmar.com,2,1:2,0,3,MALICIOUS,SPAM_DNS
+S13,mail.mundolink.net,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mail.murphysportsmedicine.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mail.murphysproduce.com.au,2,1:2,0,5,MALICIOUS,SPAM_DNS
+S13,mail.nectar.uk.com,2,1:2,0,3,UNKNOWN,UNRESOLVED
+S13,mail.neodomaine.com,2,1:2,0,6,MALICIOUS,SPAM_DNS
+S13,mail.netliner.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mail.nhs.uk,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mail.office.okcupid.com,2,1:2,0,4,MALICIOUS,SPAM_DNS
+S13,mail.om-records.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mail.oracool.net,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mail.outdrs.net,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mail.paradigmsol.com,2,1:2,0,6,MALICIOUS,SPAM_DNS
+S13,mail.ppcg.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mail.pr.navy.mil,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mail.psudesigns.co.uk,2,1:2,0,4,MALICIOUS,SPAM_DNS
+S13,mail.resavenue.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mail.righthosting.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mail.rockforce.net,2,1:2,0,3,MALICIOUS,SPAM_DNS
+S13,mail.rollernet.us,2,1:2,0,2,MALICIOUS,SPAM_DNS
+S13,mail.spencerdavies.co.uk,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mail.sprintlink.net,2,1:2,0,7,MALICIOUS,SPAM_DNS
+S13,mail.tccd.edu,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mail.telia.com,6,1:6,0,2,MALICIOUS,SPAM_DNS
+S13,mail.telkomsa.net,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mail.tmail.com,4,1:4,0,1,MALICIOUS,SPAM_DNS
+S13,mail.tps.com,2,1:2,0,3,MALICIOUS,SPAM_DNS
+S13,mail.trannyview.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mail.uar.navy.mil,2,1:2,0,1,UNKNOWN,UNRESOLVED
+S13,mail.ureach.com,2,1:2,0,5,UNKNOWN,UNRESOLVED
+S13,mail.varcoheat.com,2,1:2,0,3,MALICIOUS,SPAM_DNS
+S13,mail.warwick.net,2,1:2,0,3,MALICIOUS,SPAM_DNS
+S13,mail.wbs.ne.jp,4,1:2 15:2,0,2,MALICIOUS,SPAM_DNS
+S13,mail.webpage.t-com.de,4,1:4,0,4,MALICIOUS,SPAM_DNS
+S13,mail.wifi-netuk.co.uk,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mail.wyom.net,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mail.y-mail.com,4,1:4,0,3,MALICIOUS,SPAM_DNS
+S13,mail.yalemech.com,2,1:2,0,3,MALICIOUS,SPAM_DNS
+S13,mail0.okcupid.com,2,1:2,0,4,MALICIOUS,SPAM_DNS
+S13,mail01.bxgcorp.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mail01.frontiercorp.com,2,1:2,0,3,MALICIOUS,SPAM_DNS
+S13,mail02.frontiercorp.com,2,1:2,0,3,MALICIOUS,SPAM_DNS
+S13,mail04.frontiercorp.com,2,1:2,0,3,MALICIOUS,SPAM_DNS
+S13,mail07.toast.net,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mail1.cinergycom.net,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mail1.comitnet.com,2,1:2,0,2,MALICIOUS,SPAM_DNS
+S13,mail1.ex.dslextreme.net,2,1:2,0,3,MALICIOUS,SPAM_DNS
+S13,mail1.leoni.com,2,1:2,0,3,MALICIOUS,SPAM_DNS
+S13,mail1.oknotify2.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mail1.state.ky.us,2,1:2,0,3,MALICIOUS,SPAM_DNS
+S13,mail1.swissmail.org,2,1:2,0,3,MALICIOUS,SPAM_DNS
+S13,mail1.t-mobile.com,2,1:2,0,5,MALICIOUS,SPAM_DNS
+S13,mail18.toast.net,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mail2.bytecamp.net,2,1:2,0,3,MALICIOUS,SPAM_DNS
+S13,mail2.cafedecoral.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mail2.cinergycom.net,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mail2.comitnet.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mail2.cps.ca.gov,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mail2.fairwaymarket.com,2,1:2,0,2,MALICIOUS,SPAM_DNS
+S13,mail2.gate811.net,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mail2.lasd.org,2,1:2,0,3,MALICIOUS,SPAM_DNS
+S13,mail2.leoni.com,2,1:2,0,3,MALICIOUS,SPAM_DNS
+S13,mail2.rollernet.us,2,1:2,0,4,MALICIOUS,SPAM_DNS
+S13,mail2.swissmail.org,2,1:2,0,2,MALICIOUS,SPAM_DNS
+S13,mail2.t-mobile.com,2,1:2,0,5,MALICIOUS,SPAM_DNS
+S13,mail2.tccd.edu,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mail2.vip.com,2,1:2,0,2,MALICIOUS,SPAM_DNS
+S13,mail2.wildwoodcrest.org,2,1:2,0,4,MALICIOUS,SPAM_DNS
+S13,mail21d.exxonmobil.com,2,1:2,0,1,UNKNOWN,UNRESOLVED
+S13,mail21h.exxonmobil.com,2,1:2,0,1,UNKNOWN,UNRESOLVED
+S13,mail22d.exxonmobil.com,2,1:2,0,1,UNKNOWN,UNRESOLVED
+S13,mail22h.exxonmobil.com,2,1:2,0,1,UNKNOWN,UNRESOLVED
+S13,mail23d.exxonmobil.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mail23h.exxonmobil.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mail24d.exxonmobil.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mail24h.exxonmobil.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mail3.cafedecoral.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mail3.cinergycom.net,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mail3.swissmail.org,2,1:2,0,2,MALICIOUS,SPAM_DNS
+S13,mail4.webcontrolcenter.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mail7.digitalwaves.co.nz,24,1:24,0,1,MALICIOUS,SPAM_DNS
+S13,mail8.gorge.net,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mailbackup.cafedecoral.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mailbackup.docep.wa.gov.au,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mailbackup1.cafedecoral.com,2,1:2,0,1,UNKNOWN,UNRESOLVED
+S13,maileater.com,4,1:2 15:2,0,3,MALICIOUS,SPAM_DNS
+S13,mailgate2.tcnj.edu,2,1:2,0,11,MALICIOUS,SPAM_DNS
+S13,mailgate2.tru.ca,2,1:2,0,3,MALICIOUS,SPAM_DNS
+S13,mailgate3.tru.ca,2,1:2,0,3,MALICIOUS,SPAM_DNS
+S13,mailgateway.echoes.net,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mailguard.acsol.net,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mailgw.comporium.net,4,1:4,0,1,MALICIOUS,SPAM_DNS
+S13,mailgw.swip.net,2,1:2,0,3,MALICIOUS,SPAM_DNS
+S13,mailhost-av.pncl.co.uk,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mailhost.lagoon.nc,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mailhub.siol.net,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mailin-01.mx.aol.com,14,1:14,0,5,MALICIOUS,SPAM_DNS
+S13,mailin-01.mx.sonic.net,2,1:2,0,4,MALICIOUS,SPAM_DNS
+S13,mailin-02.mx.aol.com,12,1:12,0,4,MALICIOUS,SPAM_DNS
+S13,mailin-02.mx.sonic.net,2,1:2,0,4,MALICIOUS,SPAM_DNS
+S13,mailin-03.mx.aol.com,14,1:14,0,5,MALICIOUS,SPAM_DNS
+S13,mailin-04.mx.aol.com,14,1:14,0,9,MALICIOUS,SPAM_DNS
+S13,mailin.planet.nl,2,1:2,0,3,MALICIOUS,SPAM_DNS
+S13,mailin.v6.t-online.de,16,1:16,0,0,UNKNOWN,UNRESOLVED
+S13,mailin8r.com,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,mailinater.com,6,1:4 15:2,0,3,MALICIOUS,SPAM_DNS
+S13,mailm1.kbr.com,2,1:2,0,8,UNKNOWN,UNRESOLVED
+S13,mailm2.kbr.com,2,1:2,0,8,UNKNOWN,UNRESOLVED
+S13,mailm3.kbr.com,2,1:2,0,8,MALICIOUS,SPAM_DNS
+S13,mailm4.kbr.com,2,1:2,0,8,MALICIOUS,SPAM_DNS
+S13,mailp6.kbr.com,2,1:2,0,8,MALICIOUS,SPAM_DNS
+S13,mailp7.kbr.com,2,1:2,0,8,UNKNOWN,UNRESOLVED
+S13,mailp8.kbr.com,2,1:2,0,8,UNKNOWN,UNRESOLVED
+S13,mailp9.kbr.com,2,1:2,0,8,UNKNOWN,UNRESOLVED
+S13,mailpro.ureach.com,2,1:2,0,5,MALICIOUS,SPAM_DNS
+S13,mailpro2.ureach.com,2,1:2,0,5,MALICIOUS,SPAM_DNS
+S13,mailpro3.ureach.com,2,1:2,0,5,MALICIOUS,SPAM_DNS
+S13,mailrecv.bigmailbox.com,2,1:2,0,0,UNKNOWN,UNRESOLVED
+S13,mailrelay.beumer.com,2,1:2,0,3,MALICIOUS,SPAM_DNS
+S13,mailstore1.secureserver.net,26,1:26,0,2,MALICIOUS,SPAM_DNS
+S13,marcopox.com,4,1:2 15:2,0,0,MALICIOUS,SPAM_DNS
+S13,markdmartinez.com,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,martinsinsurance.com,6,1:4 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,masterton.com.au,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,mathey.com.au,4,1:2 15:2,0,2,MALICIOUS,SPAM_DNS
+S13,mbox1.netikka.net,2,1:2,0,4,MALICIOUS,SPAM_DNS
+S13,mbox2.netikka.net,2,1:2,0,4,MALICIOUS,SPAM_DNS
+S13,mchsi.com,4,1:2 15:2,0,2,MALICIOUS,SPAM_DNS
+S13,mckeeoil.com,4,1:2 15:2,0,0,MALICIOUS,SPAM_DNS
+S13,mcn.org,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,mdnet.co.uk,20,1:10 15:10,0,0,MALICIOUS,SPAM_DNS
+S13,me.com,4,1:2 15:2,0,16,MALICIOUS,SPAM_DNS
+S13,meatprosperity.com,4,1:2 15:2,0,2,MALICIOUS,SPAM_DNS
+S13,mechatron.com,4,1:2 15:2,0,6,MALICIOUS,SPAM_DNS
+S13,medleyads.com,2,1:2,0,1,MALICIOUS,CLICK_FRAUD
+S13,mercury.aristotle.net,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mewgost.com,18,1:18,0,1,MALICIOUS,C2_LOADER
+S13,mfgw2.ocn.ad.jp,2,1:2,0,9,MALICIOUS,SPAM_DNS
+S13,mfsmax.docomo.ne.jp,2,1:2,0,4,MALICIOUS,SPAM_DNS
+S13,mhub-a.tc.umn.edu,2,1:2,0,3,MALICIOUS,SPAM_DNS
+S13,mhub-m.tc.umn.edu,2,1:2,0,3,MALICIOUS,SPAM_DNS
+S13,mhub-w.tc.umn.edu,2,1:2,0,3,MALICIOUS,SPAM_DNS
+S13,microcore.net,4,1:2 15:2,0,3,MALICIOUS,SPAM_DNS
+S13,microexp.com,4,1:2 15:2,0,3,MALICIOUS,SPAM_DNS
+S13,midwestangler.com,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,mindspring.com,12,1:6 15:6,0,12,MALICIOUS,SPAM_DNS
+S13,minnesotastate.info,4,1:2 15:2,0,9,MALICIOUS,SPAM_DNS
+S13,minresco.com,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,miss.be,4,1:2 15:2,0,3,MALICIOUS,SPAM_DNS
+S13,mjjjjjjjj.net,4,1:2 15:2,0,0,MALICIOUS,SPAM_DNS
+S13,motion-ind.com,4,1:2 15:2,0,2,MALICIOUS,SPAM_DNS
+S13,mq01.po1.comcast.net,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mq02.po1.comcast.net,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mrelay.technion.ac.il,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mrsec.gasdayannydue.museum,4,1:2 15:2,0,0,MALICIOUS,SPAM_DNS
+S13,msg.onlinenw.com,2,1:2,0,2,MALICIOUS,SPAM_DNS
+S13,msg.ureach.com,2,1:2,0,5,UNKNOWN,UNRESOLVED
+S13,mskan-in-01.villanova.edu,2,1:2,0,7,MALICIOUS,SPAM_DNS
+S13,mskan-in-02.villanova.edu,2,1:2,0,7,MALICIOUS,SPAM_DNS
+S13,msn.com,256,1:128 15:128,0,17,MALICIOUS,SPAM_DNS
+S13,mta1.active24.com,2,1:2,0,1,UNKNOWN,UNRESOLVED
+S13,mta1.am0.yahoodns.net,18,1:18,0,7,MALICIOUS,SPAM_DNS
+S13,mta2.active24.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mta2.am0.yahoodns.net,18,1:18,0,7,MALICIOUS,SPAM_DNS
+S13,mta3.active24.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mta3.am0.yahoodns.net,20,1:20,0,7,MALICIOUS,SPAM_DNS
+S13,mta4.active24.com,2,1:2,0,3,MALICIOUS,SPAM_DNS
+S13,mta4.am0.yahoodns.net,18,1:18,0,7,MALICIOUS,SPAM_DNS
+S13,mta5.am0.yahoodns.net,18,1:18,0,16,MALICIOUS,SPAM_DNS
+S13,mts.net,4,1:2 15:2,0,2,MALICIOUS,SPAM_DNS
+S13,mulgara.westnet.com.au,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mulmar.com,4,1:2 15:2,0,4,MALICIOUS,SPAM_DNS
+S13,mundolink.net,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,murphysportsmedicine.com,4,1:2 15:2,0,2,MALICIOUS,SPAM_DNS
+S13,murphysproduce.com.au,4,1:2 15:2,0,6,MALICIOUS,SPAM_DNS
+S13,muzzlebrakes.com,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,mweb.co.za,4,1:2 15:2,0,2,MALICIOUS,SPAM_DNS
+S13,mx-0.airmail.net,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mx-1.airmail.net,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mx-1.zoominternet.net,4,1:4,0,1,MALICIOUS,SPAM_DNS
+S13,mx-2.airmail.net,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mx-2.zoominternet.net,4,1:4,0,1,MALICIOUS,SPAM_DNS
+S13,mx-3.airmail.net,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mx-3.zoominternet.net,4,1:4,0,1,MALICIOUS,SPAM_DNS
+S13,mx-4.airmail.net,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mx-4.zoominternet.net,4,1:4,0,1,UNKNOWN,UNRESOLVED
+S13,mx-balancer.mail.bg,2,1:2,0,3,MALICIOUS,SPAM_DNS
+S13,mx-c1.talktalk.net,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mx-gw.isprime.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mx-ha01.web.de,4,1:4,0,5,MALICIOUS,SPAM_DNS
+S13,mx-ha02.web.de,4,1:4,0,5,MALICIOUS,SPAM_DNS
+S13,mx-ironport.core.plus.net,2,1:2,0,2,MALICIOUS,SPAM_DNS
+S13,mx-ironport.last.plus.net,2,1:2,0,2,MALICIOUS,SPAM_DNS
+S13,mx-mweb.smp.mweb.co.za,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mx-vh.clara.net,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mx.airmail.net,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mx.arcor.de,2,1:2,0,4,MALICIOUS,SPAM_DNS
+S13,mx.areatech.net,2,1:2,0,10,MALICIOUS,SPAM_DNS
+S13,mx.atw.mail.rcn.net,2,1:2,0,2,MALICIOUS,SPAM_DNS
+S13,mx.bluelight.net,2,1:2,0,3,MALICIOUS,SPAM_DNS
+S13,mx.club-internet.fr,6,1:6,0,6,MALICIOUS,SPAM_DNS
+S13,mx.cogeco.ca,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mx.datadave.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mx.dbmail.com,2,1:2,0,4,MALICIOUS,SPAM_DNS
+S13,mx.dca.untd.com,22,1:22,0,4,MALICIOUS,SPAM_DNS
+S13,mx.dccnet.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mx.dr1.us.army.mil,4,1:4,0,1,MALICIOUS,SPAM_DNS
+S13,mx.east.cox.net,8,1:8,0,1,MALICIOUS,SPAM_DNS
+S13,mx.fakemx.net,4,1:4,0,3,MALICIOUS,SPAM_DNS
+S13,mx.freenet.de,2,1:2,0,5,MALICIOUS,SPAM_DNS
+S13,mx.getmail.no,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mx.gvtc.emerald.synacor.com,4,1:4,0,3,MALICIOUS,SPAM_DNS
+S13,mx.hispeed.ch,4,1:4,0,3,MALICIOUS,SPAM_DNS
+S13,mx.hughes.net.cust.b.hostedemail.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mx.infinito.it,2,1:2,0,3,MALICIOUS,SPAM_DNS
+S13,mx.insight.synacor.com,2,1:2,0,3,MALICIOUS,SPAM_DNS
+S13,mx.lnh.mail.rcn.net,2,1:2,0,2,MALICIOUS,SPAM_DNS
+S13,mx.lycos.com.cust.b.hostedemail.com,4,1:4,0,1,MALICIOUS,SPAM_DNS
+S13,mx.mailagent.de,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mx.mybuck.net.cust.b.hostedemail.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mx.netidentity.com.cust.hostedemail.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mx.online.no,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mx.ozonline.com.au,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mx.plala.or.jp,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mx.ps1.us.army.mil,4,1:4,0,1,MALICIOUS,SPAM_DNS
+S13,mx.ptmail.sapo.pt,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mx.quartz.synacor.com,4,1:4,0,1,MALICIOUS,SPAM_DNS
+S13,mx.scarlet.be,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mx.suddenlink.net,2,1:2,0,3,MALICIOUS,SPAM_DNS
+S13,mx.sunrise.ch,2,1:2,0,5,MALICIOUS,SPAM_DNS
+S13,mx.svc.telus.net,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mx.us.army.mil,4,1:4,0,2,MALICIOUS,SPAM_DNS
+S13,mx.vcn.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mx.vetrallaonline.com,2,1:2,0,8,MALICIOUS,SPAM_DNS
+S13,mx.vgs.untd.com,22,1:22,0,4,MALICIOUS,SPAM_DNS
+S13,mx.videotron.ca,2,1:2,0,4,MALICIOUS,SPAM_DNS
+S13,mx.west.cox.net,8,1:8,0,1,MALICIOUS,SPAM_DNS
+S13,mx.wolf.bmi.net,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mx.ya.com,2,1:2,0,3,MALICIOUS,SPAM_DNS
+S13,mx0.gmx.com,4,1:4,0,3,MALICIOUS,SPAM_DNS
+S13,mx0.gmx.net,22,1:22,0,5,MALICIOUS,SPAM_DNS
+S13,mx0.knology.net,2,1:2,0,1,UNKNOWN,UNRESOLVED
+S13,mx0.nt.net,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mx0.spin.net.au,2,1:2,0,3,MALICIOUS,SPAM_DNS
+S13,mx00.1and1.co.uk,2,1:2,0,8,MALICIOUS,SPAM_DNS
+S13,mx00.1and1.com,6,1:6,0,5,MALICIOUS,SPAM_DNS
+S13,mx00.allvantage.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mx00.kundenserver.de,6,1:6,0,8,MALICIOUS,SPAM_DNS
+S13,mx00.peoplepc.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mx00.schlund.de,2,1:2,0,8,MALICIOUS,SPAM_DNS
+S13,mx00.t-online.de,8,1:8,0,3,MALICIOUS,SPAM_DNS
+S13,mx01.1and1.co.uk,2,1:2,0,8,MALICIOUS,SPAM_DNS
+S13,mx01.1and1.com,6,1:6,0,5,MALICIOUS,SPAM_DNS
+S13,mx01.allvantage.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mx01.kundenserver.de,6,1:6,0,8,MALICIOUS,SPAM_DNS
+S13,mx01.peoplepc.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mx01.po1.comcast.net,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mx01.rz-online.net,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mx01.schlund.de,2,1:2,0,8,MALICIOUS,SPAM_DNS
+S13,mx01.t-online.de,8,1:8,0,3,MALICIOUS,SPAM_DNS
+S13,mx01.windstream.net,6,1:6,0,1,MALICIOUS,SPAM_DNS
+S13,mx02.allvantage.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mx02.peoplepc.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mx02.rz-online.net,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mx02.t-online.de,8,1:8,0,3,MALICIOUS,SPAM_DNS
+S13,mx03.allvantage.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mx03.peoplepc.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mx03.rz-online.net,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mx03.t-online.de,8,1:8,0,3,MALICIOUS,SPAM_DNS
+S13,mx04.allvantage.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mx04.peoplepc.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mx05.allvantage.com,2,1:2,0,1,UNKNOWN,UNRESOLVED
+S13,mx05.peoplepc.com,2,1:2,0,1,UNKNOWN,UNRESOLVED
+S13,mx1.acetelephone.com,2,1:2,0,4,MALICIOUS,SPAM_DNS
+S13,mx1.breakthru.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mx1.bt.mail.yahoo.com,20,1:20,0,9,MALICIOUS,SPAM_DNS
+S13,mx1.cbeyond.com,2,1:2,0,3,MALICIOUS,SPAM_DNS
+S13,mx1.comcast.com,2,1:2,0,6,MALICIOUS,SPAM_DNS
+S13,mx1.comcast.net,10,1:10,0,6,MALICIOUS,SPAM_DNS
+S13,mx1.cwgsy.net,2,1:2,0,2,MALICIOUS,SPAM_DNS
+S13,mx1.daemonmail.net,6,1:6,0,1,MALICIOUS,SPAM_DNS
+S13,mx1.earthlink.net,14,1:14,0,1,MALICIOUS,SPAM_DNS
+S13,mx1.eftel.com,2,1:2,0,4,MALICIOUS,SPAM_DNS
+S13,mx1.free.fr,6,1:6,0,2,MALICIOUS,SPAM_DNS
+S13,mx1.freedom2surf.net,2,1:2,0,3,MALICIOUS,SPAM_DNS
+S13,mx1.fuse.net,4,1:4,0,1,MALICIOUS,SPAM_DNS
+S13,mx1.gmx.net,22,1:22,0,5,MALICIOUS,SPAM_DNS
+S13,mx1.hanmail.net,2,1:2,0,10,UNKNOWN,UNRESOLVED
+S13,mx1.hotmail.com,20,1:20,0,16,MALICIOUS,SPAM_DNS
+S13,mx1.izrsolutions.com,2,1:2,0,3,MALICIOUS,SPAM_DNS
+S13,mx1.knology.net,2,1:2,0,1,UNKNOWN,UNRESOLVED
+S13,mx1.lightpath.net,2,1:2,0,3,UNKNOWN,UNRESOLVED
+S13,mx1.mail.bg,2,1:2,0,3,MALICIOUS,SPAM_DNS
+S13,mx1.mail.eu.yahoo.com,14,1:14,0,8,MALICIOUS,SPAM_DNS
+S13,mx1.mail.sg1.yahoo.com,2,1:2,0,6,MALICIOUS,SPAM_DNS
+S13,mx1.mail.yahoo.co.jp,4,1:4,0,1,MALICIOUS,SPAM_DNS
+S13,mx1.mc.mpls.visi.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mx1.mcn.org.gslb.pphosted.com,2,1:2,0,4,MALICIOUS,SPAM_DNS
+S13,mx1.mindspring.com,6,1:6,0,1,MALICIOUS,SPAM_DNS
+S13,mx1.mts.net,2,1:2,0,2,MALICIOUS,SPAM_DNS
+S13,mx1.myacc.net,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mx1.nt.net,2,1:2,0,4,MALICIOUS,SPAM_DNS
+S13,mx1.olvg.nl,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mx1.optonline.net,4,1:4,0,3,MALICIOUS,SPAM_DNS
+S13,mx1.pangia.biz,4,1:4,0,3,MALICIOUS,SPAM_DNS
+S13,mx1.pip.com.au,2,1:2,0,1,UNKNOWN,UNRESOLVED
+S13,mx1.qwestoffice.com,2,1:2,0,3,MALICIOUS,SPAM_DNS
+S13,mx1.rewardincentivenetwork.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mx1.rog.mail.yahoo.com,6,1:6,0,9,MALICIOUS,SPAM_DNS
+S13,mx1.setel.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mx1.seznam.cz,2,1:2,0,3,MALICIOUS,SPAM_DNS
+S13,mx1.smartt.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mx1.spray.mail2world.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mx1.tnz.mail.yahoo.com,2,1:2,0,8,MALICIOUS,SPAM_DNS
+S13,mx1.tpgi.com.au,2,1:2,0,3,MALICIOUS,SPAM_DNS
+S13,mx1.ukservers.net,2,1:2,0,4,MALICIOUS,SPAM_DNS
+S13,mx1.uscable.net,2,1:2,0,3,MALICIOUS,SPAM_DNS
+S13,mx10.hanmail.net,2,1:2,0,10,UNKNOWN,UNRESOLVED
+S13,mx101.softlayer.com,2,1:2,0,5,MALICIOUS,SPAM_DNS
+S13,mx11.go2.pl,2,1:2,0,3,MALICIOUS,SPAM_DNS
+S13,mx1a.lautre.net,2,1:2,0,2,MALICIOUS,SPAM_DNS
+S13,mx1b.lautre.net,2,1:2,0,3,MALICIOUS,SPAM_DNS
+S13,mx1c2.megamailservers.com,2,1:2,0,2,MALICIOUS,SPAM_DNS
+S13,mx1c25.carrierzone.com,2,1:2,0,5,UNKNOWN,UNRESOLVED
+S13,mx1c35.carrierzone.com,4,1:4,0,5,MALICIOUS,SPAM_DNS
+S13,mx1c38.carrierzone.com,2,1:2,0,4,MALICIOUS,SPAM_DNS
+S13,mx1c8.carrierinternetsolutions.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mx1c9.megamailservers.com,2,1:2,0,2,MALICIOUS,SPAM_DNS
+S13,mx2.breakthru.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mx2.bt.mail.yahoo.com,18,1:18,0,9,MALICIOUS,SPAM_DNS
+S13,mx2.cbeyond.com,2,1:2,0,3,MALICIOUS,SPAM_DNS
+S13,mx2.comcast.net,12,1:12,0,6,MALICIOUS,SPAM_DNS
+S13,mx2.cwgsy.net,2,1:2,0,2,MALICIOUS,SPAM_DNS
+S13,mx2.daemonmail.net,6,1:6,0,1,MALICIOUS,SPAM_DNS
+S13,mx2.earthlink.net,14,1:14,0,1,MALICIOUS,SPAM_DNS
+S13,mx2.firstnetimpressions.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mx2.free.fr,6,1:6,0,2,MALICIOUS,SPAM_DNS
+S13,mx2.freedom2surf.net,2,1:2,0,3,MALICIOUS,SPAM_DNS
+S13,mx2.fuse.net,4,1:4,0,1,MALICIOUS,SPAM_DNS
+S13,mx2.hanmail.net,2,1:2,0,9,UNKNOWN,UNRESOLVED
+S13,mx2.hotmail.com,18,1:18,0,16,MALICIOUS,SPAM_DNS
+S13,mx2.izrsolutions.com,2,1:2,0,3,MALICIOUS,SPAM_DNS
+S13,mx2.knology.net,2,1:2,0,1,UNKNOWN,UNRESOLVED
+S13,mx2.lautre.net,2,1:2,0,2,MALICIOUS,SPAM_DNS
+S13,mx2.mail.bg,2,1:2,0,3,MALICIOUS,SPAM_DNS
+S13,mx2.mail.eu.yahoo.com,12,1:12,0,8,MALICIOUS,SPAM_DNS
+S13,mx2.mail.yahoo.co.jp,4,1:4,0,1,MALICIOUS,SPAM_DNS
+S13,mx2.mcn.org.gslb.pphosted.com,2,1:2,0,5,MALICIOUS,SPAM_DNS
+S13,mx2.mindspring.com,6,1:6,0,1,MALICIOUS,SPAM_DNS
+S13,mx2.myacc.net,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mx2.nt.net,2,1:2,0,4,MALICIOUS,SPAM_DNS
+S13,mx2.olvg.nl,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mx2.optonline.net,4,1:4,0,3,MALICIOUS,SPAM_DNS
+S13,mx2.ozonline.com.au,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mx2.pangia.biz,4,1:4,0,3,MALICIOUS,SPAM_DNS
+S13,mx2.pip.com.au,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mx2.qwestoffice.com,2,1:2,0,3,MALICIOUS,SPAM_DNS
+S13,mx2.rewardincentivenetwork.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mx2.rog.mail.yahoo.com,6,1:6,0,9,MALICIOUS,SPAM_DNS
+S13,mx2.seznam.cz,2,1:2,0,3,MALICIOUS,SPAM_DNS
+S13,mx2.smartt.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mx2.spray.mail2world.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mx2.telkomsa.net,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mx2.tnz.mail.yahoo.com,4,1:4,0,8,MALICIOUS,SPAM_DNS
+S13,mx2.tpgi.com.au,2,1:2,0,3,MALICIOUS,SPAM_DNS
+S13,mx2.ukservers.net,2,1:2,0,4,MALICIOUS,SPAM_DNS
+S13,mx2.wbs.ne.jp,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mx2c2.megamailservers.com,2,1:2,0,2,MALICIOUS,SPAM_DNS
+S13,mx2c25.carrierzone.com,2,1:2,0,5,MALICIOUS,SPAM_DNS
+S13,mx2c35.carrierzone.com,4,1:4,0,5,MALICIOUS,SPAM_DNS
+S13,mx2c38.carrierzone.com,2,1:2,0,5,MALICIOUS,SPAM_DNS
+S13,mx2c8.carrierinternetsolutions.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mx2c9.megamailservers.com,2,1:2,0,2,MALICIOUS,SPAM_DNS
+S13,mx3.comcast.com,2,1:2,0,6,MALICIOUS,SPAM_DNS
+S13,mx3.cwgsy.net,2,1:2,0,2,MALICIOUS,SPAM_DNS
+S13,mx3.earthlink.net,12,1:12,0,1,MALICIOUS,SPAM_DNS
+S13,mx3.fuse.net,4,1:4,0,1,MALICIOUS,SPAM_DNS
+S13,mx3.go2.pl,2,1:2,0,3,MALICIOUS,SPAM_DNS
+S13,mx3.hanmail.net,2,1:2,0,10,UNKNOWN,UNRESOLVED
+S13,mx3.hotmail.com,22,1:22,0,16,MALICIOUS,SPAM_DNS
+S13,mx3.izrsolutions.com,2,1:2,0,3,MALICIOUS,SPAM_DNS
+S13,mx3.knology.net,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mx3.mail.yahoo.co.jp,4,1:4,0,1,MALICIOUS,SPAM_DNS
+S13,mx3.mindspring.com,6,1:6,0,1,MALICIOUS,SPAM_DNS
+S13,mx3.myacc.net,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mx3.pangia.biz,4,1:4,0,3,MALICIOUS,SPAM_DNS
+S13,mx3.pip.com.au,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mx3.spray.mail2world.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mx3c2.megamailservers.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mx3c25.carrierzone.com,2,1:2,0,5,MALICIOUS,SPAM_DNS
+S13,mx3c35.carrierzone.com,4,1:4,0,4,MALICIOUS,SPAM_DNS
+S13,mx3c38.carrierzone.com,2,1:2,0,5,MALICIOUS,SPAM_DNS
+S13,mx3c8.carrierinternetsolutions.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mx3c9.megamailservers.com,2,1:2,0,2,MALICIOUS,SPAM_DNS
+S13,mx4.earthlink.net,14,1:14,0,1,MALICIOUS,SPAM_DNS
+S13,mx4.firstnetimpressions.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mx4.fuse.net,4,1:4,0,1,MALICIOUS,SPAM_DNS
+S13,mx4.go2.pl,2,1:2,0,3,UNKNOWN,UNRESOLVED
+S13,mx4.hanmail.net,2,1:2,0,10,UNKNOWN,UNRESOLVED
+S13,mx4.hotmail.com,18,1:18,0,16,MALICIOUS,SPAM_DNS
+S13,mx4.knology.net,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mx4.mindspring.com,6,1:6,0,1,MALICIOUS,SPAM_DNS
+S13,mx4c25.carrierzone.com,2,1:2,0,5,MALICIOUS,SPAM_DNS
+S13,mx4c35.carrierzone.com,4,1:4,0,5,MALICIOUS,SPAM_DNS
+S13,mx4c38.carrierzone.com,2,1:2,0,5,UNKNOWN,UNRESOLVED
+S13,mx5.go2.pl,2,1:2,0,3,UNKNOWN,UNRESOLVED
+S13,mx5.hanmail.net,2,1:2,0,10,MALICIOUS,SPAM_DNS
+S13,mx5.knology.net,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mx5.mail.yahoo.co.jp,4,1:4,0,1,MALICIOUS,SPAM_DNS
+S13,mx6.go2.pl,2,1:2,0,3,UNKNOWN,UNRESOLVED
+S13,mx6.hanmail.net,2,1:2,0,10,MALICIOUS,SPAM_DNS
+S13,mx6.knology.net,2,1:2,0,1,UNKNOWN,UNRESOLVED
+S13,mx7.go2.pl,2,1:2,0,3,UNKNOWN,UNRESOLVED
+S13,mx7.hanmail.net,2,1:2,0,10,MALICIOUS,SPAM_DNS
+S13,mx7.knology.net,2,1:2,0,1,UNKNOWN,UNRESOLVED
+S13,mx8.go2.pl,2,1:2,0,3,UNKNOWN,UNRESOLVED
+S13,mx8.hanmail.net,2,1:2,0,10,UNKNOWN,UNRESOLVED
+S13,mx9.go2.pl,2,1:2,0,3,MALICIOUS,SPAM_DNS
+S13,mx9.hanmail.net,2,1:2,0,15,UNKNOWN,UNRESOLVED
+S13,mx9.knology.net,2,1:2,0,2,UNKNOWN,UNRESOLVED
+S13,mxapps.jaring.my,2,1:2,0,2,MALICIOUS,SPAM_DNS
+S13,mxbackup.tfe.be,2,1:2,0,3,MALICIOUS,SPAM_DNS
+S13,mxbak.host365.com,2,1:2,0,3,MALICIOUS,SPAM_DNS
+S13,mxbak1.host365.com,2,1:2,0,3,MALICIOUS,SPAM_DNS
+S13,mxbw.bluewin.ch,4,1:4,0,2,MALICIOUS,SPAM_DNS
+S13,mxgb1.opaltelecom.net,4,1:4,0,4,MALICIOUS,SPAM_DNS
+S13,mxi1.callplus.net.nz,4,1:4,0,3,MALICIOUS,SPAM_DNS
+S13,mxi2.callplus.net.nz,4,1:4,0,3,MALICIOUS,SPAM_DNS
+S13,mxin.name-services.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mxlb.ispgateway.de,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mxlinode.bluebottle.com,2,1:2,0,5,MALICIOUS,SPAM_DNS
+S13,mxmail.register.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,mxmta.sympatico.ca,4,1:4,0,10,MALICIOUS,SPAM_DNS
+S13,mxs.mail.ru,106,1:106,0,3,MALICIOUS,SPAM_DNS
+S13,mxxuuh.com,2,1:2,0,0,UNKNOWN,UNRESOLVED
+S13,mxzhb.bluewin.ch,4,1:4,0,1,MALICIOUS,SPAM_DNS
+S13,mxzhh.bluewin.ch,4,1:4,0,1,MALICIOUS,SPAM_DNS
+S13,myacc.net,4,1:2 15:2,0,4,MALICIOUS,SPAM_DNS
+S13,mybuck.net,4,1:2 15:2,0,4,MALICIOUS,SPAM_DNS
+S13,myway.com,8,1:4 15:4,0,1,MALICIOUS,SPAM_DNS
+S13,mywdo.com,4,1:2 15:2,0,3,MALICIOUS,SPAM_DNS
+S13,n.mx.mail.yahoo.com,22,1:22,0,8,MALICIOUS,SPAM_DNS
+S13,namor.nationwide.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,nanomega.com,12,1:6 15:6,0,2,MALICIOUS,SPAM_DNS
+S13,nationwide.com,4,1:2 15:2,0,5,MALICIOUS,SPAM_DNS
+S13,nationwide.net,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,nc.rr.com,4,1:2 15:2,0,3,MALICIOUS,SPAM_DNS
+S13,nccray.com,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,nccray.com.nccray.mail1.psmtp.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,nccray.com.nccray.mail2.psmtp.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,nectar.uk.com,4,1:2 15:2,0,4,MALICIOUS,SPAM_DNS
+S13,neo.rr.com,4,1:2 15:2,0,3,MALICIOUS,SPAM_DNS
+S13,net.zero.com,20,1:10 15:10,0,0,MALICIOUS,SPAM_DNS
+S13,netikka.fi,4,1:2 15:2,0,4,MALICIOUS,SPAM_DNS
+S13,netins.net,4,1:2 15:2,0,2,MALICIOUS,SPAM_DNS
+S13,netins.net.mx1.netins.rcimx.net,2,1:2,0,4,MALICIOUS,SPAM_DNS
+S13,netins.net.mx2.netins.rcimx.net,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,netins.net.mx3.netins.rcimx.net,2,1:2,0,1,UNKNOWN,UNRESOLVED
+S13,netins.net.mx4.netins.rcimx.net,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,netscape.net,36,1:18 15:18,0,19,MALICIOUS,SPAM_DNS
+S13,netspeed.com,4,1:2 15:2,0,0,MALICIOUS,SPAM_DNS
+S13,netvigator.com,4,1:2 15:2,0,11,MALICIOUS,SPAM_DNS
+S13,netzero.net,32,1:16 15:16,0,7,MALICIOUS,SPAM_DNS
+S13,neuf.fr,6,1:4 15:2,0,13,MALICIOUS,SPAM_DNS
+S13,newsletterabo.com,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,nitronium01.afomx.net,2,1:2,0,1,UNKNOWN,UNRESOLVED
+S13,nitronium02.afomx.net,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,nitronium03.afomx.net,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,nitronium04.afomx.net,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,nitronium05.afomx.net,2,1:2,0,1,UNKNOWN,UNRESOLVED
+S13,nitronium06.afomx.net,2,1:2,0,1,UNKNOWN,UNRESOLVED
+S13,nk11b01-smtp-mx001.mac.com,6,1:6,0,5,MALICIOUS,SPAM_DNS
+S13,nk11b01-smtp-mx001.me.com,2,1:2,0,9,MALICIOUS,SPAM_DNS
+S13,nk11b01-smtp-mx002.mac.com,6,1:6,0,5,MALICIOUS,SPAM_DNS
+S13,nk11b01-smtp-mx002.me.com,2,1:2,0,9,MALICIOUS,SPAM_DNS
+S13,nk11b01-smtp-mx003.mac.com,8,1:8,0,5,MALICIOUS,SPAM_DNS
+S13,nk11b01-smtp-mx003.me.com,2,1:2,0,9,UNKNOWN,UNRESOLVED
+S13,nk11b01-smtp-mx004.mac.com,6,1:6,0,5,MALICIOUS,SPAM_DNS
+S13,nk11b01-smtp-mx004.me.com,2,1:2,0,9,UNKNOWN,UNRESOLVED
+S13,nk11b01-smtp-mx005.mac.com,6,1:6,0,5,MALICIOUS,SPAM_DNS
+S13,nk11b01-smtp-mx005.me.com,2,1:2,0,9,UNKNOWN,UNRESOLVED
+S13,nk11b01-smtp-mx006.mac.com,6,1:6,0,5,MALICIOUS,SPAM_DNS
+S13,nk11b01-smtp-mx006.me.com,2,1:2,0,9,MALICIOUS,SPAM_DNS
+S13,noca.ior.navy.mil,2,1:2,0,1,UNKNOWN,UNRESOLVED
+S13,noca.uar.navy.mil,2,1:2,0,2,UNKNOWN,UNRESOLVED
+S13,nocb.ior.navy.mil,2,1:2,0,1,UNKNOWN,UNRESOLVED
+S13,nocb.uar.navy.mil,2,1:2,0,1,UNKNOWN,UNRESOLVED
+S13,nocc.uar.navy.mil,6,1:6,0,0,UNKNOWN,UNRESOLVED
+S13,nocomcom.com,6,1:6,0,1,MALICIOUS,MALWARE_DOWNLOAD
+S13,nokair.co.th,4,1:2 15:2,0,5,MALICIOUS,SPAM_DNS
+S13,nokairmail.nokair.co.th,2,1:2,0,3,MALICIOUS,SPAM_DNS
+S13,northlc.com,4,1:2 15:2,0,5,MALICIOUS,SPAM_DNS
+S13,nrompogianakis.com,6,1:4 15:2,0,2,MALICIOUS,SPAM_DNS
+S13,nt.net,4,1:2 15:2,0,10,MALICIOUS,SPAM_DNS
+S13,ntlworld.com,16,1:8 15:8,0,10,MALICIOUS,SPAM_DNS
+S13,ntserver.benco.org,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,nucleus.com,4,1:2 15:2,0,2,MALICIOUS,SPAM_DNS
+S13,nullmx.domainmanager.com,6,1:6,0,4,MALICIOUS,SPAM_DNS
+S13,nyc.rr.com,4,1:2 15:2,0,2,MALICIOUS,SPAM_DNS
+S13,nycap.rr.com,4,1:2 15:2,0,3,MALICIOUS,SPAM_DNS
+S13,nyzope.org,4,1:2 15:2,0,3,MALICIOUS,SPAM_DNS
+S13,o.mx.mail.yahoo.com,22,1:22,0,8,MALICIOUS,SPAM_DNS
+S13,obi.no,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,obvert.com,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,okcupid.com,4,1:2 15:2,0,6,MALICIOUS,SPAM_DNS
+S13,olvg.nl,4,1:2 15:2,0,2,MALICIOUS,SPAM_DNS
+S13,olypen.com,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,olypen.com.s6a1.psmtp.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,olypen.com.s6a2.psmtp.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,olypen.com.s6b1.psmtp.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,olypen.com.s6b2.psmtp.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,om-records.com,4,1:2 15:2,0,2,MALICIOUS,SPAM_DNS
+S13,oncor.com,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,oneyky.com,2,1:2,0,0,UNKNOWN,UNRESOLVED
+S13,online.de,12,1:6 15:6,0,7,MALICIOUS,SPAM_DNS
+S13,online.no,4,1:2 15:2,0,2,MALICIOUS,SPAM_DNS
+S13,onlinehome.de,4,1:2 15:2,0,3,MALICIOUS,SPAM_DNS
+S13,onlinenw.com,4,1:2 15:2,0,3,MALICIOUS,SPAM_DNS
+S13,oppermanns-online.de,4,1:2 15:2,0,3,MALICIOUS,SPAM_DNS
+S13,optonline.net,20,1:10 15:10,0,5,MALICIOUS,SPAM_DNS
+S13,optusnet.com.au,16,1:8 15:8,0,2,MALICIOUS,SPAM_DNS
+S13,orange.fr,8,1:4 15:4,0,12,MALICIOUS,SPAM_DNS
+S13,org,4,2:4,4,6,MALICIOUS,SPAM_DNS
+S13,otmail.com,4,1:2 15:2,0,6,MALICIOUS,SPAM_DNS
+S13,outdrs.net,4,1:2 15:2,0,2,MALICIOUS,SPAM_DNS
+S13,p.chango.com,2,1:2,0,4,MALICIOUS,CLICK_FRAUD
+S13,p.internettraffic.com,2,1:2,0,4,MALICIOUS,CLICK_FRAUD
+S13,p.nsm.ctmail.com,4,1:4,0,3,MALICIOUS,SPAM_DNS
+S13,pacbell.net,20,1:10 15:10,0,10,MALICIOUS,SPAM_DNS
+S13,pacfa.fleet.navy.mil,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,pacfb.fleet.navy.mil,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,pacfc.fleet.navy.mil,2,1:2,0,1,UNKNOWN,UNRESOLVED
+S13,pactiv.com,4,1:2 15:2,0,2,MALICIOUS,SPAM_DNS
+S13,paradigmsol.com,4,1:2 15:2,0,7,MALICIOUS,SPAM_DNS
+S13,parkedcom.d.chango.com,2,1:2,0,5,MALICIOUS,CLICK_FRAUD
+S13,paulgarner.net,4,1:2 15:2,0,0,MALICIOUS,SPAM_DNS
+S13,paulvanya.com,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,pbimail1.prodigy.net,4,1:4,0,1,MALICIOUS,SPAM_DNS
+S13,pbimail2.prodigy.net,4,1:4,0,1,MALICIOUS,SPAM_DNS
+S13,pbimail3.prodigy.net,4,1:4,0,1,MALICIOUS,SPAM_DNS
+S13,pbimail4.prodigy.net,4,1:4,0,1,MALICIOUS,SPAM_DNS
+S13,pbimail5.prodigy.net,4,1:4,0,1,MALICIOUS,SPAM_DNS
+S13,pbimail6.prodigy.net,4,1:4,0,1,MALICIOUS,SPAM_DNS
+S13,pbimail7.prodigy.net,4,1:4,0,1,MALICIOUS,SPAM_DNS
+S13,pbimail8.prodigy.net,4,1:4,0,1,MALICIOUS,SPAM_DNS
+S13,pbimail9.prodigy.net,4,1:4,0,1,MALICIOUS,SPAM_DNS
+S13,pc.jaring.my,4,1:2 15:2,0,2,MALICIOUS,SPAM_DNS
+S13,pcstarnet.net,4,1:2 15:2,0,0,MALICIOUS,SPAM_DNS
+S13,pdq.net,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,peachtreepackaging.com,4,1:2 15:2,0,3,MALICIOUS,SPAM_DNS
+S13,peckormsby.con,4,1:2 15:2,0,0,MALICIOUS,SPAM_DNS
+S13,peoplepc.com,4,1:2 15:2,0,7,MALICIOUS,SPAM_DNS
+S13,pequod.ihc.com,2,1:2,0,5,MALICIOUS,SPAM_DNS
+S13,phobos.maxitec.co.za,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,phone.com,88,1:44 15:44,0,5,MALICIOUS,SPAM_DNS
+S13,photos.friendfinder.com,2,1:2,0,5,MALICIOUS,CLICK_FRAUD
+S13,photos.pop6.com,2,1:2,0,5,MALICIOUS,CLICK_FRAUD
+S13,phtedp.com,2,1:2,0,0,UNKNOWN,UNRESOLVED
+S13,piclist.friendfinder.com,2,1:2,0,5,MALICIOUS,CLICK_FRAUD
+S13,pillendienst-europa.info,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,pit.machlink.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,pitsofhell.com,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,pixel.quantserve.com,16,1:16,0,43,MALICIOUS,CLICK_FRAUD
+S13,pixel.rubiconproject.com,106,1:106,0,5,MALICIOUS,CLICK_FRAUD
+S13,pkuipa.com,2,1:2,0,0,UNKNOWN,UNRESOLVED
+S13,planet.nl,4,1:2 15:2,0,4,MALICIOUS,SPAM_DNS
+S13,pmanet.org,4,1:2 15:2,0,2,MALICIOUS,SPAM_DNS
+S13,pmanet.org.s9a1.psmtp.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,pmanet.org.s9a2.psmtp.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,pmanet.org.s9b1.psmtp.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,pmanet.org.s9b2.psmtp.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,pmx0.bresnan.net,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,pnocfb1.pr.navy.mil,2,1:2,0,0,UNKNOWN,UNRESOLVED
+S13,pnocfb2.pr.navy.mil,2,1:2,0,0,UNKNOWN,UNRESOLVED
+S13,polisci.berkeley.edu,4,1:2 15:2,0,6,MALICIOUS,SPAM_DNS
+S13,pop.cablelynx.com,4,1:4,0,3,MALICIOUS,SPAM_DNS
+S13,pop.sweetwaterhsa.com,2,1:2,0,3,MALICIOUS,SPAM_DNS
+S13,portugalmail.pt,4,1:2 15:2,0,4,MALICIOUS,SPAM_DNS
+S13,postbox.fabulous.com,4,1:4,0,1,MALICIOUS,SPAM_DNS
+S13,postino.it,20,1:10 15:10,0,0,MALICIOUS,SPAM_DNS
+S13,powergate.ca,4,1:2 15:2,0,5,MALICIOUS,SPAM_DNS
+S13,powergate.ca.mail1.psmtp.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,powergate.ca.mail2.psmtp.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,powergate.ca.mail3.psmtp.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,powergate.ca.mail4.psmtp.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,ppcg.com,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,privat.tele.dk,4,1:2 15:2,0,2,MALICIOUS,SPAM_DNS
+S13,pro-ns.net,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,prometheus.ethertech.com.au,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,prontomail.com,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,protect.com,4,1:2 15:2,0,5,MALICIOUS,SPAM_DNS
+S13,prtc.net,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,psudesigns.co.uk,4,1:2 15:2,0,5,MALICIOUS,SPAM_DNS
+S13,ptd.net,8,1:4 15:4,0,5,MALICIOUS,SPAM_DNS
+S13,pvdmz1mx-vip.pactiv.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,q.com,8,1:4 15:4,0,2,MALICIOUS,SPAM_DNS
+S13,qualityturf.com,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,queuevision.com,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,quixnet.net,4,1:2 15:2,0,3,MALICIOUS,SPAM_DNS
+S13,qwestoffice.net,4,1:2 15:2,0,3,MALICIOUS,SPAM_DNS
+S13,r1-ads.ace.advertising.com,328,1:328,0,19,MALICIOUS,CLICK_FRAUD
+S13,raelians.com,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,rainbowconnection.com,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,rcf.tanz.pl,2,1:2,0,3,MALICIOUS,C2_IRC_ZIEF
+S13,rcjohnisee.com,4,1:2 15:2,0,2,MALICIOUS,SPAM_DNS
+S13,rdiinteriors.com,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,relay.banetele.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,relay.verizon.net,30,1:30,0,5,MALICIOUS,SPAM_DNS
+S13,relay1.brainstorminternet.net,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,relay1.pncl.co.uk,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,relay2.brainstorminternet.net,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,relay2.pncl.co.uk,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,relaycluster.dts-security.de,2,1:2,0,3,MALICIOUS,SPAM_DNS
+S13,remax.net,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,resavenue.com,4,1:2 15:2,0,3,MALICIOUS,SPAM_DNS
+S13,retribution.bcentralhost.com,2,1:2,0,4,UNKNOWN,UNRESOLVED
+S13,righthosting.com,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,roadrunner.com,8,1:4 15:4,0,8,MALICIOUS,SPAM_DNS
+S13,rock-com-mx-bk.messaging.lotuslive.com,2,1:2,0,6,MALICIOUS,SPAM_DNS
+S13,rock-com-mx.messaging.lotuslive.com,2,1:2,0,6,MALICIOUS,SPAM_DNS
+S13,rock.com,4,1:2 15:2,0,4,MALICIOUS,SPAM_DNS
+S13,rocketmail.com,4,1:2 15:2,0,7,MALICIOUS,SPAM_DNS
+S13,rogers.com,12,1:6 15:6,0,1,MALICIOUS,SPAM_DNS
+S13,route66isp.com,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,rr.bak.com,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,rr.sc.com,4,1:2 15:2,0,0,MALICIOUS,SPAM_DNS
+S13,ru.coolnuff.com,6,1:6,0,1,MALICIOUS,MALWARE_DOWNLOAD
+S13,rubenco.com,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,rubenco.com.s6a1.psmtp.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,rubenco.com.s6a2.psmtp.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,rubenco.com.s6b1.psmtp.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,rubenco.com.s6b2.psmtp.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,rumiko.nationwide.com,2,1:2,0,1,UNKNOWN,UNRESOLVED
+S13,rz-online.de,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,s3.amazonaws.com,2,1:2,0,9,MALICIOUS,CLICK_FRAUD
+S13,safelink.net,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,safelink.net.s8a1.psmtp.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,safelink.net.s8a2.psmtp.com,2,1:2,0,1,UNKNOWN,UNRESOLVED
+S13,safelink.net.s8b1.psmtp.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,safelink.net.s8b2.psmtp.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,saipem.eni.it,4,1:2 15:2,0,0,MALICIOUS,SPAM_DNS
+S13,saleofabrin.pw,4,1:2 15:2,0,0,MALICIOUS,SPAM_DNS
+S13,samselsupply.com,4,1:2 15:2,0,3,MALICIOUS,SPAM_DNS
+S13,samselsupply.com.s6a1.psmtp.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,samselsupply.com.s6a2.psmtp.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,samselsupply.com.s6b1.psmtp.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,samselsupply.com.s6b2.psmtp.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,san.rr.com,8,1:4 15:4,0,3,MALICIOUS,SPAM_DNS
+S13,sandpmortgage.com,4,1:2 15:2,0,0,MALICIOUS,SPAM_DNS
+S13,sapo.pt,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,savvis.net,4,1:2 15:2,0,6,MALICIOUS,SPAM_DNS
+S13,sbcglobal.net,196,1:98 15:98,0,12,MALICIOUS,SPAM_DNS
+S13,sbcmail1.prodigy.net,4,1:4,0,1,UNKNOWN,UNRESOLVED
+S13,sbcmail2.prodigy.net,4,1:4,0,1,MALICIOUS,SPAM_DNS
+S13,sbcmail3.prodigy.net,4,1:4,0,1,MALICIOUS,SPAM_DNS
+S13,sbcmail4.prodigy.net,4,1:4,0,1,MALICIOUS,SPAM_DNS
+S13,sbcmail5.prodigy.net,4,1:4,0,1,MALICIOUS,SPAM_DNS
+S13,sbcmail6.prodigy.net,4,1:4,0,1,MALICIOUS,SPAM_DNS
+S13,sbcmail7.prodigy.net,4,1:4,0,1,MALICIOUS,SPAM_DNS
+S13,sbcmail8.prodigy.net,4,1:4,0,1,MALICIOUS,SPAM_DNS
+S13,sbcmail9.prodigy.net,4,1:4,0,1,UNKNOWN,UNRESOLVED
+S13,sbcmx1.prodigy.net,10,1:10,0,1,MALICIOUS,SPAM_DNS
+S13,sbcmx2.prodigy.net,10,1:10,0,1,MALICIOUS,SPAM_DNS
+S13,sbcmx3.prodigy.net,10,1:10,0,1,MALICIOUS,SPAM_DNS
+S13,sbcmx4.prodigy.net,10,1:10,0,1,MALICIOUS,SPAM_DNS
+S13,sbcmx5.prodigy.net,10,1:10,0,1,MALICIOUS,SPAM_DNS
+S13,sbcmx6.prodigy.net,10,1:10,0,1,MALICIOUS,SPAM_DNS
+S13,sbcmx7.prodigy.net,10,1:10,0,1,MALICIOUS,SPAM_DNS
+S13,sbcmx8.prodigy.net,10,1:10,0,1,MALICIOUS,SPAM_DNS
+S13,sbcmx9.prodigy.net,10,1:10,0,1,MALICIOUS,SPAM_DNS
+S13,sbi.biz,4,1:2 15:2,0,9,MALICIOUS,SPAM_DNS
+S13,sbsintl.com,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,scarlet.be,4,1:2 15:2,0,2,MALICIOUS,SPAM_DNS
+S13,scc-mailin-02.scc.kit.edu,2,1:2,0,6,MALICIOUS,SPAM_DNS
+S13,scc-mailin-03.scc.kit.edu,2,1:2,0,6,MALICIOUS,SPAM_DNS
+S13,scc-mailrelay.att.net,8,1:8,0,1,MALICIOUS,SPAM_DNS
+S13,scotiacorp.com,4,1:2 15:2,0,8,MALICIOUS,SPAM_DNS
+S13,scott-mail1.afnoc.af.mil,2,1:2,0,1,UNKNOWN,UNRESOLVED
+S13,scott-mail2.afnoc.af.mil,2,1:2,0,1,UNKNOWN,UNRESOLVED
+S13,scott-mail3.afnoc.af.mil,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,scubanet.com,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,sdleather.com,4,1:2 15:2,0,2,MALICIOUS,SPAM_DNS
+S13,sdyc.org,4,1:2 15:2,0,3,MALICIOUS,SPAM_DNS
+S13,secure.pip.com.au,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,seeksee.com,8,1:4 15:4,0,5,MALICIOUS,SPAM_DNS
+S13,seminarhaus-freisbach.de,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,sept11victims.com,4,1:2 15:2,0,2,MALICIOUS,SPAM_DNS
+S13,servedby.adxpose.com,6,1:6,0,9,MALICIOUS,CLICK_FRAUD
+S13,server.a-ecin.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,server.cpmstar.com,10,1:10,0,3,MALICIOUS,CLICK_FRAUD
+S13,server3.yieldmanaged.com,6,1:6,0,5,MALICIOUS,CLICK_FRAUD
+S13,server33.appriver.com,2,1:2,0,6,MALICIOUS,SPAM_DNS
+S13,server34.appriver.com,2,1:2,0,6,MALICIOUS,SPAM_DNS
+S13,setel.com,4,1:2 15:2,0,2,MALICIOUS,SPAM_DNS
+S13,seznam.cz,4,1:2 15:2,0,5,MALICIOUS,SPAM_DNS
+S13,sfr.fr,8,1:4 15:4,0,8,MALICIOUS,SPAM_DNS
+S13,sglcarbon.com,4,1:2 15:2,0,2,MALICIOUS,SPAM_DNS
+S13,shabi.coolnuff.com,4,1:4,0,1,MALICIOUS,MALWARE_DOWNLOAD
+S13,shaw.ca,12,1:6 15:6,0,5,MALICIOUS,SPAM_DNS
+S13,shoplincolncity.com,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,sicom-pro.com,4,1:2 15:2,0,0,MALICIOUS,SPAM_DNS
+S13,signshopltd.com,4,1:2 15:2,0,3,MALICIOUS,SPAM_DNS
+S13,silverdollar.com,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,sinclairs.org,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,sinobbs.com,4,1:2 15:2,0,9,MALICIOUS,SPAM_DNS
+S13,siol.net,4,1:2 15:2,0,2,MALICIOUS,SPAM_DNS
+S13,sitemail.everyone.net,4,1:4,0,1,MALICIOUS,SPAM_DNS
+S13,sitemail2.everyone.net,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,sky.com,12,1:6 15:6,0,14,MALICIOUS,SPAM_DNS
+S13,slingshot.co.nz,8,1:4 15:4,0,3,MALICIOUS,SPAM_DNS
+S13,smartt.com,4,1:2 15:2,0,3,MALICIOUS,SPAM_DNS
+S13,smbeckwithlaw.com,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,smtp-ap00.sglgroup.com,2,1:2,0,2,MALICIOUS,SPAM_DNS
+S13,smtp-eu00.sglgroup.com,2,1:2,0,2,MALICIOUS,SPAM_DNS
+S13,smtp-gateway-1.uscg.mil,2,1:2,0,1,UNKNOWN,UNRESOLVED
+S13,smtp-gateway-1a.uscg.mil,2,1:2,0,1,UNKNOWN,UNRESOLVED
+S13,smtp-gateway-2.uscg.mil,2,1:2,0,1,UNKNOWN,UNRESOLVED
+S13,smtp-gateway-2a.uscg.mil,2,1:2,0,7,MALICIOUS,SPAM_DNS
+S13,smtp-gateway-4.uscg.mil,2,1:2,0,7,MALICIOUS,SPAM_DNS
+S13,smtp-gateway-4a.uscg.mil,2,1:2,0,7,MALICIOUS,SPAM_DNS
+S13,smtp-in.neuf.fr,2,1:2,0,9,MALICIOUS,SPAM_DNS
+S13,smtp-in.orange.fr,4,1:4,0,10,MALICIOUS,SPAM_DNS
+S13,smtp-in.sfr.fr,4,1:4,0,7,MALICIOUS,SPAM_DNS
+S13,smtp-na00.sglgroup.com,2,1:2,0,2,MALICIOUS,SPAM_DNS
+S13,smtp-na01.sglgroup.com,2,1:2,0,2,UNKNOWN,UNRESOLVED
+S13,smtp-relay.pbi.net,2,1:2,0,2,MALICIOUS,SPAM_DNS
+S13,smtp.aliceposta.it,2,1:2,0,3,MALICIOUS,SPAM_DNS
+S13,smtp.americanportfolios.com,2,1:2,0,3,MALICIOUS,SPAM_DNS
+S13,smtp.aol.com,128,1:128,0,6,MALICIOUS,SPAM_DNS
+S13,smtp.consolidated.net,4,1:4,0,5,MALICIOUS,SPAM_DNS
+S13,smtp.e-mailanywhere.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,smtp.embarq.synacor.com,10,1:10,0,3,MALICIOUS,SPAM_DNS
+S13,smtp.everymail.net,2,1:2,0,4,MALICIOUS,SPAM_DNS
+S13,smtp.fsmail.net,2,1:2,0,10,MALICIOUS,SPAM_DNS
+S13,smtp.ipapp.com,2,1:2,0,3,MALICIOUS,SPAM_DNS
+S13,smtp.kleinisd.net,2,1:2,0,3,MALICIOUS,SPAM_DNS
+S13,smtp.mail.yahoo.com,30,1:30,0,5,MALICIOUS,SPAM_DNS
+S13,smtp.mchsi.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,smtp.nucleus.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,smtp.secureserver.net,24,1:24,0,2,MALICIOUS,SPAM_DNS
+S13,smtp.tin.it,8,1:8,0,1,MALICIOUS,SPAM_DNS
+S13,smtp.tps.com,2,1:2,0,3,MALICIOUS,SPAM_DNS
+S13,smtp.wanadoo.fr,8,1:8,0,12,MALICIOUS,SPAM_DNS
+S13,smtp.wip.digitalriver.com,2,1:2,0,4,MALICIOUS,SPAM_DNS
+S13,smtp03.usma.army.mil,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,smtp04.usma.army.mil,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,smtp1.americanportfolios.com,2,1:2,0,3,MALICIOUS,SPAM_DNS
+S13,smtp1.db.com,4,1:4,0,1,MALICIOUS,SPAM_DNS
+S13,smtp1.eram.fr,2,1:2,0,3,MALICIOUS,SPAM_DNS
+S13,smtp1.mke.securence.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,smtp1.msp.securence.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,smtp14.db.com,4,1:4,0,1,MALICIOUS,SPAM_DNS
+S13,smtp2.americanportfolios.com,2,1:2,0,3,MALICIOUS,SPAM_DNS
+S13,smtp2.consolidated.net,4,1:4,0,5,MALICIOUS,SPAM_DNS
+S13,smtp2.db.com,4,1:4,0,1,MALICIOUS,SPAM_DNS
+S13,smtp2.eram.fr,2,1:2,0,3,MALICIOUS,SPAM_DNS
+S13,smtp22.db.com,4,1:4,0,1,MALICIOUS,SPAM_DNS
+S13,smtp23.db.com,4,1:4,0,1,MALICIOUS,SPAM_DNS
+S13,smtp4.laposte.net,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,smtp8.db.com,4,1:4,0,1,MALICIOUS,SPAM_DNS
+S13,smtpgrey-1.iphouse.net,4,1:4,0,1,MALICIOUS,SPAM_DNS
+S13,smtpgrey-2.iphouse.net,4,1:4,0,1,MALICIOUS,SPAM_DNS
+S13,smtpin.mx.webtv.net,2,1:2,0,5,MALICIOUS,SPAM_DNS
+S13,smtpin.ptd.net,4,1:4,0,2,MALICIOUS,SPAM_DNS
+S13,smtpinvite.mx.webtv.net,2,1:2,0,5,MALICIOUS,SPAM_DNS
+S13,sn132w.snt132.mail.live.com,2,1:2,0,5,MALICIOUS,PROXY_RELAY+SOCKS_TUNNEL_HTTP
+S13,snvl-smtp1.trimble.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,socalag.org,4,1:2 15:2,0,5,MALICIOUS,SPAM_DNS
+S13,software-payment.com,4,1:2 15:2,0,0,MALICIOUS,SPAM_DNS
+S13,sosgakuen.com,6,1:4 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,space.net.au,4,1:2 15:2,0,3,MALICIOUS,SPAM_DNS
+S13,spamex1.36db.com,2,1:2,0,2,MALICIOUS,SPAM_DNS
+S13,spamex2.36db.com,2,1:2,0,2,MALICIOUS,SPAM_DNS
+S13,spamfilter.verticalsol.com,2,1:2,0,3,MALICIOUS,SPAM_DNS
+S13,spencerdavies.co.uk,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,spin.net.au,4,1:2 15:2,0,3,MALICIOUS,SPAM_DNS
+S13,sport.rr.com,4,1:2 15:2,0,0,MALICIOUS,SPAM_DNS
+S13,sprint.com,4,1:2 15:2,0,8,MALICIOUS,SPAM_DNS
+S13,sprint.net,4,1:2 15:2,0,4,MALICIOUS,SPAM_DNS
+S13,stny.rr.com,4,1:2 15:2,0,3,MALICIOUS,SPAM_DNS
+S13,strenuous.bcentralhost.com,2,1:2,0,4,UNKNOWN,UNRESOLVED
+S13,suddenlink.net,8,1:4 15:4,0,4,MALICIOUS,SPAM_DNS
+S13,sunrise.ch,4,1:2 15:2,0,6,MALICIOUS,SPAM_DNS
+S13,superthreather.com,4,1:2 15:2,0,2,MALICIOUS,SPAM_DNS
+S13,surfdude.com,4,1:2 15:2,0,4,MALICIOUS,SPAM_DNS
+S13,surfree.co.uk,4,1:2 15:2,0,2,MALICIOUS,SPAM_DNS
+S13,surftheplanet.com,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,swbell.net,8,1:4 15:4,0,11,MALICIOUS,SPAM_DNS
+S13,sweetwaterhsa.com,4,1:2 15:2,0,4,MALICIOUS,SPAM_DNS
+S13,swissmail.org,4,1:2 15:2,0,6,MALICIOUS,SPAM_DNS
+S13,switchballs.com,4,1:2 15:2,0,0,MALICIOUS,SPAM_DNS
+S13,swwnet.com,4,1:2 15:2,0,3,MALICIOUS,SPAM_DNS
+S13,sympatico.ca,12,1:6 15:6,0,11,MALICIOUS,SPAM_DNS
+S13,t-mobile.com,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,t-online.de,52,1:26 15:26,0,8,MALICIOUS,SPAM_DNS
+S13,tag.admeld.com,112,1:112,0,15,MALICIOUS,CLICK_FRAUD
+S13,talktalk.net,4,1:2 15:2,0,2,MALICIOUS,SPAM_DNS
+S13,tampabay.rr.com,4,1:2 15:2,0,2,MALICIOUS,SPAM_DNS
+S13,tar.machlink.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,targetmarket.com,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,tccd.edu,4,1:2 15:2,0,2,MALICIOUS,SPAM_DNS
+S13,tcnj.edu,4,1:2 15:2,0,12,MALICIOUS,SPAM_DNS
+S13,tcqinternet.com,4,1:2 15:2,0,0,MALICIOUS,SPAM_DNS
+S13,tctwest.net,4,1:2 15:2,0,7,MALICIOUS,SPAM_DNS
+S13,tctwest.net.s5a1.psmtp.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,tctwest.net.s5a2.psmtp.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,tctwest.net.s5b1.psmtp.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,tctwest.net.s5b2.psmtp.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,tds.net,4,1:2 15:2,0,7,MALICIOUS,SPAM_DNS
+S13,tdsway.com,4,1:2 15:2,0,2,MALICIOUS,SPAM_DNS
+S13,techunix.technion.ac.il,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,tele2.it,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,telefonica.net,4,1:2 15:2,0,4,MALICIOUS,SPAM_DNS
+S13,telia.com,16,1:8 15:8,0,3,MALICIOUS,SPAM_DNS
+S13,telkomsa.net,4,1:2 15:2,0,3,MALICIOUS,SPAM_DNS
+S13,telus.net,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,themister.org,4,1:2 15:2,0,2,MALICIOUS,SPAM_DNS
+S13,thepagandoorway.info,4,1:2 15:2,0,0,MALICIOUS,SPAM_DNS
+S13,theplanet.com,4,1:2 15:2,0,5,MALICIOUS,SPAM_DNS
+S13,theritzinternet.com,4,1:2 15:2,0,0,MALICIOUS,SPAM_DNS
+S13,thevinylsidinginstallation.com,2,1:2,0,1,MALICIOUS,CLICK_FRAUD
+S13,thriftyaccess.com,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,tiara.ocn.ne.jp,4,1:2 15:2,0,3,MALICIOUS,SPAM_DNS
+S13,tigran.eu,4,1:2 15:2,0,9,MALICIOUS,SPAM_DNS
+S13,tin.it,12,1:6 15:6,0,2,MALICIOUS,SPAM_DNS
+S13,tinama.com.tw,4,1:2 15:2,0,0,MALICIOUS,SPAM_DNS
+S13,tiscali.co.uk,8,1:4 15:4,0,3,MALICIOUS,SPAM_DNS
+S13,tiscali.it,8,1:4 15:4,0,5,MALICIOUS,SPAM_DNS
+S13,tjroberts.force9.co.uk,4,1:2 15:2,0,0,MALICIOUS,SPAM_DNS
+S13,tkamailgw01.oslobors.no,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,tlcyorkshire.co.uk,4,1:2 15:2,0,0,MALICIOUS,SPAM_DNS
+S13,tlen.pl,4,1:2 15:2,0,3,MALICIOUS,SPAM_DNS
+S13,tmail.com,8,1:4 15:4,0,1,MALICIOUS,SPAM_DNS
+S13,tnetmx.telefonica.net,2,1:2,0,3,MALICIOUS,SPAM_DNS
+S13,tomrana.com,4,1:2 15:2,0,2,MALICIOUS,SPAM_DNS
+S13,totbiz.com,4,1:2 15:2,0,9,MALICIOUS,SPAM_DNS
+S13,tpg.com.au,4,1:2 15:2,0,3,MALICIOUS,SPAM_DNS
+S13,tps.com,4,1:2 15:2,0,4,MALICIOUS,SPAM_DNS
+S13,trannyview.com,4,1:2 15:2,0,2,MALICIOUS,SPAM_DNS
+S13,tremendous.bcentralhost.com,2,1:2,0,4,MALICIOUS,SPAM_DNS
+S13,tru.ca,4,1:2 15:2,0,5,MALICIOUS,SPAM_DNS
+S13,truth.its.csufresno.edu,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,ts.amxdt.com,14,1:14,0,10,MALICIOUS,CLICK_FRAUD
+S13,tspan.net,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,tspan.net.inbound15.mxlogic.net,2,1:2,0,10,MALICIOUS,SPAM_DNS
+S13,tspan.net.inbound15.mxlogicmx.net,2,1:2,0,9,MALICIOUS,SPAM_DNS
+S13,ttlc.net,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,ttlc.net.s5a1.psmtp.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,ttlc.net.s5a2.psmtp.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,ttlc.net.s5b1.psmtp.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,ttlc.net.s5b2.psmtp.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,ttyowisasuibo.fm,4,1:2 15:2,0,0,MALICIOUS,SPAM_DNS
+S13,twcny.rr.com,12,1:6 15:6,0,3,MALICIOUS,SPAM_DNS
+S13,tx.rr.com,8,1:4 15:4,0,2,MALICIOUS,SPAM_DNS
+S13,tx.technion.ac.il,4,1:2 15:2,0,2,MALICIOUS,SPAM_DNS
+S13,tylin.com,4,1:2 15:2,0,3,MALICIOUS,SPAM_DNS
+S13,uabmc.edu,4,1:2 15:2,0,0,MALICIOUS,SPAM_DNS
+S13,uac.advertising.com,4,1:4,0,5,MALICIOUS,CLICK_FRAUD
+S13,ugs.org,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,uic.edu,4,1:2 15:2,0,4,MALICIOUS,SPAM_DNS
+S13,umn.edu,4,1:2 15:2,0,3,MALICIOUS,SPAM_DNS
+S13,unutuc.com,2,1:2,0,0,UNKNOWN,UNRESOLVED
+S13,ureach.com,4,1:2 15:2,0,8,MALICIOUS,SPAM_DNS
+S13,us.army.mil,8,1:4 15:4,0,0,MALICIOUS,SPAM_DNS
+S13,us.nestle.com,4,1:2 15:2,0,0,MALICIOUS,SPAM_DNS
+S13,usa.com,4,1:2 15:2,0,8,MALICIOUS,SPAM_DNS
+S13,uscg.mil,4,1:2 15:2,0,7,MALICIOUS,SPAM_DNS
+S13,usintouch.com,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,usma.edu,4,1:2 15:2,0,0,MALICIOUS,SPAM_DNS
+S13,v6mx.plala.or.jp,2,1:2,0,0,UNKNOWN,UNRESOLVED
+S13,valid.email,4,1:2 15:2,0,0,MALICIOUS,SPAM_DNS
+S13,valornet.com,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,vanity.com,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,vatone.com,2,1:2,0,3,UNKNOWN,UNRESOLVED
+S13,vcn.com,4,1:2 15:2,0,2,MALICIOUS,SPAM_DNS
+S13,vergaconsusp.an,4,1:2 15:2,0,0,MALICIOUS,SPAM_DNS
+S13,verizon.net,100,1:50 15:50,0,6,MALICIOUS,SPAM_DNS
+S13,vetrallaonline.com,4,1:2 15:2,0,8,MALICIOUS,SPAM_DNS
+S13,videotron.ca,4,1:2 15:2,0,5,MALICIOUS,SPAM_DNS
+S13,villanova.edu,4,1:2 15:2,0,8,MALICIOUS,SPAM_DNS
+S13,vistabeam.com,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,vopm1.ktis.net,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,vopm2.ktis.net,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,vroomengineering.com,4,1:2 15:2,0,7,MALICIOUS,SPAM_DNS
+S13,w.nucleardiscover.com,28,1:28,0,1,MALICIOUS,C2_LOADER
+S13,wanadoo.fr,24,1:12 15:12,0,20,MALICIOUS,SPAM_DNS
+S13,warwick.net,4,1:2 15:2,0,4,MALICIOUS,SPAM_DNS
+S13,warwickshire.gov.uk,4,1:2 15:2,0,2,MALICIOUS,SPAM_DNS
+S13,watchtv.net,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,watchtv.net.mail1.psmtp.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,watchtv.net.mail2.psmtp.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,watchtv.net.mail3.psmtp.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,watchtv.net.mail4.psmtp.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,waterforddevelopmentllc.com,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,waterforddevelopmentllc.com.s8a1.psmtp.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,waterforddevelopmentllc.com.s8a2.psmtp.com,2,1:2,0,1,UNKNOWN,UNRESOLVED
+S13,waterforddevelopmentllc.com.s8b1.psmtp.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,waterforddevelopmentllc.com.s8b2.psmtp.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,wayneaudio.com,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,wctatel.net,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,wctatel.net.s6a1.psmtp.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,wctatel.net.s6a2.psmtp.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,wctatel.net.s6b1.psmtp.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,wctatel.net.s6b2.psmtp.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,we-dont-accept-mail.fastmail.com,2,1:2,0,3,UNKNOWN,UNRESOLVED
+S13,web.de,20,1:10 15:10,0,7,MALICIOUS,SPAM_DNS
+S13,weber.org,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,webprosnet.net,4,1:2 15:2,0,0,MALICIOUS,SPAM_DNS
+S13,webtv.net,4,1:2 15:2,0,7,MALICIOUS,SPAM_DNS
+S13,wess01.wsg.no,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,wess02.wsg.no,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,west-smtp1.trimble.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,westnet.com.au,4,1:2 15:2,0,2,MALICIOUS,SPAM_DNS
+S13,weyerhaeuser.com,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,whatisrelationshipmarketing.info,2,1:2,0,1,MALICIOUS,CLICK_FRAUD
+S13,wifi-netuk.co.uk,4,1:2 15:2,0,2,MALICIOUS,SPAM_DNS
+S13,wiigrid.com,4,1:2 15:2,0,0,MALICIOUS,SPAM_DNS
+S13,wildblue.net,6,1:4 15:2,0,8,MALICIOUS,SPAM_DNS
+S13,willbear.com,4,1:2 15:2,0,0,MALICIOUS,SPAM_DNS
+S13,windowslive.com,4,1:2 15:2,0,17,MALICIOUS,SPAM_DNS
+S13,windstream.net,8,1:4 15:4,0,2,MALICIOUS,SPAM_DNS
+S13,wirelis.net,20,1:10 15:10,0,0,MALICIOUS,SPAM_DNS
+S13,witchesbrew.com,4,1:2 15:2,0,2,MALICIOUS,SPAM_DNS
+S13,wk.net,8,1:4 15:4,0,4,MALICIOUS,SPAM_DNS
+S13,wk.net.mail5.psmtp.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,wk.net.mail6.psmtp.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,wk.net.mail7.psmtp.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,wk.net.mail8.psmtp.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,woh.rr.com,4,1:2 15:2,0,4,MALICIOUS,SPAM_DNS
+S13,worlddisplays.net,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,wpad,4,1:4,0,0,UNKNOWN,UNRESOLVED
+S13,wpafb-mail1.afnoc.af.mil,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,wpafb-mail2.afnoc.af.mil,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,wpafb.af.mil,4,1:2 15:2,0,0,MALICIOUS,SPAM_DNS
+S13,wsdcorp.com,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,wt.net,4,1:2 15:2,0,2,MALICIOUS,SPAM_DNS
+S13,www.funglad.com,20,1:20,0,1,MALICIOUS,CLICK_FRAUD
+S13,www.generalamuse.com,254,1:254,0,2,MALICIOUS,CLICK_FRAUD
+S13,www.google-analytics.com,20,1:20,0,20,MALICIOUS,CLICK_FRAUD
+S13,www.honestquickcash.net,4,1:4,0,1,MALICIOUS,CLICK_FRAUD
+S13,www.lddwj.com,76,1:76,0,1,MALICIOUS,C2_CLICK_TASKING
+S13,www.netygames.com,22,1:22,0,1,MALICIOUS,CLICK_FRAUD
+S13,www.newcarus.com,6,1:6,0,1,MALICIOUS,CLICK_FRAUD
+S13,www.zkaoo.com,26,1:26,0,1,MALICIOUS,C2_CLICK_TASKING
+S13,wxs.nl,4,1:2 15:2,0,3,MALICIOUS,SPAM_DNS
+S13,wyom.net,4,1:2 15:2,0,2,MALICIOUS,SPAM_DNS
+S13,x00.i.ismtp.integra.net,2,1:2,0,2,MALICIOUS,SPAM_DNS
+S13,x01.i.ismtp.integra.net,2,1:2,0,2,MALICIOUS,SPAM_DNS
+S13,x02.i.ismtp.integra.net,2,1:2,0,2,MALICIOUS,SPAM_DNS
+S13,x03.i.ismtp.integra.net,2,1:2,0,2,MALICIOUS,SPAM_DNS
+S13,x04.i.ismtp.integra.net,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,x05.i.ismtp.integra.net,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,xasamail.net,4,1:2 15:2,0,0,MALICIOUS,SPAM_DNS
+S13,xtra.co.nz,4,1:2 15:2,0,2,MALICIOUS,SPAM_DNS
+S13,y-mail.com,4,1:2 15:2,0,3,MALICIOUS,SPAM_DNS
+S13,ya.com,4,1:2 15:2,0,5,MALICIOUS,SPAM_DNS
+S13,yahoo.ca,8,1:4 15:4,0,7,MALICIOUS,SPAM_DNS
+S13,yahoo.co.jp,8,1:4 15:4,0,6,MALICIOUS,SPAM_DNS
+S13,yahoo.co.uk,76,1:38 15:38,0,8,MALICIOUS,SPAM_DNS
+S13,yahoo.com,1352,1:676 15:676,0,18,MALICIOUS,SPAM_DNS
+S13,yahoo.com.br,16,1:8 15:8,0,12,MALICIOUS,SPAM_DNS
+S13,yahoo.com.mx,4,1:2 15:2,0,12,MALICIOUS,SPAM_DNS
+S13,yahoo.com.ph,4,1:2 15:2,0,8,MALICIOUS,SPAM_DNS
+S13,yahoo.comjonr.kilburn,4,1:2 15:2,0,0,MALICIOUS,SPAM_DNS
+S13,yahoo.comt,4,1:2 15:2,0,0,MALICIOUS,SPAM_DNS
+S13,yahoo.de,8,1:4 15:4,0,9,MALICIOUS,SPAM_DNS
+S13,yahoo.es,8,1:4 15:4,0,9,MALICIOUS,SPAM_DNS
+S13,yahoo.fr,12,1:6 15:6,0,9,MALICIOUS,SPAM_DNS
+S13,yahoo.ie,4,1:2 15:2,0,9,MALICIOUS,SPAM_DNS
+S13,yahoo.it,4,1:2 15:2,0,9,MALICIOUS,SPAM_DNS
+S13,yalemech.com,4,1:2 15:2,0,4,MALICIOUS,SPAM_DNS
+S13,yardexpressions.com,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,yayoo.com,4,1:2 15:2,0,7,MALICIOUS,SPAM_DNS
+S13,ybb.ne.jp,4,1:2 15:2,0,0,MALICIOUS,SPAM_DNS
+S13,ybbmx1.mail.yahoo.co.jp,2,1:2,0,2,MALICIOUS,SPAM_DNS
+S13,yinsen.nationwide.com,2,1:2,0,1,MALICIOUS,SPAM_DNS
+S13,ylisp.com,8,1:4 15:4,0,3,MALICIOUS,SPAM_DNS
+S13,ymail.com,16,1:8 15:8,0,7,MALICIOUS,SPAM_DNS
+S13,yourmomsuckcocks.com,4,1:2 15:2,0,0,MALICIOUS,SPAM_DNS
+S13,yousuckdonkeydick.com,4,1:2 15:2,0,0,MALICIOUS,SPAM_DNS
+S13,yvoy-le-marron.org,4,1:2 15:2,0,3,MALICIOUS,SPAM_DNS
+S13,zlusbk.com,2,1:2,0,0,UNKNOWN,UNRESOLVED
+S13,zoomerang.net,4,1:2 15:2,0,1,MALICIOUS,SPAM_DNS
+S13,zoominternet.net,8,1:4 15:4,0,5,MALICIOUS,SPAM_DNS
+S13,zx66.net,8,1:4 15:4,0,1,MALICIOUS,SPAM_DNS
