@@ -1,0 +1,58 @@
+{
+  "S01": {
+    "flows": 15617,
+    "http": 1387,
+    "socks_connect": 202,
+    "socks_matched": 163,
+    "cb2_requests": 31,
+    "cb2_decoded": 31,
+    "payloads": {
+      "PE": 16,
+      "XOR_A8_PE": 4
+    },
+    "smtp587": 64,
+    "smtp587_relayed": 64
+  },
+  "S04": {
+    "flows": 172,
+    "http": 0,
+    "socks_connect": 0,
+    "socks_matched": 0,
+    "cb2_requests": 0,
+    "cb2_decoded": 0,
+    "payloads": {},
+    "smtp587": 0,
+    "smtp587_relayed": 0
+  },
+  "S13": {
+    "flows": 78653,
+    "http": 2649,
+    "socks_connect": 628,
+    "socks_matched": 627,
+    "cb2_requests": 44,
+    "cb2_decoded": 44,
+    "payloads": {
+      "PE": 16,
+      "PE_PARTIAL": 2,
+      "SIGNED_PE": 2
+    },
+    "smtp587": 140,
+    "smtp587_relayed": 140
+  },
+  "join": {
+    "S01": {
+      "matrix_rows": 1377,
+      "not_joined": 0,
+      "packet_only": 0
+    },
+    "S13": {
+      "matrix_rows": 2586,
+      "not_joined": 1,
+      "packet_only": 1
+    },
+    "S04_non_flood_max_per_flow": {
+      "payload_bytes_one_way": 27340,
+      "packets_both_ways": 337
+    }
+  }
+}
