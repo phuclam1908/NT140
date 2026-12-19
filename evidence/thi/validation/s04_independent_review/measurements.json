@@ -1,0 +1,194 @@
+{
+  "pcap_sha256": "6cdc582e723ef70eff0717d890e3ff62d96e21418cf934b14ad0a9b182781ee8",
+  "raw_python": {
+    "maximum_fragment_gap_seconds": "1",
+    "frame_accounting": {
+      "udp_checksum_valid": 115218,
+      "udp_checksum_absent": 0,
+      "udp_checksum_mismatch": 0,
+      "forward_ip_frames": 255277,
+      "identical_heads_before_completion": 2,
+      "identical_repeat_tails": 2,
+      "unmatched_tails": 606,
+      "same_id_heads_replaced_before_completion": 8959,
+      "total_capture_frames": 256712,
+      "pending_head_at_end": 15272
+    },
+    "strict_datagrams": 115218,
+    "strict_payload_bytes": 172307588,
+    "maximum_validated_fragment_gap_seconds": "0.038336",
+    "validated_datagrams_with_gap_over_10ms": 5349,
+    "reverse_udp_ipv4_frames": 0,
+    "reverse_udp_packet_count": 0,
+    "response_packet_ratio": 0.0,
+    "first": [
+      449,
+      451,
+      "2011-08-15T10:32:37.252098Z"
+    ],
+    "last": [
+      256154,
+      256155,
+      "2011-08-15T10:51:31.729740Z"
+    ],
+    "duration_seconds": "1134.477642",
+    "rate_per_second": "101.5603972563788965353624836"
+  },
+  "raw_python_sensitivity": [
+    {
+      "maximum_fragment_gap_seconds": "0.010",
+      "frame_accounting": {
+        "udp_checksum_valid": 109869,
+        "udp_checksum_absent": 0,
+        "udp_checksum_mismatch": 0,
+        "forward_ip_frames": 255277,
+        "identical_heads_before_completion": 2,
+        "identical_repeat_tails": 1,
+        "unmatched_tails": 5956,
+        "same_id_heads_replaced_before_completion": 12458,
+        "total_capture_frames": 256712,
+        "pending_head_at_end": 17122
+      },
+      "strict_datagrams": 109869,
+      "strict_payload_bytes": 164308184,
+      "maximum_validated_fragment_gap_seconds": "0.006790",
+      "validated_datagrams_with_gap_over_10ms": 0,
+      "reverse_udp_ipv4_frames": 0,
+      "reverse_udp_packet_count": 0,
+      "response_packet_ratio": 0.0,
+      "first": [
+        449,
+        451,
+        "2011-08-15T10:32:37.252098Z"
+      ],
+      "last": [
+        255154,
+        255155,
+        "2011-08-15T10:50:58.897108Z"
+      ],
+      "duration_seconds": "1101.645010",
+      "rate_per_second": "99.73176386465908832101912757"
+    },
+    {
+      "maximum_fragment_gap_seconds": "0.100",
+      "frame_accounting": {
+        "udp_checksum_valid": 115218,
+        "udp_checksum_absent": 0,
+        "udp_checksum_mismatch": 0,
+        "forward_ip_frames": 255277,
+        "identical_heads_before_completion": 2,
+        "identical_repeat_tails": 2,
+        "unmatched_tails": 606,
+        "same_id_heads_replaced_before_completion": 8959,
+        "total_capture_frames": 256712,
+        "pending_head_at_end": 15272
+      },
+      "strict_datagrams": 115218,
+      "strict_payload_bytes": 172307588,
+      "maximum_validated_fragment_gap_seconds": "0.038336",
+      "validated_datagrams_with_gap_over_10ms": 5349,
+      "reverse_udp_ipv4_frames": 0,
+      "reverse_udp_packet_count": 0,
+      "response_packet_ratio": 0.0,
+      "first": [
+        449,
+        451,
+        "2011-08-15T10:32:37.252098Z"
+      ],
+      "last": [
+        256154,
+        256155,
+        "2011-08-15T10:51:31.729740Z"
+      ],
+      "duration_seconds": "1134.477642",
+      "rate_per_second": "101.5603972563788965353624836"
+    },
+    {
+      "maximum_fragment_gap_seconds": "30",
+      "frame_accounting": {
+        "udp_checksum_valid": 115218,
+        "udp_checksum_absent": 0,
+        "udp_checksum_mismatch": 0,
+        "forward_ip_frames": 255277,
+        "identical_heads_before_completion": 2,
+        "identical_repeat_tails": 83,
+        "unmatched_tails": 525,
+        "same_id_heads_replaced_before_completion": 8959,
+        "total_capture_frames": 256712,
+        "pending_head_at_end": 15272
+      },
+      "strict_datagrams": 115218,
+      "strict_payload_bytes": 172307588,
+      "maximum_validated_fragment_gap_seconds": "0.038336",
+      "validated_datagrams_with_gap_over_10ms": 5349,
+      "reverse_udp_ipv4_frames": 0,
+      "reverse_udp_packet_count": 0,
+      "response_packet_ratio": 0.0,
+      "first": [
+        449,
+        451,
+        "2011-08-15T10:32:37.252098Z"
+      ],
+      "last": [
+        256154,
+        256155,
+        "2011-08-15T10:51:31.729740Z"
+      ],
+      "duration_seconds": "1134.477642",
+      "rate_per_second": "101.5603972563788965353624836"
+    }
+  ],
+  "tshark": {
+    "selected_ip_frames": 255277,
+    "directions": {
+      "147.32.84.165 > 147.32.96.69 (IP 17)": 255277
+    },
+    "reassembled_datagrams": 115274,
+    "reverse_udp_packet_count": 0,
+    "response_packet_ratio": 0.0,
+    "udp_lengths": {
+      "1499": 11447,
+      "1500": 11617,
+      "1501": 11659,
+      "1502": 11458,
+      "1503": 11706,
+      "1504": 11437,
+      "1505": 11452,
+      "1506": 11588,
+      "1507": 11535,
+      "1508": 11375
+    },
+    "udp_payload_bytes": 172391335,
+    "payload_lower_bound_bytes": 171873534,
+    "first_datagram_utc": "2011-08-15T10:32:37.252098000Z",
+    "last_datagram_utc": "2011-08-15T10:51:31.729740000Z",
+    "last_ip_fragment": [
+      256169,
+      "2011-08-15T10:51:32.188977000Z"
+    ],
+    "duration_seconds": "1134.477642000",
+    "rate_per_second": "101.6097591811333378397244782",
+    "fragment_counts_by_reassembled_datagram": {
+      "3": 8960,
+      "2": 106314
+    },
+    "reassembly_reference_gaps_over_one_second": 9258,
+    "maximum_positive_reassembly_reference_gap_seconds": "662.371982000",
+    "strict_only": 244,
+    "tshark_only": 300,
+    "tshark_only_examples": [
+      152652,
+      152656,
+      154646,
+      154655,
+      155051,
+      155061,
+      155661,
+      155843,
+      156248,
+      156635,
+      156644,
+      156835
+    ]
+  }
+}
