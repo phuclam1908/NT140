@@ -1,6 +1,6 @@
 # Independent forensic review của Thi — NT140 PR #20
 
-**Kết luận đề xuất:** `POSITIVE` cho RULE-006 về high originator payload volume và `POSITIVE` cho RULE-007 về sustained packet activity. Hai quyết định cùng dựa trên **một** quan sát S04-UDP8 trong tập development. Trạng thái của tài liệu này là bản nháp kỹ thuật chờ Thi ký xác nhận. Phân xử toàn population và performance độc lập vẫn **BLOCKED_BY_DATA**.
+**Kết luận đã ký:** `POSITIVE` cho RULE-006 về high originator payload volume và `POSITIVE` cho RULE-007 về sustained packet activity. Hai quyết định cùng dựa trên **một** quan sát S04-UDP8 trong tập development. Thi (`thithikawaii`) đã ký xác nhận cả hai quyết định lúc `2026-12-19T01:07:02Z`. Hai dòng đang chờ nhập vào ledger. Phân xử toàn population và performance độc lập vẫn **BLOCKED_BY_DATA**.
 
 ## Phạm vi và phiên bản
 
@@ -92,4 +92,4 @@ Archive behavioral-v1.1 SHA-256 `d59f4852ca821f7177dde1b87591bfbe244d53fa4bbfe39
 | Positive/negative universe và full capture | **BLOCKED_BY_DATA**. Cần Thương xử lý 27 unit không phát alert, gồm cả sáu prediction UNKNOWN, và kiểm độ phủ/source starts trước khi chứng nhận. PCAP UDP là phạm vi VM. Kết quả này chưa xét capture ICMP riêng, router capture đầy đủ, benign controls, hold-out và victim telemetry. |
 | Đánh giá độc lập | Precision độc lập, Recall, F1 và FPR giữ `N/A` theo trạng thái của PR #20. Hai rule dùng chung một attack observation trong development. Recall/F1/FPR cần các universe liên quan được chứng nhận. |
 
-Các cột `reviewer` và `decision_utc` trong bản nháp CSV để trống đến lúc Thi ký. Cột `decision` là đề xuất trong bản nháp riêng, còn `ground_truth_label` giữ `UNKNOWN` theo snapshot. [Lệnh tái lập](reproduce.md) · [Phép đo](../../../../evidence/thi/validation/s04_independent_review/measurements.json) · [Frame anchors](../../../../evidence/thi/validation/s04_independent_review/anchors.tsv) · [Handoff audit](../../../../evidence/thi/validation/s04_independent_review/handoff-audit.txt) · [Hai quyết định draft](review_decisions.draft.csv) · [Comment draft](pr20_comment.draft.md)
+CSV ghi reviewer và thời điểm ký cho từng quyết định. Trường `ground_truth_label` phản ánh nhãn `UNKNOWN` theo snapshot. [Lệnh tái lập](reproduce.md) · [Phép đo](../../../../evidence/thi/validation/s04_independent_review/measurements.json) · [Frame anchors](../../../../evidence/thi/validation/s04_independent_review/anchors.tsv) · [Handoff audit](../../../../evidence/thi/validation/s04_independent_review/handoff-audit.txt) · [Hai quyết định đã ký](review_decisions.draft.csv) · [Review trên PR #20](https://github.com/phuclam1908/NT140/pull/20#pullrequestreview-6372148797)
