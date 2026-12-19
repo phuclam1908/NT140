@@ -26,7 +26,9 @@ from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
-from urllib.parse import unquote, urlsplit
+from urllib.parse import urlsplit
+
+from evaluate import evaluate
 
 BOT, RESOLVER, PROXY = "147.32.84.165", "147.32.80.9", "212.117.171.138"
 PCAPS = {
@@ -35,10 +37,10 @@ PCAPS = {
     "S13": ("botnet-capture-20110815-fast-flux-2.pcap", "b04dfbdcb5735e64f64ea28ba801912c55395efca1c69ab0ac5c2672ebfd372a"),
 }
 PKT = ("frame.number frame.time_epoch ip.src ip.dst ip.proto tcp.stream udp.stream tcp.srcport tcp.dstport "
-       "udp.srcport udp.dstport tcp.flags tcp.len udp.length tcp.payload").split()
+       "udp.srcport udp.dstport tcp.flags tcp.len udp.length ip.len icmp.type icmp.code ip.id tcp.seq_raw tcp.payload").split()
 HTTP = ("frame.number frame.time_epoch tcp.stream ip.src tcp.srcport ip.dst tcp.dstport http.request.method http.host "
         "http.request.uri http.user_agent http.response.code http.content_type http.request_in http.referer http.file_data").split()
-DNS = "frame.number frame.time_epoch ip.src ip.dst udp.stream dns.flags.response dns.qry.name dns.qry.type dns.flags.rcode dns.a".split()
+DNS = "frame.number frame.time_epoch ip.src ip.dst udp.stream dns.flags.response dns.qry.name dns.qry.type dns.flags.rcode dns.a dns.id".split()
 STD_PORTS = {"80", "443", "8080"}  # allowlist của rule T1571 trên dev
 
 # Hạ tầng được xác lập từ bằng chứng (xem README.md)
@@ -129,23 +131,72 @@ def load(cache, sid, kind, n):
             yield r
 
 
+def new_bytes(state, side, seq, n):
+    """Số byte payload vượt quá sequence number cao nhất đã thấy ở chiều này."""
+    if not n:
+        return 0
+    end = (seq + n) % 2 ** 32
+    if side not in state:
+        state[side] = end
+        return n
+    ahead = (end - state[side]) % 2 ** 32
+    if ahead == 0 or ahead >= 2 ** 31:
+        return 0
+    state[side] = end
+    return ahead
+
+
 def load_flows(cache, sid):
-    flows, pay = {}, defaultdict(list)
+    """Trả (flow theo tcp/udp.stream, payload đầu, kết nối theo kiểu Zeek, tổng gói/byte IP theo cặp host).
+
+    PCAP S01/S13 ghi gói chiều đi của máy nhiễm hai lần, cách nhau vài micro giây: bản thứ hai (cùng IP ID, seq, độ dài
+    trong 1 ms) bị bỏ khỏi mọi số đếm, riêng cột duplicates giữ lại số lượng. Payload TCP tính theo sequence number,
+    nên gói truyền lại không cộng dồn. Kết nối: TCP = một tcp.stream; UDP/ICMP tách khi im lặng hơn 60 s.
+    """
+    icmp = set()
+    flows, pay, conns, last, recent, pairs = {}, defaultdict(list), [], {}, {}, defaultdict(lambda: [0, 0])
     for r in load(cache, sid, "pkt", len(PKT)):
-        fr, t, src, dst, proto, ts, us, sp, dp, usp, udp, fl, tl, ul, pl = r
+        fr, t, src, dst, proto, ts, us, sp, dp, usp, udp, fl, tl, ul, il, ity, ico, ipid, seq, pl = r
+        if proto == "1":
+            icmp.add(fr)
+        pairs[src, dst][0] += 1
+        pairs[src, dst][1] += int(il or 0)
         if proto == "6" and ts:
             key, n, fl = ("tcp", int(ts)), int(tl or 0), int(fl, 16)
         elif proto == "17" and us:
             key, sp, dp, n, fl = ("udp", int(us)), usp, udp, int(ul or 8) - 8, 0
+        elif proto == "1" and ity:
+            key, sp, dp, n, fl = ("icmp", src, dst, ity), ity, ico, max(int(il) - 28, 0), 0
         else:
             continue
         t, fr = float(t), int(fr)
+        ident = (src, dst, proto, ipid, sp, dp, seq, fl, n)
+        dup = t - recent.get(ident, -1) < .001
+        recent[ident] = t
+        if dup:
+            if key in flows:
+                flows[key]["dup"] += 1
+            continue
+        c = last.get(key)
+        if c is None or key[0] != "tcp" and t - c["t1"] > 60:
+            o, d = ((dst, dp), (src, sp)) if fl & 0x12 == 0x12 else ((src, sp), (dst, dp))
+            c = last[key] = dict(o=o, d=d, proto=key[0], key=key, t0=t, t1=t, op=0, rp=0, ob=0, rb=0, syns=[], seq={})
+            conns.append(c)
+        fwd = (src, sp) == c["o"]
+        c["t1"] = max(c["t1"], t)
+        c["op" if fwd else "rp"] += 1
+        n = new_bytes(c["seq"], fwd, int(seq), n) if key[0] == "tcp" else n
+        c["ob" if fwd else "rb"] += n
+        if fl & 0x12 == 2:
+            c["syns"].append(t)
+        if key[0] == "icmp":
+            continue
         f = flows.get(key)
         if f is None:
             o, d = (src, sp), (dst, dp)
             if fl & 0x12 == 0x12:  # packet đầu là SYN/ACK
                 o, d = d, o
-            f = flows[key] = dict(o=o, d=d, t0=t, t1=t, f0=fr, f1=fr, n=0, ob=0, rb=0, op=0, rp=0, sa=0)
+            f = flows[key] = dict(o=o, d=d, t0=t, t1=t, f0=fr, f1=fr, n=0, ob=0, rb=0, op=0, rp=0, sa=0, dup=0)
         fwd = (src, sp) == f["o"]
         f["n"] += 1
         f["t0"], f["t1"], f["f1"] = min(f["t0"], t), max(f["t1"], t), fr
@@ -154,7 +205,7 @@ def load_flows(cache, sid):
         f["sa"] += fl & 0x12 == 0x12
         if pl and len(pay[key]) < 40:
             pay[key].append((fr, t, src, unhex(pl[:len(pl) // 2 * 2])))
-    return flows, pay
+    return flows, pay, conns, pairs, icmp
 
 
 # ================= decoders =================
@@ -364,19 +415,24 @@ def label_flow(sid, k, f, x):
 
 # ================= build =================
 def read_dns(cache, sid):
+    """IP -> tên, thống kê theo tên, và giao dịch DNS theo cửa sổ giờ cho RULE-005 (gộp gói trùng lặp)."""
     ips, names = defaultdict(set), defaultdict(lambda: dict(n=0, types=Counter(), direct=0, ans=set()))
-    for _, _, src, dst, _, rsp, qn, qt, _, ans in load(cache, sid, "dns", len(DNS)):
+    windows, rcodes = defaultdict(dict), {}
+    for _, t, src, dst, st, rsp, qn, qt, rc, ans, did in load(cache, sid, "dns", len(DNS)):
         qn = qn.lower()
         if rsp in ("1", "True"):
             for i in filter(None, ans.split(",")):
                 ips[i].add(qn)
                 names[qn]["ans"].add(i)
+            rcodes[dst, src, st, did, qn, qt] = rc
         elif src == BOT:
             d = names[qn]
             d["n"] += 1
             d["types"][qt] += 1
             d["direct"] += dst != RESOLVER
-    return ips, names
+        if rsp not in ("1", "True") and src.startswith("147.32.") and qn:
+            windows[int(float(t) // 3600 * 3600), src, dst, "53", "udp" if st else "tcp"].setdefault((src, dst, st, did, qn, qt), qn)
+    return ips, names, {w: {k: (q, rcodes.get(k, "")) for k, q in v.items()} for w, v in windows.items()}
 
 
 def match_relay(flows, pay, ips):
@@ -401,12 +457,13 @@ def match_relay(flows, pay, ips):
     return relay, len(conns)
 
 
-def read_http(cache, sid, pay):
+def read_http(cache, sid, pay, icmp):
+    """Bỏ request nằm trong bản tin lỗi ICMP: đó là trích dẫn lại gói của bot, không phải transaction."""
     rows = list(load(cache, sid, "http", len(HTTP)))
     resp = {r[13]: r for r in rows if r[11]}
     reqs = []
     for r in rows:
-        if not r[7] or not r[6]:  # bỏ response và SSDP (UDP; đã có ở mức flow)
+        if not r[7] or not r[6] or r[0] in icmp:  # bỏ response và SSDP (UDP; đã có ở mức flow)
             continue
         z = resp.get(r[0])
         body = unhex(z[15]) if z else b""
@@ -440,12 +497,12 @@ def label_name(n, d, hostcat, smtp_ips):
 
 def build(a):
     out, dev = Path(a.out), Path(a.dev)
-    summary, http_all, flow_all, checks = [], {}, {}, {}
+    summary, http_all, conns_all, dns_all, pairs_all, checks = [], {}, {}, {}, {}, {}
     for sid in PCAPS:
-        flows, pay = load_flows(a.cache, sid)
-        ips, names = read_dns(a.cache, sid)
+        flows, pay, conns, pairs_all[sid], icmp = load_flows(a.cache, sid)
+        ips, names, dns_all[sid] = read_dns(a.cache, sid)
         relay, nconn = match_relay(flows, pay, ips)
-        reqs = read_http(a.cache, sid, pay)
+        reqs = read_http(a.cache, sid, pay, icmp)
         label_http(reqs, relay)
         x = dict(ips=ips, relay=relay, http=defaultdict(list), ipcats=defaultdict(set), payload_ips=set(), cb2=set())
         hostcat = defaultdict(set)
@@ -461,7 +518,7 @@ def build(a):
         for k, f in flows.items():
             f["cat"], f["label"], f["conf"], why = label_flow(sid, k, f, x)
             fr.append(dict(scenario=sid, flow_id=f"{sid}-{k[0].upper()}{k[1]}", proto=k[0], start_utc=utc(f["t0"]), end_utc=utc(f["t1"]),
-                           src_ip=f["o"][0], src_port=f["o"][1], dst_ip=f["d"][0], dst_port=f["d"][1], packets=f["n"],
+                           src_ip=f["o"][0], src_port=f["o"][1], dst_ip=f["d"][0], dst_port=f["d"][1], packets=f["n"], duplicate_packets=f["dup"],
                            payload_out=f["ob"], payload_in=f["rb"], established=("yes" if f["sa"] else "no") if k[0] == "tcp" else "",
                            gt_label=f["label"], gt_category=f["cat"], confidence=f["conf"], first_frame=f["f0"], last_frame=f["f1"], evidence=why))
         fr.sort(key=lambda r: (r["start_utc"], r["flow_id"]))
@@ -493,115 +550,13 @@ def build(a):
         checks[sid] = dict(flows=len(fr), http=len(hr), socks_connect=nconn, socks_matched=len(relay), cb2_requests=len(cb),
                            cb2_decoded=sum(bool(q["decoded"]) for q in cb), payloads=dict(Counter(q["kind"] for q in reqs if q["kind"])),
                            smtp587=len(s587), smtp587_relayed=sum(s in relay for s in s587))
-        http_all[sid], flow_all[sid] = reqs, flows
+        for c in conns:
+            c["cat"] = flows[c["key"]]["cat"] if c["key"] in flows else "ICMP"
+        http_all[sid], conns_all[sid] = reqs, conns
     write(out / "summary.csv", summary, list(summary[0]))
-    checks["join"] = evaluate(out, dev, http_all, flow_all)
+    checks["join"] = evaluate(out, dev, http_all, conns_all, dns_all, pairs_all, {s: v[1] for s, v in PCAPS.items()}, write)
     (out / "checks.json").write_text(json.dumps(checks, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(json.dumps(checks, indent=2, ensure_ascii=False))
-
-
-# ================= đánh giá (sau khi nhãn đã cố định) =================
-VERDICT = {("POSITIVE", 1): "TP", ("NEGATIVE", 1): "FP", ("POSITIVE", 0): "FN", ("NEGATIVE", 0): "TN"}
-
-
-def metrics(scope, sid, rule, pairs):
-    c = Counter(pairs)
-    tp, fp, fn, tn = c["POSITIVE", 1], c["NEGATIVE", 1], c["POSITIVE", 0], c["NEGATIVE", 0]
-
-    def d(x, y):
-        return f"{x / y:.4f}" if y else "N/A"
-    return dict(scope=scope, scenario=sid, rule=rule, units=len(pairs), tp=tp, fp=fp, fn=fn, tn=tn, unknown_alert=c["UNKNOWN", 1],
-                unknown_no_alert=c["UNKNOWN", 0], precision=d(tp, tp + fp), recall=d(tp, tp + fn), f1=d(2 * tp, 2 * tp + fp + fn), fpr=d(fp, fp + tn))
-
-
-def read_csv(p):
-    with open(p, encoding="utf-8-sig", newline="") as fh:
-        return list(csv.DictReader(fh))
-
-
-def norm_path(u):
-    """Zeek đã bỏ percent-encoding một lần, PCAP thì chưa: giải mã đến khi ổn định rồi so phần trước '?'."""
-    u = u.split("?")[0]
-    while (v := unquote(u)) != u:
-        u = v
-    return u.split("?")[0]
-
-
-def ts(v):
-    return datetime.fromisoformat(v.replace("Z", "+00:00")).timestamp()
-
-
-def evaluate(out, dev, http_all, flow_all):
-    res, joined, windows, info = [], [], [], {}
-    src = {"S01": "reports/week2/lam/sources/handoff/http_transaction_alert_matrix.csv",
-           "S13": "analysis/network-forensics/detector_validation/S13/detector_outputs_S13/http_transaction_alert_matrix.csv"}
-    rules = (("T1571", "t1571"), ("T1071.001", "t1071_001"), ("T1105", "t1105"))
-    for sid, p in src.items():
-        idx, used, per = defaultdict(list), set(), defaultdict(list)
-        for q in http_all[sid]:
-            idx[q["sport"], q["dst"], q["dport"], q["method"], q["host"]].append(q)
-        matrix = read_csv(dev / p)
-        for r in matrix:
-            t = ts(r["http_ts_utc"])
-            c = [q for q in idx[r["src_port"], r["dst_ip"], r["dst_port"], r["http_method"], r["http_host"].split(":")[0].lower()]
-                 if abs(q["t"] - t) < .5 and norm_path(q["uri"]) == norm_path(r["uri_path"]) and q["frame"] not in used]
-            q = min(c, key=lambda q: abs(q["t"] - t)) if c else None
-            if q:
-                used.add(q["frame"])
-            for rule, col in rules:
-                tr, al = q["truth"][rule] if q else "UNKNOWN", int(r[col])
-                per[rule].append((tr, al))
-                joined.append(dict(scenario=sid, transaction_id=r["transaction_id"], rule=rule, request_frame=q["frame"] if q else "",
-                                   host=r["http_host"], path=r["uri_path"][:100], gt_category=q["cat"] if q else "NOT_JOINED",
-                                   confidence=q["conf"] if q else "", truth=tr, alert=al, verdict=VERDICT.get((tr, al), "UNKNOWN")))
-        info[sid] = dict(matrix_rows=len(matrix), not_joined=len(matrix) - len(used),
-                         packet_only=sum(q["src"] == BOT and q["dst"] != PROXY and q["frame"] not in used for q in http_all[sid]))
-        res += [metrics("http_transaction", sid, rule, v) for rule, v in per.items()]
-    for rule, _ in rules:
-        js = [j for j in joined if j["rule"] == rule]
-        res.append(metrics("http_transaction", "S01+S13", rule, [(j["truth"], j["alert"]) for j in js]))
-        res.append(metrics("http_transaction_HIGH_positives", "S01+S13", rule,
-                           [("UNKNOWN" if j["truth"] == "POSITIVE" and j["confidence"] != "HIGH" else j["truth"], j["alert"]) for j in js]))
-    write(out / "rule_truth_http.csv", joined, list(joined[0]))
-
-    # Toàn bộ population S04 đã đăng ký trên dev (RULE-006/007)
-    s04 = flow_all["S04"]
-    other = [f for f in s04.values() if f["cat"] != "DDOS_UDP"]
-    mb, mp = max(max(f["ob"], f["rb"]) for f in other), max(f["n"] for f in other)
-    info["S04_non_flood_max_per_flow"] = dict(payload_bytes_one_way=mb, packets_both_ways=mp)
-    flood = [f for f in s04.values() if f["cat"] == "DDOS_UDP"]
-    for rule in ("RULE-006", "RULE-007"):
-        pairs = []
-        for r in read_csv(dev / f"reports/validation/lam/adjudication/populations/S04_{rule}.csv"):
-            st = ts(json.loads(r["feature_values"])["first_observation_utc"])
-            hit = any(abs(f["t0"] - st) < .01 for f in flood)
-            tr, al = "POSITIVE" if hit else "NEGATIVE", int(r["alert_status"] == "ALERT")
-            pairs.append((tr, al))
-            windows.append(dict(scenario="S04", rule=rule, event_id=r["event_id"], window_start=r["timestamp_utc"], destination="147.32.96.69:161/udp" if hit else "",
-                                alert=al, truth=tr, confidence="HIGH", evidence="DDoS UDP theo lệnh C2" if hit else
-                                f"không phải flood: mọi flow khác trong S04 đều <= {mb} byte payload mỗi chiều và <= {mp} packet trên toàn capture"))
-        res.append(metrics("time_window_full_population", "S04", rule, pairs))
-
-    # RULE-004/008: dev chỉ công bố alert, nên chỉ tính được precision
-    per = defaultdict(list)
-    for r in read_csv(dev / "reports/section4/quy/results_v1/capture_alert_index.csv"):
-        if r["rule_id"] not in ("RULE-004", "RULE-008"):
-            continue
-        lo, hi = ts(r["window_start"]), ts(r["window_end"])
-        fl = [f for f in flow_all[r["scenario"]].values() if f["o"][0] == r["source"] and f["d"] == (r["destination"], r["destination_port"]) and lo <= f["t0"] < hi]
-        cats = Counter(f["cat"] for f in fl)
-        tr = "POSITIVE" if r["rule_id"] == "RULE-004" and fl and set(cats) <= C2_CATS else "UNKNOWN"
-        conf = "" if tr == "UNKNOWN" else "MEDIUM" if any(f["conf"] != "HIGH" for f in fl) else "HIGH"
-        per[r["scenario"], r["rule_id"]].append((tr, 1))
-        note = "; lưu lượng ra là dữ liệu SOCKS5 chuyển tiếp, chưa chứng minh là exfiltration" if r["rule_id"] == "RULE-008" else ""
-        windows.append(dict(scenario=r["scenario"], rule=r["rule_id"], event_id=r["event_id"], window_start=r["window_start"],
-                            destination=f"{r['destination']}:{r['destination_port']}/{r['protocol']}", alert=1, truth=tr, confidence=conf,
-                            evidence=f"{len(fl)} flow: {dict(cats)}{note}"))
-    for (sid, rule), v in sorted(per.items()):
-        res.append(metrics("time_window_alerts_only", sid, rule, v) | dict(recall="N/A", f1="N/A", fpr="N/A"))
-    write(out / "window_truth.csv", windows, list(windows[0]))
-    write(out / "metrics.csv", res, list(res[0]))
-    return info
 
 
 def main():

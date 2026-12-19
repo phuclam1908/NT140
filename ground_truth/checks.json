@@ -26,7 +26,7 @@
   },
   "S13": {
     "flows": 78653,
-    "http": 2649,
+    "http": 2648,
     "socks_connect": 628,
     "socks_matched": 627,
     "cb2_requests": 44,
@@ -42,17 +42,19 @@
   "join": {
     "S01": {
       "matrix_rows": 1377,
-      "not_joined": 0,
-      "packet_only": 0
+      "joined": 1377,
+      "not_joined": [],
+      "uid_with_many_streams": 0,
+      "stream_with_many_uids": 0
     },
     "S13": {
       "matrix_rows": 2586,
-      "not_joined": 1,
-      "packet_only": 1
+      "joined": 2586,
+      "not_joined": [],
+      "uid_with_many_streams": 0,
+      "stream_with_many_uids": 0
     },
-    "S04_non_flood_max_per_flow": {
-      "payload_bytes_one_way": 27340,
-      "packets_both_ways": 337
-    }
+    "behavioral_alerts_not_matched": [],
+    "S04_windows_anchored": 56
   }
 }
