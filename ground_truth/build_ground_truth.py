@@ -188,7 +188,7 @@ def load_flows(cache, sid):
         n = new_bytes(c["seq"], fwd, int(seq), n) if key[0] == "tcp" else n
         c["ob" if fwd else "rb"] += n
         if fl & 0x12 == 2:
-            c["syns"].append(t)
+            c["syns"].append((t, seq))
         if key[0] == "icmp":
             continue
         f = flows.get(key)
@@ -417,7 +417,7 @@ def label_flow(sid, k, f, x):
 def read_dns(cache, sid):
     """IP -> tên, thống kê theo tên, và giao dịch DNS theo cửa sổ giờ cho RULE-005 (gộp gói trùng lặp)."""
     ips, names = defaultdict(set), defaultdict(lambda: dict(n=0, types=Counter(), direct=0, ans=set()))
-    windows, rcodes = defaultdict(dict), {}
+    windows, rcodes = defaultdict(list), {}
     for _, t, src, dst, st, rsp, qn, qt, rc, ans, did in load(cache, sid, "dns", len(DNS)):
         qn = qn.lower()
         if rsp in ("1", "True"):
@@ -431,8 +431,15 @@ def read_dns(cache, sid):
             d["types"][qt] += 1
             d["direct"] += dst != RESOLVER
         if rsp not in ("1", "True") and src.startswith("147.32.") and qn:
-            windows[int(float(t) // 3600 * 3600), src, dst, "53", "udp" if st else "tcp"].setdefault((src, dst, st, did, qn, qt), qn)
-    return ips, names, {w: {k: (q, rcodes.get(k, "")) for k, q in v.items()} for w, v in windows.items()}
+            windows[int(float(t) // 3600 * 3600), src, dst, "53", "udp" if st else "tcp"].append((float(t), (src, dst, st, did, qn, qt)))
+    out = {}
+    for w, seen in windows.items():  # chỉ gộp bản sao trong 1 ms; query gửi lại sau đó vẫn là một query
+        last, out[w] = {}, {}
+        for t, k in seen:
+            if t - last.get(k, -1) >= .001:
+                out[w][t, k] = (k[4], rcodes.get(k, ""))
+            last[k] = t
+    return ips, names, out
 
 
 def match_relay(flows, pay, ips):

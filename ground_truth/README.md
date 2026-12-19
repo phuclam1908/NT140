@@ -12,9 +12,9 @@ Nhãn được dựng từ PCAP gốc (SHA-256 khớp manifest của nhánh `dev
 | `http_{S01,S13}.csv` | HTTP request | 1.387 / 2.648 request, kèm truth cho T1571, T1071.001, T1105 |
 | `dns_names_*.csv` | tên miền | dùng thay nhãn flow khi một UDP stream chứa nhiều tên |
 | `rule_truth_http.csv` | transaction × rule | nối với alert matrix của `dev`, có TP/FP/FN/TN |
-| `window_truth.csv` | cửa sổ × rule | 56 cửa sổ S04 (RULE-006/007), mọi alert RULE-004/008, và mọi cửa sổ POSITIVE/UNKNOWN khác, kèm số đo |
+| `window_truth.csv` | cửa sổ × rule | 56 cửa sổ S04 (RULE-006/007), 3 case S04 của RULE-004/005/008, mọi alert RULE-004/008, và mọi cửa sổ POSITIVE/UNKNOWN khác, kèm số đo |
 | `window_population.csv` | cửa sổ × rule | đếm truth trên toàn bộ cửa sổ dựng từ PCAP, RULE-004 đến RULE-008 |
-| `truth_candidates.csv.gz` | sự kiện × rule | 11.945 dòng có đủ cột truth mà `scripts/lam_evaluation.py` yêu cầu, trạng thái chờ người duyệt |
+| `truth_candidates.csv.gz` | sự kiện × rule | 11.962 dòng, phủ đủ 499 case trong ledger gốc của `dev`, có đủ cột truth mà `scripts/lam_evaluation.py` yêu cầu, trạng thái chờ người duyệt |
 | `metrics.csv`, `summary.csv`, `checks.json` | | số liệu tổng hợp |
 
 `flow_id` = `<scenario>-TCP<n>`, trong đó n là `tcp.stream` của tshark. Mở Wireshark và lọc `tcp.stream == n` để kiểm lại. `request_frame` là `frame.number`.
@@ -38,12 +38,13 @@ Nhãn được dựng từ PCAP gốc (SHA-256 khớp manifest của nhánh `dev
 | RULE-007 | có kết nối ≥ 500 gói, ≥ 100 gói/s, gần như không có phản hồi | |
 | RULE-008 | ≥ 3 lần gửi ≥ 64 KiB, tổng ≥ 1 MiB, ≥ 90% chiều đi | không có nghĩa là exfiltration |
 
-RULE-004 đến RULE-008 được đo lại từ packet theo target và ngưỡng trong `config.json`. Precision của chúng vì vậy chỉ cho biết detector đo đúng hay không, không cho biết cảnh báo có độc hại hay không; cột `activity` ghi loại hoạt động. Giá trị cách ngưỡng dưới 10% (riêng tốc độ gói: 1%) để UNKNOWN.
+RULE-004 đến RULE-008 được đo lại từ packet theo target và ngưỡng trong `config.json`. Precision của chúng vì vậy chỉ cho biết detector đo đúng hay không, không cho biết cảnh báo có độc hại hay không; cột `activity` ghi loại hoạt động. Giá trị cách ngưỡng dưới 10% (riêng tốc độ gói: 1%) để UNKNOWN. Tỷ lệ chiều đi của RULE-008 không áp biên này vì số byte đã khớp Zeek.
 
 ## Cách đo
 
 - **Khử trùng:** PCAP S01/S13 ghi gói chiều đi của máy nhiễm hai lần, cách nhau vài micro giây. Bản thứ hai bị loại khỏi số đếm (cột `duplicate_packets` giữ số lượng). Payload TCP tính theo sequence number. Kiểm chứng: cửa sổ RULE-008 ở S13 ra 1.263.361 / 94.465 byte, khớp từng byte với Zeek.
 - **Cửa sổ S04:** mỗi cửa sổ được neo vào packet có đúng mốc `first_observation_utc` (56/56, sai số ≤ 2 µs). Nhãn NEGATIVE có thêm cận trên: mọi gói IP cùng cặp nguồn-đích trên toàn capture vẫn dưới 500 gói và dưới 10 MiB.
+- **RULE-004 và RULE-005:** SYN gửi lại với cùng sequence number không tính là lần mở kết nối mới. DNS chỉ gộp bản sao trong 1 ms; cửa sổ S04 ra 272 query, bằng số của Zeek.
 - **Ghép HTTP:** khóa gồm IP nguồn, port, đích, method, host, path; ghép một-một, không phụ thuộc thứ tự dòng. Đạt 3.963/3.963, và mỗi `zeek_uid` ứng với đúng một `tcp.stream`. Request nằm trong bản tin lỗi ICMP không được tính là transaction.
 
 ## Bằng chứng chính
@@ -54,6 +55,15 @@ RULE-004 đến RULE-008 được đo lại từ packet theo target và ngưỡn
 - **Click-fraud:** `p6.asp` (gửi MAC máy nhiễm) và `g1.php`/`r.php` (gửi GUID) giao danh sách trang, bot mở trang rồi báo cáo.
 - **S04:** lệnh `.udpflood` ở frame 448, packet flood đầu tiên ở frame 449.
 
+## Độ phủ so với ledger gốc của `dev`
+
+| | Case | POSITIVE | NEGATIVE | UNKNOWN |
+|---|---|---|---|---|
+| Ledger gốc | 499 | 2 | 0 | 497 |
+| Hiện tại | 499 | 427 | 69 | 3 |
+
+Ba case UNKNOWN: 2 alert T1105 của `inst.exe`, và alert RULE-004 ở S13 04h ngày 16/8 (độ phân tán nhịp 0,272, sát ngưỡng 0,3).
+
 ## Kết quả đánh giá (tạm thời)
 
 | Rule | Phạm vi | TP | FP | FN | TN | Truth UNKNOWN | Precision | Recall |
@@ -63,7 +73,7 @@ RULE-004 đến RULE-008 được đo lại từ packet theo target và ngưỡn
 | T1105 | S01+S13 | 34 | 0 | 4 | 3920 | 5 (2 alert) | 0,944 - 1,00 | 0,829 - 0,90 |
 | RULE-006 | S04, 28 cửa sổ | 1 | 0 | 0 | 21 | 0 | 1,00 | 1,00 |
 | RULE-007 | S04, 28 cửa sổ | 1 | 0 | 0 | 27 | 0 | 1,00 | 1,00 |
-| RULE-004 | S01+S13, chỉ 13 alert | 9 | 0 | - | - | 4 | 0,692 - 1,00 | N/A |
+| RULE-004 | S01+S13, chỉ 13 alert | 12 | 0 | - | - | 1 | 0,923 - 1,00 | N/A |
 | RULE-008 | S13, chỉ 1 alert | 1 | 0 | - | - | 0 | 1,00 | N/A |
 
 Cách đọc:
@@ -75,7 +85,7 @@ Cách đọc:
 - Cột alert của T1071.001 lấy từ matrix gốc, chưa tính bản `R2_V2`.
 - T1571 đạt 1,00 một phần vì truth và rule dùng chung allowlist port.
 - RULE-006/007 chỉ có một sự kiện dương tính, và là cùng một flow. Nhãn khớp hai quyết định POSITIVE của `thithikawaii` ở PR #22. Mình đếm 115.274 datagram, Zeek và PR #22 đếm 115.218; chênh 56 chưa rõ nguyên nhân, không ảnh hưởng nhãn.
-- **Không thấy cửa sổ nào chắc chắn bị bỏ sót** khi dựng toàn bộ cửa sổ S01/S04/S13 cho RULE-004 đến RULE-008. Còn một cửa sổ RULE-004 chưa rõ và không có alert: S01 09h, `222.88.205.195:443`. Số cửa sổ dựng từ PCAP lệch với Zeek (ví dụ S13 outbound 10.582 so với 11.475) do hai công cụ tách kết nối khác nhau, nên chưa đủ để tính recall chính thức.
+- **Không thấy cửa sổ nào chắc chắn bị bỏ sót** khi dựng toàn bộ cửa sổ S01/S04/S13 cho RULE-004 đến RULE-008. Còn một cửa sổ RULE-004 chưa rõ và không có alert: S01 09h, `222.88.205.195:443` (nhịp đều nhưng tỷ lệ phản hồi 0,524 sát ngưỡng 0,5). Số cửa sổ dựng từ PCAP lệch với Zeek (ví dụ S13 outbound 10.582 so với 11.475) do hai công cụ tách kết nối khác nhau, nên chưa đủ để tính recall chính thức.
 - RULE-005 không có cửa sổ dương tính nào, nên không tính được precision hay recall.
 
 ## Cần người duyệt trước

@@ -160,14 +160,22 @@ def periodic(stamps, p):
 
 
 def beacon_truth(conns, p):
-    """RULE-004 hỏi nhịp mở kết nối. Đo theo stream và theo từng SYN; hai cách khác nhau thì UNKNOWN."""
+    """RULE-004 hỏi nhịp mở kết nối. Đo theo stream và theo SYN có sequence number mới; hai cách khác nhau thì UNKNOWN.
+
+    SYN gửi lại (cùng sequence number) không phải lần mở kết nối mới.
+    """
+    starts = []
+    for c in conns:
+        first = {}
+        for t, seq in c["syns"]:
+            first.setdefault(seq, t)
+        starts += list(first.values()) or [c["t0"]]
     a, cv, med = periodic([c["t0"] for c in conns], p)
-    b = periodic([t for c in conns for t in (c["syns"] or [c["t0"]])], p)[0]
+    b = periodic(starts, p)[0]
     reply = sum(c["rp"] > 0 for c in conns) / len(conns)
     facts = dict(connections=len(conns), iat_cv=None if cv is None else round(cv, 4), iat_median=None if med is None else round(med, 2), response_fraction=round(reply, 3))
-    if reply < p["min_response_fraction"]:
-        return facts, "NEGATIVE"
-    return facts, "UNKNOWN" if a is None or a != b else "POSITIVE" if a else "NEGATIVE"
+    cadence = None if a != b else a
+    return facts, combine([cadence, three_way(reply, p["min_response_fraction"])])
 
 
 def dns_truth(queries, p):
@@ -276,6 +284,15 @@ def evaluate(out, dev, http_all, conns_all, dns_all, host_pairs, sha256, write):
             if not k or k[0] != int(ts(r["timestamp_utc"])) or (rule, k) in s04:
                 raise ValueError(f"Không neo được duy nhất cửa sổ {r['event_id']}")
             s04[rule, k] = r
+    # Case trong ledger gốc của dev ngoài hai population trên (S04 RULE-004/005/008): chỉ neo danh tính, không đọc nhãn.
+    ledger = {(r["event_id"], r["rule_id"]): r for r in read_csv(dev / ADJ / "adjudication_ledger.csv")}
+    single = {}
+    for (event, rule), r in ledger.items():
+        if r["scenario"] == "S04" and rule in ("RULE-004", "RULE-005", "RULE-008"):
+            c, start = anchor(conns_all["S04"], ts(json.loads(r["feature_values"])["first_observation_utc"])), int(ts(r["timestamp_utc"]))
+            if not c:
+                raise ValueError(f"Không neo được cửa sổ {event}")
+            single[rule, (start, c["o"][0], *c["d"], c["proto"])] = r
     rows, pop, matched = [], [], set()
     for sid, conns in conns_all.items():
         W = build_windows(conns, dns_all[sid], params)
@@ -293,8 +310,12 @@ def evaluate(out, dev, http_all, conns_all, dns_all, host_pairs, sha256, write):
                     facts = facts | dict(all_packets_src_to_dst=pk, all_ip_bytes_src_to_dst=size)
                     pairs.append((lab, pred))
                     candidate(sid, event, rule, lab, "time_window", json.dumps(facts), rec["source_path"], rec["source_sha256"], rec["source_record"])
-                elif event:
-                    pairs.append((lab, pred))
+                elif event or sid == "S04" and (rule, k) in single:
+                    src = ledger[event, rule] if event else single[rule, k]
+                    if event:  # case đơn lẻ không phải population nên không vào metric
+                        pairs.append((lab, pred))
+                    event, pred = src["event_id"], src["alert_status"]
+                    candidate(sid, event, rule, lab, "time_window", json.dumps(facts), src["source_path"], src["source_sha256"], src["source_record"])
                 if rec or event or lab != "NEGATIVE":
                     rows.append(dict(scenario=sid, rule=rule, event_id=event or "", window_start=utc_s(k[0]),
                                      source=k[1], destination=k[2], destination_port=k[3], protocol=k[4], prediction=pred, truth=lab, verdict=verdict(lab, pred) if pred != "NOT_PUBLISHED" else "NO_PREDICTION",
@@ -309,6 +330,8 @@ def evaluate(out, dev, http_all, conns_all, dns_all, host_pairs, sha256, write):
                 res.append(metrics("time_window_full_population" if full else "time_window_alerts_only", sid, rule, pairs, alerts_only=not full))
     info["behavioral_alerts_not_matched"] = sorted(set(alerts.values()) - matched)
     info["S04_windows_anchored"] = len(s04)
+    truth = {(c["event_id"], c["rule_id"]): c["ground_truth_label"] for c in cand}
+    info["dev_ledger"] = dict(Counter(truth.get(k, "MISSING") for k in ledger), total=len(ledger))
     for name, data in (("window_truth.csv", rows), ("window_population.csv", pop), ("metrics.csv", res), ("truth_candidates.csv.gz", cand)):
         write(out / name, data, list(data[0]))
     return info

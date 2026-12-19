@@ -76,6 +76,18 @@ class WindowTests(unittest.TestCase):
         self.assertEqual(self.label(conn(op=499, d=1.5))["RULE-007"], "NEGATIVE")
 
 
+class BeaconTests(unittest.TestCase):
+    P = {"min_connections": 10, "min_positive_intervals": 5, "min_observation_seconds": 120, "burst_gap_seconds": 1, "min_burst_gap_fraction": .6,
+         "min_median_iat_seconds": 5, "max_median_iat_seconds": 900, "max_iat_cv": .3, "min_response_fraction": .5}
+
+    def test_syn_retransmission_is_not_a_new_start(self):
+        conns = [dict(t0=i * 300., rp=1, syns=[(i * 300., "1"), (i * 300. + 3, "1")]) for i in range(12)]
+        self.assertEqual(ev.beacon_truth(conns, self.P)[1], "POSITIVE")
+        for c in conns:
+            c["syns"][1] = (c["t0"] + 3, "2")  # sequence number mới: hai cách đếm mâu thuẫn
+        self.assertEqual(ev.beacon_truth(conns, self.P)[1], "UNKNOWN")
+
+
 class DecoderTests(unittest.TestCase):
     def test_retransmission_adds_no_payload(self):
         state = {}
@@ -94,7 +106,7 @@ class DecoderTests(unittest.TestCase):
 
 class PublishedOutputTests(unittest.TestCase):
     def test_s04_population(self):
-        rows = [r for r in ev.read_csv(GT / "window_truth.csv") if r["scenario"] == "S04" and r["prediction"] != "NOT_PUBLISHED"]
+        rows = [r for r in ev.read_csv(GT / "window_truth.csv") if r["scenario"] == "S04" and r["rule"] in ("RULE-006", "RULE-007") and r["prediction"] != "NOT_PUBLISHED"]
         for rule, want in (("RULE-006", dict(TP=1, TN=21, ABSTAIN=6)), ("RULE-007", dict(TP=1, TN=27))):
             self.assertEqual(Counter(r["verdict"] for r in rows if r["rule"] == rule), want)
         for r in rows:
@@ -112,6 +124,13 @@ class PublishedOutputTests(unittest.TestCase):
         self.assertEqual(len({(r["event_id"], r["rule_id"]) for r in rows}), len(rows))
         self.assertTrue(all(r["rule_lock_id"] == locks[r["rule_id"]] for r in rows))
         self.assertEqual({r["independent_verification"] for r in rows}, {ev.VERIFICATION})
+
+    def test_every_dev_ledger_case_has_a_truth_row(self):
+        with gzip.open(GT / "truth_candidates.csv.gz", "rt", encoding="utf-8") as fh:
+            have = {(r["event_id"], r["rule_id"]) for r in csv.DictReader(fh)}
+        ledger = ev.read_csv(ROOT / ev.ADJ / "adjudication_ledger.csv")
+        self.assertEqual(len(ledger), 499)
+        self.assertFalse({(r["event_id"], r["rule_id"]) for r in ledger} - have)
 
     def test_flow_catalog(self):
         for sid, n in (("S01", 15617), ("S04", 172), ("S13", 78653)):

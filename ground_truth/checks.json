@@ -55,6 +55,12 @@
       "stream_with_many_uids": 0
     },
     "behavioral_alerts_not_matched": [],
-    "S04_windows_anchored": 56
+    "S04_windows_anchored": 56,
+    "dev_ledger": {
+      "NEGATIVE": 69,
+      "POSITIVE": 427,
+      "UNKNOWN": 3,
+      "total": 499
+    }
   }
 }
