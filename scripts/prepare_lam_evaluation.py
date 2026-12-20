@@ -49,7 +49,7 @@ def packet_for(row: dict, candidate: dict | None) -> dict | None:
 
 
 def import_queue(repo: Path, config: dict, report: Path) -> tuple[list[dict], list[dict]]:
-    scenarios = json.loads((repo / "configs/scenarios.json").read_text())["scenarios"]
+    scenarios = json.loads((repo / "configs/scenarios.json").read_text(encoding="utf-8"))["scenarios"]
     rules = {r["rule_id"]: r for r in config["rules"]}
     ledger, cohorts = [], []
     association_path = "reports/week2/lam/sources/handoff/http_argus_alignment_review.csv"
@@ -188,7 +188,7 @@ def main() -> None:
     parser.add_argument("--data-root", type=Path, action="append", default=[])
     args = parser.parse_args()
     repo, report = args.repo_root.resolve(), args.report_root.resolve()
-    lock = json.loads((REPORT / "source_lock.json").read_text())
+    lock = json.loads((REPORT / "source_lock.json").read_text(encoding="utf-8"))
     if lock["base_commit"] != BASE:
         raise ValueError("Unexpected source snapshot")
     inputs = []
@@ -196,7 +196,7 @@ def main() -> None:
         data = locked_bytes(repo / path, sha, "git_blob_sha")
         inputs.append({"path": path, "git_blob_sha": sha, "size_bytes": len(data),
                        "sha256": hashlib.sha256(data).hexdigest()})
-    config = json.loads(args.config.read_text())
+    config = json.loads(args.config.read_text(encoding="utf-8"))
     for rule in config["rules"]:
         if rule["lock_id"] != rule_lock(rule):
             raise ValueError("Rule lock changed without explicit re-registration")

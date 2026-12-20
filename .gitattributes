@@ -2,3 +2,9 @@
 reports/week2/lam/sources/** -text
 reports/validation/lam/independent_review/*.csv -text
 reports/validation/lam/independent_review/sources/*.csv -text
+analysis/network-forensics/detector_validation/S13/detector_outputs_S13/http_transaction_alert_matrix.csv text eol=lf
+configs/week3_http_experimental.json text eol=lf
+src/detection/executable_ingress_detector.py text eol=lf
+src/detection/http_nonstandard_port.py text eol=lf
+src/detection/http_web_behavior_detector.py text eol=lf
+src/evaluation/normalize_http_alerts.py text eol=lf

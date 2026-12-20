@@ -20,7 +20,7 @@ Theo đồng thuận ở PR #20: prediction UNKNOWN là abstention, không đư�
 
 Decision coverage = số ALERT/NO_ALERT chia tổng population; S04 RULE-006 là 22/28 = 78,57%. Abstention rate = 6/28 = 21,43%. Negative decision coverage = số negative có ALERT/NO_ALERT chia tổng negative đã chứng nhận; hiện N/A. Mẫu số bằng 0 trả N/A.
 
-Evaluator hiện tại còn chặn universe chứa prediction UNKNOWN. Bản cập nhật này ghi protocol và tiếp nhận chữ ký; chưa triển khai selective scoring trong engine. Các CSV metrics/readiness cũ giữ BLOCKED_BY_DATA vì chưa có population/universe được chứng nhận độc lập. Chữ ký hai nhãn không tự chứng nhận alert/positive/negative completeness.
+Evaluator xuất `selective_recall`, `selective_fpr` và `selective_f1` trong `evaluation_metrics.csv` khi có đủ chứng nhận cho mẫu số tương ứng. Cột `positive_decision_coverage` và `negative_decision_coverage` cho biết tỷ lệ có quyết định trên từng nhóm nhãn. Confusion matrix có phạm vi `SELECTIVE_DECISIONS_ONLY` khi population đã phân xử đầy đủ và còn abstention. S04 vẫn chờ chứng nhận population và các universe nên các metric hiệu năng độc lập giữ N/A.
 
 ## Đầu vào còn thiếu
 

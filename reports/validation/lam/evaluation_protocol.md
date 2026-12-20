@@ -70,4 +70,4 @@ Framework và kiểm tra artifact có thể VALIDATED bằng tests/hash; interpr
 
 ## Bổ sung 2026-12-20: selective evaluation
 
-Xem [protocol UNKNOWN và mẫu số từng metric](independent_review/review_update.md). Prediction UNKNOWN là abstention; sáu dòng S04 không phải TN/FN. Engine chưa hỗ trợ selective scoring, các metric độc lập tiếp tục N/A cho tới khi đủ dữ liệu và chứng nhận.
+Evaluator báo decision coverage, số abstention và các metric selective theo [quy tắc về UNKNOWN và mẫu số](independent_review/review_update.md). S04 RULE-006 có sáu abstention trên 28 window. Các metric hiệu năng độc lập của cohort này vẫn chờ chứng nhận.

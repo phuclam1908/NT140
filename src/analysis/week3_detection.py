@@ -6,6 +6,7 @@ import hashlib
 import ipaddress
 import json
 from pathlib import Path
+from shutil import copyfile
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
@@ -106,12 +107,12 @@ def run_scenario(repo, sid, scenario, args, out, experiment):
                 return result, provenance, alignment, per_rule
             with TemporaryDirectory(prefix="http-input-", dir=out) as tmp:
                 detector_logs = logs
-                if not has_http:
+                if not has_http and not http.is_file():
                     detector_logs = Path(tmp)
-                    (detector_logs / "conn.log").symlink_to(conn.resolve())
+                    copyfile(conn, detector_logs / "conn.log")
                     (detector_logs / "http.log").touch()
                     if (logs / "files.log").is_file():
-                        (detector_logs / "files.log").symlink_to((logs / "files.log").resolve())
+                        copyfile(logs / "files.log", detector_logs / "files.log")
                 http_nonstandard_port.run(repo, hosts, WEB_STANDARD_PORTS, logs=detector_logs, outdir=out)
                 http_web_behavior_detector.detect(repo, hosts, **http_web_behavior_detector.WEEK2_PARAMETERS,
                                                   logs=detector_logs, outdir=out, experiment=experiment)
