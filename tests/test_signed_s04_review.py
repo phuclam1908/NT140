@@ -1,16 +1,49 @@
 """Ensure signed decisions cannot silently certify the remaining population."""
 import hashlib
 import json
+import shutil
+import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
-from scripts.lam_evaluation import read_csv
+from scripts.import_signed_s04_review import run
+from scripts.lam_evaluation import read_csv, write_csv
 
 ROOT = Path(__file__).resolve().parents[1]
 REPORT = ROOT / 'reports/validation/lam/independent_review'
 
 
 class SignedReviewTests(unittest.TestCase):
+    def test_drift_rejected_before_writing_any_output(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            report = root / REPORT.relative_to(ROOT)
+            shutil.copytree(REPORT, report)
+            base = report.parent / 'adjudication/adjudication_ledger.csv'
+            base.parent.mkdir()
+            shutil.copyfile(REPORT.parent / 'adjudication/adjudication_ledger.csv', base)
+            signed = (report / 'sources/thi_signed_decisions.csv').read_bytes()
+            with patch('scripts.import_signed_s04_review.subprocess.check_output', return_value=signed):
+                run(root)
+                for path in (base, report / 'adjudication_ledger.csv', report / 'review_decisions.csv'):
+                    original = path.read_bytes()
+                    for field in ('event_id', 'cohort_id', 'rule_id', 'rule_lock_id', 'dataset_id',
+                                  'dataset_sha256', 'source_path', 'source_sha256', 'source_record',
+                                  'timestamp_utc', 'end_timestamp_utc', 'direction', 'detection_unit',
+                                  'alert_status', 'split', 'association_status', 'frame_ref'):
+                        with self.subTest(path=path.name, field=field):
+                            rows = read_csv(path)
+                            target = next(r for r in rows if r['cohort_id'] == 'S04:RULE-006'
+                                          and r['alert_status'] == 'ALERT')
+                            target[field] = 'drift'
+                            write_csv(path, list(target), rows)
+                            before = {p: p.read_bytes() for p in report.glob('*') if p.is_file()}
+                            with self.assertRaises(ValueError):
+                                run(root)
+                            self.assertTrue(all(p.read_bytes() == data for p, data in before.items()))
+                            path.write_bytes(original)
+
     def test_signed_decisions_bind_normalized_truth(self):
         signed_path = REPORT / 'sources/thi_signed_decisions.csv'
         signed = read_csv(signed_path)
