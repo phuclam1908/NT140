@@ -1,15 +1,21 @@
 {
+  "alert_universe_certified": false,
   "complete": true,
   "dataset_id": "CTU-Malware-Capture-Botnet-45",
   "dataset_sha256": "6cdc582e723ef70eff0717d890e3ff62d96e21418cf934b14ad0a9b182781ee8",
   "detection_unit": "time_window",
   "direction": "scoped_originator_to_responder",
   "end_timestamp_utc": "2011-08-15T11:19:00.000000Z",
+  "enumeration_checked_against": "reports/section4/quy/generated/cross-scenario-v1.1/S04/outbound_flow/units.csv",
   "events_source_path": "reports/validation/lam/independent_review/adjudication_ledger.csv",
-  "events_source_sha256": "3d505a98734e7ef26e27030df29fd40461b872f020c3ed892038f0289170b018",
+  "events_source_sha256": "04e1e133386bb0893457a6b32134a32a3d9a94e719626c899408bfabc25b004c",
   "independent": false,
   "independent_verification": "PENDING_HUMAN_REVIEW",
+  "negative_universe_certified": false,
+  "population_reviewer": "Lâm / Codex, artifact enumeration",
+  "population_scope": "all provided S04 RULE-006 output units; development",
   "population_size": 28,
+  "positive_universe_certified": false,
   "rationale": "Source-record enumeration complete. Await independent human certification of the population and its labels.",
   "reviewer": "",
   "rule_id": "RULE-006",
@@ -22,11 +28,5 @@
     "reports/section4/quy/generated/cross-scenario-v1.1/S04/outbound_flow/units.csv": "adbbb8f870ad84938cf8ed8b358b9abf93db82fcd21e951f9198893fd57f1ec7"
   },
   "split": "development",
-  "start_timestamp_utc": "2011-08-15T10:13:00.000000Z",
-  "population_scope": "all provided S04 RULE-006 output units; development",
-  "enumeration_checked_against": "reports/section4/quy/generated/cross-scenario-v1.1/S04/outbound_flow/units.csv",
-  "population_reviewer": "Lâm / Codex, artifact enumeration",
-  "alert_universe_certified": false,
-  "positive_universe_certified": false,
-  "negative_universe_certified": false
+  "start_timestamp_utc": "2011-08-15T10:13:00.000000Z"
 }

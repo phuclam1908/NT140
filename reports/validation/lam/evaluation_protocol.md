@@ -67,3 +67,7 @@ Full `capture20110815-3.binetflow` chưa có trong snapshot/workspace được k
 Thiếu benign HTTP cùng schema, positive universe, độc lập adjudication, ICMP PCAP S04 và hold-out. Ba module mới chưa có contract/output trên dev và danh sách nhánh đã đọc. Đây là giới hạn **đầu vào có thể truy cập**, không khẳng định không ai trong nhóm giữ dữ liệu riêng.
 
 Framework và kiểm tra artifact có thể VALIDATED bằng tests/hash; interpretation của packet là PARTIALLY_VALIDATED; hiệu năng malicious/benign hiện BLOCKED_BY_DATA. Các báo cáo tuần 2–3 và IOC/ATT&CK không bị sửa đè.
+
+## Bổ sung 2026-12-20: selective evaluation
+
+Xem [protocol UNKNOWN và mẫu số từng metric](independent_review/review_update.md). Prediction UNKNOWN là abstention; sáu dòng S04 không phải TN/FN. Engine chưa hỗ trợ selective scoring, các metric độc lập tiếp tục N/A cho tới khi đủ dữ liệu và chứng nhận.

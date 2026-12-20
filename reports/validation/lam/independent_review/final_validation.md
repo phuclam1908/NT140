@@ -4,7 +4,7 @@ Snapshot của dev tại `c29d29acfc220bb2c331b750f1a1ab7f0c3552e5`. [Readiness 
 
 ## Phạm vi đã đăng ký
 
-Chọn **S04 RULE-006** vì có catalog kết nối, evidence thí nghiệm và output đầy đủ, đủ nhỏ để reviewer kiểm hết. Lựa chọn sau khi đã biết kết quả development. Cohort bao gồm **toàn bộ 28 cửa sổ có connection start**, 1 alert và 27 non-alert. Đơn vị là cửa sổ UTC 60 giây theo originator, responder, port, transport, originator thuộc 147.32.0.0/16. Volume tính trên toàn lifecycle của kết nối bắt đầu trong phút. Các phút trống không phải đơn vị detector. Đây là tập development; independent ở đây mô tả nguồn gán nhãn và người review. Chưa có tập hold-out.
+Chọn **S04 RULE-006** vì có catalog kết nối, evidence thí nghiệm và output đầy đủ, đủ nhỏ để reviewer kiểm hết. Lựa chọn sau khi đã biết kết quả development. Cohort bao gồm **toàn bộ 28 cửa sổ có connection start**, 1 ALERT, 21 NO_ALERT và 6 UNKNOWN prediction. Đơn vị là cửa sổ UTC 60 giây theo originator, responder, port, transport, originator thuộc 147.32.0.0/16. Volume tính trên toàn lifecycle của kết nối bắt đầu trong phút. Các phút trống không phải đơn vị detector. Đây là tập development; independent ở đây mô tả nguồn gán nhãn và người review. Chưa có tập hold-out.
 
 [Manifest](population_manifest.json) ghi scope UTC, dataset và rule hash, nguồn output, chiều và hash của [ledger](adjudication_ledger.csv). Đã kiểm SHA-256 của outbound_flow/units.csv trong handoff, lọc toàn bộ RULE-006, đối chiếu tập event ID hai chiều và từng source record với timestamp, direction, rule lock, alert và unit. Census đầy đủ trong artifact; tính đầy đủ của capture và nhãn cần reviewer xác nhận. Mục tiêu là **high originator payload volume**; một phiên IRC của bot vẫn có thể âm với riêng mục tiêu này.
 
@@ -12,11 +12,11 @@ Chọn **S04 RULE-006** vì có catalog kết nối, evidence thí nghiệm và 
 
 | Universe | Bằng chứng hiện có | Quyết định cho lượt review độc lập |
 |---|---|---|
-| Alert | 1/1 alert có proposal dương dựa trên S04-UDP8 | Chờ quyết định của Thi/Thương. Precision độc lập N/A |
-| Positive | Đã liệt kê 27 non-alert để tìm cả missed event | Chưa phân xử toàn population. Recall và F1 N/A |
+| Alert | 1/1 alert có proposal dương dựa trên S04-UDP8 | Thi đã ký nhãn POSITIVE; population certification còn thiếu. Precision độc lập N/A |
+| Positive | Đã liệt kê 21 NO_ALERT và 6 UNKNOWN prediction để tìm cả missed event | Chưa phân xử toàn population. Recall và F1 N/A |
 | Negative | Ba non-alert có proposal âm cho RULE-006, chưa có certified benign controls | Chưa xác minh tất cả negative kể cả trường hợp detector báo. FPR N/A |
 
-Precision 1/1 trong PR #17 vẫn là kết quả có điều kiện theo artifact cho từng RULE-006/007 trên **cùng một flow**. [Independent truth](independent_truth.csv) hiện chỉ có header. PR approval của Thi xác nhận implementation; từng nhãn cần quyết định riêng. Chưa có cohort đủ điều kiện xuất confusion matrix hoặc chạy scoring mới.
+Precision 1/1 trong PR #17 vẫn là kết quả có điều kiện theo artifact cho từng RULE-006/007 trên **cùng một flow**. [Independent truth](independent_truth.csv) đã nhận hai quyết định POSITIVE có chữ ký của Thi từ PR #22; xem [biên bản tiếp nhận](review_update.md). PR approval của Thi xác nhận implementation; từng nhãn cần quyết định riêng. Chưa có cohort đủ điều kiện xuất confusion matrix hoặc chạy scoring mới.
 
 ## FP/FN và quyết định cần reviewer
 
