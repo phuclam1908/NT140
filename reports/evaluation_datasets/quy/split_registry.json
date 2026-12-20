@@ -1,0 +1,96 @@
+{
+  "datasets": [
+    {
+      "archive_sha256": "754b777a5cabe079b86b93663ad9d71e1767174d7ce513f19bc7710f8b0aa573",
+      "collection_end_utc": "2026-01-27T23:14:27.834350Z",
+      "collection_start_utc": "2026-01-27T23:04:03.908927Z",
+      "dataset_id": "MTA-LUMMA-2026-01-31",
+      "extraction_id": "zeek-4bc40f44f23ab6eb68b48e980788cedfc58ac0db1fe935842396b85fb37efc8a",
+      "intended_origin_scope": [
+        "10.1.21.58/32"
+      ],
+      "intended_use": "Locked offline evaluation candidate. No detector development or tuning.",
+      "pcap_sha256": "f755444d0b6eac847e07b73dea0774084b232d8577f536547a12f39b959d7833",
+      "scope_basis": "Exercise LAN and answers PDF p. 3, confirm with offline directed tuple. The PDF p. 2 has an inconsistent subnet.",
+      "source": "https://malware-traffic-analysis.net/2026/01/31/index.html",
+      "split": "hold-out",
+      "status": "REGISTERED_CANDIDATE"
+    },
+    {
+      "clock_basis": "relative epoch encoding; original absolute UTC offset unavailable",
+      "dataset_id": "ctu-idseval-6-benign-user-traffic-1",
+      "extraction_id": "zeek-6545bcebcfd0658b63b3951642874f1edf3b9bf83f0846f5b12cc5acd907648a",
+      "intended_use": "CTU6-BENIGN-1:RULE-006 negative-control candidate",
+      "pcap_sha256": "e09df1ac62d9753ed2360373915427432292192dc06e20572e45716a2932c8ce",
+      "source": "https://zenodo.org/records/21027042/files/pcap.zip?download=1",
+      "split": "validation",
+      "status": "REGISTERED_CANDIDATE"
+    },
+    {
+      "clock_basis": "relative epoch encoding; original absolute UTC offset unavailable",
+      "dataset_id": "ctu-idseval-6-malicious-malware-1",
+      "intended_use": "separate positive-universe evidence candidate",
+      "pcap_sha256": "ef51a29f19923e57ebb30cbe072e097c1136d940cf263a8e3ccb2deaf632f682",
+      "source": "https://zenodo.org/records/21027042/files/pcap.zip?download=1",
+      "split": "validation",
+      "status": "REGISTERED_CANDIDATE"
+    },
+    {
+      "clock_basis": "relative epoch encoding; original absolute UTC offset unavailable",
+      "dataset_id": "ctu-idseval-6-malicious-malware-2",
+      "intended_use": "separate positive-universe evidence candidate",
+      "pcap_sha256": "ce9d45d2b5c0be8be56481cbd4d98a094a96e453328e9d88f88e882d94a79884",
+      "source": "https://zenodo.org/records/21027042/files/pcap.zip?download=1",
+      "split": "validation",
+      "status": "REGISTERED_CANDIDATE"
+    },
+    {
+      "clock_basis": "packet timestamp UTC",
+      "dataset_id": "ctu-idseval-6-malicious-portscan-1",
+      "intended_use": "compatibility only; target mismatch",
+      "pcap_sha256": "a73fe9b1301c87432e7e614e98877ea3261c1741f9aa588826441b924c5cd549",
+      "source": "https://zenodo.org/records/21027042/files/pcap.zip?download=1",
+      "split": null,
+      "status": "OUTSIDE_PROPOSED_COHORT"
+    },
+    {
+      "clock_basis": "packet timestamp UTC",
+      "dataset_id": "ctu-idseval-6-malicious-portscan-2",
+      "intended_use": "compatibility only; target mismatch",
+      "pcap_sha256": "4651dde5b4402d397dba83004dd77fccd68dbf12fb2d67fb18bb0a4ef443d927",
+      "source": "https://zenodo.org/records/21027042/files/pcap.zip?download=1",
+      "split": null,
+      "status": "OUTSIDE_PROPOSED_COHORT"
+    },
+    {
+      "clock_basis": "packet timestamp UTC",
+      "dataset_id": "ctu-idseval-6-malicious-portscan-3",
+      "intended_use": "compatibility only; target mismatch",
+      "pcap_sha256": "1d080fd632eca28138b1d101486688bbe7a6bd272ab5103a6a50caf900e4ebe4",
+      "source": "https://zenodo.org/records/21027042/files/pcap.zip?download=1",
+      "split": null,
+      "status": "OUTSIDE_PROPOSED_COHORT"
+    },
+    {
+      "dataset_id": "CTU-Malware-Capture-Botnet-42",
+      "extraction_id": "zeek-6b05e8ad469f25bc6684abffa9d09391ee1e4b985455c0a4950b5bd38d44204c",
+      "intended_use": "Existing development capture, R2-v2 transaction export",
+      "pcap_sha256": "b89cd5931f62d87ceff266568c97c6e36e56dd0330813cacadbc14a6c5576a36",
+      "scenario": "S01",
+      "source": "https://www.stratosphereips.org/datasets-ctu13",
+      "split": "development"
+    },
+    {
+      "dataset_id": "CTU-Malware-Capture-Botnet-54",
+      "extraction_id": "zeek-f86641975a1ae55a3ee85407c12625a10f62c9502f41b5064aeb6385236b6f52",
+      "intended_use": "Existing development capture, R2-v2 transaction export",
+      "pcap_sha256": "b04dfbdcb5735e64f64ea28ba801912c55395efca1c69ab0ac5c2672ebfd372a",
+      "scenario": "S13",
+      "source": "https://www.stratosphereips.org/datasets-ctu13",
+      "split": "development"
+    }
+  ],
+  "detector_git_base": "c29d29acfc220bb2c331b750f1a1ab7f0c3552e5",
+  "p0_cohort_selection_utc": "2026-12-14T01:37:52.378458+00:00",
+  "registered_before_detector_output_at_utc": "2026-12-14T01:29:50.474957+00:00"
+}
