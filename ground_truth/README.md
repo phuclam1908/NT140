@@ -45,7 +45,7 @@ RULE-004 đến RULE-008 được đo lại từ packet theo target và ngưỡn
 - **Khử trùng:** PCAP S01/S13 ghi gói chiều đi của máy nhiễm hai lần, cách nhau vài micro giây. Bản thứ hai bị loại khỏi số đếm (cột `duplicate_packets` giữ số lượng). Payload TCP tính theo sequence number. Kiểm chứng: cửa sổ RULE-008 ở S13 ra 1.263.361 / 94.465 byte, khớp từng byte với Zeek.
 - **Cửa sổ S04:** mỗi cửa sổ được neo vào packet có đúng mốc `first_observation_utc` (56/56, sai số ≤ 2 µs). Nhãn NEGATIVE có thêm cận trên: mọi gói IP cùng cặp nguồn-đích trên toàn capture vẫn dưới 500 gói và dưới 10 MiB.
 - **RULE-004 và RULE-005:** SYN gửi lại với cùng sequence number không tính là lần mở kết nối mới. DNS chỉ gộp bản sao trong 1 ms; cửa sổ S04 ra 272 query, bằng số của Zeek.
-- **Ghép HTTP:** khóa gồm IP nguồn, port, đích, method, host, path; ghép một-một, không phụ thuộc thứ tự dòng. Đạt 3.963/3.963, và mỗi `zeek_uid` ứng với đúng một `tcp.stream`. Request nằm trong bản tin lỗi ICMP không được tính là transaction.
+- **Ghép HTTP:** so IP và port hai đầu, method, host và path trong khoảng ±1 giây. Chỉ nhận cặp có đúng một ứng viên ở cả hai chiều. Mỗi transaction ID và frame phải duy nhất trong capture. Với 1.315/1.377 transaction S01 và 2.370/2.586 transaction S13 ghép được, tổng cộng có 3.685/3.963 cặp. 278 transaction còn lại có nhiều ứng viên, được ghi `NOT_JOINED` và truth `UNKNOWN` cho cả ba rule. Danh sách event ID nằm trong `checks.json`. Request nằm trong bản tin lỗi ICMP được loại khi trích PCAP.
 
 ## Bằng chứng chính
 
@@ -62,15 +62,15 @@ RULE-004 đến RULE-008 được đo lại từ packet theo target và ngưỡn
 | Ledger gốc | 499 | 2 | 0 | 497 |
 | Hiện tại | 499 | 427 | 69 | 3 |
 
-Ba case UNKNOWN: 2 alert T1105 của `inst.exe`, và alert RULE-004 ở S13 04h ngày 16/8 (độ phân tán nhịp 0,272, sát ngưỡng 0,3).
+Cả 499 dòng ở đây là đề xuất của AI chờ người duyệt. Ba case UNKNOWN gồm 2 alert T1105 của `inst.exe` và alert RULE-004 ở S13 04h ngày 16/8 (độ phân tán nhịp 0,272, sát ngưỡng 0,3). Toàn bộ 11.962 dòng candidate gồm 1.358 POSITIVE, 9.764 NEGATIVE và 840 UNKNOWN. Trong đó, 834 UNKNOWN đến từ 278 transaction ngoài ledger gốc, mỗi transaction có ba rule.
 
 ## Kết quả đánh giá (tạm thời)
 
 | Rule | Phạm vi | TP | FP | FN | TN | Truth UNKNOWN | Precision | Recall |
 |---|---|---|---|---|---|---|---|---|
-| T1571 | S01+S13 | 139 | 0 | 0 | 3824 | 0 | 1,00 | 1,00 |
-| T1071.001 | S01+S13 | 114 | 0 | 1052 | 2797 | 0 | 1,00 | 0,098 |
-| T1105 | S01+S13 | 34 | 0 | 4 | 3920 | 5 (2 alert) | 0,944 - 1,00 | 0,829 - 0,90 |
+| T1571 | S01+S13 | 139 | 0 | 0 | 3546 | 278 | 1,00 | 0,3333 – 1,00 |
+| T1071.001 | S01+S13 | 114 | 0 | 1052 | 2519 | 278 | 1,00 | 0,0789 – 0,0978 |
+| T1105 | S01+S13 | 34 | 0 | 4 | 3642 | 283 (2 alert) | 0,9444 – 1,00 | 0,1066 – 0,90 |
 | RULE-006 | S04, 28 cửa sổ | 1 | 0 | 0 | 21 | 0 | 1,00 | 1,00 |
 | RULE-007 | S04, 28 cửa sổ | 1 | 0 | 0 | 27 | 0 | 1,00 | 1,00 |
 | RULE-004 | S01+S13, chỉ 13 alert | 12 | 0 | - | - | 1 | 0,923 - 1,00 | N/A |
@@ -81,12 +81,22 @@ Cách đọc:
 - **Prediction `UNKNOWN` là abstention, không phải TN.** RULE-006 có 6 cửa sổ như vậy: decision coverage 22/28 = 78,57%, và FPR chỉ là selective FPR trên 22 cửa sổ còn lại.
 - **Khoảng precision/recall** là cận dưới và cận trên khi các truth UNKNOWN rơi vào trường hợp xấu nhất và tốt nhất. Không trích con số 1,00 của T1105 mà bỏ khoảng này.
 - **Không dùng FPR ở đây làm tỷ lệ báo nhầm trên traffic sạch.** Chỉ 7/4.035 request HTTP là BENIGN; hầu hết TN là traffic độc hại thuộc kỹ thuật khác.
-- 909/1.052 FN của T1071.001 là tác vụ click-fraud. Nếu nhóm không coi đó là C2, recall là 114/257 = 0,444. 75 FN khác là CB2.
+- 909/1.052 FN của T1071.001 là tác vụ click-fraud. Nếu nhóm loại click-fraud khỏi C2, recall trên phần đã ghép là 114/257 = 0,444. 75 FN khác là CB2.
 - Cột alert của T1071.001 lấy từ matrix gốc, chưa tính bản `R2_V2`.
-- T1571 đạt 1,00 một phần vì truth và rule dùng chung allowlist port.
+- Recall T1571 trên phần đã ghép đạt 1,00 một phần vì truth và rule dùng chung allowlist port.
 - RULE-006/007 chỉ có một sự kiện dương tính, và là cùng một flow. Nhãn khớp hai quyết định POSITIVE của `thithikawaii` ở PR #22. Mình đếm 115.274 datagram, Zeek và PR #22 đếm 115.218; chênh 56 chưa rõ nguyên nhân, không ảnh hưởng nhãn.
 - **Không thấy cửa sổ nào chắc chắn bị bỏ sót** khi dựng toàn bộ cửa sổ S01/S04/S13 cho RULE-004 đến RULE-008. Còn một cửa sổ RULE-004 chưa rõ và không có alert: S01 09h, `222.88.205.195:443` (nhịp đều nhưng tỷ lệ phản hồi 0,524 sát ngưỡng 0,5). Số cửa sổ dựng từ PCAP lệch với Zeek (ví dụ S13 outbound 10.582 so với 11.475) do hai công cụ tách kết nối khác nhau, nên chưa đủ để tính recall chính thức.
 - RULE-005 không có cửa sổ dương tính nào, nên không tính được precision hay recall.
+
+### Số cửa sổ dựng lại từ PCAP và số unit Zeek công bố
+
+Mỗi ô ghi PCAP / Zeek, tính riêng theo rule. Đối chiếu theo từng event với toàn bộ `units.csv` là bước còn thiếu để tính recall RULE-004/008. Với S04 RULE-006/007, mỗi rule chấm trên 28 cửa sổ Zeek đã neo vào packet.
+
+| Scenario | RULE-004 | RULE-005 | Mỗi rule 006/007/008 |
+|---|---:|---:|---:|
+| S01 | 6.240 / 6.238 | 2.932 / 2.935 | 14.690 / 16.676 |
+| S04 | 25 / 18 | 1 / 1 | 35 / 28 |
+| S13 | 3.233 / 3.217 | 25 / 24 | 10.582 / 11.475 |
 
 ## Cần người duyệt trước
 

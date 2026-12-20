@@ -54,8 +54,8 @@ def norm_path(u):
 def crosswalk(matrix, reqs, tolerance=1.):
     """Ghép một-một {transaction_id: (frame, dt)}; kết quả không phụ thuộc thứ tự bản ghi đầu vào.
 
-    Khóa gồm cả IP nguồn. Cùng khóa thì chia thành cụm theo thời gian: cụm có số dòng hai bên bằng nhau
-    được ghép theo thứ tự thời gian; cụm lệch số dòng để trống vì không xác định được danh tính.
+    Chỉ nhận cặp có đúng một ứng viên theo cả hai chiều trong khoảng dung sai.
+    ID hoặc frame xuất hiện nhiều lần trong cùng capture cũng bị loại, kể cả khác khóa.
     """
     groups = defaultdict(lambda: ([], []))
     for r in matrix:
@@ -64,17 +64,19 @@ def crosswalk(matrix, reqs, tolerance=1.):
     for q in reqs:
         key = (q["src"], q["sport"], q["dst"], q["dport"], q["method"], q["host"], norm_path(q["uri"]))
         groups[key][1].append((q["t"], q["frame"]))
+    ids = Counter(r["transaction_id"] for r in matrix)
+    frames = Counter(q["frame"] for q in reqs)
     out = {}
     for left, right in groups.values():
-        events = sorted([(t, 0, i) for t, i in left] + [(t, 1, f) for t, f in right])
-        cluster = []
-        for e in events + [(math.inf, 0, None)]:
-            if cluster and e[0] - cluster[-1][0] > tolerance:
-                a, b = ([x for x in cluster if x[1] == side] for side in (0, 1))
-                if len(a) == len(b) and all(abs(x[0] - y[0]) <= tolerance for x, y in zip(a, b)):
-                    out.update({x[2]: (y[2], y[0] - x[0]) for x, y in zip(a, b)})
-                cluster = []
-            cluster.append(e)
+        for t, tid in left:
+            if not tid or ids[tid] != 1:
+                continue
+            matches = [(stamp, frame) for stamp, frame in right if abs(stamp - t) <= tolerance]
+            if len(matches) != 1:
+                continue
+            stamp, frame = matches[0]
+            if frame and frames[frame] == 1 and sum(abs(stamp - u) <= tolerance for u, _ in left) == 1:
+                out[tid] = (frame, stamp - t)
     return out
 
 

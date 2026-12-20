@@ -47,8 +47,8 @@ class CrosswalkTests(unittest.TestCase):
         self.assertEqual(ev.crosswalk([row(1, 100)], [req(5, 100, src="212.117.171.138")]), {})
 
     def test_record_order_does_not_change_result(self):
-        matrix = [row(i, 100 + i * .2) for i in range(5)] + [row(9, 500, path="/v2/*http://x")]
-        reqs = [req(10 + i, 100.15 + i * .2) for i in range(5)] + [req(90, 500, uri="/v2/*http%3A//x?q=1")]
+        matrix = [row(i, 100 + i * 3) for i in range(5)] + [row(9, 500, path="/v2/*http://x")]
+        reqs = [req(10 + i, 100.15 + i * 3) for i in range(5)] + [req(90, 500, uri="/v2/*http%3A//x?q=1")]
         want = {f"T{i}": 10 + i for i in range(5)} | {"T9": 90}
         for seed in range(20):
             random.Random(seed).shuffle(matrix)
@@ -57,6 +57,22 @@ class CrosswalkTests(unittest.TestCase):
 
     def test_unequal_cluster_is_left_unjoined(self):
         self.assertEqual(ev.crosswalk([row(1, 100)], [req(1, 100), req(2, 100.1)]), {})
+        self.assertEqual(ev.crosswalk([row(1, 100), row(2, 100.1)], [req(1, 100)]), {})
+
+    def test_ambiguous_pairs_do_not_get_an_order_based_match(self):
+        for delta in (0, .2):
+            matrix = [row(1, 100), row(2, 100 + delta), row(3, 105)]
+            requests = [req(10, 100.15), req(11, 100.15 + delta), req(12, 105)]
+            for ordered in (requests, requests[::-1]):
+                self.assertEqual(ev.crosswalk(matrix, ordered), {"T3": (12, 0.)})
+
+    def test_duplicate_ids_or_frames_across_keys_are_excluded(self):
+        matrix = [row(1, 100), row(2, 110, path="/b")]
+        requests = [req(10, 100), req(10, 110, uri="/b")]
+        self.assertEqual(ev.crosswalk(matrix, requests), {})
+        requests[1]["frame"] = 11
+        matrix[1]["transaction_id"] = "T1"
+        self.assertEqual(ev.crosswalk(matrix, requests), {})
 
 
 class WindowTests(unittest.TestCase):
@@ -105,6 +121,16 @@ class DecoderTests(unittest.TestCase):
 
 
 class PublishedOutputTests(unittest.TestCase):
+    def test_one_request_frame_per_event_and_unmatched_truth_is_unknown(self):
+        rows = ev.read_csv(GT / "rule_truth_http.csv")
+        owners = {}
+        for r in rows:
+            if not r["request_frame"]:
+                self.assertEqual((r["truth"], r["verdict"]), ("UNKNOWN", "TRUTH_UNKNOWN"))
+                continue
+            key = r["scenario"], r["request_frame"]
+            self.assertEqual(owners.setdefault(key, r["event_id"]), r["event_id"])
+
     def test_s04_population(self):
         rows = [r for r in ev.read_csv(GT / "window_truth.csv") if r["scenario"] == "S04" and r["rule"] in ("RULE-006", "RULE-007") and r["prediction"] != "NOT_PUBLISHED"]
         for rule, want in (("RULE-006", dict(TP=1, TN=21, ABSTAIN=6)), ("RULE-007", dict(TP=1, TN=27))):
