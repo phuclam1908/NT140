@@ -1,0 +1,9 @@
+{
+  "accepted_decisions": 2,
+  "independent_observations": 1,
+  "performance": "BLOCKED_BY_DATA",
+  "population_certification": "PENDING_HUMAN_REVIEW",
+  "snapshot_sha256": "981b0d201b314a64ca4b3ed42b4de7ac18e88605d091ecfbdd71d849724b9b49",
+  "source_commit": "6909a8fd2a5b801dd308ef5dc0b2d9e5b8182d89",
+  "source_path": "reports/validation/thi/s04_independent_review/review_decisions.draft.csv"
+}

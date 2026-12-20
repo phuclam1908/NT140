@@ -27,7 +27,10 @@ LEDGER_FIELDS = [
 METRIC_FIELDS = ["cohort_id", "scenario", "rule_id", "rule_lock_id", "detection_unit", "split",
                  "status", "generalization", "queued_units", "unknown_units", "duplicate_alert_rows",
                  "tp", "fp", "tn", "fn", "precision", "recall", "f1", "fpr",
-                 "precision_reason", "recall_reason", "f1_reason", "fpr_reason"]
+                 "precision_reason", "recall_reason", "f1_reason", "fpr_reason",
+                 "decision_coverage", "abstention_rate", "abstained_units", "positive_decision_coverage",
+                 "negative_decision_coverage", "positive_abstentions", "negative_abstentions",
+                 "selective_recall", "selective_fpr", "selective_f1"]
 READY_FIELDS = ["cohort_id", "scenario", "rule_id", "detection_unit", "applicability", "status",
                 "reported_observed_units", "queued_units", "confirmed_labels", "unknown_units",
                 "direct", "overlap", "ambiguous", "unknown_association", "alert_universe_complete",
@@ -226,7 +229,7 @@ def population(cohort: dict, rule: dict, repo: Path, cache: dict, dataset: dict)
     if not reference:
         return {}, "INDEPENDENT_POPULATION_MANIFEST_MISSING"
     manifest = json.loads(verified_path(repo, reference.get("source_path", ""),
-                                      reference.get("source_sha256", "")).read_text())
+                                      reference.get("source_sha256", "")).read_text(encoding="utf-8"))
     for key in ("scenario", "dataset_id", "dataset_sha256", "split", "rule_id"):
         if manifest.get(key) != cohort[key]:
             raise ValueError(f"Independent population scope mismatch: {key}")
@@ -297,7 +300,7 @@ def coverage(cohort: dict, name: str, rows: dict[str, dict], repo: Path,
     required_label = {"positive": "POSITIVE", "negative": "NEGATIVE"}.get(name)
     for event in ids:
         row = rows[event]
-        if (row["ground_truth_label"] not in {"POSITIVE", "NEGATIVE"} or row["alert_status"] == "UNKNOWN"
+        if (row["ground_truth_label"] not in {"POSITIVE", "NEGATIVE"}
                 or (required_label and row["ground_truth_label"] != required_label)
                 or (name == "alert" and row["alert_status"] != "ALERT")):
             return False, set(ids), f"{name.upper()}_UNIVERSE_HAS_UNKNOWN_OR_INCOMPATIBLE_LABELS"
@@ -322,6 +325,10 @@ def coverage(cohort: dict, name: str, rows: dict[str, dict], repo: Path,
                                    if k not in {"rationale", "evidence_id", "frame_ref", "flow_ref"}):
             raise ValueError("Ledger disagrees with independent population record")
     return True, set(ids), ""
+
+
+def ratio(numerator: int, denominator: int) -> float | str:
+    return round(numerator / denominator, 12) if denominator else "N/A"
 
 
 def score(config: dict, cohorts: list[dict], ledger: list[dict], repo: Path) -> dict:
@@ -415,13 +422,30 @@ def score(config: dict, cohorts: list[dict], ledger: list[dict], repo: Path) -> 
                 reasons[metric + "_reason"] = "MEASURED_ON_" + cohort["split"].upper().replace("-", "_")
             else:
                 reasons[metric + "_reason"] = why if not ok else "ZERO_DENOMINATOR"
-        if values["precision"] != "N/A" and values["recall"] != "N/A":
-            denominator = 2 * counts["tp"] + counts["fp"] + counts["fn"]
-            if denominator:
-                values["f1"] = round(2 * counts["tp"] / denominator, 12)
+        abstentions = sum(r["alert_status"] == "UNKNOWN" for r in population_rows.values())
+        selective = {
+            "abstained_units": abstentions if not population_reason and not guard else "N/A",
+            "decision_coverage": ratio(len(population_rows) - abstentions, len(population_rows)),
+            "abstention_rate": ratio(abstentions, len(population_rows)),
+        }
+        for name, metric in (("positive", "recall"), ("negative", "fpr")):
+            ok, ids, _ = coverage_results[name]
+            abstained = sum(rows[event]["alert_status"] == "UNKNOWN" for event in ids) if ok else 0
+            selective[name + "_abstentions"] = abstained if ok else "N/A"
+            selective[name + "_decision_coverage"] = ratio(len(ids) - abstained, len(ids)) if ok else "N/A"
+            selective["selective_" + metric] = values[metric]
+            if abstained:
+                values[metric] = "N/A"
+                reasons[metric + "_reason"] = name.upper() + "_PREDICTION_ABSTENTIONS"
+        selective["selective_f1"] = "N/A"
+        if values["precision"] != "N/A" and selective["selective_recall"] != "N/A":
+            selective["selective_f1"] = ratio(2 * counts["tp"], 2 * counts["tp"] + counts["fp"] + counts["fn"])
+        if values["recall"] != "N/A":
+            values["f1"] = selective["selective_f1"]
         reasons["f1_reason"] = ("MEASURED_ON_" + cohort["split"].upper().replace("-", "_")) if values["f1"] != "N/A" else (
             guard or "PRECISION_OR_RECALL_UNSUPPORTED_OR_ZERO_DENOMINATOR")
-        measured = any(value != "N/A" for value in values.values())
+        measured = any(value != "N/A" for value in values.values()) or any(
+            selective[key] != "N/A" for key in ("selective_recall", "selective_fpr"))
         status = "NOT_APPLICABLE" if cohort["applicability"] == "NOT_APPLICABLE" else (
             "VALIDATED" if all(value != "N/A" for value in values.values()) and cohort["split"] == "hold-out"
             else "PARTIALLY_VALIDATED" if measured else "BLOCKED_BY_DATA")
@@ -429,7 +453,7 @@ def score(config: dict, cohorts: list[dict], ledger: list[dict], repo: Path) -> 
                 "rule_lock_id": rule["lock_id"], "detection_unit": rule["detection_unit"], "split": cohort["split"]}
         metrics.append(base | {"status": status, "generalization": "IN_SAMPLE" if cohort["split"] == "development" else (
             "UNSUPPORTED" if guard else "INDEPENDENT_COHORT"), "queued_units": len(rows),
-            "unknown_units": label_counts["UNKNOWN"], "duplicate_alert_rows": duplicates[cid]} | counts | values | reasons)
+            "unknown_units": label_counts["UNKNOWN"], "duplicate_alert_rows": duplicates[cid]} | counts | values | reasons | selective)
         missing = sorted({why for ok, _, why in coverage_results.values() if not ok})
         readiness.append(base | {"applicability": cohort["applicability"], "status": status,
             "reported_observed_units": cohort.get("reported_observed_units", "UNKNOWN"),
@@ -443,7 +467,7 @@ def score(config: dict, cohorts: list[dict], ledger: list[dict], repo: Path) -> 
             if positives & negatives:
                 raise ValueError("Positive and negative universes overlap")
             if positives | negatives == rows.keys() and len(rows) == cohort.get("reported_observed_units"):
-                matrices.append(base | counts | {"scope": "COMPLETE_INDEPENDENTLY_ADJUDICATED_COHORT"})
+                matrices.append(base | counts | {"scope": "SELECTIVE_DECISIONS_ONLY" if abstentions else "COMPLETE_INDEPENDENTLY_ADJUDICATED_COHORT"})
         for event in sorted(rows):
             row = rows[event]
             if row["verdict"] in {"FP", "FN", "UNKNOWN"}:
@@ -453,8 +477,8 @@ def score(config: dict, cohorts: list[dict], ledger: list[dict], repo: Path) -> 
 
 
 def run(config_path: Path, cohorts_path: Path, ledger_path: Path, repo: Path, out: Path) -> dict:
-    config = json.loads(config_path.read_text())
-    cohorts = json.loads(cohorts_path.read_text())["cohorts"]
+    config = json.loads(config_path.read_text(encoding="utf-8"))
+    cohorts = json.loads(cohorts_path.read_text(encoding="utf-8"))["cohorts"]
     result = score(config, cohorts, read_csv(ledger_path), repo)
     write_csv(out / "evaluation_readiness.csv", READY_FIELDS, result["readiness"])
     write_csv(out / "evaluation_metrics.csv", METRIC_FIELDS, result["metrics"])
@@ -475,7 +499,7 @@ def run(config_path: Path, cohorts_path: Path, ledger_path: Path, repo: Path, ou
         for c in cohorts if (p := c.get("population_manifest"))}.items()))
     manifest["population_sources"] = {}
     for name, sha in manifest["population_manifests"].items():
-        certified = json.loads(verified_path(repo, name, sha).read_text())
+        certified = json.loads(verified_path(repo, name, sha).read_text(encoding="utf-8"))
         manifest["population_sources"].update(certified["sources"])
         manifest["population_sources"][certified["events_source_path"]] = certified["events_source_sha256"]
     write_json(out / "evaluation_input_manifest.json", manifest)
@@ -492,6 +516,15 @@ def run(config_path: Path, cohorts_path: Path, ledger_path: Path, repo: Path, ou
         "|---|---|---|---|---|---|---|"]
     for row in result["metrics"]:
         lines.append("| " + " | ".join(str(row[k]) for k in ("cohort_id", "status", "precision", "recall", "f1", "fpr", "generalization")) + " |")
+    abstaining = [row for row in result["metrics"] if row["abstained_units"] not in (0, "N/A")]
+    if abstaining:
+        lines += ["", "### Kết quả trên các unit có quyết định", "",
+                  "| Cohort | Abstentions | Decision coverage | Positive coverage | Negative coverage | Selective recall | Selective FPR | Selective F1 |",
+                  "|---|---|---|---|---|---|---|---|"]
+        for row in abstaining:
+            columns = ("cohort_id", "abstained_units", "decision_coverage", "positive_decision_coverage",
+                       "negative_decision_coverage", "selective_recall", "selective_fpr", "selective_f1")
+            lines.append("| " + " | ".join(str(row[k]) for k in columns) + " |")
     lines += ["", "Chi tiết lý do riêng từng metric: [evaluation_metrics.csv](evaluation_metrics.csv). "
               "Đầu vào cần bổ sung: [evaluation_readiness.csv](evaluation_readiness.csv), "
               "[dataset_inventory.csv](dataset_inventory.csv). Protocol và tiến độ nhóm: "

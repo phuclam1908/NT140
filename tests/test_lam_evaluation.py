@@ -90,6 +90,42 @@ class EvaluationTests(unittest.TestCase):
         self.assertEqual(row["status"], "VALIDATED")
         self.assertEqual(len(result["matrices"]), 1)
 
+    def test_abstentions_in_certified_universes(self):
+        # p2 and n2 were NO_ALERT. Both now abstain, leaving one TP and one FP.
+        for row in self.rows:
+            if row["event_id"] in {"p2", "n2"}:
+                row.update(alert_status="UNKNOWN", verdict="UNKNOWN")
+        write_csv(self.repo / "output.csv", LEDGER_FIELDS, self.rows)
+        for row in self.rows:
+            row["source_sha256"] = digest(self.repo / "output.csv")
+        self.certify_population()
+        result = self.result()
+        metrics = result["metrics"][0]
+        self.assertEqual([metrics[k] for k in ("tp", "fp", "tn", "fn")], [1, 1, 0, 0])
+        self.assertEqual([metrics[k] for k in ("precision", "recall", "f1", "fpr")], [.5, "N/A", "N/A", "N/A"])
+        self.assertEqual((metrics["selective_recall"], metrics["selective_fpr"]), (1, 1))
+        self.assertAlmostEqual(metrics["selective_f1"], 2 / 3)
+        self.assertEqual([metrics[k] for k in ("decision_coverage", "abstention_rate",
+                                               "positive_decision_coverage", "negative_decision_coverage")], [.5] * 4)
+        self.assertEqual(result["matrices"][0]["scope"], "SELECTIVE_DECISIONS_ONLY")
+        self.cohort["negative_universe"]["complete"] = False
+        metrics = self.result()["metrics"][0]
+        self.assertEqual((metrics["selective_fpr"], metrics["negative_decision_coverage"]), ("N/A", "N/A"))
+
+    def test_no_decided_negatives(self):
+        for row in self.rows:
+            if row["ground_truth_label"] == "NEGATIVE":
+                row.update(alert_status="UNKNOWN", verdict="UNKNOWN")
+        self.cohort["alert_universe"]["event_ids"] = ["p1"]
+        write_csv(self.repo / "output.csv", LEDGER_FIELDS, self.rows)
+        for row in self.rows:
+            row["source_sha256"] = digest(self.repo / "output.csv")
+        self.certify_population()
+        metrics = self.result()["metrics"][0]
+        self.assertEqual((metrics["negative_decision_coverage"], metrics["negative_abstentions"]), (0, 2))
+        self.assertEqual((metrics["fpr"], metrics["selective_fpr"]), ("N/A", "N/A"))
+        self.assertEqual((metrics["recall"], metrics["selective_recall"]), (.5, .5))
+
     def test_missing_labels_and_unknown_are_not_negative(self):
         for row in self.rows:
             self.make_unknown(row)
@@ -351,7 +387,7 @@ class EvaluationTests(unittest.TestCase):
                          and (ROOT / "configs/scenarios.json").is_file(), "Requires full checkout")
     def test_real_import_never_promotes_packet_supported_to_truth(self):
         from scripts.prepare_lam_evaluation import import_queue
-        config = json.loads((ROOT / "configs/lam_evaluation.json").read_text())
+        config = json.loads((ROOT / "configs/lam_evaluation.json").read_text(encoding="utf-8"))
         ledger, cohorts = import_queue(ROOT, config, ROOT / "reports/validation/lam")
         self.assertTrue(any(r["packet_validation"] == "packet-supported" for r in ledger))
         self.assertTrue(all(r["ground_truth_label"] == r["verdict"] == "UNKNOWN" for r in ledger))
