@@ -2,7 +2,7 @@
 
 ## Mục tiêu và dữ liệu
 
-Phần mở rộng kiểm tra khả năng đưa dữ liệu của một ca khác vào các profile NT140 đã khóa, từ extraction và mapping event tới evaluator. Đầu vào là PCAP của bài thực hành ghi ngày 2026-01-31, SHA-256 f755444d0b6eac847e07b73dea0774084b232d8577f536547a12f39b959d7833. Timestamp quan sát trong file là ngày 2026-01-27 đến 2026-01-28 UTC. Handoff đăng ký Lumma ở split hold-out. Vì nhóm chưa có bằng chứng đăng ký bất biến trước run, báo cáo gọi đây là **hold-out candidate**.
+Phần mở rộng kiểm tra khả năng đưa dữ liệu của một ca khác vào các profile NT140 đã khóa, từ extraction và mapping event tới evaluator. Đầu vào là PCAP của bài thực hành ghi ngày 2026-01-31, SHA-256 f755444d0b6eac847e07b73dea0774084b232d8577f536547a12f39b959d7833. Theo [split registry](../../evaluation_datasets/quy/split_registry.json), capture diễn ra ngày 27/01/2026 UTC, từ 23:04:03.908927 đến 23:14:27.834350. Handoff đăng ký Lumma ở split hold-out. Vì nhóm chưa có bằng chứng đăng ký bất biến trước run, báo cáo gọi đây là **hold-out candidate**.
 
 Có hai kết quả tái lập kỹ thuật bổ sung nhau. Receipt lịch sử trong reviewer-replay archive xác minh **exact parity**, 425 decision, 57 file trùng byte, 0 log hash mismatch và tám receipt evaluator khớp. Hai execution logs chỉ khác đường dẫn. Gói portable thiếu byte của 17 log gốc, nên receipt đó xác minh lần chạy đã ghi nhận và chưa thể tự tái lập exact logs trên máy hiện tại. Fresh semantic replay của Thi có crosswalk **425/425**, gồm 393 window decisions và 32 HTTP decisions theo profile trên 189 unit logic. Ba fresh source records vẫn thiếu exact directed packet match, dù có anchor cấp window. Rule locks được giữ nguyên.
 
@@ -29,7 +29,7 @@ Có hai kết quả tái lập kỹ thuật bổ sung nhau. Receipt lịch sử 
 
 Tổng **0 ALERT / 424 NO_ALERT / 1 UNKNOWN** trên 425 quyết định của chín profile. Coverage quan sát là **424/425 (99,76%)**. Pipeline xử lý được nguồn frozen trong capture quan sát.
 
-Riêng **T1571**, reviewer xác nhận tám HTTP transaction cleartext TCP/80 đều âm với target non-standard port. Evaluator trả **8 TN, 0 FP, FPR 0/8, coverage 8/8** và không abstention. Precision, Recall và F1 là N/A do mẫu số bằng 0. Tám profile còn lại giữ N/A ở metric chưa đủ điều kiện. Kết quả không chứng nhận benign toàn ca hoặc independent hold-out performance.
+Với **T1571**, reviewer xác nhận tám giao dịch cleartext TCP/80 là target-negative trong phạm vi quan sát. Frozen predictions có **0 ALERT, 8 NO_ALERT, coverage 8/8** và 0 abstention. **FPR và selective FPR là N/A** vì cả tám giao dịch đều dùng cổng trong allowlist. Protocol yêu cầu đối chứng benign HTTP trên cả cổng chuẩn và phi chuẩn với cùng mức quan sát. Precision, Recall và F1 là N/A do mẫu số bằng 0. Tám profile còn lại giữ N/A ở các metric chưa đủ điều kiện.
 
 Capture quan sát khoảng 623,925 giây. Không thể ngoại suy từ một cửa sổ, host slice hay cleartext request sang toàn ca. Kết quả hiện có cho thấy khả năng tái lập và áp dụng adapter trên dữ liệu mới. Đánh giá hiệu năng ngoài development cần truth đã ký, population đúng scope và bằng chứng preregistration.
 
